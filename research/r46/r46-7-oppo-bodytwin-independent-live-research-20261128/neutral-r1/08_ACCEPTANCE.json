@@ -1,0 +1,48 @@
+{
+  "design_only": [
+    "actual Kotlin/JS/Python byte-identical input parity",
+    "strict duplicate and exponent overflow parser",
+    "semantic clock validity",
+    "source registry trust boundary",
+    "recursive projection privacy",
+    "all 17 R46-6 actual source probes",
+    "Qd symmetry/PSD/semigroup",
+    "SR nonlinear central weights",
+    "pre/post selection and temporal dependence",
+    "source version conflict",
+    "revision vs mirror independence",
+    "no live fetch fabricated",
+    "independent first seal before review",
+    "finite aggregate resource receipt",
+    "unique delta with source and falsifier",
+    "no material delta allowed",
+    "source conflict HOLD",
+    "historical vs live projection",
+    "positive source-bound replay",
+    "positive valid typed fixture"
+  ],
+  "executed_separate": "17 JS check labels, including 12 mutant results inside one label; not formal gates",
+  "historical": {
+    "physical14": "0/14",
+    "canonical_negative": "0/24",
+    "quorum": "0/3",
+    "full_science": "0/10",
+    "alt_d": "ACTIVE",
+    "e23": "HOLD",
+    "w1": "OPEN",
+    "b01_b05": "OPEN",
+    "bodytwin_validated": false
+  },
+  "do_not_sum": true,
+  "neutrality_requirements": [
+    "identical full package for every recipient",
+    "all eight domains in every return coverage ledger",
+    "no named role or reviewer routing",
+    "mandatory honest identity/model/tool self-disclosure",
+    "self-selected priorities rationale",
+    "same evidence evaluation criteria",
+    "prior exposure disclosed",
+    "missing execution PARTIAL/NOT_RUN, no false completion"
+  ],
+  "neutrality_status": "OPERATOR_DIRECTIVE_CONTRACT_NOT_EMPIRICALLY_VALIDATED"
+}

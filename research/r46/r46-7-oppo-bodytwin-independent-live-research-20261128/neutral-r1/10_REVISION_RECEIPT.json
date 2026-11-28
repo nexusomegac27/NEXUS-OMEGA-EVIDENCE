@@ -1,0 +1,32 @@
+{
+  "object": "NEXUS_OMEGA_AXIOM_R46_7_NEUTRAL_FULL_SCOPE_EXPERT_ORDER_20261128_R1",
+  "parent": {
+    "issue": 483,
+    "pr": 484,
+    "head": "f7a3b0a1c4343a1e12996a816dfd51c9a5d2eaae",
+    "zip_bytes": 38588,
+    "zip_sha256": "7fc6dd1d60ca022e7abd82d4ec9da45b9a13b15b76b854e3b451234dede3cabd",
+    "manifest_sha256": "11f98782c034999276328ca8e04737e7a4a440208c91becfd2dd855636e14d8d",
+    "loose_manifest": "10/10 MATCH"
+  },
+  "scope": "ALL_EIGHT_DOMAINS_FOR_EVERY_EXPERT",
+  "operator_directive": "DEFAULT_NEUTRAL_ADDRESS; SELF_DISCLOSURE_REMAINS; FULL_SCOPE_FOR_EACH",
+  "supersedes": [
+    "R0 name-specific assignments",
+    "R0 single primary lane",
+    "R0 named review routing"
+  ],
+  "unchanged_source_files": [
+    "02_ADJUDICATION.json",
+    "03_LIVE_RESEARCH_SOURCES.md",
+    "06_REFERENCE.js",
+    "07_RESULTS.json",
+    "09_R21_PARENT_EVIDENCE.json"
+  ],
+  "historical_attribution": "preserved as provenance, not instruction",
+  "decision": "equal proposed aggregate resource targets retained; no scope reduction; missing capability yields explicit scoped PARTIAL/NOT_RUN",
+  "new_scientific_round": false,
+  "external_dispatch": false,
+  "cursor_action": "NONE",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY"
+}

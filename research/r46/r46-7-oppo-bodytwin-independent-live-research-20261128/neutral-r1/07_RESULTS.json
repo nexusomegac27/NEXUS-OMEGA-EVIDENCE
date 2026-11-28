@@ -1,0 +1,105 @@
+{
+  "source_sha256": "07f1a3e5f2b3454dc4319c0f30aca163171ae42df80349d5746f8841c3f24f47",
+  "result": {
+    "checks": {
+      "positive": true,
+      "mutants": true,
+      "numeric_collision": true,
+      "string_exact": true,
+      "duplicate_parser_loss": true,
+      "overflow_parser_loss": true,
+      "long_boundary": true,
+      "fresh": true,
+      "stale": true,
+      "ambiguous": true,
+      "future": true,
+      "unknown": true,
+      "invalid": true,
+      "qd_symmetric_spd": true,
+      "qd_semigroup": true,
+      "families": true,
+      "versions": true
+    },
+    "mutationResults": [
+      {
+        "id": "extra",
+        "expected": "SCHEMA",
+        "actual": "SCHEMA"
+      },
+      {
+        "id": "source",
+        "expected": "SOURCE",
+        "actual": "SOURCE"
+      },
+      {
+        "id": "readback",
+        "expected": "SOURCE",
+        "actual": "SOURCE"
+      },
+      {
+        "id": "live",
+        "expected": "ENUM",
+        "actual": "ENUM"
+      },
+      {
+        "id": "numeric",
+        "expected": "TIME",
+        "actual": "TIME"
+      },
+      {
+        "id": "overflow",
+        "expected": "TIME",
+        "actual": "TIME"
+      },
+      {
+        "id": "reverse",
+        "expected": "TIME",
+        "actual": "TIME"
+      },
+      {
+        "id": "leadingzero",
+        "expected": "TIME",
+        "actual": "TIME"
+      },
+      {
+        "id": "bool",
+        "expected": "METRIC",
+        "actual": "METRIC"
+      },
+      {
+        "id": "nested",
+        "expected": "METRIC",
+        "actual": "METRIC"
+      },
+      {
+        "id": "nonfinite",
+        "expected": "METRIC",
+        "actual": "METRIC"
+      },
+      {
+        "id": "negative",
+        "expected": "METRIC",
+        "actual": "METRIC"
+      }
+    ],
+    "qd": [
+      [
+        1.0000333333333333e-8,
+        -5e-11
+      ],
+      [
+        -5e-11,
+        1e-8
+      ]
+    ],
+    "semigroup_max_error": 6.617444900424222e-24,
+    "source_example": {
+      "reports": 4,
+      "source_versions": 3,
+      "source_families": 2
+    },
+    "limits": "Mock object validator only; JS JSON.parse losses deliberately demonstrated, NOT a strict parser. No authenticated registry, no actual covariance input test, no Kotlin/Python wire parity, no live-source efficiency experiment, no physical proof."
+  },
+  "scope": "executed JS toy, exact analytic Qd and wire/source families; fixed checks before execution, not external prereg",
+  "formal_credit": false
+}
