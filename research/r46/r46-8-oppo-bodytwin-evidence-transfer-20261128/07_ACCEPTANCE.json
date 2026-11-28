@@ -1,0 +1,216 @@
+{
+  "protocol": "NEXUS_NEUTRAL_FULL_SCOPE_SCIENTIFIC_MANDATE_V1",
+  "all_domains_for_every_expert": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H"
+  ],
+  "neutral_address": true,
+  "self_disclosure_required": true,
+  "preassigned_role": false,
+  "design_only": [
+    {
+      "id": "R8-N01",
+      "test": "wrong model sign bound to Qd",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-N02",
+      "test": "wrong block multiplication",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-N03",
+      "test": "overflow indefinite covariance",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-N04",
+      "test": "negative weights silently truncated",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-N05",
+      "test": "schema dispatch bypass",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-N06",
+      "test": "mock source relabeled physical",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-N07",
+      "test": "newline decimal tick",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-N08",
+      "test": "malformed signed offset",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-N09",
+      "test": "decoded duplicate keys",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-N10",
+      "test": "same key in distinct objects false reject",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-N11",
+      "test": "string substring false reject",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-N12",
+      "test": "lone surrogate",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-N13",
+      "test": "NIS without model",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-N14",
+      "test": "expired mapping TTL confusion",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-N15",
+      "test": "nonfinite public projection",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-N16",
+      "test": "same id conflicting body",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-N17",
+      "test": "late/reordered sequence",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-N18",
+      "test": "lost ACK and retry",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-N19",
+      "test": "precommit failure",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-N20",
+      "test": "postcommit crash",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-N21",
+      "test": "stale pointer generation",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-N22",
+      "test": "tampered snapshot",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-N23",
+      "test": "STOP/epoch/expiry at commit",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-N24",
+      "test": "aggregate budget contention",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-N25",
+      "test": "304 resets capture age",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-N26",
+      "test": "source fetch failure as outage",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-N27",
+      "test": "raw private nested leak",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-N28",
+      "test": "synthetic as live",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-N29",
+      "test": "source revision as independent vote",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-N30",
+      "test": "missing runtime claimed pass",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-P01",
+      "test": "source-bound signed Qd exact",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-P02",
+      "test": "valid strict wire and three-runtime parity",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-P03",
+      "test": "authorized mock transfer and readback",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-P04",
+      "test": "bounded duplicate historical receipt",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-P05",
+      "test": "fresh/stale independent of fetch",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-P06",
+      "test": "typed unknown/abstention",
+      "status": "NOT_RUN"
+    }
+  ],
+  "executed_reference": {
+    "checks": "14/14",
+    "source_sha256": "47baa9967c4be937c6f79f3f9bd1b2da4502afa9d565bc9df31fd8dabd98cbce",
+    "result_sha256": "6d0c1849415a0bb59092e7099d8dbe02ac73baad9447a985b38a81f5c9908605",
+    "scope": "actual AXIOM local SQLite test, no production or formal gate credit"
+  },
+  "historical": {
+    "physical14": "0/14",
+    "canonical_negative": "0/24",
+    "quorum": "0/3",
+    "full_science": "0/10",
+    "alt_d": "ACTIVE",
+    "e23": "HOLD",
+    "w1": "OPEN",
+    "b01_b05": "OPEN",
+    "bodytwin_validated": false
+  },
+  "do_not_sum": true
+}
