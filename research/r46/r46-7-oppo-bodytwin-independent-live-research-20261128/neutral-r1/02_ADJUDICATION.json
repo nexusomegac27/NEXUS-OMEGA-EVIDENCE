@@ -1,0 +1,161 @@
+{
+  "parent": {
+    "issue": 481,
+    "pr": 482,
+    "head": "6f8bd7ba8664094fe2c48f6b162b7815510b724d",
+    "tree": "5edddc039b198baede63b27f276b75eab4089be2",
+    "zip_bytes": 32233,
+    "zip_sha256": "3b443bdf1ac595467d2116ed23cd1841ec09532acd424ff2a5fe3c6155e58c79",
+    "embedded_match": true,
+    "r21_evidence_sha256": "e200a51eff049fcfc28d77524c850dcfe1b9061dee28f1fc08f1121630d002c6"
+  },
+  "intake": [
+    {
+      "name": "NEXUS_~1(20261128-121949).ZIP",
+      "bytes": 35093,
+      "sha256": "71b968a33cb4b571d0f3c94dec42ca939d1faf1a050f12d1306e42f42d8e68be",
+      "crc": "16/16",
+      "manifest": "15/15",
+      "sidecar": "MATCH",
+      "role": "order delivery copy, not expert"
+    },
+    {
+      "name": "R46_6_~1.ZIP",
+      "bytes": 184981,
+      "sha256": "9603e4210c9c4e29c48869848ddafd591ed8582bb00b1533ead580da58902bdf",
+      "crc": "44/44 including dirs",
+      "manifest": "34/34 both SHA lists",
+      "embedded_expert": "byte-identical 66033",
+      "role": "independent temporal stack",
+      "subagent_status": "4/4 no return reported; no evidence credit"
+    },
+    {
+      "name": "NEXUS_~2(20261128-121948).ZIP",
+      "bytes": 154643,
+      "sha256": "2e894c20dcb6ffc620b04c4a0b5485669622e05876de5c502a67983af6754871",
+      "crc": "37/37",
+      "manifest": "36/36",
+      "sidecar": "MATCH",
+      "inner": {
+        "bytes": 58328,
+        "sha256": "2614dd1c232edb579f87d505bff2ca73f440eddda8f55691a459188087d9947f",
+        "crc": "19/19",
+        "manifest": "18/18",
+        "sidecar": "MATCH",
+        "role": "GLM R1",
+        "github_write": "producer reported pending"
+      }
+    },
+    {
+      "name": "AXIOM_~1(9).ZIP",
+      "bytes": 66033,
+      "sha256": "7138de607e8aea18c98bb3854d0a631211e748ca7848c3bf65bef72f30bc2809",
+      "crc": "17/17",
+      "manifest": "15/15",
+      "manifest_sha": "2e0603c5cb6315fe49c588b1c4ed9ba67a14cb530d32ed855cf3b1eb28118e69",
+      "sidecar": "MATCH manifest not ZIP",
+      "role": "GLM R0 per 00_START_HERE"
+    },
+    {
+      "name": "AXIOMR~1(20261128-121948).TXT",
+      "bytes": 21299,
+      "sha256": "d343dfe81dda09e08bab1a0e8425feec7dafd24ba65dcfabd2a2a565f8f0374f"
+    },
+    {
+      "name": "NEXUS_~2(8).SHA",
+      "bytes": 124,
+      "sha256": "71667d4e328447ca3d17799f932142e9d9d7658cc39d2582dae9f1de9f6cc9da"
+    },
+    {
+      "name": "AXIOM_~1(6).SHA",
+      "bytes": 82,
+      "sha256": "3e3c61f45c4c8c14a35a0356a802062ea0f3e1bafabae0fd3bfb7ece24f53862"
+    },
+    {
+      "name": "NEXUS_~1(20261128-121954).SHA",
+      "bytes": 111,
+      "sha256": "5659522d94925b027bf02e9dc139a6ffeee3cfd12aab02d54f5be0408fd052f7"
+    }
+  ],
+  "actual_probes": {
+    "method": "selected exact original AST definitions/required globals executed in local Python, not full scripts",
+    "glm_C": {
+      "source_sha256": "d79c458572cdf958fd84743db9b8bbf163b5d1e77145b97a0395f56ff3f8bce9",
+      "ukf_max_x": 2.3370194668359545e-13,
+      "sr_max_x": 7.760458942129844e-14,
+      "scope": "same declared 10-step synthetic probe; max over histories, not original R46-5",
+      "q_vanloan_actual": [
+        [
+          9.999333333333333e-9,
+          -1.5e-10
+        ],
+        [
+          5e-11,
+          1e-8
+        ]
+      ],
+      "q_correct": [
+        [
+          1.0000333333333334e-8,
+          -5e-11
+        ],
+        [
+          -5e-11,
+          1e-8
+        ]
+      ],
+      "dt": 0.01,
+      "continuous_q": [
+        0.000001,
+        0.000001
+      ],
+      "defect": "returns Phi U rather than U Phi^T; nonsymmetric. SR positive center may double count and negative weight truncation max in code, not generalized nonlinear guarantee"
+    },
+    "validators": [
+      {
+        "source_sha256": "92b6bafabb26b6b3ff0d6f2d54ded87926ff8bf0dbbdfedea8dcc74c4a3e9bb1",
+        "baseline": "[]",
+        "accepted": [
+          "invented source ID",
+          "inverted age interval",
+          "40..41 age labeled FRESH",
+          "negative clock scale skew (baseline 1)",
+          "NaN NIS"
+        ]
+      },
+      {
+        "source_sha256": "a9fb3f2d5de6074b637647300b84932ea02e3618c9c228b2d32fa1cb451afe3d",
+        "baseline": "True OK",
+        "accepted": [
+          "indefinite positive-diagonal covariance [[1,2],[2,1]]",
+          "negative reference bound",
+          "expired mapping",
+          "unknown nested reference field"
+        ],
+        "exception": "unhashable source ID TypeError"
+      },
+      {
+        "source_sha256": "48a79beef735544d1a4c1003d45dafff9be2e34b2fbfed722dd70ce53e372501",
+        "baseline": "[]",
+        "accepted": [
+          "wrong schema",
+          "negative seq",
+          "empty event interval",
+          "negative clock uncertainty",
+          "expired clock mapping",
+          "wrong units",
+          "non-numeric sensor value"
+        ]
+      }
+    ],
+    "total": 17,
+    "accepted": 16,
+    "exceptions": 1
+  },
+  "producer_only": {
+    "glm_R1": "9/9 A,9/9 B,12/12 C,13/13 D final,12/12 E; 20/20 mutations; original source absent, 2 prereg misses (HAC size .1505-.1535 vs <=.15; KS power .085 vs >.8); consider coverage .90585 vs .02375, not nominal",
+    "glm_R0": "18/18 final checks not all prereg criteria met; C13 coverage separation not met, C14b pre-NIS discriminator impossible under fixed S; 15 mutations; replay MC 400x200, naive coverage .8675 vs rewind .9450, not independent full rerun",
+    "independent_stack": "14/14 and 15/15 reported, replay MC both coverage 1.0; mechanism test not source-exact; sigma_d unit should be seconds if offset estimation; 4/4 subagent no return"
+  },
+  "limitations": "No full expert MC, DOCX, all receipt links or full nonlinear filter replay. Distinct implementations and nested copies not authenticated independent actors. No actual OPPO Q/R, physical time mapping, NIS/NEES or live deployment. No formal credit."
+}
