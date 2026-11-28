@@ -1,0 +1,39 @@
+{
+  "object": "NEXUS_END_TO_END_EVIDENCE_TRANSFER_V0",
+  "round": "R46-8",
+  "expert": "GLM/Z.ai AI assistant, independent neutral full-scope return",
+  "window_utc": "2026-11-28T23:55Z..2026-11-29T01:30Z (approx, Europe/Berlin session)",
+  "compute": {
+    "python_runtime_seconds_total": "approx 25 (R8A 20, R8B 1, R8C 1, R8E 4, R8F part1+2 <10)",
+    "node_runtime_seconds_total": "approx 2",
+    "java_runtime_seconds_total": "approx 5",
+    "database_files_created": ["r8c/outbox.db", "r8c/intake.db (both test-local, removed from final stack)"],
+    "mc_replications": 52000,
+    "kf_trajectories": 1600
+  },
+  "network": {
+    "distinct_queries_or_fetches": 9,
+    "routes": ["rfc-editor.org", "developer.android.com x2", "sqlite.org (via search snippets)", "arxiv.org", "nexus-mobile.de", "datatracker.ietf.org", "github.com/raw.githubusercontent.com", "websearch index"],
+    "retries_per_route_max": 1,
+    "failed_fetches_resolved_alternatively": 2,
+    "failed_fetches_still_unknown": 0,
+    "paid_calls": 0,
+    "new_tools_installed": 0
+  },
+  "aggregate_lease": {
+    "children_subagents": 0,
+    "token_usage": "UNKNOWN (not readable in this sandbox)",
+    "wall_clock_session": "approx 1.5 hours"
+  },
+  "ceilings_respected": {
+    "max_12_distinct_queries": true,
+    "max_20_primary_objects": true,
+    "max_2_transient_retries_per_route": true,
+    "one_integrated_implementation": "r8c_transfer_e2e.py (single integrated transfer reference)",
+    "one_defect_triggered_correction": "Qc*dt block omission found and corrected during R8-A execution (documented in script history); no other defect-triggered corrections needed after first pass"
+  },
+  "honesty_notes": [
+    "wall-clock and token figures are best-effort local estimates; token usage UNKNOWN per self-disclosure",
+    "no device, production, payment, installation or live write occurred"
+  ]
+}
