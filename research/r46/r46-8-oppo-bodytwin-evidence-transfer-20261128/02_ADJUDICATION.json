@@ -1,0 +1,329 @@
+{
+  "parent": {
+    "issue": 483,
+    "pr": 484,
+    "head": "31465a5d8c4c32894cb676216a6aedec9839c92f",
+    "tree": "9f7ed952382cf8ca4cff204426e7574f23433b0c",
+    "zip_bytes": 45110,
+    "sha256": "d9a8ea0d4a9b59ad3df235feff49437adab1f8ff0ef6d849139a5474159e25b7",
+    "r21_evidence_sha256": "e200a51eff049fcfc28d77524c850dcfe1b9061dee28f1fc08f1121630d002c6"
+  },
+  "intake": [
+    {
+      "name": "AXIOMR~1(20261128-205901).TXT",
+      "bytes": 12194,
+      "sha256": "2b15bbaef3e1375562a8c0755772151bfa8bdbe2526b656091f58dcc07476d3a"
+    },
+    {
+      "name": "NEXUS_~1(20261128-205858).ZIP",
+      "bytes": 89239,
+      "sha256": "13e1a756ace9c7877a5ec8b51e29f5c2e448efeeed9a08139bbad39fb534d7f0",
+      "crc": "31/31",
+      "manifest": "30/30",
+      "sidecar": "MATCH",
+      "role": "self-declared Z.ai GLM R1"
+    },
+    {
+      "name": "R46_7_~1.ZIP",
+      "bytes": 82074,
+      "sha256": "c986e905872030c2db8b67df2dce837642808e65bcd77deb89386f9b437c5fac",
+      "crc": "38/38",
+      "manifest": "31/31",
+      "sidecar": "MATCH",
+      "role": "self-declared GLM first seal"
+    },
+    {
+      "name": "R46_7_~2.ZIP",
+      "bytes": 167574,
+      "sha256": "c37449e706f463e586ccbb15700154f3442af5c7dc61357728f1bcd006186acf",
+      "crc": "40/40",
+      "final_manifest": "34/34",
+      "old_manifest": "30/31 outer; seal_first_findings.sh absent outer, present in byte-identical embedded first seal",
+      "sidecar": "MATCH",
+      "role": "same GLM post-seal process comparison, not another independent return"
+    },
+    {
+      "name": "R46-7_CLAW.zip",
+      "bytes": 1874380,
+      "sha256": "7bd6a9b378ce0b6553950f919136eccb7170dfb58ccc48deaad48f35960527f0",
+      "crc": "7/7"
+    },
+    {
+      "name": "R46-7_~2.ZIP",
+      "bytes": 1890133,
+      "sha256": "b34f61086caa7b79d75b5e6227aae1df1f751b9616c3eaa7c00ca61dc8d8bd33",
+      "crc": "8/8",
+      "common_with_claw": "7/7 byte-identical",
+      "inner_delivery": {
+        "bytes": 784611,
+        "sha256": "50b18c3a67b95a0cab07bdf8dfc4bc161e9e315650b1f40b429b94deecebacb6",
+        "crc": "4/4"
+      },
+      "full_stack": {
+        "bytes": 186530,
+        "sha256": "1f1f316341f40ec00e32b61f1a2d2135405015348a51b9aade327da79ea289fd",
+        "crc": "37/37",
+        "sha_lists": "33/33 both",
+        "manifest_self_sidecar": "1/1",
+        "embedded_89239_return": "BYTE_IDENTICAL",
+        "role": "AutoClaw self-declared zai/zai_auto; 4 subagents no return reported"
+      }
+    },
+    {
+      "name": "NEXUS_~1(20261128-205858).SHA",
+      "bytes": 111,
+      "sha256": "05e54c1873306f342818208e0a6a3333e79b8f1e317283c836fa30875d9274d4"
+    },
+    {
+      "name": "R46_7_~1.SHA",
+      "bytes": 103,
+      "sha256": "7ed98bf7dad99318fcec5545204eca50a0fa2a669931e9bdd308337393a5d87b"
+    },
+    {
+      "name": "R46_7_~2.SHA",
+      "bytes": 118,
+      "sha256": "b7915d3ff19ba7ace3163a5d3e87038f3bd5c7e9a03b5ab434ead5948900c992"
+    }
+  ],
+  "model": {
+    "source": "07_EXP_C_FUSION_CANDIDATE.py from R46-6 original nested archive, SHA d79c458572cdf958fd84743db9b8bbf163b5d1e77145b97a0395f56ff3f8bce9",
+    "actual_A": [
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "block": "[A,Qc;0,-A^T]",
+    "actual_formula": "Phi@U (defective)",
+    "correct_formula": "U@Phi.T",
+    "scipy_expm_local": {
+      "dt": 0.01,
+      "q": [
+        0.000001,
+        0.000001
+      ],
+      "negative": [
+        [
+          1.0000333333333334e-8,
+          -5e-11
+        ],
+        [
+          -5e-11,
+          1e-8
+        ]
+      ],
+      "positive": [
+        [
+          1.0000333333333334e-8,
+          5e-11
+        ],
+        [
+          5e-11,
+          1e-8
+        ]
+      ],
+      "original_wrong": [
+        [
+          9.999333333333333e-9,
+          -1.5e-10
+        ],
+        [
+          5e-11,
+          1e-8
+        ]
+      ]
+    },
+    "finding": "negative cross correct original; positive model distinct; R1 golden binds A positive and negative Qd, invalid model linkage; R7 first-seal alternative supports both conventions; general SR central/negative weights unresolved"
+  },
+  "actual_replay": {
+    "corpus_sha": "843423f7549efd3c959204e35e47705a6aebea3de09ac26657906a3ef0a6202b",
+    "runners": [
+      {
+        "runtime": "Python 3.13.5",
+        "source_sha": "b75d869022e01d1ed2863a46741265e35f1860e7c340bb1f3c37cf56fac2f2f8",
+        "pass": "69/69"
+      },
+      {
+        "runtime": "Node 22.16.0",
+        "source_sha": "cdd01bfb5aba2224534e85f840b02e6ab8b2b484fc1b7ab4634dd23fda0b3dc5",
+        "pass": "69/69"
+      },
+      {
+        "runtime": "Java 21.0.12.1",
+        "source_sha": "64ea711a6185edc7e60436cc77537e8f41b6e5583312846a7c04a44ba8b71168",
+        "pass": "69/69"
+      }
+    ],
+    "method": "isolated temp dir, only hardcoded input path replaced, TSV generated from exact corpus bytes fields id/kind/expected/sha256/bytes_hex; all rc0, no mismatches; Kotlin NOT_RUN"
+  },
+  "actual_new_probes": [
+    {
+      "source_sha": "b75d869022e01d1ed2863a46741265e35f1860e7c340bb1f3c37cf56fac2f2f8",
+      "function": "run_entry original semantic dispatch",
+      "base": {
+        "schema": "record-v1",
+        "source": "fixture",
+        "readback": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "SYNTHETIC",
+        "time": [
+          "1",
+          "2"
+        ],
+        "metric": 1
+      },
+      "baseline": "OK",
+      "mutants": [
+        {
+          "kind": "HISTORICAL_PHYSICAL",
+          "actual": "OK"
+        },
+        {
+          "covariance": [
+            [
+              1e+308,
+              1.5e+308
+            ],
+            [
+              1.5e+308,
+              1e+308
+            ]
+          ],
+          "actual": "OK"
+        },
+        {
+          "time": [
+            "1\n",
+            "2"
+          ],
+          "actual": "OK"
+        },
+        {
+          "nis": {
+            "value": 1,
+            "dim": 1
+          },
+          "actual": "OK"
+        },
+        {
+          "now": [
+            "100",
+            "101"
+          ],
+          "event": [
+            "90",
+            "91"
+          ],
+          "ttl": "15",
+          "actual": "FRESH"
+        }
+      ],
+      "helper_only": "validate_record_v1 arbitrary schema OK; actual dispatcher rejects unknown schema unless another branch matches; not counted as public acceptance"
+    },
+    {
+      "source_sha": "f601b979683e2896585424fbfe848fcde4d72a857bb398fdeafee23024bd2e1c",
+      "functions": "validate_clock_mapping, clock_mapping_status, validate_covariance, project_L3",
+      "mutants": [
+        {
+          "schema": "clockmap-v0",
+          "source": "invented",
+          "offset_ns": "--1",
+          "scale": 1,
+          "valid": [
+            "10",
+            "20"
+          ],
+          "uncertainty_ns": 0,
+          "actual": "OK"
+        },
+        {
+          "same_clock_offset": "0",
+          "now": [
+            "21",
+            "21"
+          ],
+          "ttl": "15",
+          "actual": "OK"
+        },
+        {
+          "schema": "cov-v0",
+          "dims": 2,
+          "cov": [
+            [
+              1e+308,
+              1.5e+308
+            ],
+            [
+              1.5e+308,
+              1e+308
+            ]
+          ],
+          "actual": "OK"
+        },
+        {
+          "input": {
+            "value": "Infinity (actual float inf)",
+            "sensor_class": "arbitrary",
+            "source_class": "PHYSICAL_LIVE",
+            "freshness": "FRESH"
+          },
+          "actual": "PROJECTED including inf"
+        }
+      ]
+    },
+    {
+      "source_sha": "d43daddb76d09f49d49399d5c542f09d47dc2909eb855c2c86d5cd6ad3c94e59",
+      "function": "status",
+      "mutants": [
+        {
+          "raw": "{\"a\":{\"k\":1},\"b\":{\"k\":2}}",
+          "actual": "DUPLICATE_KEY",
+          "valid": "true"
+        },
+        {
+          "raw": "{\"a\":1,\"\\u0061\":2}",
+          "actual": "OK"
+        },
+        {
+          "raw": "{\"note\":\"NaN is a string\"}",
+          "actual": "NONFINITE",
+          "valid": "true"
+        },
+        {
+          "raw": "{\"n\":9007199254740992}",
+          "actual": "OK",
+          "note": "accepted exact 2^53 boundary by its declared policy; not inherently invalid"
+        },
+        {
+          "raw": "{\"s\":\"\\ud801\"}",
+          "actual": "OK"
+        }
+      ]
+    }
+  ],
+  "statistics": {
+    "scope": "producer reports, not fully replayed",
+    "AR1_rho_09_n200_NW_sizes": [
+      0.3745,
+      0.3835,
+      0.36
+    ],
+    "nominal": 0.05,
+    "first_seal_prereg_misses": "T200 .3835 vs <=.15; T1000 .2935 vs <=.10; post-hoc bandwidth sweep",
+    "shared_cancellation": "identical component and alignment only"
+  },
+  "neutrality": {
+    "groups": 3,
+    "scope": "8 domains addressed, execution partial; not authenticated independent actors; two self-declared GLM and CLAW self-declared zai/zai_auto; CLAW embedded exact 89239 return; first seals reported, not externally time-attested; post-seal cross-review process only; no superiority ranking",
+    "reported_no_return_subagents": 4
+  },
+  "source_updates": {
+    "Android": "direct opened vendor page Beta4 2026-11-12 build DP11.261030.003, Beta2 motion sensor issue 568078965; OPPO API33 applicability unproven",
+    "BodyTwin": "direct AXIOM fetch failed, producer reports reachability; no outage claim",
+    "HAC_DANIS": "direct AXIOM arxiv fetch failed, expert reports differ, source-specific evidence preserved"
+  },
+  "limits": "All nine current files locally hashed and archives CRC checked; selected original functions and 69-case three-runtime replay only, not full expert simulations, all receipts/seals, JSON manifest secondary formats or PDF/DOCX reports. No raw OPPO, physical or live validation. Historical holds unchanged."
+}

@@ -1,0 +1,34 @@
+{
+  "after": {
+    "digest": "0322b647c3c80f3b078df381a0413d4c50ac2de27d624ed60415ef4694dd1e42",
+    "freshness": "STALE",
+    "kind": "SYNTHETIC",
+    "private_absent": true,
+    "seq": 2
+  },
+  "before": {
+    "digest": "0322b647c3c80f3b078df381a0413d4c50ac2de27d624ed60415ef4694dd1e42",
+    "freshness": "FRESH",
+    "kind": "SYNTHETIC",
+    "private_absent": true,
+    "seq": 2
+  },
+  "checks": {
+    "commit": true,
+    "conflict": true,
+    "fetch_not_source_refresh": true,
+    "independent_readback": true,
+    "local_integrity": true,
+    "lost_ack_sender_pending": true,
+    "new_generation": true,
+    "old_retry_no_rollback": true,
+    "projection": true,
+    "reorder_denied": true,
+    "retry_no_new_effect": true,
+    "rollback_before_pointer": true,
+    "tamper_readback": true,
+    "validate_before_duplicate": true
+  },
+  "count": 14,
+  "scope": "two local SQLite files, separate readback connection, explicit rollback and simulated lost ACK; no real HTTP, process crash, power loss, authentication, physical data or production proof"
+}
