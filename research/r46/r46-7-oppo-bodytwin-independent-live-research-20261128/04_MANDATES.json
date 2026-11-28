@@ -1,0 +1,94 @@
+{
+  "protocol": "NEXUS_INDEPENDENT_LIVE_SCIENTIFIC_MANDATE_V1",
+  "state": "PROPOSED_R46_7_PILOT_NOT_MEASURED",
+  "phase1": "individual only; common frozen baseline; no current-round peers",
+  "phase2": "AXIOM targeted review after initial seals, reviewer only selected claim",
+  "assignments": [
+    {
+      "agent": "GLM",
+      "id": "R7-A",
+      "domain": "Mathematical / estimator wire contract",
+      "live": "New process-discretization, SR filter or time-aware estimation primary paper/code/erratum",
+      "deliver": "Repair Van Loan Qd in isolated candidate; analytic, independent expm, semigroup and PSD controls; inspect central weights and nonlinear downdate; bind estimator numeric output and uncertainty to exact golden wire fixture; do not duplicate full R46-5 benchmark",
+      "review": "DeepSeek checks derivation on critical delta after first seal"
+    },
+    {
+      "agent": "AutoCLAW",
+      "id": "R7-B",
+      "domain": "Executable falsification and validator quality",
+      "live": "Recent parser/serialization/runtime bug or test method from first-party advisory/release/issue",
+      "deliver": "Reproduce 17 new probes; actual strict JSON + recursive typed projection, invalid nested fields, duplicate names, overflow, ns bounds; one-defect mutants and positive paths, verify raw bytes; independently execute common fixture corpus on available runtimes",
+      "review": "Mistral checks one critical parser witness"
+    },
+    {
+      "agent": "GROK",
+      "id": "R7-C",
+      "domain": "Live-event discovery and applicability",
+      "live": "Fresh research, manufacturer or public technical event, one primary object and one source-conflict check; public BodyTwin read-only if reachable",
+      "deliver": "Independently verify event date, release/version vs current device API33 and relevance, confirm or falsify Android source conflict, convert one live delta into explicit APP/WWW test; no trend or social post as authority; no clinical/BCI transfer",
+      "review": "Perplexity checks original source lineage"
+    },
+    {
+      "agent": "QWEN",
+      "id": "R7-D",
+      "domain": "Independent source-exact standards and adverse interpretation",
+      "live": "Current revision/erratum/official Android, IETF or schema source; exact source version and passage",
+      "deliver": "Independent negative semantic contract for clocks, interval/units and source claims; alternate formulation, source exactness, valid vs invalid counterexample; verify no source substitution and no claim invented from unavailable full text",
+      "review": "AutoCLAW implements one selected negative after seal"
+    },
+    {
+      "agent": "DeepSeek",
+      "id": "R7-E",
+      "domain": "Statistical and mathematical counterhypotheses",
+      "live": "New HAC/consistency, reference uncertainty or asynchronous fusion primary paper; verify HAC-DANIS version or declare gap",
+      "deliver": "Independent derivation of Qd or mean-test limitations; one discriminating experiment for equal-mean alternatives and shared time error; formal conditions and uncertainty in wire contract; no BCI hardware transfer",
+      "review": "GLM checks selected mathematical claim after seal"
+    },
+    {
+      "agent": "Mistral/Vibe",
+      "id": "R7-F",
+      "domain": "Cross-runtime implementation / resource efficiency",
+      "live": "Official Kotlin/JVM or ECMAScript/JSON tooling release and compatibility note",
+      "deliver": "Minimal independent Kotlin/JVM and JS (Python oracle if available) golden fixtures, precision at 2^53 and Long max, strict parser, canonical semantics, typed rejection, actual runtime versions and resource comparisons; no production patches or installation",
+      "review": "AutoCLAW independently runs selected fixture"
+    },
+    {
+      "agent": "Gemini",
+      "id": "R7-G",
+      "domain": "Physical reference and BodyTwin communication fidelity",
+      "live": "Recent optical/encoder/camera/IMU calibration paper or manufacturer camera timing docs",
+      "deliver": "Map one new reference method to feasible OPPO sensor/reference uncertainty and L3 visualization with historical/synthetic/current separate; independent target/fidelity counterexample; actual screenshot/browser evidence only if permitted; no real acquisition",
+      "review": "QWEN checks exact source and semantic counterexample"
+    },
+    {
+      "agent": "Perplexity",
+      "id": "R7-H",
+      "domain": "Primary literature lineage, revision and contradiction",
+      "live": "Recent version/correction/retraction and competing original for one relevant paper or official release",
+      "deliver": "Source/version map, DOI vs mirror dependency, original supporting and conflicting evidence; one actionable change or explicit no-delta with query log; no duplicate consensus count",
+      "review": "GROK checks one selected conflict after seal"
+    }
+  ],
+  "budget_proposal": {
+    "max_distinct_queries": 12,
+    "max_primary_objects": 20,
+    "max_transient_retries_per_route": 2,
+    "max_primary_implementations": 1,
+    "max_local_correction_cycles": 1,
+    "finite_aggregate_lease": "declare before execution; include children; unknown not zero"
+  },
+  "no_material_delta_allowed": true,
+  "model_capabilities": "must be evidenced in agent session, not assumed from label",
+  "metrics": [
+    "unique source-version families",
+    "verified materially new delta count with witness",
+    "negative findings",
+    "duplicate query count",
+    "unresolved contradictions",
+    "unsupported claims",
+    "observed cost/time/children",
+    "coverage of assigned target"
+  ],
+  "no_forced_novelty": true,
+  "no_cursor": true
+}
