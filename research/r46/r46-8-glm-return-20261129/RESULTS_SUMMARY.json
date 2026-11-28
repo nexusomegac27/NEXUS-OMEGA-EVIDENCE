@@ -1,0 +1,98 @@
+{
+  "R8A": {
+    "P01_exact_oracle_both_models": true,
+    "N02_defect_reproduced": true,
+    "N03_scaled_check_detects_indefinite": true,
+    "N04_negative_weight_witness": true,
+    "NEES_correct": 1.9944802013272354,
+    "NEES_wrong_sign": 1.633008579506635,
+    "golden_fixture": "65d57640f8fdec41357058f299e139ad7a3da1c5a8f1a7aa696b0b387c98dc75"
+  },
+  "R8B": {
+    "probes": 18,
+    "strict_pass": 18,
+    "naive_defects_reproduced": 18
+  },
+  "R8C": {
+    "checks_total": 18,
+    "checks_pass": 18
+  },
+  "R8E": {
+    "preregistered_scenarios": 13,
+    "rho09_N200_rule_rejection": 0.373,
+    "rho0_N200_rule_rejection": 0.05925,
+    "rho09_N1000_rule_rejection": 0.28925,
+    "crosscheck_rel_diff": 4.692321638460523e-16,
+    "framing": "eigene Produzentenresultate dieser Sandbox; kein Vergleichs-/Rangpostulat gegenueber anderen Returns"
+  },
+  "R8F": {
+    "replay69": {
+      "corpus_entries": 69,
+      "corpus_sha_of_entries_ok": true,
+      "verdict_equality": {
+        "shared_ids": 69,
+        "mismatches": [],
+        "identical": true,
+        "note": "3 x 69 Laufzeitpruefungen, 69 gemeinsame Prueffaelle - nicht 207 unabhaengige Hypothesen"
+      },
+      "kotlin": {
+        "kotlinc": null,
+        "status": "NOT_RUN",
+        "reason": "kotlinc in dieser Umgebung nicht vorhanden"
+      }
+    },
+    "adjudication_hash_match": {
+      "corpus": true,
+      "python": true,
+      "node": true,
+      "java": true
+    },
+    "runtimes": {
+      "python": {
+        "runtime": "3.12.16",
+        "passed": 69,
+        "total": 69
+      },
+      "node": {
+        "runtime": "v24.22.3",
+        "passed": 69,
+        "total": 69
+      },
+      "java": {
+        "runtime": "openjdk",
+        "passed": 69,
+        "total": 69
+      }
+    },
+    "frozen_vectors": {
+      "vectors": 16,
+      "python_pass": 16,
+      "node_pass": 16,
+      "python_node_parity_mismatches": [],
+      "identical": true,
+      "note": "16 gemeinsame Vektoren x 2 Laufzeiten = 32 Laufzeitpruefungen; 16 geteilte Pruefvektoren, keine 16 unabhaengigen Hypothesen"
+    }
+  },
+  "PACKAGING": {
+    "zip_name": "NEXUS_OMEGA_R46_8_GLM_RETURN_FULL_STACK_20261129_R0.zip",
+    "zip_bytes": 68596,
+    "zip_sha256": "7deec483857f18136a5834db5332e1f25d9c6e9dcca1aeb430490e182be0e1c2",
+    "sidecar": "MATCH",
+    "unzip_t": "PASS",
+    "crc": "29/29",
+    "loose_member_rehash_vs_manifest": "28/28",
+    "manifest_embedded": true,
+    "members_total": 29
+  },
+  "STATE_MACHINE": {
+    "CURSOR_ACTION": "NONE",
+    "NEXT_CURSOR_HANDOFF": "R46_9_SERIES_CLOSEOUT",
+    "BODYTWIN_VALIDATED": "NO",
+    "CLAIM_CEILING": "C1_DESCRIPTIVE_ONLY",
+    "PHYSICAL_14_GATES": "0_OF_14",
+    "ALT_D": "ACTIVE",
+    "E23": "HOLD",
+    "W1": "OPEN",
+    "B01_B05": "OPEN"
+  }
+}
