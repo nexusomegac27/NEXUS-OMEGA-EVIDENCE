@@ -1,0 +1,70 @@
+NEXUS OMEGA - R46-8 INDEPENDENT EXPERT - SEALED FIRST FINDINGS
+================================================================
+OBJECT = NEXUS_END_TO_END_EVIDENCE_TRANSFER_V0
+ROLE = INDEPENDENT_RESEARCH_EXPERT (no preassigned role; full scope A-H self-executed)
+SEALED_AT_UTC = 2026-11-29T00:35:00Z (local Europe/Berlin 2026-11-29)
+SEALED_BEFORE_EXPERIMENTS = YES (readback + environment audit only; no domain experiment executed at seal time)
+
+1. ORDER INTAKE READBACK (executed)
+- Canonical entrypoint: GitHub Issue #485 (nexusomegac27/NEXUS-OMEGA-EVIDENCE), state read back OPEN.
+- Draft-PR #486 read back: draft=true, merged=false, head=axiom/r46-8-oppo-bodytwin-evidence-transfer-20261128-c1 @ 92596bf50e63d3d65c9c381db9d4e4e31b03818d.
+- Order ZIP fetched from raw.githubusercontent.com at that exact HEAD:
+    bytes    = 39410                              (claim 39410 -> MATCH)
+    sha256   = b23bf61d6adbeba72c1cf0e83abfffc90f404985de762883b4f38a3ea5b3f154 (claim MATCH)
+    sidecar  = MATCH
+    unzip -t = no errors
+    members  = 10, CRC 10/10 PASS (recomputed independently via zlib.crc32 on extracted bytes)
+    manifest 99_SHA256SUMS.txt: 9/9 loose-member rehash MATCH
+- Issue/PR body claims vs. my readback: ISSUE_PR_READBACK = MATCH.
+- 05_REFERENCE.py (order member, sha 47baa996...): executed by me in my own environment
+  BEFORE any of my own experiments: 14/14 checks PASS, output IDENTICAL to sealed 06_RESULTS.json
+  (LOCAL_REFERENCE_SOURCE_AND_RESULT = MATCH, confirmed independently).
+- Adjudication intake hashes cross-checked against my local uploads:
+    R46-7_~2.ZIP (1890133 B) = b34f6108... MATCH
+    AXIOMR~1.TXT upload (21299 B) = d343dfe8... -> this is the R46-8 handover text,
+      NOT byte-identical to the R7 adjudication intake (12194 B, 2b15bbae...);
+      recorded as different-object, no defect claim.
+
+2. ENVIRONMENT AUDIT AT SEAL TIME (actual, not claimed)
+- Python  3.12.16 (CPython)
+- Node    v24.22.3
+- Java    openjdk 21.0.13 (build 21.0.13+9-1-deb13u2-Debian)
+- Kotlin  kotlinc ABSENT -> NOT_RUN (will be declared, never claimed)
+- sqlite3 3.53.1 (Python sqlite3 module)
+- numpy 2.1.3 / scipy 1.14.1 / statsmodels 0.14.5 available
+- OS: Linux sandbox, no OPPO device, no production NEXUS_APP, no BodyTwin runtime.
+
+3. PRIOR EXPOSURE DISCLOSURE (mandatory)
+- I have read the R46-8 order ZIP members (00-08) and the R46-8 handover text AXIOMR~1.TXT (21299 B).
+- I have local access to the uploaded R46-7 extended stack (R46-7_~2.ZIP, hash MATCH above) and will
+  use its frozen corpus only as FROZEN INPUT for independent replay, crediting it as prior exposure,
+  not as my own authorship.
+- I have NOT seen the other experts' raw returns beyond what the adjudication discloses.
+- Model identity: AI assistant on GLM (Z.ai); runtime sandbox as above; no subagents with returns
+  planned; UNKNOWN fields will be declared UNKNOWN.
+
+4. FIRST ASSESSMENTS (readback-level, pre-experiment; to be confirmed or falsified by execution)
+- A: Plan = exact rational oracle for Qd=U Phi^T under A=[[0,-1],[0,0]] and A=[[0,1],[0,0]];
+  reproduction of the defective Phi@U witness from adjudication (dt=0.01, q=1e-6); PSD/SPD with
+  scale-aware checks; UKF negative-weight witness; corrected model-bound golden fixture.
+  Prediction: negative cross-term correct for original model; defective multiplication asymmetric.
+- B: Plan = strict full-entrypoint validator + naive baseline reproducing adjudication mutants;
+  all 30 negative designs N01-N30 executed where in-domain or explicitly scoped NOT_RUN.
+- C: Plan = independent reimplementation of the transfer chain (two SQLite files), extension with
+  real local HTTP loopback transport and real OS process-crash tests (SIGKILL), which the order
+  explicitly lists as not covered by the AXIOM reference.
+- D/H: Plan = live primary-source research with honest UNKNOWN on unreachable sources
+  (BodyTwin, HAC-DANIS arXiv previously unreachable from AXIOM; I will attempt independently).
+- E: Plan = own Newey-West Monte Carlo (AR(1) rho=0.9, N=200) to produce MY OWN size estimate;
+  cross-check implementation against statsmodels on matched data.
+- F: Plan = independent replay of frozen 69-case corpus in Python/Node/Java at MY runtime versions;
+  Kotlin NOT_RUN; plus my own frozen vector set for full-entrypoint parity.
+- G: Integration matrix without any device/production interaction.
+
+5. SEAL
+- This file is the initial independent findings record. Its SHA-256 is computed at packaging time
+  and recorded in the manifest and in RETURN_TOTAL before any domain experiment is reported.
+- No content will be edited after sealing; corrections appear only as appended addenda in the
+  final return, never inside this seal.
+
+NEXUS OMEGA - END OF SEALED FIRST FINDINGS
