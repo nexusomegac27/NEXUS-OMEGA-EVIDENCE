@@ -1,0 +1,57 @@
+{
+  "object": "NEXUS_OMEGA_VIBE_R46_8_END_TO_END_EVIDENCE_TRANSFER_EXPERT_RETURN_GLM_R1_20261129_R0",
+  "parent_order": {
+    "object": "NEXUS_OMEGA_AXIOM_R46_8_OPPO_BODYTWIN_EVIDENCE_TRANSFER_EXPERT_ORDER_20261128_R0",
+    "issue": 485,
+    "draft_pr": 486,
+    "branch": "axiom/r46-8-oppo-bodytwin-evidence-transfer-20261128-c1",
+    "head": "92596bf50e63d3d65c9c381db9d4e4e31b03818d",
+    "order_zip_sha256": "b23bf61d6adbeba72c1cf0e83abfffc90f404985de762883b4f38a3ea5b3f154",
+    "order_zip_sidecar": "MATCH",
+    "order_crc": "10/10",
+    "order_manifest": "10/10"
+  },
+  "lane": {
+    "expert": "GLM-Lane R1 (Vibe/GLM, served on Mistral infrastructure)",
+    "role_allocation": "keine Rollenzuweisung; Selbstdeklaration nach 01_ORDER.md",
+    "seal": {
+      "artifact": "R46_8_GLM_R1_SEALED_FIRST_FINDINGS_R0.zip",
+      "bytes": 21375,
+      "sha256": "7dc996c971e8a918470116726ac7e7a43fef0cdf2af9a665441371a9f3de81f0",
+      "pushed_commit": "d88b1f1c506bead3baf7bdeccb048ccc46be9e89",
+      "note": "vor Runner-Ausführung versiegelt und gepusht"
+    }
+  },
+  "state": {
+    "acceptance": "ALL_PREREG_CHECKS_PASS",
+    "total_witnesses": 30,
+    "passed": 30,
+    "failed": 0,
+    "runtime_ms": 63,
+    "runner_version": "03_WITNESSES_RUNNER.js V2 (Korrekturen vor Erstausführung; Liste in 10_LIMITATIONS.md Abschnitt C)",
+    "prereg_frozen_before_execution": true,
+    "prereg_amendments": "D06-Nachtrag vor Ausführung; keine Schwellwerte nach Ausführung geändert"
+  },
+  "domains": {
+    "A": "PASS_CANDIDATE (W-A1 bis W-A7: exakte Van-Loan-Referenz qb*(dt+dt^3/3)=1.0000333333333333e-8 durch Reihen-Expm, analytisches Integral und Simpson-Quadratur dreifach verankert; Bindungszeichen; Φ@U-Defekt erkannt; AXIOMs scipy-Matrix stimmt mit exakter Referenz überein)",
+    "B": "PASS_CANDIDATE (W-B1 bis W-B6: Strict-Parser, ns-Dezimalstrings, Public-Entrypoint, Mapping/TTL-Trennung, L3-Projektion mit rekursiver Entfernung privater Felder, Parser-Differential 43 Fixtures, 0 unerklärte Abweichungen)",
+    "C": "PARTIAL (W-C1 bis W-C7: 14/14 Referenzchecks als exakter TS-Port, Digest-Gleichheit 0322b647…, Idempotenz/Conflict/Lost-ACK/Crash/Lease/Wire/Tamper — alles modelliert in-memory, kein echtes SQLite/HTTP, siehe D02)",
+    "D": "PARTIAL (W-D1 bis W-D4: 304-Alter-Semantik, getipptes UNKNOWN, 20000 BigInt-ns-Invarianten mit allen 6 Klassen, Android-Register design-only; KEIN echtes Gerät)",
+    "E": "PARTIAL (W-E1/E2: HAC-Größen<T200=0.3746<0.45, monoton, >0.06; W-E3: selektierte NIS-Mittel 1.9041 vs. Theorie 1.90697, relErr 0.15 %; W-E4: Kompensationsbindung ρ=0.0092 vs. 0.9665; W-E5: NIS/NEES getippt NOT_COMPUTED)",
+    "F": "PARTIAL (W-F1/F2/F3: Fixture-Korpus, Determinismus, Laufzeitregister; Java/Kotlin NOT_RUN explizit, D04)",
+    "G": "PARTIAL (Integrationsmatrix 06, R46-9-Vorbereitung: Annahme/Rollback-Map; keine App-Ausführung, keine physische Metrologie)",
+    "H": "PASS_CANDIDATE (07_SOURCES.md: 12 primäre Abrufe 2026-11-29, davon 2 materiale Neufunde: BodyTwin-Live-Lesezugriff erfolgreich, arXiv 2611.03477 HAC-DANIS Volltext-Metadaten)"
+  },
+  "reference_checks": {
+    "reference_source": "05_REFERENCE.py aus Auftrags-ZIP, SHA-256 47baa9967c4be937c6f79f3f9bd1b2da4502afa9d565bc9df31fd8dabd98cbce",
+    "port": "exakter TS-Port (makeRefRunner) inkl. journal-staged Transaktionen; kein SQLite (D02)",
+    "axiom_checks_replayed": "14/14",
+    "public_digest_expected": "0322b647c3c80f3b078df381a0413d4c50ac2de27d624ed60415ef4694dd1e42",
+    "public_digest_reproduced": true
+  },
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "promotion": false,
+  "formal_gate_credit": "NONE",
+  "do_not_sum": true,
+  "next": "R46_8_RETURN_FOR_AXIOM_ADJUDICATION"
+}
