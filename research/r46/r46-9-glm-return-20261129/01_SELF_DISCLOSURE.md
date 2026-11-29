@@ -12,7 +12,7 @@ MANDATE=Issue #488 @ commit 24e4f0290543ec464074284736907731d30e103f, ZIP 45293 
 - GitHub MCP plugin (authenticated): branch/file/PR/issue write+read on nexusomegac27/NEXUS-OMEGA-EVIDENCE (authorized custody route per established R46 series pattern).
 - raw.githubusercontent.com public read (HTTP) via Python urllib.
 - api.github.com unauthenticated: rate-limited from this sandbox (HTTP 403 rate limit exceeded observed at P0); worked around via MCP + raw endpoints. Documented as transient route constraint, 0 material impact.
-- Local runtimes: Python 3 (hashlib, zlib, sqlite3, http.server, threading, multiprocessing), Node.js (v22.x, exact version recorded in harness outputs), zip/sha256sum CLI.
+- Local runtimes: Python 3.12.16 (hashlib, zlib, fractions, decimal, sqlite3, http.server, threading, concurrent.futures, multiprocessing), Node.js v24.22.3 (authoritative value from R46_9_WIRE_PRIVACY_RESULTS.json "node" field), zip/sha256sum CLI.
 - Web search + page fetch (budgeted: 12 queries, <=20 primary objects).
 - Local filesystem under /home/z/my-project (sandbox); no persistent state between sessions.
 
