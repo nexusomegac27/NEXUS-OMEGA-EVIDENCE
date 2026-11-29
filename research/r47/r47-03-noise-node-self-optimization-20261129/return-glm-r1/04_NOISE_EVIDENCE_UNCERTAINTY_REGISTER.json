@@ -1,0 +1,35 @@
+{
+  "object": "R47_03_NOISE_EVIDENCE_AND_UNCERTAINTY_REGISTER",
+  "round": "R47-03",
+  "lane": "GLM R1",
+  "generated": "2026-11-29",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "evidence_classes_used": ["BYTE_VERIFIED", "COMPUTATIONAL_REPRODUCTION", "EXECUTED_SYNTHETIC", "REPORTED", "DESIGN", "HYPOTHESIS", "SOURCE_GAP", "NOT_RUN"],
+  "claims": [
+    {"id": "R47-03-C-0001", "claim": "S01 ACC-Z lag-1 autocorrelation is materially window-sensitive (0.8922 full vs 0.2907 first-30s); S02/S03 are not (|Δ| < 0.01).", "evidence_class": "COMPUTATIONAL_REPRODUCTION", "sources": ["03_AX_NOISE_REPLAY_SUMMARY.json (BYTE_VERIFIED member)", "witness C-3", "witness N-03"], "status": "DESCRIPTIVE_ESTABLISHED_IN_RETURN_SCOPE", "ceiling_note": "no device-constant claim"},
+    {"id": "R47-03-C-0002", "claim": "OU alternative does not uniformly outperform IID in chronological one-step scoring; S03 ACC favors IID (delta −0.7121).", "evidence_class": "COMPUTATIONAL_REPRODUCTION", "sources": ["03 member", "witness C-4", "witness N-14"], "status": "DESCRIPTIVE_ESTABLISHED_IN_RETURN_SCOPE", "ceiling_note": "retrospective, not confirmatory"},
+    {"id": "R47-03-C-0003", "claim": "Equal first-30s windows contain exactly 3006 ACC events in each of the 3 sessions; GYRO block sums equal n30.", "evidence_class": "COMPUTATIONAL_REPRODUCTION", "sources": ["03 member", "witness C-2"], "status": "DESCRIPTIVE_ESTABLISHED_IN_RETURN_SCOPE"},
+    {"id": "R47-03-C-0004", "claim": "Naive iid SEs understate uncertainty under AR(1) dependence (ratio 3.34 at ρ=0.9, n=1000); iid CI coverage 0.9425 vs AR(1) 0.34.", "evidence_class": "EXECUTED_SYNTHETIC", "sources": ["witness N-12", "witness N-06"], "status": "DESCRIPTIVE_ESTABLISHED_IN_RETURN_SCOPE"},
+    {"id": "R47-03-C-0005", "claim": "Gap-excluded lag estimation (remove pairs spanning missing samples) is required under irregular sampling; dt>5×median threshold alone is insufficient.", "evidence_class": "EXECUTED_SYNTHETIC", "sources": ["witness N-04", "witness N-13"], "status": "DESCRIPTIVE_ESTABLISHED_IN_RETURN_SCOPE"},
+    {"id": "R47-03-C-0006", "claim": "M04-class reconstruction loses and duplicates events on documented inputs; its self-set duplicate-test True is a FALSE_ACCEPT under a multiset conservation oracle.", "evidence_class": "REPORTED", "sources": ["01_R47_02_ADJUDICATION.md (X-0003)", "witness N-15", "witness SO-T08"], "status": "CLASSIFICATION_OF_REPORTED_BEHAVIOR"},
+    {"id": "R47-03-C-0007", "claim": "Conserving typed duplicate handling (RETRANSMISSION vs OBSERVATION) passes dev and holdout conservation; naive dedup (A1) fails holdout.", "evidence_class": "EXECUTED_SYNTHETIC", "sources": ["witness SO-T06", "witness SO-T07", "04_NODE_EGASO_PROTOCOL.md"], "status": "DESCRIPTIVE_ESTABLISHED_IN_RETURN_SCOPE", "ceiling_note": "deterministic prototype; LLM arms NOT_RUN"}
+  ],
+  "defects": [
+    {"id": "R47-03-X-0001", "defect": "Expert-side duplicate declaration (mutantAccepts, v1) would have prevented runner execution; caught by syntax check before first accepted run.", "disposition": "FIXED pre-freeze, documented D-06; append-only"},
+    {"id": "R47-03-X-0002", "defect": "First runner draft used a plain JSON-roundtrip comparator as the N-01 false-accept mutant; it does NOT accept key-reordered JSON (parse→stringify preserves order). Replaced by the actual false-accept class: sorted-keys canonical comparison issued as byte identity.", "disposition": "FIXED pre-freeze (D-06); lesson recorded in 09_LABYRINTH_LEARNING_DELTA.json"},
+    {"id": "R47-03-X-0003", "defect": "N-04 gap threshold dt>5×median removed no pairs under 30% single-sample deletions (max dt 0.03s < 0.05s threshold); both estimators equally biased. Threshold changed to 1.5×median (pairs spanning any missing sample).", "disposition": "FIXED pre-freeze (D-06)"},
+    {"id": "R47-03-X-0004", "defect": "N-13 filter used wrong key (support.support instead of supported), refusing all taus instead of only unsupported ones.", "disposition": "FIXED pre-freeze (D-06)"},
+    {"id": "R47-03-X-0005", "defect": "Wrapper-side key mismatches (timeContract.offline2s_live_bound vs offline_2s_live_bound; sourceFetched.date vs date_fetched) caused false FAILs in first run.", "disposition": "FIXED in harness inputs; runner unchanged for these"},
+    {"id": "R47-03-X-0006", "defect": "Sandbox operation budget (1024) exceeded by 1100 performance.now calls in SO-T14; program aborted mid-run.", "disposition": "MITIGATED: N reduced to 200 warm/50 cold (prereg + runner updated pre-freeze, D-06); results are explicitly local/sandbox-specific (D-01)"}
+  ],
+  "gaps": [
+    {"id": "R47-03-G-0001", "gap": "NIS/NEES = NOT_COMPUTED; physical process/measurement noise covariance (Q/R) = NOT_ESTABLISHED.", "reason": "no raw access, no metrology round yet", "handoff": "R47-04 METROLOGY"},
+    {"id": "R47-03-G-0002", "gap": "Expert raw replay NOT_RUN (private raw data not provided to experts).", "class": "SOURCE_GAP"},
+    {"id": "R47-03-G-0003", "gap": "06_R47_NOISE_REPLAY.py NOT_RUN by expert (no NumPy/SciPy in sandbox; private parent bytes unavailable).", "class": "NOT_RUN"},
+    {"id": "R47-03-G-0004", "gap": "External time attestation absent; R47-OBS-0001 causal attribution NOT_ESTABLISHED.", "class": "SOURCE_GAP"},
+    {"id": "R47-03-G-0005", "gap": "EGASO LLM-driven self-optimization arms NOT_RUN (deterministic prototype witness only).", "class": "NOT_RUN"},
+    {"id": "R47-03-G-0006", "gap": "License labels of external OS artifacts unpinned (no license file review per artifact).", "class": "SOURCE_GAP", "ceiling_note": "reference-only classification"}
+  ],
+  "append_only": true,
+  "historical_errors_preserved": ["R47-02-X-0001 byte-vs-semantic", "R47-02-X-0003 M04 defect", "R47-02-X-0004 navigation false acceptances", "R47-02-X-0005 noise replay classification"]
+}
