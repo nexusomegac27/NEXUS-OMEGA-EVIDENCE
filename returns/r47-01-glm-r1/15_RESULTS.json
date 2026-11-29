@@ -1,0 +1,666 @@
+{
+  "object": "R47_01_GLM_R1_RETURN_FULL_STACK_20261129_R0",
+  "runner": "14_WITNESSES_RUNNER.js R47-01 GLM R1",
+  "acceptance": "ALL_PREREG_CHECKS_PASS",
+  "summary": {
+    "total": 36,
+    "pass": 36,
+    "fail": 0
+  },
+  "prereg_sha256": "17704e15780fd78011d5843243442e0d96d517bede6971f884af67d59c64161b",
+  "self_disclosure_sha256": "ca5d17923c756289731a4390d8c49b394cfb4783433526ff104edbc9095a0b3f",
+  "anchors": {
+    "order_zip_sha256": "dfa6900b6599466f082fb9e17fd95f3e2ac402b20d54e264d9f9abf1a7c14d96",
+    "order_sha256": "518351dd7bfd5bd96a43e4bd75407b6ebf9107abecee199925b086e24e21f138",
+    "navigation_sha256": "db1b6992a0d8eec86bff347e7ecd5afaea73875871aeba3784b7459c3e71276f",
+    "entry_adjudication_sha256": "c3284c26de294153ad6c1da4dc9070fb1da5baef70fdb6c6880d8c099f28ab09",
+    "manifest_sha256": "89af1eed99a92391039bc5e9f46d1165313dce1aeadca7222d4ce0c0cf0a11a9",
+    "all_match": true
+  },
+  "deviations": [
+    "D-01: sandbox execution (TS); runtime figures sandbox-specific; cross-runtime numeric equality is not a witness criterion.",
+    "D-02: RAW_REPLAY = NOT_RUN/SOURCE_GAP (private raw data not disclosed to experts per order); aggregate analysis is computational checking, not physical replication.",
+    "D-03: 06_REFERENCE_REPLAY.py NOT_RUN (NumPy and authorized private parent bytes unavailable in sandbox).",
+    "D-04: W-C1 tolerance 1e-3 preregistered (identity is exact for exact sample statistics; tolerance covers producer round-trip; measured residual reported).",
+    "D-05: local work files lost after a session interruption; order package re-fetched at pinned commit and byte-identical (md5 d21f38a97c8da0949fbde021feb91bad both fetches); no analysis result depends on lost state.",
+    "D-06: first execution failed W-B6/W-B8/W-E1 (33/36). Root causes were RUNNER fixture defects, not prereg mismatches: (a) wall-clock shift fixture applied +5000 ms but the detection threshold compared against 5 (unit mismatch); repaired to compare in ms (shift_detected_ms now 5000). (b) valid-NIS fixture omitted innovation_evidence and fell into MISSING_INNOVATION_EVIDENCE; repaired to supply innovation_evidence:true. Prereg 02_PREREGISTRATION.md UNCHANGED (digest below still binding); append-only documentation here and in 03/04."
+  ],
+  "witnesses": [
+    {
+      "id": "W-00a",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "prereg_sha256": "17704e15780fd78011d5843243442e0d96d517bede6971f884af67d59c64161b",
+        "self_disclosure_sha256": "ca5d17923c756289731a4390d8c49b394cfb4783433526ff104edbc9095a0b3f",
+        "prereg_bytes": 9710
+      }
+    },
+    {
+      "id": "W-00b",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "order_zip_sha256": "dfa6900b6599466f082fb9e17fd95f3e2ac402b20d54e264d9f9abf1a7c14d96",
+        "order_sha256": "518351dd7bfd5bd96a43e4bd75407b6ebf9107abecee199925b086e24e21f138",
+        "navigation_sha256": "db1b6992a0d8eec86bff347e7ecd5afaea73875871aeba3784b7459c3e71276f",
+        "entry_adjudication_sha256": "c3284c26de294153ad6c1da4dc9070fb1da5baef70fdb6c6880d8c099f28ab09",
+        "manifest_sha256": "89af1eed99a92391039bc5e9f46d1165313dce1aeadca7222d4ce0c0cf0a11a9",
+        "all_match": true
+      }
+    },
+    {
+      "id": "W-00c",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "sha256_abc": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "crc32_123456789": "cbf43926"
+      }
+    },
+    {
+      "id": "W-A1",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "nodes": 10,
+        "chain_ok": true,
+        "no_unauthorized_replication_class": true,
+        "classes": [
+          "ORIGINAL_ON_DEVICE_RECORD",
+          "PRODUCER_REPORT",
+          "AXIOM_COMPUTATIONAL_REPRODUCTION",
+          "INDEPENDENT_EXPERT_REPRODUCTION",
+          "NEW_PHYSICAL_REPLICATION",
+          "DESIGN",
+          "HYPOTHESIS",
+          "SOURCE_GAP",
+          "UNKNOWN"
+        ]
+      }
+    },
+    {
+      "id": "W-A2",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "outer_crc_members": 48,
+        "outer_full_sha_manifest": false,
+        "session_pull_hashes": "21/21",
+        "nested_archives": "3/3",
+        "prereg_canonical": "MATCH",
+        "external_time_attestation": false,
+        "seal_before_capture_claim_class": "REPORTED_NOT_ATTESTED"
+      }
+    },
+    {
+      "id": "W-A3",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "inner_manifest_zero_rates": {
+          "acc_hz_measured_last": 0,
+          "gyro_hz_measured_last": 0
+        },
+        "verdict": "MUST_NOT_BE_READ_AS_MEASURED_ZERO_USE_EVENT_SPAN_RATE",
+        "event_span_rate_S01_ACC": 100.18259368908868,
+        "reported": 100.18259368908868
+      }
+    },
+    {
+      "id": "W-A4",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "note": "build binding PARTIAL; label opaque; no absolute accuracy inference",
+        "build": {
+          "installed": "com.nexusomega.maps 1.3.11-alarm-identity-l1-vc15 (preflight REPORTED)",
+          "current_tree": "differs from vc15 (no full diff)",
+          "source_build_in_seals": "",
+          "absolute_accuracy_claimed": false,
+          "device_label": "icm4x6xx",
+          "physical_identity_from_label": false
+        }
+      }
+    },
+    {
+      "id": "W-B1",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "streams": 6,
+        "inconsistent": []
+      }
+    },
+    {
+      "id": "W-B2",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "total_acc_span_s": 195.911971494,
+        "ratio_of_planned": 0.5441999208166667,
+        "session_pct": [
+          0.7253422375166667,
+          0.27358343798333334,
+          0.63367408695
+        ],
+        "deadline_minus_last_event_s": [
+          32.970137613,
+          87.195844502,
+          43.980033228
+        ],
+        "classification": "REPORTED_DEVICE_SEAL"
+      }
+    },
+    {
+      "id": "W-B3",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "gaps_total": 4,
+        "max_rel_dev_from_80dt": 0.00007289728708375219,
+        "deviations": [
+          0.00007289728708375219,
+          0.000028870882261329115,
+          0.00003845860996982089,
+          6.186341419944383e-7
+        ],
+        "eightieth_dt_S01": 0.7985208,
+        "eightieth_dt_S02": 0.79853336,
+        "verdict": "DETERMINISTIC_80_SAMPLE_GRANULARITY_PATTERN (hypothesis, not cause established); competing causes remain open"
+      }
+    },
+    {
+      "id": "W-B4",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "acc_complete_wrt_median_cadence": true,
+        "acc": [
+          {
+            "session": "S01",
+            "stream": "ACC",
+            "expected_n1": 8720.229682860641,
+            "n_minus_1": 8720,
+            "deficit": 0.2296828606413328,
+            "residual_after_80dt_gaps": 0.2296828606413328,
+            "subthreshold_gap_lower_bound": 1
+          },
+          {
+            "session": "S02",
+            "stream": "ACC",
+            "expected_n1": 3289.014231618244,
+            "n_minus_1": 3289,
+            "deficit": 0.0142316182441391,
+            "residual_after_80dt_gaps": 0.0142316182441391,
+            "subthreshold_gap_lower_bound": 1
+          },
+          {
+            "session": "S03",
+            "stream": "ACC",
+            "expected_n1": 7618.254425679108,
+            "n_minus_1": 7618,
+            "deficit": 0.25442567910795333,
+            "residual_after_80dt_gaps": 0.25442567910795333,
+            "subthreshold_gap_lower_bound": 1
+          }
+        ],
+        "gyro": [
+          {
+            "session": "S01",
+            "stream": "GYRO",
+            "expected_n1": 8710.225557255364,
+            "n_minus_1": 8370,
+            "deficit": 340.22555725536404,
+            "residual_after_80dt_gaps": 100.22555725536404,
+            "subthreshold_gap_lower_bound": 26
+          },
+          {
+            "session": "S02",
+            "stream": "GYRO",
+            "expected_n1": 3278.025599731989,
+            "n_minus_1": 3160,
+            "deficit": 118.02559973198913,
+            "residual_after_80dt_gaps": 38.02559973198913,
+            "subthreshold_gap_lower_bound": 10
+          },
+          {
+            "session": "S03",
+            "stream": "GYRO",
+            "expected_n1": 7607.247198340595,
+            "n_minus_1": 7571,
+            "deficit": 36.24719834059488,
+            "residual_after_80dt_gaps": 36.24719834059488,
+            "subthreshold_gap_lower_bound": 10
+          }
+        ],
+        "note": "GYRO losses are NOT limited to the four large gaps; residual deficits lie in sub-threshold intervals; no imputed loss counts without sequence numbers (bounds only)"
+      }
+    },
+    {
+      "id": "W-B5",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "fixture_merged_backwards": 1,
+        "fixture_stream_backward": 0,
+        "reported_merged_backward": "82/28/62",
+        "tie_rule": "sort by (t_elapsed_ns, stream_family, sequence); no silent cross-stream sort of L0; bounded out-of-sequence policy: |displacement| <= threshold else quarantine",
+        "verdict": "serialization order != event time; not a clock reset"
+      }
+    },
+    {
+      "id": "W-B6",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "note": "wall_delta 2..1889 ms is NOT calibrated end-to-end latency; wall time must not be used as physical observation time; shift fixture is +5000 ms and detection compares in ms (D-06 repair)",
+        "shift_detected_ms": 5000
+      }
+    },
+    {
+      "id": "W-B7",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "static_true_witness": {
+          "verdict": "REJECT_HARDCODED_WITNESS"
+        },
+        "honest_seal": {
+          "verdict": "STOP_CAUSE_OPEN"
+        },
+        "note": "why the sessions stopped early remains open; APP_UI/STOPPING is a device seal, not an explanation"
+      }
+    },
+    {
+      "id": "W-B8",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "ce1_same_median_one_gap": true,
+        "ce2_early_stop_complete_cadence": true,
+        "ce3_merged_out_of_order": true,
+        "ce4_shifted_wall_clock": true,
+        "ce5_static_true_stop": "REJECT_HARDCODED_WITNESS"
+      }
+    },
+    {
+      "id": "W-C1",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "max_rel_residual": 4.075081505329425e-10,
+        "per_stream": [
+          {
+            "s": "S01/ACC",
+            "rel": 2.320732335483559e-11
+          },
+          {
+            "s": "S01/GYRO",
+            "rel": 6.54429085411442e-15
+          },
+          {
+            "s": "S02/ACC",
+            "rel": 2.4386932915827276e-10
+          },
+          {
+            "s": "S02/GYRO",
+            "rel": 6.4715990513181525e-15
+          },
+          {
+            "s": "S03/ACC",
+            "rel": 4.075081505329425e-10
+          },
+          {
+            "s": "S03/GYRO",
+            "rel": 1.4258048511037166e-14
+          }
+        ],
+        "note": "exact identity sd^2 = trace + n/(n-1)*(|mu|^2 - mean^2) holds for sample statistics (ddof=1); residual measures internal consistency of reported aggregates across all six streams"
+      }
+    },
+    {
+      "id": "W-C2",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "spd_all_six": true,
+        "condition_numbers": [
+          {
+            "s": "S01/ACC",
+            "cond": 10.440134883149252
+          },
+          {
+            "s": "S01/GYRO",
+            "cond": 1.8498762524858712
+          },
+          {
+            "s": "S02/ACC",
+            "cond": 8.300661002712584
+          },
+          {
+            "s": "S02/GYRO",
+            "cond": 1.8505104433285209
+          },
+          {
+            "s": "S03/ACC",
+            "cond": 6.709653302291791
+          },
+          {
+            "s": "S03/GYRO",
+            "cond": 1.9329094142795669
+          }
+        ]
+      }
+    },
+    {
+      "id": "W-C3",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "correlation_matrices_derived": [
+          {
+            "s": "S01/ACC",
+            "r_xy": -0.0055790252852212716,
+            "r_xz": -0.004698179300096407,
+            "r_yz": -0.040485637539477384,
+            "max_abs": 0.040485637539477384
+          },
+          {
+            "s": "S01/GYRO",
+            "r_xy": 0.017282133094170194,
+            "r_xz": 0.0010004632963560472,
+            "r_yz": -0.02320216095668659,
+            "max_abs": 0.02320216095668659
+          },
+          {
+            "s": "S02/ACC",
+            "r_xy": -0.008390037815426582,
+            "r_xz": 0.027529364747390792,
+            "r_yz": -0.04852610666548234,
+            "max_abs": 0.04852610666548234
+          },
+          {
+            "s": "S02/GYRO",
+            "r_xy": -0.011388858901241776,
+            "r_xz": -0.043382016466193225,
+            "r_yz": 0.0187132365183193,
+            "max_abs": 0.043382016466193225
+          },
+          {
+            "s": "S03/ACC",
+            "r_xy": 0.00908747773948543,
+            "r_xz": -0.01920994592082834,
+            "r_yz": 0.005634558941295242,
+            "max_abs": 0.01920994592082834
+          },
+          {
+            "s": "S03/GYRO",
+            "r_xy": 0.09859514419489124,
+            "r_xz": -0.012702606130943582,
+            "r_yz": 0.002644024126176195,
+            "max_abs": 0.09859514419489124
+          }
+        ],
+        "identifiable": "correlation matrix from sample covariance",
+        "not_identifiable": "R, Qc, physical units/frame, absolute accuracy"
+      }
+    },
+    {
+      "id": "W-C4",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "note": "lag1 = Pearson adjacent-pair correlation (distinct from Cursor fixed-time ACF estimator, disclosed not contradicted); ESS under AR(1) assumption only",
+        "ess_acc_z": [
+          {
+            "s": "S01",
+            "rho": 0.8921645906638614,
+            "ess": 497.01416539589496,
+            "se_inflation": 4.188888108705115
+          },
+          {
+            "s": "S02",
+            "rho": 0.8640426964956541,
+            "ess": 239.96206169000743,
+            "se_inflation": 3.7027693201752014
+          },
+          {
+            "s": "S03",
+            "rho": 0.14575183154163424,
+            "ess": 5680.564164341712,
+            "se_inflation": 1.1581191739899204
+          }
+        ]
+      }
+    },
+    {
+      "id": "W-C5",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "z1": 1.43243533086696,
+        "z3": 0.14679728749106843,
+        "delta_z": 1.2856380433758916,
+        "naive_se": 0.015685602635375148,
+        "naive_z": 81.96293590126022,
+        "ess_corrected_se": 0.04690805180863274,
+        "ess_corrected_z": 27.407619668811073,
+        "caveat": "ESS formula exact only for AR(1); block bootstrap preregistered for R47-03, NOT executed here",
+        "verdict": "session heterogeneity material (descriptive)"
+      }
+    },
+    {
+      "id": "W-C6",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "design_elements": [
+          "unequal_windows",
+          "irregular_sampling",
+          "gap_policies",
+          "within_run_windows",
+          "psd_acf_allan_prerequisites",
+          "preregistered_uncertainty_method"
+        ],
+        "class": "DESIGN (not executable without raw data)"
+      }
+    },
+    {
+      "id": "W-C7",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "NIS": "NOT_COMPUTED",
+        "NEES": "NOT_COMPUTED",
+        "physical_Q_R": "NOT_ESTABLISHED",
+        "note": "no physical Q/R from these aggregates alone"
+      }
+    },
+    {
+      "id": "W-D1",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "id": "R47-OBS-0001",
+        "source": "OPERATOR_ATTESTATION",
+        "opppo_position": "STATIONARY_REPORTED",
+        "operator_movement_in_room": "YES",
+        "exact_movement_time": "UNKNOWN",
+        "environmental_vibration": "NOT_MEASURED",
+        "causal_attribution": "NOT_ESTABLISHED",
+        "event_assignment_performed": false
+      }
+    },
+    {
+      "id": "W-D2",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "controls": [
+          "empty room baseline",
+          "standardized remote vibration source",
+          "independent reference accelerometer",
+          "vibration isolation (table/coupling)",
+          "timestamped movement markers",
+          "randomized order + matched app/power/pose",
+          "repeat sessions with independent holdout"
+        ]
+      }
+    },
+    {
+      "id": "W-D3",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "null_model": "SESSION_STATISTICS_EXCHANGEABLE_UNDER_H0_NO_COUPLING; preregistered contrast for R47-05; no physical execution this round"
+      }
+    },
+    {
+      "id": "W-E1",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "negative_nis": {
+          "status": "INVALID",
+          "code": "NEGATIVE_NIS"
+        },
+        "valid_nis": {
+          "status": "OK",
+          "code": "NIS_COMPUTED",
+          "detail": 2.3
+        },
+        "nees_without_truth": {
+          "status": "NOT_COMPUTED",
+          "code": "NO_INDEPENDENT_TRUTH"
+        },
+        "lineage": "regression of R46-9 W-A6 semantics, bound for R47-06"
+      }
+    },
+    {
+      "id": "W-E2",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "q00_theta_model": 1.0000333333333333e-8,
+        "q00_qc00_zero_model": 3.333333333333333e-13,
+        "ratio": 30001.000000000004,
+        "verdict": "DIFFERENT_MODEL_ORACLES - must not be merged into one reconciled value (R46-9 W-A7 regression)"
+      }
+    },
+    {
+      "id": "W-E3",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "rho": 0.9,
+        "n": 1000,
+        "reps": 2000,
+        "naive_se": 0.07254762501100118,
+        "theoretical_true_se": 0.316227766016838,
+        "empirical_se": 0.3075907585119884,
+        "empirical_ratio_vs_naive": 4.239846011021658,
+        "verdict": "naive SE invalid under autocorrelation; correlation-aware inference required (JCGM/GUM type A caveat)"
+      }
+    },
+    {
+      "id": "W-F1",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "budget": "9/12 queries, 6/20 primary objects, 0/2 retries",
+        "hac_danis": "QUARANTINE"
+      }
+    },
+    {
+      "id": "W-F2",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "fetched": [
+          "https://developer.android.com/reference/android/hardware/SensorEvent",
+          "https://source.android.com/docs/core/interaction/sensors/batching",
+          "https://www.bipm.org/en/committees/jc/jcgm/publications",
+          "https://arxiv.org/abs/2611.03477",
+          "https://www.nexus-mobile.de/bodytwin/",
+          "https://arxiv.org/abs/2512.18508"
+        ],
+        "material_deltas": [
+          "JCGM GUMsuite:2026 multi-part reorganization (GUM-1:2023..GUM-5:2026)",
+          "arXiv 2512.18508 NIS gating contraction (R47-06 relevance)",
+          "SensorEvent.firstEventAfterDiscontinuity as gap discriminator",
+          "BodyTwin unchanged -> NO_MATERIAL_DELTA"
+        ]
+      }
+    },
+    {
+      "id": "W-G1",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "wrong_parent": "QUARANTINE",
+        "missing_ancestor": "SOURCE_GAP_SCOPED"
+      }
+    },
+    {
+      "id": "W-G2",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "reused_id": "FAIL_CLOSED_DUPLICATE_ID",
+        "wrong_round": "FAIL_CLOSED_WRONG_ROUND"
+      }
+    },
+    {
+      "id": "W-G3",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "dedup_independence": [
+          "aa:true",
+          "aa:false",
+          "bb:true"
+        ],
+        "correction": "OK_APPEND_ONLY"
+      }
+    },
+    {
+      "id": "W-G4",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "registry_ok": true,
+        "premature_dispatch": "BLOCKED_NO_NEXT_ROUND_BEFORE_ADJUDICATION",
+        "active": "R47-01",
+        "rounds": 11
+      }
+    },
+    {
+      "id": "W-H1",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "stack_files": 17,
+        "contract_required": 15
+      }
+    },
+    {
+      "id": "W-H2",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "gates": {
+          "do_not_sum": true,
+          "formal_credit": "NONE",
+          "physical14": "0/14",
+          "canonical_negative": "0/24",
+          "quorum": "0/3",
+          "full_science": "0/10"
+        },
+        "custody_repo_writes": 0,
+        "first_seal_before_peer_review": true,
+        "claim_ceiling": "C1_DESCRIPTIVE_ONLY"
+      }
+    }
+  ]
+}
