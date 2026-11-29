@@ -1,0 +1,5 @@
+# NEXUS Ω OMEGA — R46-9
+OBJECT=NEXUS_OMEGA_AXIOM_R46_9_FINAL_SCIENTIFIC_CLOSEOUT_CURSOR_FOUNDATION_R47_MANIFEST_20261129_R0
+STATE=EXTERNAL_FINAL_RESEARCH_ORDER_READY_C1
+PARENT=#485/#486 @ 92596bf50e63d3d65c9c381db9d4e4e31b03818d, ZIP39410 SHA256 b23bf61d6adbeba72c1cf0e83abfffc90f404985de762883b4f38a3ea5b3f154.
+R46-8 administratively closed with residuals; R46 series not closed, R47 not opened. Every expert receives identical neutral full scope, all A-H, mandatory honest self-disclosure and independent initial findings. Read every member. R47 manifest V0 is a usable provisional methodological foundation through R8; final scientific baseline pending R9 returns and AXIOM adjudication. Cursor no contact, no ACK, no execution until operator-declared R46-9 closeout and separate consolidated AXIOM order. No physical capture/ADB/APK install/WWW writes/merge/authority expansion/claim promotion. Strict OPPO CPH2219 → NEXUS_APP → private evidence → https://www.nexus-mobile.de/bodytwin/. C1_DESCRIPTIVE_ONLY.
