@@ -1,0 +1,50 @@
+SEALED FIRST FINDINGS — R46-9 · GLM external expert lane (GLM-R1)
+OBJECT=NEXUS_OMEGA_R46_9_GLM_R1_SEALED_FIRST_FINDINGS_20261129_R0
+SEAL_KIND=LOCAL_FIRST_SEAL (SHA-256 recorded locally before harness execution; NO external timestamp claim)
+SEAL_TIME_BASIS=local sandbox clock 2026-11-29, UTC+8 session
+PRIOR_EXPOSURE_DISCLOSURE=Exposed before this seal: (1) my own R46-1..R46-8 GLM returns incl. R46-8 R0/R1 stacks and PR #487; (2) AXIOM R46-8 adjudication content embedded in the R46-9 order input (02_R8_ADJUDICATION.md); (3) AXIOM R46-9 foundation docs (00-11). NOT exposed: current-round R46-9 returns of any other external expert (none visible on Issue #488 at seal time: 0 comments).
+PROVENANCE=First findings formulated before executing any R46-9 falsification harness and before live search. Predictions are falsifiable; failures will be preserved append-only.
+
+FF-A (math/metrology, prediction sealed):
+A1. The R46-8 alternative discrete process-noise result with Qc00=0 (Q00=3.3333333333333333e-13 reported by 224463 inner stack, q_b=1e-6, dt=0.01) is analytically q_b*dt^3/3 and is NOT the same discrete oracle as my D06 signed model q_theta*dt + q_b*dt^3/3 with q_theta=q_b=1e-6 (Q00=1.0000333333333334e-8, cross=-q_b*dt^2/2=-5e-11, Q11=q_b*dt=1e-8). Predicted ratio Q00_D06/Q00_Qc00_0 = 1.0000333333333334e-8/3.3333333333333333e-13 ~= 3.0001e4. Consequence: a downdate/update oracle calibrated on one model cannot validate the other; calling both "the same oracle with different result" is a model-identity error, not a numerical discrepancy.
+A2. NIS with meta.innovation=null is undefined (NIS = nu^T S^-1 nu requires innovation nu and S>0); predicted correct disposition: NOT_COMPUTED, never OK.
+A3. Negative NIS is not per se invalid if nu,S are real (chi-square can exceed; negative value IS impossible for PSD S): predicted correct disposition for nis<0 with PSD S: REJECT_INPUT (numerically impossible), distinct from NOT_COMPUTED.
+A4. Asymmetric covariance [[1,2],[-2,1]] must be rejected at the symmetry gate BEFORE any PSD/eigen test; R8-mock acceptance ("OK") is a validator defect, prediction to be confirmed dynamically.
+
+FF-B (wire/privacy, pre-registered mutant battery, sealed before run):
+Mutants M1..M12 on a valid golden fixture (single-defect each):
+M1 int64 as JS number 9007199254740993 (2^53+1) instead of exact decimal string -> must REJECT (precision loss)
+M2 duplicate JSON object key in one object -> must REJECT (I-JSON/RFC 8785)
+M3 asymmetric covariance matrix -> must REJECT at symmetry gate
+M4 negative NIS with PSD S and real innovation -> must REJECT (impossible value)
+M5 NIS present with innovation=null -> must return NOT_COMPUTED, not OK
+M6 unknown clock-map source id -> must REJECT (source registry lookup)
+M7 observation age in the future (capture_ts > source_now) -> must REJECT (temporal validity)
+M8 nested sensitive field under an allowed container (allowlist bypass attempt) -> must be dropped and flagged, projection never recurses into unspecified keys silently-accepting
+M9 source_id as array instead of bounded string -> must produce TYPED error (no uncaught TypeError)
+M10 digest missing while policy requires digest -> must REJECT (no silent bypass)
+M11 payload with non-finite number token (Infinity/NaN surrogate) -> must REJECT
+M12 depth/size overflow beyond declared bounds -> must REJECT with typed error
+Predictions to be scored: (P-B1) a validator in the style of the R46-8 mock (accept-path oriented) false-passes >= 8 of 12 mutants; (P-B2) a hardened reference implementing order-B requirements false-passes 0 of 12 while accepting the full positive corpus (non-vacuity control); (P-B3) at least one of the R46-8 static test defects found by AXIOM (N25 304-tautology) is reproducible dynamically, not only statically.
+
+FF-C (end-to-end transfer effect, predictions sealed before run):
+C1. Canonical request descriptor bound to (principal, action, scope, epoch, lease, event_key, canonical payload) makes a caller-supplied authorization header non-authoritative: predicted REJECT when grant is supplied by caller and not bound server-side to the descriptor.
+C2. Same logical event under a fresh client-chosen key must CONFLICT/QUARANTINE, not COMMITTED_LOCAL-second-time (counterexample to R8 forged-key behavior).
+C3. Snapshot+digest substitution fails when expected digest lives in an independent trust store written at commit time and readback verifies semantic content, not stored-digest equality.
+C4. 304 must be withheld when the source-time/freshness invariant fails, demonstrated with real before/after source-time values and a real second fetch (no hardcoded flags).
+C5. Lost ACK (client killed between server commit and response) yields UNKNOWN at client and exactly-one committed effect at server, reconcilable by event identity query; distributed exactly-once is NOT claimed.
+C6. SIGKILL before commit leaves zero partial state (transaction rollback); after commit, recovery observes committed generation; generation strictly monotone under CAS; stale-generation update rejected typed.
+C7. Budget reservation is atomic under concurrency: with budget B and N>=2B racing reservations, exactly B succeed, N-B typed-rejected; no negative or over-reserved budget state.
+C8. RFC 9530 structured Content-Digest (sha-256=:b64:) is parseable and verifiable; custom hex mock header is not RFC 9530; missing digest with require-digest policy is rejected (closes R46-8 "digest optional" gap for this reference).
+
+FF-D (time/physical reference, sealed position): No new capture; stationary-run technical readiness only; five time kinds (event/capture/receive/publication/fetch) stay separated; clock-map validity distinct from freshness; historical 14 gates untouched; R21 7014/7004 remains producer aggregate, device pose != human body pose. NO_MATERIAL_DELTA expected for D beyond consolidation precision.
+
+FF-E (sources/live, sealed prediction): Live 7-day window (2026-11-22..29) may yield NO_MATERIAL_DELTA; verification targets: HAC-DANIS arXiv 2611.03477 actual existence/status (UNKNOWN until fetched); RFC 9530/9111/8785 errata or updates; any new UKF/SR-UKF or on-device fusion primary source in window. No forced novelty.
+
+FF-F (integration matrix, sealed feasibility): PFV private app-internal paths are inaccessible from this lane -> SOURCE_GAP where required; public evidence-repo artifacts and my own returned reference implementations are pinable; Kotlin runtime not available here -> M05 Kotlin golden-bytes cross-check remains NOT_RUN (executable in Python/JS/Node only).
+
+FF-G (R47 manifest delta, sealed candidate list): (1) new principle: INTEGRATION_READINESS classification (EXECUTED_EVIDENCE vs TEST_DESIGN vs PRODUCER_CLAIM) as mandatory label per matrix row; (2) new principle: acceptance-test falsification (blinded one-defect mutants, false-pass rate reported) before any suite is credited; (3) formal adoption path for the continuity-recovery rule candidate (order section 5.2) remains OUTSIDE V0 until independently reviewed; (4) metric set per 06 section 8 kept, no efficiency claim until measured.
+
+FF-H (self-reflection, sealed lesson candidates): readback-before-action prevents duplicate artifacts (R46-8 PR #487 case); compact single-call outputs prevent truncation loss; sidecar formats vary (plain hash line vs labeled) - parse, do not assume; local seals are provenance anchors, not timestamps.
+
+FALSIFICATION_PROTOCOL=All predictions above are scored PASS_CANDIDATE / REFUTED / NOT_RUN in 13_RUNNABLE_FIXTURES_RESULTS.json and the domain reports; original findings preserved even where refuted; corrections append-only with reason.
