@@ -1,0 +1,34 @@
+{
+  "object": "R47_03_GLM_R1_RESOURCE_RECEIPT",
+  "round": "R47-03",
+  "lane": "GLM R1",
+  "generated": "2026-11-29",
+  "budget": {"searches": "12", "primary_objects": "20", "transient_retries": "2"},
+  "actual": {"searches": 6, "primary_objects": 11, "transient_retries": 0, "integrated_harness_runs_accepted": 1},
+  "utilization": {"searches_pct": 50, "primary_objects_pct": 55, "retries_pct": 0},
+  "search_queries": [
+    "agent skill self-optimization bounded (Nov 2026)",
+    "feedback-free agent self-improvement arXiv 2026",
+    "SkillOpt meta-pytorch",
+    "GEPA reflective prompt evolution repository",
+    "OpenEvolve / Paper2Agent / agent SDK typed failures",
+    "NIST uncertainty calibration"
+  ],
+  "primary_objects": 11,
+  "primary_objects_detail": ["arXiv:2611.21847", "arXiv:2611.25534", "arXiv:2605.23904", "arXiv:2604.20087", "github meta-pytorch/SkillOpt", "github genacademy-lab/gepa", "github jmschrei/paper2agent", "github algorithmica-research/openevolve", "github all-hands-ai/agent-sdk", "nist.gov uncertainty-calibration", "arXiv:2611.03477 (QUARANTINE)"],
+  "computational_receipt": {
+    "runner": "14_WITNESSES_RUNNER.js",
+    "runner_sha256": "52c057cf17d81a95ab08770c29bffe7f5dd540ec0fe5f3e2bcdc7dc00bed69ad",
+    "runs": "deterministic; accepted run 44/44 PASS (ALL_PREREG_CHECKS_PASS); rejected pre-acceptance runs: 2 syntax failures (duplicate declarations), 1 sha256 self-test failure (f-round bug), 1 sandbox operation-budget abort, 1 input-key mismatch run, 1 anchor-mismatch run — all documented, none silently discarded",
+    "own_crypto": "SHA-256/SHA-1/CRC32 implemented in-sandbox, validated against standard vectors (X-00c); no OpenSSL available",
+    "monte_carlo": "N-12: 2000 reps x 1000 samples, seed 47011; N-06: 400 reps; deterministic LCG"
+  },
+  "failed_or_degraded_operations": [
+    {"op": "06_R47_NOISE_REPLAY.py execution", "reason": "no NumPy/SciPy in sandbox; private parent bytes not provided", "disposition": "NOT_RUN (D-03)"},
+    {"op": "LLM-driven EGASO arms", "reason": "no model-call capability in deterministic sandbox", "disposition": "NOT_RUN (G-0005)"},
+    {"op": "SO-T14 full N=1000/100 timing", "reason": "sandbox operation budget (1024 ops)", "disposition": "reduced to 200/50 pre-freeze (D-06)"},
+    {"op": "session persistence", "reason": "file-loss precedent after interactive pauses (R47-1)", "disposition": "durable top-level writes only (D-05)"}
+  ],
+  "no_mandatory_exhaustion": true,
+  "claim": "budget honestly reported; under-utilization is not a quality signal; no fabricated searches or sources"
+}

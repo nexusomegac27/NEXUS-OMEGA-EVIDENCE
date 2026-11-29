@@ -1,0 +1,21 @@
+{
+  "object": "R47_03_GLM_R1_DOMAIN_COVERAGE",
+  "round": "R47-03",
+  "lane": "GLM R1",
+  "generated": "2026-11-29",
+  "mandate": "full scope A-H plus SO sublane per 00_ORDER.md / 04_NODE_EGASO_PROTOCOL.md",
+  "domains": {
+    "A_intake_and_provenance": {"status": "COVERED", "artifacts": ["01_INTAKE_INTEGRITY.json", "witnesses X-00a/b/c, A-1, A-2"], "empty": false},
+    "B_noise_aggregate_reproduction": {"status": "COVERED", "artifacts": ["witnesses C-1..C-4 (window sensitivity, block sums, delta arithmetic, OU verdict)", "05_IRREGULAR_MODEL_COMPARISON.md"], "empty": false},
+    "C_statistical_validity": {"status": "COVERED", "artifacts": ["witnesses N-02, N-05, N-06, N-10, N-11, N-12"], "empty": false},
+    "D_irregular_sampling_and_gaps": {"status": "COVERED", "artifacts": ["witnesses N-04, N-07, N-13", "05 section 4"], "empty": false},
+    "E_falsification_and_negative_results": {"status": "COVERED", "artifacts": ["witnesses N-08, N-09, N-14, N-15", "10_CLAIM_EVIDENCE_CONFLICT_LEDGER.json negative_results"], "empty": false},
+    "F_source_landscape": {"status": "COVERED", "artifacts": ["07_SO_SOURCE_ARTIFACT_CENSUS.json", "11_SOURCE_REGISTER.md", "witnesses F-1, F-2"], "empty": false, "note": "6 queries, 11 primary objects, HAC-DANIS QUARANTINE"},
+    "G_navigation_and_governance": {"status": "COVERED", "artifacts": ["witnesses SO-T04, SO-T05, SO-T09, SO-T11, SO-T12, SO-T13, N-01, N-16", "01_INTAKE_INTEGRITY.json governance"], "empty": false},
+    "H_return_contract_and_seal": {"status": "COVERED", "artifacts": ["witnesses H-1, H-2", "15_FINAL_SEAL.json", "99_SHA256SUMS.txt"], "empty": false},
+    "SO_EGASO_self_optimization": {"status": "COVERED", "artifacts": ["witnesses SO-T01..T14", "08_SO_BOUNDED_SELF_OPTIMIZATION_WITNESS.md", "09_LABYRINTH_LEARNING_DELTA.json"], "empty": false, "note": "deterministic prototype; LLM arms NOT_RUN (G-0005)"}
+  },
+  "scope_classes_represented": ["BYTE_VERIFIED", "COMPUTATIONAL_REPRODUCTION", "EXECUTED_SYNTHETIC", "REPORTED", "DESIGN", "HYPOTHESIS", "SOURCE_GAP", "NOT_RUN"],
+  "empty_domains": [],
+  "coverage_verdict": "NO_EMPTY_DOMAIN"
+}
