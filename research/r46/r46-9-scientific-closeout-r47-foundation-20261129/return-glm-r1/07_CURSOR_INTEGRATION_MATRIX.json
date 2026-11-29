@@ -1,0 +1,117 @@
+{
+  "object": "NEXUS_OMEGA_VIBE_R46_9_CURSOR_INTEGRATION_MATRIX_GLM_R1_20261129_R0",
+  "state": "PREPARED_NOT_DISPATCHED",
+  "cursor_final_order": "NOT_YET_ISSUED",
+  "authority_note": "This matrix is future order MATERIAL for AXIOM only. It contains no instruction to Cursor and grants no execution authority. Phases F4/F5 are NOT_AUTHORIZED.",
+  "modules": [
+    {
+      "id": "M01", "name": "OPPO L0 capture", "phase": "F2 (local) / F4 (physical, NOT_AUTHORIZED)",
+      "scientific_basis": "R46-1/R2 source fidelity; R3/R4 identifiability; R21 aggregate (11_R21_PARENT_EVIDENCE.json, SHA e200a51e... in intake)",
+      "boundary": "Immutable L0 event vectors: frame, units, tick, seq, boot, build; bounded queue; STOP and lifecycle handling. No interpretation at this layer.",
+      "interfaces": "in: sensor HAL events; out: sealed L0 records (exact ns strings, canonical int64).",
+      "acceptance": "Reject false UTC tags, reject gap-as-lossless stitching; golden-record fixture; counterexample: boot-id change mid-stream must split the record set.",
+      "dependencies": "Android sensor HAL (device CPH2219); app version 1.3.11-vc15 RECORDED from R46-2; exact source tree commit: SOURCE_GAP (PFV inventory by authorized Cursor)",
+      "residual": "Device pose is not human body pose; accuracy limits unmeasured.",
+      "rollback": "Capture disabled by feature flag; L0 store append-only, no destructive migration.",
+      "security": "Raw sensor data = private layer; no public projection; ADB path read-only until separately authorized."
+    },
+    {
+      "id": "M02", "name": "Calibration & reference", "phase": "F2 (offline design) / F4 (measured, NOT_AUTHORIZED)",
+      "scientific_basis": "R46-3/R4: ambiguity (W-A2), residual class (W-A3), gauge structure (W-A4); JCGM 100/101",
+      "boundary": "Model A,b estimation, reference/gauge declaration, shared uncertainty propagation; valid interval bookkeeping.",
+      "interfaces": "in: L0 records + reference experiment data; out: calibration parameters + covariance + validity interval.",
+      "acceptance": "Reject norm-variance as per-axis R; reject unknown reference as known; analytic oracle + heldout synthetic; counterexample: isotropic-vs-correlated ambiguity fixture (this return W-A2).",
+      "dependencies": "None external; measured calibration requires separately authorized reference experiment (F4).",
+      "residual": "No measured calibration exists; all values model-conditional or synthetic.",
+      "rollback": "Parameters versioned; revert to previous parameter set by generation pointer.",
+      "security": "Calibration data may contain environment detail; keep in private layer."
+    },
+    {
+      "id": "M03", "name": "Fusion kernel", "phase": "F2/F3",
+      "scientific_basis": "R46-5..R8: exact Van-Loan Qd (W-A1), Qc00=0 model separation (W-A7), SR operations (W-A5), NIS/NEES preconditions (W-A6)",
+      "boundary": "UKF/SR-UKF state estimation, Q/R/P/S provenance tracking, consistency diagnostics.",
+      "interfaces": "in: L0/L1 + calibration; out: state + covariance + NIS (post-selection) + diagnostics.",
+      "acceptance": "Reject wrong cross-sign, nonsymmetric or nonfinite inputs BEFORE PSD; typed failure on clipped weights; linear-KF equivalence only in the linear limit (scoped); counterexamples: W-B1, W-A5 defect injection.",
+      "dependencies": "Own implementations; reference oracle: closed-form Qd (this return W-A1). No external numerics library required.",
+      "residual": "No actual OPPO Q/R established; NIS pre/post selection semantics fixed here, coverage analysis pending data.",
+      "rollback": "Kernel version pinned per run record; outputs carry kernel version.",
+      "security": "No private payload in diagnostics; numeric only."
+    },
+    {
+      "id": "M04", "name": "Temporal kernel", "phase": "F2/F3",
+      "scientific_basis": "R46-6/R7 (W-D1, W-D2, W-D3): five time kinds, mapping validity, bounded causal replay",
+      "boundary": "Clock mapping registry, validity intervals, event/receive ordering, bounded OOSM handling.",
+      "interfaces": "in: L0 events with source/capture time; out: unified timeline with uncertainty + validity class.",
+      "acceptance": "Query outside interval INVALID/EXPIRED; fetch never resets source time; duplicate/out-of-order conflict typed; counterexamples: W-B3, W-B4, W-D2.",
+      "dependencies": "Device clock anchors; NTP/reference synchronization design deferred to F4 (NOT_AUTHORIZED).",
+      "residual": "No measured device clock model; AR(1) parameters synthetic.",
+      "rollback": "Mapping registry append-only; expired mappings retained for causal replay.",
+      "security": "No wall-clock leakage into public layers beyond coarse timestamps."
+    },
+    {
+      "id": "M05", "name": "Strict wire contract", "phase": "F2 (JVM/Kotlin required for production acceptance)",
+      "scientific_basis": "R46-7/R8 69-case corpus lineage; R9 falsifiers W-B1..W-B7; RFC 8785 canonical JSON; RFC 9530 digest syntax (order-independence falsifier C-R9-04)",
+      "boundary": "Exact-byte parsing, strict schema/registry, canonical int64 as strings, typed errors, size/depth limits.",
+      "interfaces": "in: raw bytes; out: typed records or typed error {status, code}.",
+      "acceptance": "Duplicate keys rejected; nonsymmetric rejected before PSD; source identity type-checked; golden bytes across runtimes; counterexamples: all nine R8 AXIOM probes (now W-B1..W-B6).",
+      "dependencies": "Kotlin/JVM runtime for production acceptance: NOT_RUN (capability absent this lane); JS/Python reference implementations available in this return's runner.",
+      "residual": "Kotlin execution gap; corpus subset rebuilt (D9-02), byte-exact R7 corpus SOURCE_GAP.",
+      "rollback": "Schema registry versioned; reject-unknown-versions policy; no silent forward-compat.",
+      "security": "Air-gap private vs public-safe; size/depth limits enforced before allocation."
+    },
+    {
+      "id": "M06", "name": "Private intake & outbox", "phase": "F3 (local actual effect then independent evidence)",
+      "scientific_basis": "R46-8 + R9 C-block (W-C1, W-C2, W-C6, W-C7); outbox/idempotency literature (10_SOURCES.md)",
+      "boundary": "Durable outbox, canonical request descriptor (principal/action/scope/epoch/lease/event-key/payload-digest), commit-bound authorization, budget in transaction.",
+      "interfaces": "in: authorized requests; out: committed events with generation, receipts.",
+      "acceptance": "Same event new key -> DUPLICATE (no second commit); forged key -> identity mismatch; expired/revoked/STOP -> typed reject; lost ACK -> UNKNOWN; 200/200 atomic budget interleavings; counterexamples: W-C2, W-C6.",
+      "dependencies": "SQLite (WAL) or equivalent local store; exact runtime version at integration: SOURCE_GAP until F0 inventory.",
+      "residual": "No distributed exactly-once claim; no authenticated external observer.",
+      "rollback": "Outbox append-only with generation CAS; compensation records, no destructive delete.",
+      "security": "Authorization NOT supplied by caller payload; verified at commit against current fence."
+    },
+    {
+      "id": "M07", "name": "Snapshot & readback", "phase": "F3",
+      "scientific_basis": "R46-8 + R9 (W-C3, W-C5): independent expected digest, monotone generation, rollback",
+      "boundary": "Immutable snapshots, generation CAS, independent semantic readback channel.",
+      "interfaces": "in: committed state; out: snapshot pointer + digest + independent readback report.",
+      "acceptance": "body+digest substitution caught by separate custody digest (QUARANTINE); monotonicity enforced; pre/post commit crash leaves consistent state; counterexample: W-C3.",
+      "dependencies": "M06 store; independent expected-digest custody channel (separate owner).",
+      "residual": "No power-loss hardware proof; recovery semantics tested in-process only.",
+      "rollback": "Rollback to prior generation without breaking monotonicity of future commits (W-C5).",
+      "security": "Digest custody separated from writer; readback may be read-only published safely."
+    },
+    {
+      "id": "M08", "name": "BodyTwin WWW (L3)", "phase": "F5 (NOT_AUTHORIZED) / local browser F2",
+      "scientific_basis": "R46-3..R8; live page state independently fetched 2026-11-29: canon V8.4.5, last_verified 2026-09-12, promotion FALSE, phase5 FALSE",
+      "boundary": "Typed public-safe projection: allowlist only, evidence class + freshness per element, unknown/NOT_COMPUTED preserved.",
+      "interfaces": "in: L2-approved data; out: public WWW render.",
+      "acceptance": "Nested sensitive fixture projected-clean at any depth (W-B5); 304 must not change capture-time semantics (W-C4); synthetic never rendered as physical; counterexamples: W-B5, W-C4.",
+      "dependencies": "Production www target https://www.nexus-mobile.de/bodytwin/ (live, read-only this round); build pipeline: SOURCE_GAP.",
+      "residual": "Live content stale by last_verified; BODYTWIN_VALIDATED=NO; no live write.",
+      "rollback": "Previous page version retained; deploy only via separately authorized F5.",
+      "security": "No private/raw/IDs; air-gap between private custody and public projection."
+    },
+    {
+      "id": "M09", "name": "Scientific custody & research register", "phase": "F0-F3 (continuous)",
+      "scientific_basis": "All rounds; 06_COMMUNICATION_AND_LEARNING.md; 07_RETURN_CONTRACT.json gates; this claim ledger",
+      "boundary": "Provenance, append-only correction lineage, source vs inference separation, receipt handling, readback discipline.",
+      "interfaces": "in: all artifacts; out: registers, manifests, adjudication packages.",
+      "acceptance": "No fake quorum; no claim promotion; report vs execution distinct; every rule candidate until independently accepted; counterexamples: hardcoded-True finding (R8).",
+      "dependencies": "GitHub repository + authorized custody; ZIP/SHA-256 transport.",
+      "residual": "Not all historical programs/Monte-Carlo runs fully replayed by AXIOM; recorded as such.",
+      "rollback": "Append-only; superseded versions preserved and marked.",
+      "security": "Internal private vs external public-safe communications remain air-gapped."
+    }
+  ],
+  "phases": {
+    "F0": "Rehash and full source inventory (authorized Cursor) — allowed after final order",
+    "F1": "Freeze exact compatibility and acceptance matrix",
+    "F2": "Local APP/WWW adapters and isolated tests",
+    "F3": "Synthetic local E2E incl. rollback",
+    "F4": "Physical diagnostic + reference experiment: NOT_AUTHORIZED (separate owner approval required)",
+    "F5": "Public-safe deployment + independent live readback: NOT_AUTHORIZED"
+  },
+  "minimal_delta_rule": "Each module integrates the smallest scientifically justified delta; superseded candidates (e.g., Phi@U shortcut, Qc00=0-as-same-oracle, blacklist projection) are excluded by counterexample.",
+  "source_gaps": ["exact PFV source tree commits", "exact runtime versions at integration", "R7 corpus original bytes", "R46-4 factor construction bytes", "build pipeline for www"]
+}
