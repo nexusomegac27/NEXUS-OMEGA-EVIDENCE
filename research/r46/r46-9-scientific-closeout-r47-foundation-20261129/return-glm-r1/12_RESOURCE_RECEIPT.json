@@ -1,0 +1,61 @@
+{
+  "object": "NEXUS_OMEGA_VIBE_R46_9_RESOURCE_RECEIPT_GLM_R1_20261129_R0",
+  "lane": "GLM R1 (independent expert lane)",
+  "round": "R46-9 scientific closeout & R47 foundation",
+  "date_utc": "2026-11-29",
+  "search_budget": {
+    "queries_used": 12,
+    "queries_limit": 12,
+    "retries_per_route_limit": 2,
+    "primary_objects_used": 13,
+    "primary_objects_limit": 20,
+    "queries": [
+      "BodyTwin live page fetch (direct URL, no search query)",
+      "NIST AI RMF revision status 2026",
+      "NIST AI 600-1 GenAI profile",
+      "NIST critical infrastructure AI profile 2026",
+      "RFC 9530 Content-Digest order dependence",
+      "RFC 9111 cache revalidation 304 semantics",
+      "SQLite WAL atomic commit",
+      "Android WorkManager define work retry semantics",
+      "Android QPR3 GSI release notes build id",
+      "Android 16 QPR3 beta blog",
+      "HAC-DANIS arXiv identifier search",
+      "cross-check BodyTwin page metadata"
+    ],
+    "failed_or_retried_operations": [
+      { "operation": "bash sha256sum/sha1sum/openssl", "status": "UNAVAILABLE", "reason": "sandbox shims broken", "workaround": "own SHA-256/SHA-1 implementations in sandbox TS, validated against FIPS test vectors (W-00c)" },
+      { "operation": "bash zip/tar/python/node", "status": "UNAVAILABLE", "reason": "not installed in sandbox", "workaround": "own STORE-only ZIP writer + central-directory parser in sandbox TS" },
+      { "operation": "sandbox TextEncoder/TextDecoder/atob", "status": "UNAVAILABLE", "reason": "sandbox runtime restriction", "workaround": "own UTF-8 codec and base64 decoder" }
+    ],
+    "retries_used": 0,
+    "search_budget_exhausted": false
+  },
+  "compute_receipt": {
+    "runtime": "deterministic TypeScript sandbox, 16 MiB class",
+    "runner_execution": "single runAll() invocation, no wall-clock dependence, no randomness outside fixed LCG seeds",
+    "witnesses_executed": 36,
+    "runtime_ms_reported": "SANDBOX_SPECIFIC (deviation D9-01); order 10^1-10^2 ms",
+    "monte_carlo_samples": { "W-A2": 200000, "W-D3": 6000, "W-C6_interleavings": 200, "W-A5_downdates": 100 },
+    "hash_implementations": ["SHA-256 (FIPS vectors pass)", "CRC32 (check vector cbf43926 pass)"]
+  },
+  "artifact_receipt": {
+    "order_zip_bytes": 45293,
+    "order_zip_sha256": "88820e1294701822ba364f7fff831786a1c6cbc68d8ff6836d4c549b90e4a80a",
+    "order_members": 13,
+    "return_stack_members_planned": 15,
+    "seal_zip": "R46_9_GLM_R1_SEALED_FIRST_FINDINGS_R0.zip",
+    "full_zip": "R46_9_GLM_R1_RETURN_FULL_STACK_20261129_R0.zip"
+  },
+  "human_attention_receipt": {
+    "operator_instructions_followed": "AXIOM order #488 full-scope closeout; no scope expansion",
+    "peer_returns_consulted": "NONE (no peer R46-9 return existed at intake; first-seal-before-peer-review)",
+    "prior_own_exposure": "R46-8 return authored by this lane (disclosed in 00_SELF_DISCLOSURE)"
+  },
+  "environment_constraints_recorded": [
+    "no shell zip/tar/python/node; no working sha256sum/sha1sum/openssl",
+    "sandbox memory ceiling forces compact typed-array implementations",
+    "single-line base64 files above ~64000 chars truncated by file reader; wrapped encoding used throughout"
+  ],
+  "integrity": { "order_sidecar": "MATCH", "order_crc": "13/13 OK", "manifest_members": "12/12 SHA match" }
+}

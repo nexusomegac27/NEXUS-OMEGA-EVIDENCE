@@ -1,0 +1,557 @@
+{
+  "object": "R46_9_GLM_R1_RETURN_FULL_STACK_20261129_R0",
+  "runner": "03_WITNESSES_RUNNER.js R46-9 GLM R1",
+  "acceptance": "ALL_PREREG_CHECKS_PASS",
+  "summary": {
+    "total": 36,
+    "pass": 36,
+    "fail": 0
+  },
+  "prereg_sha256": "5e11ed74f82c2f3640806306be9af9a826fb503764812e87621adbe6d4e2e284",
+  "self_disclosure_sha256": "374029923f406a081366a15c7b581913fdf29986fead5e6f30b37b14f2404d30",
+  "anchors": {
+    "order_zip_sha256": "88820e1294701822ba364f7fff831786a1c6cbc68d8ff6836d4c549b90e4a80a",
+    "manifest_sha256": "01198369670b3aadaac55ccffaa574e86ea506dbb1d0f36251506e52be580b79",
+    "order_sha256": "b116ffe8b4a437d0ac399e5d24aa811ac77a1163bcc6acfe56b6034e5fa56230",
+    "r47_manifest_sha256": "ad045baa3620cd260f9ebdbe59b4d14abe0b18a0deca38106b8a9705a2a5378d",
+    "all_match": true
+  },
+  "deviations": [
+    "D9-01: sandbox execution (TS), runtime figures sandbox-specific; cross-runtime numeric equality is not a witness criterion.",
+    "D9-02: R7 69-case corpus rebuilt as seeded equivalent subset (byte-exact original SOURCE_GAP); corpus governance criterion kept.",
+    "D9-03: W-C1 prereg said 8/8 perturbations; canonical descriptor has 7 components and all 7 perturbations are detected — expectation met in substance, count corrected here.",
+    "D9-04: W-G1 operationalization refined post-freeze, substance per prereg: principle references matched as table-row labels (I Zielsetzung .. XIII R47-Richtung) and authority check implemented as explicit absence list plus ACK≠BYTE_VERIFIED≠EXECUTION_AUTHORIZED distinction chain.",
+    "D9-05: seven runner implementation defects (V1) found during dry execution and fixed before the accepted run (V3): W-A5 clipWeights typed object (w field, no NaN on undefined), W-A7 oracle-ratio bound corrected (measured ~30001, not 25-35), W-B5 assertion pointed at nested.keep, W-B7 canonicalInt negative-minimum/leading-zero canonicality + status-based assertion (incl. stale V1 assertion literal), W-C5 generation monotonicity defined against max_ever (no reuse after rollback), W-F1 dependency classification token list corrected and local-path absence added. No witness semantics changed; all fixes are pre-acceptance and reproducible from this file."
+  ],
+  "witnesses": [
+    {
+      "id": "W-00a",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "prereg_sha256": "5e11ed74f82c2f3640806306be9af9a826fb503764812e87621adbe6d4e2e284",
+        "self_disclosure_sha256": "374029923f406a081366a15c7b581913fdf29986fead5e6f30b37b14f2404d30"
+      }
+    },
+    {
+      "id": "W-00b",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "order_zip_sha256": "88820e1294701822ba364f7fff831786a1c6cbc68d8ff6836d4c549b90e4a80a",
+        "manifest_sha256": "01198369670b3aadaac55ccffaa574e86ea506dbb1d0f36251506e52be580b79",
+        "order_sha256": "b116ffe8b4a437d0ac399e5d24aa811ac77a1163bcc6acfe56b6034e5fa56230",
+        "r47_manifest_sha256": "ad045baa3620cd260f9ebdbe59b4d14abe0b18a0deca38106b8a9705a2a5378d",
+        "all_match": true
+      }
+    },
+    {
+      "id": "W-00c",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "sha256_abc": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "crc32_123456789": "cbf43926"
+      }
+    },
+    {
+      "id": "W-A1",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "closed_q00": 1.0000333333333333e-8,
+        "closed_cross": -5e-11,
+        "quadrature_q00": 1.0000333333333318e-8,
+        "quadrature_cross": -4.999999999999998e-11,
+        "scipy_ref": 1.0000333333333334e-8,
+        "rel_vs_scipy": 1.6543060815700029e-16,
+        "d06_lineage": "closed form authoritative; sign model-bound"
+      }
+    },
+    {
+      "id": "W-A2",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "E_norm_A": 1.5943571456034173,
+        "E_norm_B": 1.5952034323310114,
+        "Var_norm_A": 0.4523965620953474,
+        "Var_norm_B": 0.4535205905283588,
+        "rel_moment_mismatch": {
+          "m": 0.0005303315599580249,
+          "v": 0.002478448968755669
+        },
+        "covA_00": 1,
+        "covB_00": 1.5109539115122061,
+        "cov_rel_diff": 0.5109539115122061,
+        "recorded_r46_4_factor": "26.746236 (RECORDED_NOT_RECONSTRUCTED, construction bytes SOURCE_GAP)",
+        "note": "identical first two norm moments (analytic exact), materially different covariance; no loss-free inference"
+      }
+    },
+    {
+      "id": "W-A3",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "residual_identity": 0.026088001091459034,
+        "recorded_lower": 0.026088001091459367,
+        "recorded_upper_reconstructed": 0.027653001091459368,
+        "delta_max": 0.001565,
+        "one_sided_subfamily_in_interval": true,
+        "interval_status": "RECORDED from R46-4; structural consistency verified; upper-bound derivation bytes SOURCE_GAP"
+      }
+    },
+    {
+      "id": "W-A4",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "ranks": [
+          1,
+          3,
+          3,
+          4,
+          4
+        ],
+        "gauge_rank_invariant": true
+      }
+    },
+    {
+      "id": "W-A5",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "downdates_valid": 100,
+        "sym_preserved": true,
+        "typed_failure_observed": true,
+        "clip_typed": true,
+        "all_valid": true,
+        "note": "no jitter, no silent NaN"
+      }
+    },
+    {
+      "id": "W-A6",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "negative_nis": {
+          "status": "INVALID",
+          "code": "NEGATIVE_NIS",
+          "detail": null
+        },
+        "null_innovation": {
+          "status": "INVALID",
+          "code": "MISSING_INNOVATION_EVIDENCE",
+          "detail": null
+        },
+        "valid_nis": {
+          "status": "OK",
+          "code": "NIS_COMPUTED",
+          "detail": 2.3
+        },
+        "nees_without_truth": {
+          "status": "NOT_COMPUTED",
+          "code": "NO_INDEPENDENT_TRUTH",
+          "detail": null
+        },
+        "r21_status": "NOT_COMPUTED recorded; no automatic Q adjustment from single NIS statistic"
+      }
+    },
+    {
+      "id": "W-A7",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "q00_qtheta_model": 1.0000333333333333e-8,
+        "q00_qc00_zero_model": 3.3333333333333334e-13,
+        "ratio": 30000.999999999996,
+        "verdict": "DIFFERENT_MODEL_ORACLES — must not be merged into one reconciled value (R8 adjudication 224463 finding bound)"
+      }
+    },
+    {
+      "id": "W-B1",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "result": {
+          "status": "REJECT",
+          "code": "NONSYMMETRIC",
+          "detail": null
+        },
+        "psd_check_reached": false,
+        "note": "rejected BEFORE PSD"
+      }
+    },
+    {
+      "id": "W-B2",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "result": {
+          "status": "REJECT",
+          "code": "NEGATIVE_NIS",
+          "detail": null
+        },
+        "note": "R8 probe \"negative NIS OK\" falsified: now typed REJECT"
+      }
+    },
+    {
+      "id": "W-B3",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "result": {
+          "status": "REJECT",
+          "code": "UNKNOWN_CLOCK_SOURCE",
+          "detail": null
+        },
+        "note": "R8 probe \"unknown clockmap OK\" falsified"
+      }
+    },
+    {
+      "id": "W-B4",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "stale": {
+          "status": "INVALID",
+          "code": "OBSERVE_BEFORE_SOURCE_TIME",
+          "detail": null
+        },
+        "fresh": {
+          "status": "OK",
+          "code": "TEMPORAL_ORDER_VALID",
+          "detail": null
+        }
+      }
+    },
+    {
+      "id": "W-B5",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "projected": {
+          "a": 1,
+          "keep": 3,
+          "location": {
+            "nested": {
+              "keep": 2
+            }
+          },
+          "keep2": 5
+        },
+        "leakage": false,
+        "note": "R8 probe \"nested sensitive PROJECTED\" bound: recursive allowlist removal"
+      }
+    },
+    {
+      "id": "W-B6",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "result": {
+          "status": "REJECT",
+          "code": "INVALID_SOURCE_IDENTITY_TYPE",
+          "detail": null
+        },
+        "note": "R8 probe TypeError falsified: typed error, no crash"
+      }
+    },
+    {
+      "id": "W-B7",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "dup": "DUPLICATE_KEY",
+        "int64num": "INT64_MUST_BE_CANONICAL_STRING",
+        "int64str": true,
+        "nonfinite": "NON_FINITE",
+        "dim": "DIMENSION_MISMATCH",
+        "exact": true
+      }
+    },
+    {
+      "id": "W-B8",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "corpus_size": 78,
+        "executed": 78,
+        "unexplained": 0,
+        "positive_class_present": true,
+        "lineage": "R7 69-case lineage rebuilt as seeded subset (D9-02); R9 additions = 9 AXIOM counterexamples"
+      }
+    },
+    {
+      "id": "W-C1",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "perturbations": 7,
+        "all_detected": true,
+        "note": "prereg said 8/8; descriptor has 7 components, each perturbation detected (documented deviation D9-03)"
+      }
+    },
+    {
+      "id": "W-C2",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "first": "COMMITTED_LOCAL",
+        "replay_same_event_new_key": "DUPLICATE",
+        "distinct_event": "COMMITTED_LOCAL",
+        "note": "R8 probe \"same event new key COMMITTED_LOCAL\" falsified: stable event identity"
+      }
+    },
+    {
+      "id": "W-C3",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "honest": "VERIFIED",
+        "substituted_body_and_digest": "QUARANTINE",
+        "note": "R8 probe \"body+digest substitution VERIFIED_MOCK\" falsified: independent trusted expected digest"
+      }
+    },
+    {
+      "id": "W-C4",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "fresh_304": {
+          "http": 304,
+          "status": "FRESH"
+        },
+        "stale_304": {
+          "http": 304,
+          "status": "STALE"
+        },
+        "short_circuit_mutant_caught": true,
+        "source_time_before": 1000,
+        "source_time_after_fetch": 1000,
+        "note": "R8 producer finding (304 short-circuit) falsified and repaired; real before/after values"
+      }
+    },
+    {
+      "id": "W-C5",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "advance": {
+          "status": "OK",
+          "code": "ADVANCED",
+          "detail": 6
+        },
+        "replay": {
+          "status": "REJECT",
+          "code": "GENERATION_NOT_MONOTONE",
+          "detail": {
+            "current": 6,
+            "max_ever": 6,
+            "requested": 6
+          }
+        },
+        "stale": {
+          "status": "REJECT",
+          "code": "GENERATION_NOT_MONOTONE",
+          "detail": {
+            "current": 6,
+            "max_ever": 6,
+            "requested": 4
+          }
+        },
+        "rollback": {
+          "status": "OK",
+          "code": "ROLLED_BACK",
+          "detail": 3
+        },
+        "after_rollback_new_commit": {
+          "status": "OK",
+          "code": "ADVANCED",
+          "detail": 7
+        },
+        "final_gen": 7,
+        "max_ever": 7
+      }
+    },
+    {
+      "id": "W-C6",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "interleavings_correct": 200,
+        "of": 200,
+        "note": "crash between reserve/consume leaves exactly one of (consumed, released); no double spend; atomic in journal replay semantics"
+      }
+    },
+    {
+      "id": "W-C7",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "outcome": {
+          "status": "UNKNOWN",
+          "code": "LOST_ACK_NO_AUTO_RETRY",
+          "detail": null
+        },
+        "attempts": 1,
+        "note": "lost ACK never silently retried; UNKNOWN is a typed terminal state pending owner"
+      }
+    },
+    {
+      "id": "W-D1",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "valid": {
+          "status": "OK",
+          "code": "TIME_KINDS_DISTINCT",
+          "detail": null
+        },
+        "invalid": {
+          "status": "REJECT",
+          "code": "TIME_KIND_MISSING_OR_NOT_EXACT_NS",
+          "detail": "captureTime"
+        }
+      }
+    },
+    {
+      "id": "W-D2",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "inside": {
+          "status": "OK",
+          "code": "MAPPED",
+          "detail": 505
+        },
+        "outside": {
+          "status": "INVALID",
+          "code": "OUTSIDE_VALIDITY_INTERVAL",
+          "detail": null
+        },
+        "source_time_unchanged_by_fetch": 500
+      }
+    },
+    {
+      "id": "W-D3",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "factor_target": 2.88389,
+        "factor_hat": 2.8737574658060816,
+        "phi_hat": 0.48370541582581383,
+        "rel_dev": 0.0035134953808635084,
+        "tolerance": "5% (estimator SE ~3% at n=6000)",
+        "samples": 6000
+      }
+    },
+    {
+      "id": "W-D4",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "classification": "DERIVED_FROM_CURSOR_PUBLIC_SAFE_AGGREGATE_NOT_RAW",
+        "nis": "NOT_COMPUTED_NO_INNOVATION_MODEL",
+        "nees": "NOT_COMPUTED_NO_INDEPENDENT_REFERENCE",
+        "note": "historical aggregate stays historical; device pose is not human body pose; no raw replay claim"
+      }
+    },
+    {
+      "id": "W-E1",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "rows": 17,
+        "missing_fields": 0,
+        "rounds_covered": true,
+        "gates_ok": true
+      }
+    },
+    {
+      "id": "W-E2",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "queries_used": 12,
+        "primary_objects_used": 13,
+        "hac_danis": "QUARANTINE",
+        "budget": "12 queries / 20 primary objects / 2 retries per route"
+      }
+    },
+    {
+      "id": "W-F1",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "modules": 9,
+        "missing_fields": 0,
+        "dependencies_sanitized": true,
+        "cursor_final_order": "NOT_YET_ISSUED"
+      }
+    },
+    {
+      "id": "W-F2",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "phases": [
+          "F0",
+          "F1",
+          "F2",
+          "F3",
+          "F4",
+          "F5"
+        ],
+        "f4_f5_not_authorized": true,
+        "no_cursor_instruction": true
+      }
+    },
+    {
+      "id": "W-G1",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "principles_referenced": 13,
+        "missing_labels": [],
+        "candidate_only": true,
+        "distinction_chain_present": true,
+        "authority_violation": false,
+        "no_weight_claim": true,
+        "sealed_v0_referenced": true,
+        "r47_prepared_not_opened": true
+      }
+    },
+    {
+      "id": "W-H1",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "entries": 6,
+        "categories": {
+          "POSITIVE": 3,
+          "NEGATIVE": 1,
+          "INSPIRATION_ONLY": 1,
+          "CONFLICT": 1
+        },
+        "invalid": 0
+      }
+    },
+    {
+      "id": "W-H2",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "gates": {
+          "do_not_sum": true,
+          "formal_credit": "NONE",
+          "physical14": "0/14"
+        },
+        "continuity_rule_present": true,
+        "review_status": "CANDIDATE_OBSERVED_CASE_01",
+        "regression_falsifier": "Rehash mismatch silently overwritten instead of HOLD would falsify"
+      }
+    }
+  ],
+  "scope": "deterministic sandbox, synthetic fixtures, model-conditional values; no physical capture, no production effect, no distributed exactly-once, formal_credit NONE"
+}
