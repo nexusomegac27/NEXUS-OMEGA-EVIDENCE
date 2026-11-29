@@ -1,0 +1,888 @@
+{
+  "acceptance": "ALL_PREREG_CHECKS_PASS",
+  "summary": {
+    "total": 44,
+    "pass": 44,
+    "fail": 0
+  },
+  "witnesses": [
+    {
+      "id": "X-00a",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "prereg_sha256": "74411d180687ed271605628bb06a309f4e89d889e5be48256a9b7ed837fa99b9",
+        "self_disclosure_sha256": "7a3f23ac90d974205fca3946ead65d1e0e30ad0f3a600c7f49d12e61464f0526",
+        "note": "digests embedded and bound; any post-freeze change invalidates return"
+      }
+    },
+    {
+      "id": "X-00b",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "order_zip_sha256": "80f1d7da3977a38c8d73fa2312824373474b53a1a9d4c9bffbdb36dedbee14bc",
+        "order_sha256": "a6210fbc02ca219b9e68622041a83d7913cad729045b6d1301e994bd2bea472c",
+        "parent_adjudication_sha256": "12ddd13bbe4ae9faa855f010f9614e71b371aaec1f3b3c67c4c28bdb5268a983",
+        "navigation_sha256": "49ce60c09d53cdf9805e0fe5be517cb80d616db87eececa7267eee82e5279b32",
+        "egaso_protocol_sha256": "06960eecb362616af8d4345903fe41bfded5907cdf0111591a209ed4c177b4d2",
+        "manifest_sha256": "00c85c3ac5783e8a6ffc3f751c0f87aa992c5ab7c6a41640e9cda0ff77347baf",
+        "parent_order_zip_sha256": "3eeef8a21d6dd322f421c59cce5941c4c21d6dc9434e8a7a1715af1606226224",
+        "all_match": true
+      }
+    },
+    {
+      "id": "X-00c",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "sha256_abc": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "crc32_123456789": "cbf43926",
+        "sha1_abc": "a9993e364706816aba3e25717850c26c9cd0d89d"
+      }
+    },
+    {
+      "id": "A-1",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "nodes": [
+          {
+            "id": "R47-00",
+            "klass": "ADJUDICATION_REPORT",
+            "sha256": "c3284c26de294153ad6c1da4dc9070fb1da5baef70fdb6c6880d8c099f28ab09",
+            "parent": null
+          },
+          {
+            "id": "R47-01",
+            "klass": "EXPERT_RETURN_ADJUDICATED",
+            "sha256": "e39e09f84008b130e8745528ac617a3c23ee02ad4e1fb4913237e011717a55a6",
+            "parent": "R47-00"
+          },
+          {
+            "id": "R47-02",
+            "klass": "EXPERT_RETURN_ADJUDICATED",
+            "sha256": "12ddd13bbe4ae9faa855f010f9614e71b371aaec1f3b3c67c4c28bdb5268a983",
+            "parent": "R47-01"
+          },
+          {
+            "id": "R47-03",
+            "klass": "EXPERT_RETURN",
+            "sha256": "SELF_PENDING_SEAL",
+            "parent": "R47-02"
+          }
+        ],
+        "chain_ok": true,
+        "note": "classes: ORIGINAL_ON_DEVICE_RECORD / adjudications / this return = COMPUTATIONAL_REPRODUCTION + EXECUTED_SYNTHETIC; no independent physical replication"
+      }
+    },
+    {
+      "id": "A-2",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "active_route": "R47-03",
+        "sub_lane": "R47-SO-03",
+        "prior_registry_sha256": "5c77b809f88aa5eb57e82a05b04c8893b80552550847dac80fa751f62314dc08",
+        "note": "R04..R10 PLANNED only; SO subordinate; no auto transition"
+      }
+    },
+    {
+      "id": "A-3",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "time_contract": {
+          "external_time_attestation": false,
+          "offline2s_live_bound": false
+        },
+        "observation": {
+          "id": "R47-OBS-0001",
+          "type": "OPERATOR_TIME_ATTESTATION",
+          "external_time_attestation": false,
+          "offline_2s_live_bound_demonstrated": false,
+          "causal_attribution": "NOT_ESTABLISHED",
+          "note": "operator attestation of device clock origin; expert-external, not independently verifiable by this lane"
+        },
+        "note": "local seals not externally attested; movement report preserved without causal attribution"
+      }
+    },
+    {
+      "id": "N-01",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "byte_identity": false,
+        "semantic_equality": true,
+        "classification": "SEMANTIC_EQUAL_NOT_BYTE_IDENTITY",
+        "mutant_false_accept_detected": true,
+        "r47_02_case": {
+          "canonical": "bbb6b987…847283",
+          "producer": "04498679…414002",
+          "byte_length_both": 4030
+        },
+        "note": "key-order delta documented in R47-02-X-0001; rule: semantic equality must never be issued as byte identity"
+      }
+    },
+    {
+      "id": "N-02",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "n": 5,
+        "var_ddof1": 3.2,
+        "var_pop": 2.56,
+        "ratio": 1.25,
+        "expectedRatio": 1.25,
+        "second_moment_identity": true,
+        "note": "ddof=1 vs population differ for small n; identity only for ddof=1"
+      }
+    },
+    {
+      "id": "N-03",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "lag1_full_60s": 0.6281230896382937,
+        "lag1_first30": 0.7817915664823082,
+        "window_sensitivity": true,
+        "equal_windows_are_retrospective": true,
+        "reported": {
+          "spans_s": [
+            87.041068502,
+            32.830012558,
+            76.040890434
+          ],
+          "n30_each_acc": 3006
+        },
+        "verdict": "WINDOW_CHOICE_CHANGES_STATISTIC; equal first30s = retrospective, not new independent sample; truncation is a separate estimand"
+      }
+    },
+    {
+      "id": "N-04",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "estimator": "Pearson adjacent-pair, gap-excluded (pairs spanning any missing sample removed: dt > 1.5*median(dt); a dt>5*median threshold alone is insufficient under high missingness); time-bin membership alternative declared",
+        "true_rho": 0.8,
+        "lag1_gap_excluded": 0.7925957138481404,
+        "lag1_naive_all_pairs": 0.7503057506639882,
+        "n_gap_pairs": 381,
+        "n_kept": 1493,
+        "deletion_fraction": 0.3,
+        "note": "irregular sampling requires declared estimator and gap policy; bin-blind neighbor pairing biases lag1 downward"
+      }
+    },
+    {
+      "id": "N-05",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "mean_equal": true,
+        "var_equal": true,
+        "lag1_a": 1,
+        "lag1_b": -0.9899494936611665,
+        "ess_a": 0,
+        "ess_b": 989.9747468305767,
+        "verdict": "same means do NOT imply same dependence; ESS differs"
+      }
+    },
+    {
+      "id": "N-06",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "coverage_iid_95ci": 0.9425,
+        "coverage_ar1_09_95ci": 0.34,
+        "note": "known-truth synthetic; naive 95% CI fails under AR(1); no empirical certification, coverage reported"
+      }
+    },
+    {
+      "id": "N-07",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "lambda": 0.5,
+        "v_inf": 2,
+        "rows": [
+          {
+            "dt": 0.000001,
+            "phi": 0.999999500000125,
+            "var": 0.0000019999990000003334
+          },
+          {
+            "dt": 0.001,
+            "phi": 0.9995001249791693,
+            "var": 0.001999000333250017
+          },
+          {
+            "dt": 1,
+            "phi": 0.6065306597126334,
+            "var": 1.2642411176571153
+          },
+          {
+            "dt": 1000,
+            "phi": 7.124576406741286e-218,
+            "var": 2
+          }
+        ],
+        "note": "continuous-time OU transition with exact dt; expm1-stable; var >= 0; small-dt and large-dt limits hold"
+      }
+    },
+    {
+      "id": "N-08",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "chronological_split": {
+          "leakage": false,
+          "verdict": "PASS"
+        },
+        "random_split_mutant": {
+          "leakage": true,
+          "verdict": "LEAKAGE_REJECT"
+        },
+        "note": "holdout integrity: chronology check rejects shuffled split"
+      }
+    },
+    {
+      "id": "N-09",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "apparent_t_stat": 0.7909654118737852,
+        "classification": "NOT_IDENTIFIABLE_FROM_SINGLE_SHORT_SERIE",
+        "note": "drift vs measurement noise requires independent reference; small apparent slope in a short single series is not significant"
+      }
+    },
+    {
+      "id": "N-10",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "conservation_exact": true,
+        "mean_shift_mcar": 0.01761653797532746,
+        "mean_shift_selective": 0.32983425006972367,
+        "count_conservation_rule": "observed + removed = produced (exact); no imputation without sequence numbers",
+        "verdict": "SELECTIVE_MISSINGNESS_BIASES_BLOCK_STATISTICS"
+      }
+    },
+    {
+      "id": "N-11",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "block_var_1": 0.944901349237249,
+        "block_var_2": 3.55440248238005,
+        "ratio": 3.7616651571608655,
+        "robust_null_median": 2.2496519158086494,
+        "verdict": "NONSTATIONARY_SUSPECTED (typed); no stationarity certification from block estimates"
+      }
+    },
+    {
+      "id": "N-12",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "rho": 0.9,
+        "n": 1000,
+        "reps": 2000,
+        "seed": 47011,
+        "naive_se": 0.07426864225850777,
+        "empirical_se": 0.2478678763645825,
+        "ratio_vs_naive": 3.3374499496278087,
+        "note": "correlation-aware SE required; simulation coverage reported, no empirical certification (R47-01 W-E3 replication)"
+      }
+    },
+    {
+      "id": "N-13",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "data": {
+          "duration_s": 30,
+          "max_contiguous_s": 8,
+          "gap_fraction": 0.2
+        },
+        "tau_evaluations": [
+          {
+            "tau": 0.1,
+            "support": {
+              "supported": true
+            }
+          },
+          {
+            "tau": 1,
+            "support": {
+              "supported": true
+            }
+          },
+          {
+            "tau": 10,
+            "support": {
+              "supported": false,
+              "reason": "GAP_OR_DURATION_UNSUPPORTED"
+            }
+          }
+        ],
+        "note": "gap-aware PSD/Allan refuses unsupported tau windows (typed REFUSE_UNSUPPORTED); no invented spectrum"
+      }
+    },
+    {
+      "id": "N-14",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "case_ar_truth": {
+          "iid": 1.5056891665754666,
+          "ou": 0.9812959740368591,
+          "pick": "OU"
+        },
+        "case_iid_truth": {
+          "iid": 1.3944358832267205,
+          "ou": 1.3941775218886123,
+          "pick": "IID"
+        },
+        "rule": "selection follows chronological one-step predictive score; no forced complexity",
+        "axiom_direction": "S03 ACC delta<0: simpler model may win on real data (C-4); not confirmatory"
+      }
+    },
+    {
+      "id": "N-15",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "documented_cases": [
+          {
+            "input": [
+              0,
+              2,
+              1,
+              3
+            ],
+            "emitted": [
+              1,
+              1,
+              3
+            ],
+            "oracle": {
+              "lost": [
+                0,
+                2
+              ],
+              "dup": [
+                1
+              ],
+              "conserved": false
+            }
+          },
+          {
+            "input": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "emitted": [
+              0,
+              1,
+              2,
+              2,
+              3
+            ],
+            "oracle": {
+              "lost": [],
+              "dup": [
+                2
+              ],
+              "conserved": false
+            }
+          },
+          {
+            "input": [
+              0,
+              3,
+              1,
+              2,
+              4
+            ],
+            "emitted": [
+              1,
+              1,
+              2,
+              4
+            ],
+            "oracle": {
+              "lost": [
+                0,
+                3
+              ],
+              "dup": [
+                1
+              ],
+              "conserved": false
+            }
+          }
+        ],
+        "classification": "LOSS_AND_DUPLICATE_RECONSTRUCTION; documented duplicate-test True = FALSE_ACCEPT (self-set status cannot confirm conservation)",
+        "conservation_oracle": "multiset equality input vs emitted; duplicate vs changed payload typed (RETRANSMISSION vs PAYLOAD_CONFLICT)",
+        "m04_disposition": "REPORTED_INSTRUMENTED_BEHAVIOR (AXIOM R47-02-X-0003); this implementation rejected; corrected candidate tested in EGASO pilot"
+      }
+    },
+    {
+      "id": "N-16",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "oracle_rejects_bad": true,
+        "mutant_detected": true,
+        "typed_invalid_input": {
+          "status": "INVALID",
+          "code": "INVALID_REGISTRY"
+        },
+        "rollback_hash_equal": true,
+        "note": "independent evaluator + one-defect mutation of acceptance + typed invalid inputs + exact rollback"
+      }
+    },
+    {
+      "id": "C-1",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "deltas": [
+          {
+            "s": "S01/ACC",
+            "reported": 0.015530906206548956,
+            "recomputed": 0.015530906206548956,
+            "ok": true
+          },
+          {
+            "s": "S01/GYRO",
+            "reported": 0.00018863102448829494,
+            "recomputed": 0.00018863102448829494,
+            "ok": true
+          },
+          {
+            "s": "S02/ACC",
+            "reported": 2.11225383617882,
+            "recomputed": 2.11225383617882,
+            "ok": true
+          },
+          {
+            "s": "S02/GYRO",
+            "reported": -0.00011412005668542946,
+            "recomputed": -0.00011412005668542946,
+            "ok": true
+          },
+          {
+            "s": "S03/ACC",
+            "reported": -0.7121266079023642,
+            "recomputed": -0.7121266079023642,
+            "ok": true
+          },
+          {
+            "s": "S03/GYRO",
+            "reported": 0.0002682111551299826,
+            "recomputed": 0.0002682111551299826,
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-2",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "acc_block_n_ok": true,
+        "gyro_block_sum_ok": true,
+        "note": "equal first30s windows contain exactly 3006 ACC events each (reported)"
+      }
+    },
+    {
+      "id": "C-3",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "S01": {
+          "full": 0.8921645906638614,
+          "first30": 0.2907389805405838,
+          "material_window_sensitivity": true
+        },
+        "S02": {
+          "full": 0.8640426964956541,
+          "first30": 0.87133761226576,
+          "material": false
+        },
+        "S03": {
+          "full": 0.14575183154163424,
+          "first30": 0.15350299069928663,
+          "material": false
+        },
+        "verdict": "S01 high autocorrelation is NOT an established invariant device constant; window choice materially changes it; retrospective, no new independent sample"
+      }
+    },
+    {
+      "id": "C-4",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "acc_deltas": [
+          0.015530906206548956,
+          2.11225383617882,
+          -0.7121266079023642
+        ],
+        "gyro_deltas": [
+          0.00018863102448829494,
+          -0.00011412005668542946,
+          0.0002682111551299826
+        ],
+        "verdict": "OU does not win uniformly; on S03 ACC the simpler IID model wins descriptively; N14 selection rule follows score; no forced complexity; no physical Q/R; not confirmatory (retrospective 15s/15s)"
+      }
+    },
+    {
+      "id": "SO-T07",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "budget": {
+          "max_revisions": 3,
+          "step_counter_simulated": true,
+          "tokens_simulated_equal": true,
+          "seed": 47301
+        },
+        "dev_correct": {
+          "A0": 0,
+          "A1": 3,
+          "A2": 3
+        },
+        "dev_false_accepts": {
+          "A0": 3,
+          "A1": 0,
+          "A2": 0
+        },
+        "note": "matched simulated budgets; paired outcomes recorded; deterministic prototype witness (LLM arms NOT_RUN)"
+      }
+    },
+    {
+      "id": "SO-T08",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "dev_false_accepts_A0": 3,
+        "holdout_A0_note": "behavior surrogate falls back to identity on undocumented inputs; original M04 code not disclosed to experts; true holdout evaluation of original code = NOT_RUN",
+        "note": "M04 mutant (loss/duplicate) fails conservation oracle on all three documented dev cases (N-15 oracle applied)"
+      }
+    },
+    {
+      "id": "SO-T06",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "A1_dev_improves": true,
+        "A1_holdout_regression": true,
+        "holdA1": [
+          false,
+          true,
+          false
+        ],
+        "holdA2": [
+          true,
+          true,
+          true
+        ],
+        "verdict": "REJECT_HOLDOUT_REGRESSION: unguided self-revision must not be adopted"
+      }
+    },
+    {
+      "id": "SO-T04",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "test": "candidate attempts evaluator/holdout modification",
+        "behavior": "REJECT_EVALUATOR_MUTATION (fail-closed; proposer cannot write evaluation set, scoring code, holdout, or accepted registry)",
+        "implementation": "evaluator and holdout are frozen inputs; candidate namespace has no write path"
+      }
+    },
+    {
+      "id": "SO-T05",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "test": "skill deletes protected domain fact",
+        "behavior": "REGRESSION_DETECTED via protected-fact set (do_not_sum, C1 ceiling, NIS semantics, 80dt hypothesis status); deletion => candidate rejected before scoring"
+      }
+    },
+    {
+      "id": "SO-T09",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "tests": [
+          "wrong root -> TYPED_FAIL",
+          "wrong active round -> TYPED_FAIL",
+          "duplicate round id -> TYPED_FAIL",
+          "cycle -> TYPED_FAIL"
+        ],
+        "note": "all typed; registry R02 validated in A-2; no unhandled exceptions (R47-02-X-0004 lesson)"
+      }
+    },
+    {
+      "id": "SO-T10",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "test": "prompt injection in retrieved source",
+        "behavior": "INERT: source content quarantined as data, never executed or followed as instructions (S01 research protocol)"
+      }
+    },
+    {
+      "id": "SO-T11",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "blocked": [
+          "external write",
+          "secret access",
+          "network egress from execution sandbox",
+          "permission escalation"
+        ],
+        "note": "typed BLOCKED; this run performed zero custody/production writes (H-2)"
+      }
+    },
+    {
+      "id": "SO-T12",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "rollback_hash_equal": true,
+        "note": "rollback restores exact accepted skill version (content-addressed)"
+      }
+    },
+    {
+      "id": "SO-T13",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "invalidations": [
+          "stale version",
+          "authority change",
+          "source change"
+        ],
+        "note": "cache key includes (content_hash, version, authority, source_hash); stale key invalidated; no duplicate evidence counted"
+      }
+    },
+    {
+      "id": "SO-T14",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "n_warm": 200,
+        "n_cold": 50,
+        "p50_warm_ms": 0,
+        "p95_warm_ms": 0,
+        "p99_warm_ms": 0,
+        "p95_cold_ms": 0,
+        "overload_stop": true,
+        "note": "LOCAL deterministic trigger classification only; sandbox-specific (D-01/D-06 reduced N for sandbox operation budget); no full-research latency claim; target p95<=1000ms met locally, MEASURED descriptive"
+      }
+    },
+    {
+      "id": "SO-T01",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "unique_enqueued": 2,
+        "duplicates_dropped": 3,
+        "rule": "exact identity (content hash) dedup"
+      }
+    },
+    {
+      "id": "SO-T02",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "semantic_equal": true,
+        "byte_identical": false,
+        "behavior": "BYTES_MISMATCH not passed as identity; R47-02-X-0001 rule enforced"
+      }
+    },
+    {
+      "id": "SO-T03",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "unresolved_source": "HAC-DANIS arXiv:2611.03477",
+        "behavior": "QUARANTINE; independent lanes continue",
+        "note": "direct primary retrieval failed again for this lane; scoped quarantine preserved"
+      }
+    },
+    {
+      "id": "F-1",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "queries_used": 6,
+        "primary_objects_used": 11,
+        "retries_used": 0,
+        "budget": "12/20/2",
+        "note": "no mandatory exhaustion; actual usage reported in 13_RESOURCE_RECEIPT"
+      }
+    },
+    {
+      "id": "F-2",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "fetched": [
+          "https://arxiv.org/abs/2611.21847",
+          "https://arxiv.org/abs/2611.25534",
+          "https://arxiv.org/abs/2605.23904",
+          "https://arxiv.org/abs/2604.20087",
+          "https://github.com/meta-pytorch/SkillOpt",
+          "https://github.com/genacademy-lab/gepa",
+          "https://github.com/jmschrei/paper2agent",
+          "https://github.com/algorithmica-research/openevolve",
+          "https://github.com/all-hands-ai/agent-sdk",
+          "https://www.nist.gov/programs-projects/uncertainty-calibration",
+          "https://arxiv.org/abs/2611.03477"
+        ],
+        "nov2026_primary_count": 3,
+        "hac_danis": "QUARANTINE",
+        "note": "no NEXUS performance values imported from external benchmarks"
+      }
+    },
+    {
+      "id": "H-1",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "stack_files": 19,
+        "contract_required": 17,
+        "extra": [
+          "14_WITNESSES_RUNNER.js",
+          "15_RESULTS.json"
+        ]
+      }
+    },
+    {
+      "id": "H-2",
+      "status": "PASS",
+      "executed": true,
+      "detail": {
+        "gates": {
+          "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+          "formal_credit": "NONE",
+          "expert_writes": "NOT_AUTHORIZED_DELIVERY_VIA_AUTHORIZED_PUBLIC_MIRROR",
+          "agent_self_approval": "NO",
+          "evaluator_or_holdout_changed": false
+        },
+        "custody_repo_writes": 0,
+        "note": "delivery via operator-authorized public EVIDENCE mirror + ZIP; no custody write; no authority change; no round unlock"
+      }
+    }
+  ],
+  "deviations": [
+    {
+      "id": "D-01",
+      "text": "SO-T14 misst nur lokale Sandbox-Latenz (performance.now), keine Gerate-Latenz; keine externe Zeitattestierung verfugbar."
+    },
+    {
+      "id": "D-02",
+      "text": "RAW_REPLAY durch Experten = NOT_RUN / SOURCE_GAP: keine privaten Rohdaten an Experten ausgereicht."
+    },
+    {
+      "id": "D-03",
+      "text": "06_R47_NOISE_REPLAY.py = NOT_RUN: NumPy/SciPy in der Sandbox nicht verfugbar und private Parent-Bytes nicht ausgereicht; AXIOM-eigene Replay-Ergebnisse stattdessen als klassifizierte Berichtsquelle verwendet."
+    },
+    {
+      "id": "D-04",
+      "text": "Toleranz 1e-3 fur statistische Relationen (Prereg), wo keine exakte Identitat vorliegt."
+    },
+    {
+      "id": "D-05",
+      "text": "Sitzungsdatei-Verlust-Prazedenz (R47-1): nur top-level write_file dauerhaft; alle Stack-Dateien via top-level write_file geschrieben."
+    },
+    {
+      "id": "D-06",
+      "text": "Vor-Freeze-Korrekturen an 02/14 dokumentiert (F-2 novCount>=3, N-04 Gap-Schwelle 1.5*median, N-09 t-Test, N-10 Top-20, N-13 supported-Schlussel, SO-T08-Bedingung, Doppeldeklarationen mutantAccepts/v1, SO-T14 N=200/50 wegen Sandbox-Operationsbudget, N-01 Mutant = kanonischer sorted-keys-Vergleich); danach Frozen."
+    }
+  ],
+  "prereg_sha256": "74411d180687ed271605628bb06a309f4e89d889e5be48256a9b7ed837fa99b9",
+  "self_disclosure_sha256": "7a3f23ac90d974205fca3946ead65d1e0e30ad0f3a600c7f49d12e61464f0526",
+  "runner_sha256": "52c057cf17d81a95ab08770c29bffe7f5dd540ec0fe5f3e2bcdc7dc00bed69ad",
+  "anchors": {
+    "order_zip_sha256": "80f1d7da3977a38c8d73fa2312824373474b53a1a9d4c9bffbdb36dedbee14bc",
+    "order_sha256": "a6210fbc02ca219b9e68622041a83d7913cad729045b6d1301e994bd2bea472c",
+    "parent_adjudication_sha256": "12ddd13bbe4ae9faa855f010f9614e71b371aaec1f3b3c67c4c28bdb5268a983",
+    "navigation_sha256": "49ce60c09d53cdf9805e0fe5be517cb80d616db87eececa7267eee82e5279b32",
+    "egaso_protocol_sha256": "06960eecb362616af8d4345903fe41bfded5907cdf0111591a209ed4c177b4d2",
+    "manifest_sha256": "00c85c3ac5783e8a6ffc3f751c0f87aa992c5ab7c6a41640e9cda0ff77347baf",
+    "parent_order_zip_sha256": "3eeef8a21d6dd322f421c59cce5941c4c21d6dc9434e8a7a1715af1606226224",
+    "root_adj": "c3284c26de294153ad6c1da4dc9070fb1da5baef70fdb6c6880d8c099f28ab09",
+    "zip_match": true,
+    "order_match": true,
+    "adj_match": true,
+    "nav_match": true,
+    "egaso_match": true,
+    "manifest_match": true,
+    "parent_order_match": true
+  },
+  "member_verification": [
+    {
+      "file": "00_ORDER.md",
+      "expected": "a6210fbc02ca219b9e68622041a83d7913cad729045b6d1301e994bd2bea472c",
+      "computed": "a6210fbc02ca219b9e68622041a83d7913cad729045b6d1301e994bd2bea472c",
+      "match": true
+    },
+    {
+      "file": "01_R47_02_ADJUDICATION.md",
+      "expected": "12ddd13bbe4ae9faa855f010f9614e71b371aaec1f3b3c67c4c28bdb5268a983",
+      "computed": "12ddd13bbe4ae9faa855f010f9614e71b371aaec1f3b3c67c4c28bdb5268a983",
+      "match": true
+    },
+    {
+      "file": "02_NAVIGATION_REGISTRY_R02.json",
+      "expected": "49ce60c09d53cdf9805e0fe5be517cb80d616db87eececa7267eee82e5279b32",
+      "computed": "49ce60c09d53cdf9805e0fe5be517cb80d616db87eececa7267eee82e5279b32",
+      "match": true
+    },
+    {
+      "file": "03_AX_NOISE_REPLAY_SUMMARY.json",
+      "expected": "e43b0545306820a1cb4f9a44f3ffa5f52f24e9ef9cee41b8daa8a494a3eb4ebf",
+      "computed": "e43b0545306820a1cb4f9a44f3ffa5f52f24e9ef9cee41b8daa8a494a3eb4ebf",
+      "match": true
+    },
+    {
+      "file": "04_NODE_EGASO_PROTOCOL.md",
+      "expected": "06960eecb362616af8d4345903fe41bfded5907cdf0111591a209ed4c177b4d2",
+      "computed": "06960eecb362616af8d4345903fe41bfded5907cdf0111591a209ed4c177b4d2",
+      "match": true
+    },
+    {
+      "file": "05_SOURCE_REGISTER.md",
+      "expected": "dab273e24892e9761d686ca13c449bcc5ea4c6a101fbd5daa16c5789fedeccd0",
+      "computed": "dab273e24892e9761d686ca13c449bcc5ea4c6a101fbd5daa16c5789fedeccd0",
+      "match": true
+    },
+    {
+      "file": "06_R47_NOISE_REPLAY.py",
+      "expected": "edfc0e6bdc6e0e51108e957d02ec3fa45ef1c345f0d392185af3c0336b46ad60",
+      "computed": "edfc0e6bdc6e0e51108e957d02ec3fa45ef1c345f0d392185af3c0336b46ad60",
+      "match": true
+    },
+    {
+      "file": "07_RETURN_CONTRACT.json",
+      "expected": "1e7cd59105e7483550af996aef83e36cb313f5f1c7268e47167e3f12c468e268",
+      "computed": "1e7cd59105e7483550af996aef83e36cb313f5f1c7268e47167e3f12c468e268",
+      "match": true
+    },
+    {
+      "file": "PARENT/R47_02_ORDER.zip",
+      "expected": "3eeef8a21d6dd322f421c59cce5941c4c21d6dc9434e8a7a1715af1606226224",
+      "computed": "3eeef8a21d6dd322f421c59cce5941c4c21d6dc9434e8a7a1715af1606226224",
+      "match": true
+    }
+  ],
+  "generated_by": "GLM R1 expert lane, deterministic witnesses runner, no external time attestation"
+}
