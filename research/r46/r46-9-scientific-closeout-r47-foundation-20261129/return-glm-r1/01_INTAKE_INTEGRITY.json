@@ -1,0 +1,57 @@
+{
+  "object": "NEXUS_OMEGA_VIBE_R46_9_FINAL_SCIENTIFIC_CLOSEOUT_R47_FOUNDATION_GLM_R1_20261129_R0",
+  "generated_utc": "2026-11-29T09:20:00Z",
+  "order_reference": {
+    "issue": 488,
+    "draft_pr": 489,
+    "head_branch": "axiom/r46-9-scientific-closeout-r47-foundation-20261129-c1",
+    "canonical_commit": "24e4f0290543ec464074284736907731d30e103f"
+  },
+  "independent_intake_checks": {
+    "method": "GitHub blob fetch at canonical commit -> base64 -> sandbox SHA-256 (own implementation) -> bash md5 identity chain; ZIP parsed by own local-header parser (STORE-only); CRC32 computed from decoded bytes and compared with local-header fields (byte-order reversed).",
+    "order_zip": {
+      "name": "R46_9_EXTERNAL_NEUTRAL_FINAL_CLOSEOUT_R47_MANIFEST_ORDER_R0.zip",
+      "bytes": 45293,
+      "sha256": "88820e1294701822ba364f7fff831786a1c6cbc68d8ff6836d4c549b90e4a80a",
+      "sha256_match": true,
+      "sidecar": "MATCH",
+      "crc": "13/13 OK",
+      "magic": "PK\\x03\\x04"
+    },
+    "manifest_checks": {
+      "99_SHA256SUMS.txt sha256": "01198369670b3aadaac55ccffaa574e86ea506dbb1d0f36251506e52be580b79",
+      "manifest_sha256_match": true,
+      "member_manifest_matches": "12/12 (99 itself = manifest anchor)",
+      "member_crc_matches": "13/13"
+    },
+    "canonical_anchors": {
+      "order_sha256_expected": "b116ffe8b4a437d0ac399e5d24aa811ac77a1163bcc6acfe56b6034e5fa56230",
+      "order_sha256_actual": "b116ffe8b4a437d0ac399e5d24aa811ac77a1163bcc6acfe56b6034e5fa56230",
+      "r47_manifest_sha256_expected": "ad045baa3620cd260f9ebdbe59b4d14abe0b18a0deca38106b8a9705a2a5378d",
+      "r47_manifest_sha256_actual": "ad045baa3620cd260f9ebdbe59b4d14abe0b18a0deca38106b8a9705a2a5378d",
+      "package_state": "ALL_ANCHORS_INDEPENDENT_MATCH"
+    },
+    "members": {
+      "00_START_HERE.md": "610fd4db05b0a3411769aa43b5e8ceee2e3fbcccfb3b3f7415d275d5a0175af0",
+      "01_ORDER.md": "b116ffe8b4a437d0ac399e5d24aa811ac77a1163bcc6acfe56b6034e5fa56230",
+      "02_R8_ADJUDICATION.md": "88b703d171de0568179639983391811a03b6a69befea3e1c5e1a6c4a3200d22c",
+      "03_R46_SERIES_LEDGER.md": "6e5db8497014318288b4bd31e9200da9bbb80824056806dae7a5ab44f7c1a159",
+      "04_CURSOR_INTEGRATION_FOUNDATION.md": "6545e1e4572dde3faec72c7bffebb7de8e2974d08eaeed1087cc8557eb92fdce",
+      "05_R47_SCIENTIFIC_MANIFEST.md": "ad045baa3620cd260f9ebdbe59b4d14abe0b18a0deca38106b8a9705a2a5378d",
+      "06_COMMUNICATION_AND_LEARNING.md": "a869a2a51229ccda8597c242e44ee9df66cfc0bbd835345fc962c1aef9628781",
+      "07_RETURN_CONTRACT.json": "9fc3d4cb9ce2c1abd6a669dac91505cc72776216a2e6861f1c0745a5f2f3367d",
+      "08_REFERENCE.js": "09ad8cff41badb635fbf208e87dcc8cb96b85b12507974cdcd99f710cf79f41e",
+      "09_REFERENCE_RESULTS.json": "7c34d09efbc9cb2fd0fcb63d06e57a80abdaf30dc02be234f77c82806a7355e1",
+      "10_SOURCE_REGISTER.md": "a252ad26c3d1e42ef903b7c31ba15f2a51dabf0e1b9382cbe32058a1ab8335c6",
+      "11_R21_PARENT_EVIDENCE.json": "e200a51eff049fcfc28d77524c850dcfe1b9061dee28f1fc08f1121630d002c6",
+      "99_SHA256SUMS.txt": "01198369670b3aadaac55ccffaa574e86ea506dbb1d0f36251506e52be580b79"
+    }
+  },
+  "peer_exposure_at_intake": "NO peer R46-9 return existed on the repository at intake time (checked open PR list + order directory).",
+  "prior_own_exposure": "This lane authored the R46-8 GLM R1 return (PR #487); AXIOM adjudication 02_R8_ADJUDICATION.md read inside this order package.",
+  "notes": [
+    "ZIP reported size and SHA-256 by AXIOM independently reproduced this session.",
+    "Nested/duplicate archives referenced in 02_R8_ADJUDICATION.md were NOT re-fetched (not needed for this return; recorded as producer observations).",
+    "No GitHub mutation performed during intake."
+  ]
+}
