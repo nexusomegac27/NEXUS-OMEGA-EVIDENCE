@@ -1,0 +1,71 @@
+{
+ "object": "NEXUS_OMEGA_R46_9_GLM_R1_RESULTS_SUMMARY_20261129_R0",
+ "return_for": "R46-9 final external expert round (Issue #488)",
+ "lane": "GLM-R1 (GLM-5.3-Flash / Z.ai, self-reported)",
+ "sealed_first_findings_sha256": "15cb2d472d671e56f87888900599c2ab9ea33cfbcab561cb135272e96c8980c4",
+ "intake_verification": {
+  "order_zip_45293": "88820e1294701822ba364f7fff831786a1c6cbc68d8ff6836d4c549b90e4a80a MATCH",
+  "crc": "13/13",
+  "loose_rehash": "12/12",
+  "canonical_pins": "4/4 MATCH (ZIP, ORDER, R47-MANIFEST, SUMS)",
+  "sidecar": "MATCH",
+  "pr489": "open draft unmerged head 24e4f029 verified",
+  "issue488": "open, 0 comments at intake"
+ },
+ "deliverables": {
+  "R46_SCIENTIFIC_CLOSEOUT": "04 + 05_CLAIM_LEDGER.json",
+  "CURSOR_FINAL_INTEGRATION_MATRIX": "10 (PREPARED_NOT_DISPATCHED, 9/9 rows, 8 contract elements)",
+  "R47_MANIFEST_REVIEW_DELTA": "11 (7 evidence-bound deltas, V0 untouched)"
+ },
+ "domain_coverage": {
+  "A": "PASS_CANDIDATE",
+  "B": "PASS_CANDIDATE",
+  "C": "PASS_CANDIDATE",
+  "D": "PARTIAL",
+  "E": "PASS_CANDIDATE",
+  "F": "PARTIAL(by design)",
+  "G": "PASS_CANDIDATE",
+  "H": "PASS_CANDIDATE"
+ },
+ "prediction_scoring": {
+  "predictions_total": 11,
+  "pass_candidate": 11,
+  "refuted": 0
+ },
+ "corrections": [
+  "COR-1 own R46-8 D06 +1ULP recording artifact -> canonical exact rational (append-only)",
+  "COR-2 own harness fixtures DEV-1..DEV-5 (append-only, originals preserved)"
+ ],
+ "material_deltas": [
+  "HAC-DANIS arXiv 2611.03477v1 verified + integrated relevance",
+  "CVE-2026-116630 304-defect-class corroboration (index-level, quarantined)",
+  "RFC 8785 cross-runtime ordering caveat candidate (S6)",
+  "NIST AI RMF status pinned; secondary November-update claim unconfirmed"
+ ],
+ "holds": {
+  "physical14": "0/14",
+  "canonical_negative": "0/24",
+  "quorum": "0/3",
+  "full_science": "0/10",
+  "ALT_D": "ACTIVE",
+  "E23": "HOLD",
+  "W1_B01_B05": "OPEN",
+  "BODYTWIN_VALIDATED": false,
+  "CLAIM_CEILING": "C1_DESCRIPTIVE_ONLY",
+  "CLAIM_PROMOTION": false,
+  "CURSOR_ACTION": "NONE",
+  "R47": "PREPARED_NOT_OPENED",
+  "DO_NOT_SUM": true,
+  "FORMAL_CREDIT": "NONE"
+ },
+ "next": "R46_9_RETURN_FOR_AXIOM_ADJUDICATION",
+ "changelog": [
+  {
+   "id": "COR-3",
+   "when": "P10 pre-push",
+   "change": "01_SELF_DISCLOSURE.md node runtime placeholder v22.x corrected to authoritative v24.22.3 (from R46_9_WIRE_PRIVACY_RESULTS.json node field); Python version pinned 3.12.16; append-only, git history retains prior commit A/B copies",
+   "old_zip_sha256": "16a9e277c6c8ceaa62e0de12f8504a116b085c5944c91333909ff4e38dfdba5f",
+   "new_zip_sha256": "5f6cec039eaea68277fe65d2cfc290be1dfa81c4b8d6a985582b9e038db244dd"
+  }
+ ]
+}
