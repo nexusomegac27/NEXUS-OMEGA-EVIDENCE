@@ -1,0 +1,88 @@
+{
+  "object": "NEXUS_OMEGA_VIBE_R46_9_INTERACTION_LEARNING_LEDGER_GLM_R1_20261129_R0",
+  "protocol": "NEXUS_SCIENTIFIC_COMMUNICATION_AND_INTERACTION_LEARNING_V1",
+  "schema_note": "Each entry: id, source (exact), action, observed result, provenance, category (POSITIVE|NEGATIVE|INSPIRATION_ONLY|CONFLICT), interpretation (distinct from observation), competing explanation, proposed rule (or NONE), falsifier/regression, review status, scope, next allowed delta.",
+  "entries": [
+    {
+      "id": "IL-R9-01", "category": "POSITIVE",
+      "source": "Own R8 runner + AXIOM replay divergence (state 7.69e-14 vs 2.25e-13, downdates 48 vs 56)",
+      "action": "Cross-compared two independent executions of the same preregistered witnesses",
+      "observed": "Predicates identical PASS; numeric details runtime-dependent",
+      "provenance": "Both executions disclosed; this lane authored one side (not independent)",
+      "interpretation": "Preregistered predicates survived runtime variation; raw numbers must not be canonicalized across runtimes",
+      "competing_explanation": "Sandbox arithmetic differences (float ordering) rather than conceptual nondeterminism",
+      "proposed_rule": "Witness acceptance = predicates only; numeric details reported per-runtime, never summed",
+      "falsifier": "A witness whose PASS depends on exact cross-runtime numeric equality would fail this rule",
+      "review_status": "CANDIDATE_SELF_REPORTED",
+      "next": "AXIOM adjudication"
+    },
+    {
+      "id": "IL-R9-02", "category": "NEGATIVE",
+      "source": "AXIOM R8 probes (forged idempotency key, same-event-new-key, body+digest substitution, 304 short-circuit)",
+      "action": "Accepted implementation behavior because tests passed",
+      "observed": "Nine semantic defects invisible to the delivered test suites",
+      "provenance": "AXIOM original probes, reproduced as RECORDED; repaired in this return W-B/W-C suite",
+      "interpretation": "Test PASS without mutation testing certifies nothing about semantic boundaries",
+      "competing_explanation": "Some probes may be out-of-scope for the original test design intent",
+      "proposed_rule": "Every acceptance suite ships with >= 1 one-defect mutant per semantic boundary, executed not designed",
+      "falsifier": "A mutant that survives the suite while the suite still claims coverage falsifies the rule instance",
+      "review_status": "CANDIDATE_SELF_REPORTED",
+      "next": "AXIOM adjudication"
+    },
+    {
+      "id": "IL-R9-03", "category": "POSITIVE",
+      "source": "This session's continuity recovery",
+      "action": "Repository-anchored rehash after conversation interruption",
+      "observed": "All four canonical anchors independently reproduced (ZIP, manifest, order, R47 manifest); no duplicate order created",
+      "provenance": "Executed by this lane end-to-end (01_INTAKE_INTEGRITY.json)",
+      "interpretation": "Artifact continuity beats conversation reconstruction; recovery procedure is executable",
+      "competing_explanation": "Single-case success; robustness to a genuine anchor mismatch untested",
+      "proposed_rule": "NEXUS_CANONICAL_CONTINUITY_RECOVERY_V1 (08 section 3)",
+      "falsifier": "Rehash mismatch silently overwritten instead of HOLD would falsify",
+      "review_status": "CANDIDATE_OBSERVED_CASE_01",
+      "next": "independent reviewer"
+    },
+    {
+      "id": "IL-R9-04", "category": "INSPIRATION_ONLY",
+      "source": "AXIOM §5.2 new rule candidate + ecosystem RFC 9530 order-dependence defect",
+      "action": "Reading continuity and interop findings as analogies for scientific custody",
+      "observed": "Digest-order fragility in the wild mirrors evidence-custody fragility",
+      "provenance": "Live retrieval; no empirical transfer established",
+      "interpretation": "Custody channels should be order/canonicalization-insensitive by design",
+      "competing_explanation": "Different failure domain (HTTP ecosystem vs research custody)",
+      "proposed_rule": "NONE (inspiration only, no empirical claim)",
+      "falsifier": "n/a",
+      "review_status": "INSPIRATION_ONLY",
+      "next": "none"
+    },
+    {
+      "id": "IL-R9-05", "category": "CONFLICT",
+      "source": "R8 producer stack claiming 34 executed tests + hardcoded True controls (N23/N24 set directly)",
+      "action": "Cross-check executed vs design-only classification",
+      "observed": "Some claimed controls were set, not executed",
+      "provenance": "AXIOM R8 adjudication (RECORDED)",
+      "interpretation": "Executed/design distinction must be machine-checkable, not self-declared",
+      "competing_explanation": "Possible tooling limitation rather than intent",
+      "proposed_rule": "04_RESULTS must embed executable trace metadata (case ids, inputs, outputs) for every claimed EXECUTED check",
+      "falsifier": "A claimed-executed check without embedded trace fails this return's own standard",
+      "review_status": "CANDIDATE_SELF_REPORTED",
+      "next": "AXIOM adjudication"
+    },
+    {
+      "id": "IL-R9-06", "category": "POSITIVE",
+      "source": "Sandbox memory-limit failures during R8 and R9 (16 MiB ceiling)",
+      "action": "Refactored hashing/decoding to compact typed arrays and split work",
+      "observed": "All operations completed within budget after refactor",
+      "provenance": "Executed by this lane",
+      "interpretation": "Resource failures are recoverable method events, not evidence losses",
+      "competing_explanation": "n/a",
+      "proposed_rule": "RESOURCE_RECEIPT must include failed/retried operations with reason (adopted in 12)",
+      "falsifier": "A return with silent resource failures contradicts the rule",
+      "review_status": "CANDIDATE_SELF_REPORTED",
+      "next": "AXIOM adjudication"
+    }
+  ],
+  "self_correction_append_only": [
+    { "id": "SC-R9-01", "original": "R46-9 prereg W-A2/W-A3/W-D3 initial formulations", "change": "Constructions clarified pre-execution (ambiguity demo constructive; identity check exact; AR(1) tolerance 5% with estimator-SE justification)", "reason": "Original constructions were not derivable from available bytes; expectations direction unchanged", "verification": "Runner executes final prereg version; W-00a binds its digest" }
+  ]
+}
