@@ -1,0 +1,76 @@
+{
+  "object": "R47_01_GLM_R1_DOMAIN_COVERAGE",
+  "date": "2026-11-29",
+  "lane": "GLM_R1",
+  "scope_classes": ["BYTE_VERIFIED", "EXECUTED_PHYSICAL_DESCRIPTIVE_PARENT", "COMPUTATIONAL_REPRODUCTION", "EXECUTED_SYNTHETIC", "REPORTED", "DESIGN", "HYPOTHESIS", "SOURCE_GAP", "NOT_RUN"],
+  "domains": [
+    {
+      "domain": "A",
+      "title": "Source exactness, provenance, entry metrology",
+      "status": "COVERED",
+      "classes_used": ["BYTE_VERIFIED", "COMPUTATIONAL_REPRODUCTION"],
+      "artifacts": ["01_INTAKE_INTEGRITY.json", "04_ENTRY_EVIDENCE_ADJUDICATION.json C-0001..C-0003", "15_RESULTS.json W-A1..W-A4"],
+      "summary": "Alle Anker byte-verifiziert; Provenance-Graph 10 Knoten; Manifest-Nullraten als Defekt geflaggt; Build-Bindung PARTIAL; Hash-Beweiskraft prÃ¤zisiert."
+    },
+    {
+      "domain": "B",
+      "title": "Capture completeness, lifecycle, temporal falsification",
+      "status": "COVERED",
+      "classes_used": ["EXECUTED_PHYSICAL_DESCRIPTIVE_PARENT", "COMPUTATIONAL_REPRODUCTION", "EXECUTED_SYNTHETIC", "HYPOTHESIS"],
+      "artifacts": ["05_CAPTURE_TIME_FALSIFICATION.md", "04 C-0004..C-0007, X-0001..X-0004", "15_RESULTS.json W-B1..W-B8"],
+      "summary": "Trunkierung/LÃ¼cken/Rate als getrennte Estimanden; 80Ãdt-Muster als Hypothese gebunden; GYRO-Sub-Threshold-Schranken; fÃ¼nf Pflicht-Gegenbeispiele gefangen."
+    },
+    {
+      "domain": "C",
+      "title": "Descriptive covariance, autocorrelation, uncertainty",
+      "status": "COVERED",
+      "classes_used": ["COMPUTATIONAL_REPRODUCTION", "DESIGN"],
+      "artifacts": ["06_EMPIRICAL_MODEL_LIMITS.md", "04 C-0008..C-0010", "15_RESULTS.json W-C1..W-C7"],
+      "summary": "IdentitÃ¤t 4.08e-10; SPD/Kondition; lag-1-HeterogenitÃ¤t mit ESS-Inflation; identifizierbar/nicht-identifizierbar trennscharf; NIS/NEES NOT_COMPUTED."
+    },
+    {
+      "domain": "D",
+      "title": "Operator/environment confound",
+      "status": "COVERED",
+      "classes_used": ["REPORTED", "DESIGN"],
+      "artifacts": ["04 C-0011", "05 H6", "15_RESULTS.json W-D1..W-D3"],
+      "summary": "R47-OBS-0001 ohne kausale Zuschreibung; 7 Falsifikator-Kontrollen als Design; Nullmodell gebunden; keine physische AusfÃ¼hrung."
+    },
+    {
+      "domain": "E",
+      "title": "Model/statistical falsification foundation",
+      "status": "COVERED",
+      "classes_used": ["EXECUTED_SYNTHETIC", "COMPUTATIONAL_REPRODUCTION"],
+      "artifacts": ["04 C-0012", "06 Abschnitt 4", "15_RESULTS.json W-E1..W-E3"],
+      "summary": "NIS/NEES-Semantik als Regression gebunden; Q00-Orakel-Trennung; naive-SE-InvaliditÃ¤t Monte-Carlo-belegt (4.24Ã)."
+    },
+    {
+      "domain": "F",
+      "title": "Source research and experiment design",
+      "status": "COVERED",
+      "classes_used": ["REPORTED", "SOURCE_GAP"],
+      "artifacts": ["09_SOURCE_REGISTER.md", "04 C-0013", "15_RESULTS.json W-F1, W-F2"],
+      "summary": "9/12 + 6/20 + 0 Retries; zwei materielle Deltas (JCGM GUMsuite:2026, arXiv 2512.18508), ein Diskriminator-Update (SensorEvent), ein NO_MATERIAL_DELTA (BodyTwin); HAC-DANIS QUARANTINE."
+    },
+    {
+      "domain": "G",
+      "title": "Navigation, continuity, interaction learning",
+      "status": "COVERED",
+      "classes_used": ["EXECUTED_SYNTHETIC", "COMPUTATIONAL_REPRODUCTION"],
+      "artifacts": ["10_INTERACTION_LEARNING_LEDGER.json", "04 C-0014", "15_RESULTS.json W-G1..W-G4"],
+      "summary": "Alle 7 Adversarial-Mutationen fail-closed; Registry 11 Runden respektiert; First/Final-Seal getrennt; append-only Korrekturen."
+    },
+    {
+      "domain": "H",
+      "title": "Individual return and independence",
+      "status": "COVERED",
+      "classes_used": ["REPORTED", "BYTE_VERIFIED"],
+      "artifacts": ["00_SELF_DISCLOSURE.md", "03_SEALED_FIRST_FINDINGS.md", "13_FINAL_SEAL.json", "15_RESULTS.json W-H1, W-H2"],
+      "summary": "Self-Disclosure vor Peer-Review; Prior-Exposure offengelegt (R46-8/R46-9-Selbstautorschaft); First Seal vor Peer-Review; keine verbotenen Aktionen."
+    }
+  ],
+  "empty_domains": [],
+  "raw_replay": "NOT_RUN/SOURCE_GAP",
+  "reference_replay_py": "NOT_RUN (D-03)",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY"
+}

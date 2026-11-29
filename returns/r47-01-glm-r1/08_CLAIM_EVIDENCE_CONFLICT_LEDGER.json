@@ -1,0 +1,78 @@
+{
+  "object": "R47_01_GLM_R1_CLAIM_EVIDENCE_CONFLICT_LEDGER",
+  "date": "2026-11-29",
+  "lane": "GLM_R1",
+  "policy": "append-only; Dissens und Negative Results werden erhalten; kein manuelles Scoring als Wahrheit",
+  "entries": [
+    {
+      "id": "R47-01-CON-001",
+      "type": "CONFLICT_RESOLVED_RUNNER_DEFECT",
+      "claim": "Prereg fordert: verschobene Wall-Uhr wird erkannt (W-B6) und alle fÃ¼nf Pflicht-Gegenbeispiele gefangen (W-B8).",
+      "evidence": "ErstausfÃ¼hrung: shift_detected=false (W-B6 FAIL, W-B8 ce4=false).",
+      "conflict": "Scheinbarer Prereg-VerstoÃ.",
+      "resolution": "Root Cause im Runner: Fixture verschob +5000 ms, Schwellwert verglich gegen 5 (ms-vs-s Einheitenfehler). Reparatur (D-06): Vergleich in ms. Prereg unverÃ¤ndert, Re-Lauf 36/36.",
+      "disposition": "RESOLVED_APPEND_ONLY",
+      "falsifier": "Ein Re-Lauf der Original-Fassung des Runners muss reproduzierbar 33/36 mit identischem Muster liefern."
+    },
+    {
+      "id": "R47-01-CON-002",
+      "type": "CONFLICT_RESOLVED_RUNNER_DEFECT",
+      "claim": "Prereg W-E1: gÃ¼ltiges NIS (nicht-negativ, mit InnovationEvidence) â OK.",
+      "evidence": "ErstausfÃ¼hrung: valid_nis=INVALID/MISSING_INNOVATION_EVIDENCE.",
+      "conflict": "Fixture vergaÃ das Feld innovation_evidence.",
+      "resolution": "Fixture um innovation_evidence:true ergÃ¤nzt (D-06); Semantik unverÃ¤ndert gebunden: negativâINVALID, fehlende EvidenceâINVALID, NEES ohne WahrheitâNOT_COMPUTED.",
+      "disposition": "RESOLVED_APPEND_ONLY",
+      "falsifier": "validateNis ohne innovation_evidence muss weiterhin INVALID liefern (bleibt getestet)."
+    },
+    {
+      "id": "R47-01-CON-003",
+      "type": "DISSENT_PRESERVED",
+      "claim": "Cursor-lag-one-Estimator vs. Pearson Nachbarpaar-Korrelation (R47-00 Adjudication).",
+      "evidence": "Beide Estimatoren auf denselben Aggregaten definiert, kleine numerische Unterschiede.",
+      "conflict": "Kein materieller Widerspruch, aber unterschiedliche Definitionen in Umlauf.",
+      "resolution": "NICHT aufgelÃ¶st durch Verschmelzung: beide Definitionen werden nebeneinander gefÃ¼hrt; R47-03 muss eine Definition je Test preregistrieren.",
+      "disposition": "OPEN_DESIGN_DECISION_R47_03",
+      "falsifier": "Falls ein Test die Definitionen verwechselt, ist das Ergebnis ungÃ¼ltig (WÃ¼rde als Prereg-VerstoÃ zÃ¤hlen)."
+    },
+    {
+      "id": "R47-01-CON-004",
+      "type": "NEGATIVE_RESULT",
+      "claim": "Physische Q/R aus Aggregaten identifizierbar?",
+      "evidence": "NIS/NEES=NOT_COMPUTED, physical_Q_R=NOT_ESTABLISHED; nur Deskriptivstatistik vorhanden.",
+      "conflict": "keiner â negativ.",
+      "resolution": "Negatives Ergebnis: NICHT identifizierbar; keine Promotion.",
+      "disposition": "NEGATIVE_RESULT_VALID",
+      "falsifier": "UnabhÃ¤ngige Referenzmessung + modellgebundene SchÃ¤tzung in R47-06 kÃ¶nnte Status Ã¤ndern."
+    },
+    {
+      "id": "R47-01-CON-005",
+      "type": "NEGATIVE_RESULT",
+      "claim": "Exakte GYRO-Verlustzahlen ohne Sequenznummern ableitbar?",
+      "evidence": "Nur Schranken (26/10/10 Sub-Threshold plus vier 80Ãdt-LÃ¼cken).",
+      "conflict": "keiner â negativ.",
+      "resolution": "Keine Imputation; Schranken als Endstand fÃ¼r R47-01 dokumentiert.",
+      "disposition": "NEGATIVE_RESULT_VALID",
+      "falsifier": "Sequenznummern im Wire-Format (R47-02 T-02) wÃ¼rden exakte ZÃ¤hlung ermÃ¶glichen."
+    },
+    {
+      "id": "R47-01-CON-006",
+      "type": "CONFLICT_PRESERVED",
+      "claim": "Inneres Manifest meldet 0 Hz (acc_hz_measured_last/gyro_hz_measured_last) trotz 38734 Events.",
+      "evidence": "Event-Span-Raten 96.27â100.18 Hz; W-A3 verdict MUST_NOT_BE_READ_AS_MEASURED_ZERO.",
+      "conflict": "Manifest vs. Daten â Quelle des Defekts (Denominator-Konvention) ungeklÃ¤rt.",
+      "resolution": "OFFEN: als Defekt X-0005 gefÃ¼hrt; KlÃ¤rung an R47-02 (T-05) delegiert.",
+      "disposition": "OPEN_R47_02",
+      "falsifier": "Produzermanifest-Konvention dokumentiert und konsistent â Defekt umklassifiziert."
+    },
+    {
+      "id": "R47-01-CON-007",
+      "type": "SOURCE_CONFLICT_QUARANTINE",
+      "claim": "HAC-DANIS (arXiv:2611.03477) als Methodenquelle.",
+      "evidence": "Preprint live abrufbar (2026-11-29), aber nicht primÃ¤r verifiziert/begutachtet.",
+      "conflict": "Verlockung, das quarantÃ¤nierte Framework als BestÃ¤tigung zu nutzen.",
+      "resolution": "QUARANTINE beibehalten; keine Claim-StÃ¼tze darauf.",
+      "disposition": "QUARANTINE_UNCHANGED",
+      "falsifier": "Peer-reviewed PrimÃ¤rbestÃ¤tigung wÃ¼rde Freigabe prÃ¼fen lassen."
+    }
+  ]
+}
