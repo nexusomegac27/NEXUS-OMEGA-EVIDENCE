@@ -1,0 +1,41 @@
+{
+  "object": "NEXUS_OMEGA_AXIOM_R47_01_GLM_R1_RETURN_FULL_STACK_20261129_R0",
+  "intake_date": "2026-11-29",
+  "lane": "GLM R1 (independent expert lane, no named role, full scope A-H)",
+  "canonical_entry": {
+    "repository": "nexusomegac27/NEXUS-OMEGA-PRIVATE-SCIENCE-CUSTODY",
+    "issue": 43,
+    "commit": "1a9298cdec40c8cc1c644d57e603f1f27a980f23",
+    "order_zip": "NEXUS_OMEGA_AXIOM_R47_01_NEUTRAL_EMPIRICAL_FOUNDATION_ORDER_20261129_R0.zip"
+  },
+  "anchor_checks": [
+    { "anchor": "order_zip_sha256", "expected": "dfa6900b6599466f082fb9e17fd95f3e2ac402b20d54e264d9f9abf1a7c14d96", "computed": "dfa6900b6599466f082fb9e17fd95f3e2ac402b20d54e264d9f9abf1a7c14d96", "match": true },
+    { "anchor": "sidecar_sha256", "expected": "dfa6900b6599466f082fb9e17fd95f3e2ac402b20d54e264d9f9abf1a7c14d96  NEXUS_OMEGA_AXIOM_R47_01_NEUTRAL_EMPIRICAL_FOUNDATION_ORDER_20261129_R0.zip", "source": "sidecar fetched at pinned commit", "match": true },
+    { "anchor": "order_member_00_ORDER.md", "expected": "518351dd7bfd5bd96a43e4bd75407b6ebf9107abecee199925b086e24e21f138", "match": true },
+    { "anchor": "navigation_member_01_NAVIGATION.md", "expected": "db1b6992a0d8eec86bff347e7ecd5afaea73875871aeba3784b7459c3e71276f", "match": true },
+    { "anchor": "entry_adjudication_member_02_ENTRY_ADJUDICATION.md", "expected": "c3284c26de294153ad6c1da4dc9070fb1da5baef70fdb6c6880d8c099f28ab09", "match": true },
+    { "anchor": "manifest_member_99_SHA256SUMS.txt", "expected": "89af1eed99a92391039bc5e9f46d1165313dce1aeadca7222d4ce0c0cf0a11a9", "match": true }
+  ],
+  "zip_integrity": { "bytes": 41659, "members": 9, "crc_ok": "9/9", "refetch_note": "environment lost local files mid-session; order ZIP re-fetched at pinned commit and byte-identical (md5 d21f38a97c8da0949fbde021feb91bad both fetches); all anchors reproduced twice", "method": "own central-directory parser over GitHub-fetched bytes, own SHA-256 (FIPS test vectors W-00c)" },
+  "manifest_check": { "lines": 8, "members_matched": 8, "result": "8/8 MATCH" },
+  "member_sha256": {
+    "00_ORDER.md": "518351dd7bfd5bd96a43e4bd75407b6ebf9107abecee199925b086e24e21f138",
+    "01_NAVIGATION.md": "db1b6992a0d8eec86bff347e7ecd5afaea73875871aeba3784b7459c3e71276f",
+    "02_ENTRY_ADJUDICATION.md": "c3284c26de294153ad6c1da4dc9070fb1da5baef70fdb6c6880d8c099f28ab09",
+    "03_EMPIRICAL_AGGREGATES.json": "e9172edf502c9e4b6904073ac7b8cf00b300d6465218a24695b17bfa58466602",
+    "04_RETURN_CONTRACT.json": "082d398a5419a73eb25eef82566e5bd026aba2d74b3ab8b4c88f75f9d3db73ce",
+    "05_SOURCE_REGISTER.md": "8d46bedc1b9d213ed69323a5219800d38c67d7cfba6f24f422ee2f612ed51623",
+    "06_REFERENCE_REPLAY.py": "8b31f625b40c24258b939bd629b69a5ce040cbf6136c39878282ce39f2f0549e",
+    "07_NAVIGATION_REGISTRY.json": "aca12fc29e85f178ad7798ad7e97ef7f68626741f8199839b59a8e4a3979a5b3",
+    "99_SHA256SUMS.txt": "89af1eed99a92391039bc5e9f46d1165313dce1aeadca7222d4ce0c0cf0a11a9"
+  },
+  "parent_chain": {
+    "R46_physical_return_sha256": "c0691c7fe6c290e941259b422ea1e96ba69ad6969cfe7c7ad16a64c7cb86c6c3",
+    "R47_00_entry_adjudication_state": "PASS_WITH_MATERIAL_CAVEATS_C1_PHYSICAL_ENTRY_RAW_REPLAYED",
+    "R47_manifest_V0_sha256": "ad045baa3620cd260f9ebdbe59b4d14abe0b18a0deca38106b8a9705a2a5378d",
+    "note": "R46->R47-00->R47-01 chain verified by hash identity against sealed order members; R46 parent bytes themselves NOT independently rehashed this round (private), class REPORTED/BYTE_VERIFIED_BY_AXIOM"
+  },
+  "peer_exposure_at_intake": "NONE (no R47-01 expert return present; checked open PR list of custody repo; oldest open draft R40)",
+  "raw_data_access": "PRIVATE_ONLY_NOT_INCLUDED -> RAW_REPLAY=NOT_RUN/SOURCE_GAP; all other lanes continued per order",
+  "governance_ack": "custody repo untouched (no GitHub writes by external experts, per sealed order); public mirror authorized by operator on 2026-11-29: return branch + draft PR in nexusomegac27/NEXUS-OMEGA-EVIDENCE plus ZIP/SHA-256 seal output in this stack; no device interaction, no new capture, no APK install, no claim promotion, claim ceiling C1_DESCRIPTIVE_ONLY"
+}
