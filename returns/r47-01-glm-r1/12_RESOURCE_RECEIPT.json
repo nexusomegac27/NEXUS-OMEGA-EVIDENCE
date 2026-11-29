@@ -10,7 +10,7 @@
     "integrated_harness": 1,
     "correction_targets": 1
   },
-  "notes": "Budget nicht vollstÃ¤ndig konsumiert (9/12, 6/20, 0 Retries) â kein erzwungenes Novum; Order erlaubt Nichtverbrauch.",
+  "notes": "Budget nicht vollständig konsumiert (9/12, 6/20, 0 Retries) — kein erzwungenes Novum; Order erlaubt Nichtverbrauch.",
   "primary_objects": [
     "https://developer.android.com/reference/android/hardware/SensorEvent",
     "https://source.android.com/docs/core/interaction/sensors/batching",
@@ -22,24 +22,24 @@
   "compute": {
     "runtime": "Sandbox TypeScript (run_typescript), deterministisch, kein Date/Math.random im Runner; Seeds dokumentiert (LCG 20261129, Monte-Carlo Seed 47011)",
     "runner_executions": 2,
-    "first_execution": "33/36 PASS (W-B6, W-B8, W-E1 FAIL) â Runner-Fixture-Defekte",
+    "first_execution": "33/36 PASS (W-B6, W-B8, W-E1 FAIL) — Runner-Fixture-Defekte",
     "final_execution": "36/36 PASS, ALL_PREREG_CHECKS_PASS",
-    "sha256_implementation": "eigene Uint8Array-Implementierung (Validierung W-00c: 'abc' â ba7816bfâ¦, CRC32 123456789 â cbf43926)",
-    "memory_ceiling": "16 MiB Sandbox â kompakte Uint8Array-Implementierungen verwendet"
+    "sha256_implementation": "eigene Uint8Array-Implementierung (Validierung W-00c: 'abc' → ba7816bf…, CRC32 123456789 → cbf43926)",
+    "memory_ceiling": "16 MiB Sandbox — kompakte Uint8Array-Implementierungen verwendet"
   },
   "failed_operations_and_incidents": [
     {
       "id": "INC-01",
       "type": "FILE_LOSS",
-      "description": "Bash-/Sandbox-geschriebene Arbeitsdateien unter /home/user/r47_1/ gingen nach einer Sitzungspause verloren; nur top-level geschriebene Dateien Ã¼berlebten.",
+      "description": "Bash-/Sandbox-geschriebene Arbeitsdateien unter /home/user/r47_1/ gingen nach einer Sitzungspause verloren; nur top-level geschriebene Dateien überlebten.",
       "mitigation": "Order-Paket an pinned commit neu bezogen; byte-identisch (md5 d21f38a97c8da0949fbde021feb91bad beide Fetches); alle Anker re-verifiziert; Dauerhaftes via top-level write_file.",
       "bound_as": "D-05, IL-R1-02"
     },
     {
       "id": "INC-02",
       "type": "RUNNER_FIRST_EXECUTION_FAILURE",
-      "description": "ErstausfÃ¼hrung 33/36; W-B6/W-B8/W-E1 FAIL wegen Runner-Fixture-Defekten (Einheiten-Mismatch ms/s; fehlendes innovation_evidence-Feld).",
-      "mitigation": "Append-only Reparatur D-06; Prereg unverÃ¤ndert; Re-Lauf 36/36.",
+      "description": "Erstausführung 33/36; W-B6/W-B8/W-E1 FAIL wegen Runner-Fixture-Defekten (Einheiten-Mismatch ms/s; fehlendes innovation_evidence-Feld).",
+      "mitigation": "Append-only Reparatur D-06; Prereg unverändert; Re-Lauf 36/36.",
       "bound_as": "D-06, IL-R1-06, SC-R1-01"
     },
     {

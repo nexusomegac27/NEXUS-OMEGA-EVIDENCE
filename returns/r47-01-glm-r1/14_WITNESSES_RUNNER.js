@@ -1,4 +1,4 @@
-// 14_WITNESSES_RUNNER.js â R47-01 GLM R1 (deterministic, no Date/Math.random/imports)
+// 14_WITNESSES_RUNNER.js — R47-01 GLM R1 (deterministic, no Date/Math.random/imports)
 // Executed only after 02_PREREGISTRATION.md frozen. W-00a binds its SHA-256.
 'use strict';
 function runAll(inputs) {
