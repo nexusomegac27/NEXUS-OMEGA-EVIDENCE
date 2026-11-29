@@ -1,0 +1,52 @@
+{
+ "object": "NEXUS_OMEGA_R46_9_GLM_R1_RESOURCE_RECEIPT_20261129_R0",
+ "budget_vs_actual": {
+  "search_queries": {
+   "budget": 12,
+   "actual": 12
+  },
+  "primary_objects": {
+   "budget": 20,
+   "actual": 15
+  },
+  "transient_retries": {
+   "budget": "2 per route",
+   "actual": {
+    "raw_github": 0,
+    "arxiv_export": 1,
+    "cve_primary": "2 failed -> SOURCE_GAP"
+   }
+  },
+  "paid_calls": {
+   "budget": 0,
+   "actual": 0
+  },
+  "installs": {
+   "budget": 0,
+   "actual": 0
+  },
+  "integrated_harness": {
+   "budget": 1,
+   "actual": 2,
+   "note": "deviation: two runtime modules (Node wire/privacy + Python transfer E2E) declared as ONE harness with two runtime-specific modules; recorded in DEV-4/DEV-5 context"
+  },
+  "correction_target": {
+   "budget": 1,
+   "actual": 1,
+   "note": "COR-1 (own R46-8 D06 record precision artifact)"
+  }
+ },
+ "children_and_processes": "all child processes SIGKILL'd after use; sqlite WAL files in temp dirs (workdir r46_9_xfer_*)",
+ "loopback_only": true,
+ "external_effects": "NONE",
+ "tool_calls_approx": {
+  "github_mcp": 5,
+  "websearch": 12,
+  "webfetch": 6,
+  "bash_local": "harness runs + packaging"
+ },
+ "unused_headroom": {
+  "primary_objects": 5,
+  "retries_raw": 2
+ }
+}

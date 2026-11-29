@@ -18,4 +18,4 @@ Ledger format per 06: ID, source/version/hash or UNKNOWN, action+observed result
 
 Candidate rule (with regression, per contract): ONE candidate promoted this round — IL-1's continuity-recovery SOP (order §5.2), now with THIS lane's second observed case (IL-2 route switch) as supporting instance; regression = IL-3-class: a readback implementation itself must pass a positive-corpus check before use (my own scanner defect proves the SOP's verifier needs verification). Reviewer: AXIOM (adjudication of this return); review status: PENDING.
 
-Self-correction summary (append-only): DEV-1..DEV-7 + COR-1 + COR-2 + COR-3; originals preserved; no external artifact modified; no evidence manufactured; all counts labeled by execution kind.
+Self-correction summary (append-only): DEV-1..DEV-7 + COR-1 + COR-2; originals preserved; no external artifact modified; no evidence manufactured; all counts labeled by execution kind.
