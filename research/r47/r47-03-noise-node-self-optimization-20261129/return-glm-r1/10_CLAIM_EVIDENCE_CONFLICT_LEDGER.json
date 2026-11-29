@@ -1,0 +1,26 @@
+{
+  "object": "R47_03_CLAIM_EVIDENCE_CONFLICT_LEDGER",
+  "round": "R47-03",
+  "lane": "GLM R1",
+  "generated": "2026-11-29",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "append_only": true,
+  "conflicts": [
+    {"id": "R47-03-K-0001", "conflict": "Narrative 'high autocorrelation as device property' vs window-dependent measurement (0.8922 full vs 0.2907 first-30s, S01 ACC-Z)", "resolution": "window-sensitivity classified MATERIAL for S01; no device-constant claim (C-3, N-03)", "status": "RESOLVED_DESCRIPTIVELY"},
+    {"id": "R47-03-K-0002", "conflict": "Model-complexity preference (OU) vs simpler-model win on S03 ACC (delta −0.7121)", "resolution": "selection follows chronological score, no forced complexity (C-4, N-14); no family established", "status": "RESOLVED_DESCRIPTIVELY"},
+    {"id": "R47-03-K-0003", "conflict": "M04 self-set duplicate-test True vs conservation oracle", "resolution": "TRUE classified as FALSE_ACCEPT; implementation rejected (N-15, R47-02-X-0003 preserved)", "status": "RESOLVED_DESCRIPTIVELY"},
+    {"id": "R47-03-K-0004", "conflict": "A1 dev improvement vs holdout regression", "resolution": "holdout decisive; A1 REJECTED (SO-T06)", "status": "RESOLVED_DESCRIPTIVELY"},
+    {"id": "R47-03-K-0005", "conflict": "Expert raw-replay desire vs sealed prohibition (no private raw to experts)", "resolution": "RAW_REPLAY=NOT_RUN/SOURCE_GAP; sanitized/synthetic lanes executed instead (D-02)", "status": "RESOLVED_BY_CONTRACT"}
+  ],
+  "negative_results": [
+    {"id": "R47-03-N-0001", "result": "OU does not uniformly dominate IID in the AXIOM retrospective replay (S03 ACC negative delta)", "evidence": "03 member + C-4", "ceiling": "descriptive only"},
+    {"id": "R47-03-N-0002", "result": "Naive iid SE invalid under AR(1) dependence (ratio 3.34; coverage collapse 0.34)", "evidence": "N-12, N-06", "ceiling": "synthetic known-truth"},
+    {"id": "R47-03-N-0003", "result": "Unguided self-revision (A1) regresses on holdout", "evidence": "SO-T06", "ceiling": "deterministic prototype"},
+    {"id": "R47-03-N-0004", "result": "Drift not identifiable from single short series (t=0.79)", "evidence": "N-09", "ceiling": "synthetic fixture"},
+    {"id": "R47-03-N-0005", "result": "dt>5×median gap threshold insufficient under high missingness", "evidence": "N-04 first-draft failure, corrected", "ceiling": "synthetic fixture"}
+  ],
+  "dissents": [
+    {"id": "R47-03-D-0001", "dissent": "This lane declines to interpret the equal-first-30s regularity (3006 ACC events) as evidence of a scheduler quantum without the H-C falsification test", "reason": "HYPOTHESIS class; alternative explanations not excluded"}
+  ],
+  "ceiling_enforcement": "no claim in this ledger exceeds C1_DESCRIPTIVE_ONLY; no formal gate credit; formal_credit NONE"
+}

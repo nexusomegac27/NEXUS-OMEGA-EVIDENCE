@@ -1,0 +1,39 @@
+{
+  "object": "R47_03_GLM_R1_FINAL_SEAL",
+  "round": "R47-03",
+  "lane": "GLM R1 (NOISE + SO sublane EGASO)",
+  "sealed": "2026-11-29",
+  "acceptance": "ALL_PREREG_CHECKS_PASS",
+  "witness_summary": {"total": 44, "pass": 44, "fail": 0},
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "formal_credit": "NONE",
+  "binding_hashes": {
+    "order_zip_sha256": "80f1d7da3977a38c8d73fa2312824373474b53a1a9d4c9bffbdb36dedbee14bc",
+    "order_00_ORDER_md_sha256": "a6210fbc02ca219b9e68622041a83d7913cad729045b6d1301e994bd2bea472c",
+    "parent_adjudication_R47_02_A_0001_r00_sha256": "12ddd13bbe4ae9faa855f010f9614e71b371aaec1f3b3c67c4c28bdb5268a983",
+    "navigation_registry_R02_sha256": "49ce60c09d53cdf9805e0fe5be517cb80d616db87eececa7267eee82e5279b32",
+    "egaso_protocol_sha256": "06960eecb362616af8d4345903fe41bfded5907cdf0111591a209ed4c177b4d2",
+    "manifest_99_sha256": "00c85c3ac5783e8a6ffc3f751c0f87aa992c5ab7c6a41640e9cda0ff77347baf",
+    "preregistration_sha256": "74411d180687ed271605628bb06a309f4e89d889e5be48256a9b7ed837fa99b9",
+    "self_disclosure_sha256": "7a3f23ac90d974205fca3946ead65d1e0e30ad0f3a600c7f49d12e61464f0526",
+    "runner_sha256": "52c057cf17d81a95ab08770c29bffe7f5dd540ec0fe5f3e2bcdc7dc00bed69ad",
+    "results_15_sha256": "SEE_99_SHA256SUMS.txt"
+  },
+  "first_seal_before_peer_review": true,
+  "peer_exposure_at_seal": "NONE",
+  "deviations": ["D-01", "D-02", "D-03", "D-04", "D-05", "D-06"],
+  "gates": {
+    "do_not_sum": true,
+    "expert_writes": "NOT_AUTHORIZED_DELIVERY_VIA_AUTHORIZED_PUBLIC_MIRROR",
+    "custody_repo_writes": 0,
+    "agent_self_approval": "NO",
+    "evaluator_or_holdout_changed": false,
+    "no_new_capture": true,
+    "no_apk_install": true,
+    "no_device_interaction": true,
+    "no_cursor_dispatch": true,
+    "no_automatic_round_unlock": true
+  },
+  "next_state": "R47_03_RETURN_FOR_AXIOM_ADJUDICATION",
+  "seal_statement": "This return is sealed by the GLM R1 expert lane. All 44 preregistered witnesses PASS. The preregistration and self-disclosure digests above were bound before the accepted run; any byte change to 00/02/14 after the run invalidates this seal. The stack manifest 99_SHA256SUMS.txt lists the authoritative SHA-256 of every content file. Adjudication authority: AXIOM only."
+}

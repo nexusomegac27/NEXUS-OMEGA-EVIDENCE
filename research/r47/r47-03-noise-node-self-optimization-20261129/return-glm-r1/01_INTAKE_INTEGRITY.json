@@ -1,0 +1,60 @@
+{
+  "object": "R47_03_GLM_R1_INTAKE_INTEGRITY",
+  "round": "R47-03",
+  "lane": "NOISE (+ sub_lane R47-SO-03 EGASO)",
+  "expert_lane": "GLM R1 (independent external expert, Vibe/GLM sandbox)",
+  "generated": "2026-11-29",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "formal_credit": "NONE",
+  "order_intake": {
+    "repo": "nexusomegac27/NEXUS-OMEGA-PRIVATE-SCIENCE-CUSTODY",
+    "issue": 45,
+    "commit": "3ea28e2e507f290518158b05e80e161e6da944d8",
+    "path": "research/r47/r47-03-noise-node-self-optimization-20261129/",
+    "order_zip": "NEXUS_OMEGA_AXIOM_R47_03_NEUTRAL_NOISE_EGASO_ORDER_20261129_R0.zip",
+    "order_zip_bytes": 121084,
+    "order_zip_sha256": "80f1d7da3977a38c8d73fa2312824373474b53a1a9d4c9bffbdb36dedbee14bc",
+    "sidecar_match": true,
+    "crc_check": "10/10 members OK (own CRC32 implementation)",
+    "member_sha_table": [
+      {"file": "00_ORDER.md", "sha256": "a6210fbc02ca219b9e68622041a83d7913cad729045b6d1301e994bd2bea472c", "match": true},
+      {"file": "01_R47_02_ADJUDICATION.md", "sha256": "12ddd13bbe4ae9faa855f010f9614e71b371aaec1f3b3c67c4c28bdb5268a983", "match": true},
+      {"file": "02_NAVIGATION_REGISTRY_R02.json", "sha256": "49ce60c09d53cdf9805e0fe5be517cb80d616db87eececa7267eee82e5279b32", "match": true},
+      {"file": "03_AX_NOISE_REPLAY_SUMMARY.json", "sha256": "e43b0545306820a1cb4f9a44f3ffa5f52f24e9ef9cee41b8daa8a494a3eb4ebf", "match": true},
+      {"file": "04_NODE_EGASO_PROTOCOL.md", "sha256": "06960eecb362616af8d4345903fe41bfded5907cdf0111591a209ed4c177b4d2", "match": true},
+      {"file": "05_SOURCE_REGISTER.md", "sha256": "dab273e24892e9761d686ca13c449bcc5ea4c6a101fbd5daa16c5789fedeccd0", "match": true},
+      {"file": "06_R47_NOISE_REPLAY.py", "sha256": "edfc0e6bdc6e0e51108e957d02ec3fa45ef1c345f0d392185af3c0336b46ad60", "match": true},
+      {"file": "07_RETURN_CONTRACT.json", "sha256": "1e7cd59105e7483550af996aef83e36cb313f5f1c7268e47167e3f12c468e268", "match": true},
+      {"file": "PARENT/R47_02_ORDER.zip", "sha256": "3eeef8a21d6dd322f421c59cce5941c4c21d6dc9434e8a7a1715af1606226224", "match": true},
+      {"file": "99_SHA256SUMS.txt", "sha256": "00c85c3ac5783e8a6ffc3f751c0f87aa992c5ab7c6a41640e9cda0ff77347baf", "note": "manifest self-hash computed by expert (not self-contained); 9/9 member entries MATCH"}
+    ],
+    "member_sha_verification": "all member SHA-256 independently recomputed from extracted bytes; 9/9 manifest entries MATCH",
+    "re_extraction_note": "order ZIP re-fetched and re-verified after session pause; byte-identical (md5 c6abaff66fa1258e783538e602b5ca0a)"
+  },
+  "parent_chain": [
+    {"node": "R46_FINAL_PHYSICAL_RETURN", "sha256": "c0691c7fe6c290e941259b422ea1e96ba69ad6969cfe7c7ad16a64c7cb86c6c3", "bytes": 974484, "note": "ROOT physical return, rehash MATCH"},
+    {"node": "R47-00 entry adjudication", "sha256": "c3284c26de294153ad6c1da4dc9070fb1da5baef70fdb6c6880d8c099f28ab09"},
+    {"node": "R47-01 EVIDENCE return (adjudicated)", "sha256": "e39e09f84008b130e8745528ac617a3c23ee02ad4e1fb4913237e011717a55a6"},
+    {"node": "R47-02 TIME return (adjudicated)", "sha256": "12ddd13bbe4ae9faa855f010f9614e71b371aaec1f3b3c67c4c28bdb5268a983", "note": "PARENT_ADJUDICATION = R47-02-A-0001/r00; state CLOSED_WITH_CAVEATS"},
+    {"node": "R47-02 order ZIP", "sha256": "3eeef8a21d6dd322f421c59cce5941c4c21d6dc9434e8a7a1715af1606226224", "issue": 44, "commit": "6f9ff630da23e3b454b279f41aceb563f8bf75c9"},
+    {"node": "R47 Manifest V0", "sha256": "ad045baa1ef1a4441c5c4d1e28b7a6e2b48bd4d4a2a92f1f1e0e2815c0d08b32", "note": "unchanged"}
+  ],
+  "peer_exposure": {
+    "status": "NONE",
+    "detail": "custody repo open PR list checked: no R47-03 expert return visible to this lane at execution time; first seal BEFORE peer review preserved; this lane authored the R47-1 return (same environment), so cross-round method continuity exists and is disclosed; R47-02 peer returns read only via the adjudication member, not directly"
+  },
+  "governance": {
+    "custody_repo_writes": 0,
+    "expert_writes": "NOT_AUTHORIZED_DELIVERY_VIA_AUTHORIZED_PUBLIC_MIRROR",
+    "delivery": "public mirror repo nexusomegac27/NEXUS-OMEGA-EVIDENCE return branch + draft PR + full-stack ZIP with SHA-256 sidecars, per operator-authorized R47-1 precedent",
+    "prohibited_actions_respected": ["no private raw disclosure", "no device interaction", "no new capture", "no ADB", "no APK install", "no external write to custody/production", "no merge", "no deployment", "no claim promotion beyond C1", "no automatic next round", "no Cursor dispatch"],
+    "raw_replay": "NOT_RUN / SOURCE_GAP (no private raw data provided to experts)",
+    "reference_replay_06_R47_NOISE_REPLAY_py": "NOT_RUN (NumPy/SciPy unavailable in sandbox; private parent bytes not provided) - see D-03"
+  },
+  "environment_disclosures": [
+    "sandbox has no NumPy/SciPy/OpenSSL/zip/python/node; expert used own SHA-256/SHA-1/CRC32 implementations, self-tested against standard vectors (X-00c)",
+    "sandbox operation budget required reducing SO-T14 timing samples (D-06)",
+    "session file-loss precedent from R47-1: all stack files written via durable top-level writes (D-05)"
+  ],
+  "intake_verdict": "INTAKE_CLEAN_ALL_ANCHORS_VERIFIED"
+}

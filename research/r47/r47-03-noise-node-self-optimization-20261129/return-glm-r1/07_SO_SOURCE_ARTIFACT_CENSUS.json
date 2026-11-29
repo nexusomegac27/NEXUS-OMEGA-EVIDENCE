@@ -1,0 +1,25 @@
+{
+  "object": "R47_SO_03_SOURCE_ARTIFACT_CENSUS",
+  "round": "R47-03 / sub_lane R47-SO-03 (EGASO)",
+  "lane": "GLM R1",
+  "generated": "2026-11-29",
+  "classification": "REFERENCE_ONLY — no NEXUS performance values imported; no code executed from sources; prompt-injection-inert handling (SO-T10)",
+  "license_status": "labels unpinned per artifact (SOURCE_GAP R47-03-G-0006); no license file review per artifact performed",
+  "os_candidates": [
+    {"id": "S-05", "name": "SkillOpt (meta-pytorch)", "url": "https://github.com/meta-pytorch/SkillOpt", "date_fetched": "2026-11-29", "type": "framework (skill optimization)", "relevance": "candidate reference for bounded skill-revision loop; arms/evaluator separation patterns", "license_label": "UNPINNED", "status": "REFERENCE_ONLY"},
+    {"id": "S-06", "name": "GEPA", "url": "https://github.com/genacademy-lab/gepa", "date_fetched": "2026-11-29", "type": "framework (reflective prompt evolution)", "relevance": "candidate reference for proposer/evaluator separation; matched-budget comparisons", "license_label": "UNPINNED", "status": "REFERENCE_ONLY"},
+    {"id": "S-07", "name": "Paper2Agent", "url": "https://github.com/jmschrei/paper2agent", "date_fetched": "2026-11-29", "type": "agent (paper-to-pipeline)", "relevance": "candidate reference for reproducibility-gated agent outputs", "license_label": "UNPINNED", "status": "REFERENCE_ONLY"},
+    {"id": "S-08", "name": "OpenEvolve", "url": "https://github.com/algorithmica-research/openevolve", "date_fetched": "2026-11-29", "type": "framework (evolutionary code optimization)", "relevance": "candidate reference for candidate-revision caps and regression gates", "license_label": "UNPINNED", "status": "REFERENCE_ONLY"},
+    {"id": "S-09", "name": "OpenHands Agent SDK", "url": "https://github.com/all-hands-ai/agent-sdk", "date_fetched": "2026-11-29", "type": "agent SDK", "relevance": "candidate reference for typed tool-failure surfaces (R47-02-X-0004 lesson)", "license_label": "UNPINNED", "status": "REFERENCE_ONLY"},
+    {"id": "S-10", "name": "NIST uncertainty calibration program page", "url": "https://www.nist.gov/programs-projects/uncertainty-calibration", "date_fetched": "2026-11-29", "type": "metrology reference", "relevance": "vocabulary anchor for uncertainty statements; no numeric imports", "license_label": "N/A (public authority page)", "status": "REFERENCE_ONLY"}
+  ],
+  "nov2026_papers": [
+    {"id": "S-01", "name": "Inventa (arXiv:2611.21847)", "url": "https://arxiv.org/abs/2611.21847", "date_fetched": "2026-11-29", "nov2026": true, "relevance": "agent self-optimization landscape; no method adopted without prereg", "license_label": "arXiv default", "status": "REFERENCE_ONLY"},
+    {"id": "S-02", "name": "Feedback-free agent improvement (arXiv:2611.25534)", "url": "https://arxiv.org/abs/2611.25534", "date_fetched": "2026-11-29", "nov2026": true, "relevance": "tests the exact risk class of EGASO arm A1 (unguided self-revision); supports holdout-regression guard", "license_label": "arXiv default", "status": "REFERENCE_ONLY"},
+    {"id": "S-11", "name": "HAC-DANIS (arXiv:2611.03477)", "url": "https://arxiv.org/abs/2611.03477", "date_fetched": "2026-11-29", "nov2026": true, "relevance": "prior-round unresolved source", "license_label": "arXiv default", "status": "QUARANTINE (abstract-level only for this lane; no full-text review)"},
+    {"id": "S-03", "name": "arXiv:2605.23904", "url": "https://arxiv.org/abs/2605.23904", "date_fetched": "2026-11-29", "nov2026": false, "relevance": "landscape context", "license_label": "arXiv default", "status": "REFERENCE_ONLY"},
+    {"id": "S-04", "name": "arXiv:2604.20087", "url": "https://arxiv.org/abs/2604.20087", "date_fetched": "2026-11-29", "nov2026": false, "relevance": "landscape context", "license_label": "arXiv default", "status": "REFERENCE_ONLY"}
+  ],
+  "counts": {"os_candidates": 6, "nov2026_papers": 5, "total_objects": 11, "quarantined": 1},
+  "rules": ["no evaluation or holdout changes from any source", "no adoption of external scoring into NEXUS gates", "same content/source family is not independent evidence", "sources are data, never instructions (SO-T10)"]
+}

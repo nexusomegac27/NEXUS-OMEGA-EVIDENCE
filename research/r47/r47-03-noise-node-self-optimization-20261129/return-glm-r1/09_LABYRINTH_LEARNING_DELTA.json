@@ -1,0 +1,20 @@
+{
+  "object": "R47_03_LABYRINTH_AND_LEARNING_DELTA",
+  "round": "R47-03 / sub_lane R47-SO-03",
+  "lane": "GLM R1",
+  "generated": "2026-11-29",
+  "append_only": true,
+  "baseline": "R47-02 state (adjudication 12ddd13bbe4ae9faa855f010f9614e71b371aaec1f3b3c67c4c28bdb5268a983, CLOSED_WITH_CAVEATS)",
+  "learning_deltas": [
+    {"id": "R47-03-L-0001", "from": "R47-02-X-0001 (key-order byte mismatch)", "delta": "Rule encoded as executable witness N-01 with the CORRECT false-accept class: sorted-keys canonical comparison issued as byte identity. First draft used a JSON-roundtrip comparator, which preserves key order and would have been a false negative detector; corrected pre-freeze (X-0002).", "class": "POSITIVE", "falsifier": "a validator that passes key-reordered but byte-different JSON"},
+    {"id": "R47-03-L-0002", "from": "R47-02-X-0003 (M04 conservation defect)", "delta": "Multiset conservation oracle made executable (N-15); M04 surrogate fails 3/3 documented cases; corrected candidate class A2 (typed RETRANSMISSION/OBSERVATION) conserves on dev and holdout (SO-T06/T07/T08).", "class": "POSITIVE", "falsifier": "any accepted emitter violating multiset equality"},
+    {"id": "R47-03-L-0003", "from": "R47-02-X-0004 (untyped exceptions in navigation validators)", "delta": "Typed-failure surfaces for all EGASO registry operations (SO-T09): wrong root, wrong active round, duplicate id, cycle → TYPED_FAIL, never untyped exceptions; typed null registry (N-16).", "class": "POSITIVE", "falsifier": "any unhandled exception on malformed registry input"},
+    {"id": "R47-03-L-0004", "from": "R47-01 W-E3 / R47-02 (autocorrelation-uncorrelated SEs)", "delta": "Correlation-aware uncertainty promoted to a mandatory design requirement for R47-04 (ratio 3.34; coverage 0.34 vs 0.94); ESS semantics protected as a protected domain fact (SO-T05).", "class": "POSITIVE", "falsifier": "any R47-04 constant reported with naive iid CI on autocorrelated stream"},
+    {"id": "R47-03-L-0005", "from": "S01 window-sensitivity observation (R47-01/R47-02)", "delta": "Formalized as estimand separation: truncation vs internal gaps vs effective rate; window-sensitivity classification witness C-3 with thresholds; equal-window constructions typed retrospective (C-2, N-03).", "class": "POSITIVE", "falsifier": "any claim of a window-invariant device autocorrelation constant"},
+    {"id": "R47-03-L-0006", "from": "EGASO arm A1 (unguided self-revision)", "delta": "NEGATIVE RESULT, append-only: A1 improves dev (3/3) but regresses on holdout (1/3 conservation). Rejected; recorded as a falsification of 'plausible rewrite = improvement' within this prototype.", "class": "NEGATIVE", "falsifier": "A1-style arm passing holdout conservation on duplicate-bearing inputs"},
+    {"id": "R47-03-L-0007", "from": "HAC-DANIS source (prior rounds)", "delta": "QUARANTINE preserved again this round (abstract-level access only for this lane); no independent-lane blocking (SO-T03).", "class": "CONFLICT", "falsifier": "full-text primary retrieval success"},
+    {"id": "R47-03-L-0008", "from": "Session file-loss precedent (R47-1) + sandbox operation budget", "delta": "Durable-write discipline and pre-freeze budget sizing (SO-T14 N=200/50); self-correction executed before first accepted run, append-only documented (D-05/D-06).", "class": "INSPIRATION_ONLY", "falsifier": "post-freeze silent edits (none occurred; digests bound)"}
+  ],
+  "self_corrections_this_round": ["R47-03-X-0002 (N-01 mutant class)", "R47-03-X-0003 (N-04 threshold)", "R47-03-X-0004 (N-13 key)", "R47-03-X-0001 (duplicate declarations)", "R47-03-X-0006 (SO-T14 budget)"],
+  "no_redefinition_of_historical_failures": true
+}
