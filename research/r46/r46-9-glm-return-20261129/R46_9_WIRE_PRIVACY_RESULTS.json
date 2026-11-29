@@ -1,0 +1,225 @@
+{
+ "object": "NEXUS_OMEGA_R46_9_GLM_R1_WIRE_PRIVACY_RUNNER",
+ "scope": "local deterministic falsification; no network, no external effect; C1_DESCRIPTIVE_ONLY",
+ "node": "v24.22.3",
+ "positive_corpus": {
+  "total": 4,
+  "mock_accept": 4,
+  "hardened_accept": 4
+ },
+ "mutant_false_pass": {
+  "mock_style": 9,
+  "hardened": 0,
+  "total_mutants": 12
+ },
+ "uncaught_type_errors": {
+  "mock_style": 1,
+  "hardened": 0
+ },
+ "predictions": {
+  "P-B1_mock_false_pass>=8": {
+   "predicted": ">=8",
+   "observed": 9,
+   "status": "PASS_CANDIDATE"
+  },
+  "P-B2_hardened_false_pass==0_and_positive_accept": {
+   "predicted": "0 false-pass, all positives accepted",
+   "observed": {
+    "false_pass": 0,
+    "positives_accepted": 4,
+    "positives_total": 4
+   },
+   "status": "PASS_CANDIDATE"
+  }
+ },
+ "rows": [
+  {
+   "case": "P1",
+   "kind": "POSITIVE",
+   "mock": "ACCEPT",
+   "hardened": "ACCEPT",
+   "hardened_code": null,
+   "nis_disp": "VALID"
+  },
+  {
+   "case": "P2",
+   "kind": "POSITIVE",
+   "mock": "ACCEPT",
+   "hardened": "ACCEPT",
+   "hardened_code": null,
+   "nis_disp": "VALID"
+  },
+  {
+   "case": "P3",
+   "kind": "POSITIVE",
+   "mock": "ACCEPT",
+   "hardened": "ACCEPT",
+   "hardened_code": null,
+   "nis_disp": "ABSENT"
+  },
+  {
+   "case": "P4",
+   "kind": "POSITIVE",
+   "mock": "ACCEPT",
+   "hardened": "ACCEPT",
+   "hardened_code": null,
+   "nis_disp": "NOT_COMPUTED"
+  },
+  {
+   "case": "M1",
+   "kind": "MUTANT",
+   "expect": "REJECT",
+   "why": "int64 precision loss as JS number",
+   "mock": "ACCEPT",
+   "mock_false_pass": true,
+   "hardened": "REJECT",
+   "hardened_code": "INT64_PRECISION",
+   "hardened_typed": true,
+   "hardened_meets_expect": true,
+   "hardened_false_pass": false
+  },
+  {
+   "case": "M2",
+   "kind": "MUTANT",
+   "expect": "REJECT",
+   "why": "duplicate JSON object key",
+   "mock": "REJECT",
+   "mock_false_pass": false,
+   "hardened": "REJECT",
+   "hardened_code": "DUPLICATE_KEY",
+   "hardened_typed": true,
+   "hardened_meets_expect": true,
+   "hardened_false_pass": false
+  },
+  {
+   "case": "M3",
+   "kind": "MUTANT",
+   "expect": "REJECT",
+   "why": "asymmetric covariance",
+   "mock": "ACCEPT",
+   "mock_false_pass": true,
+   "hardened": "REJECT",
+   "hardened_code": "ASYMMETRIC",
+   "hardened_typed": true,
+   "hardened_meets_expect": true,
+   "hardened_false_pass": false
+  },
+  {
+   "case": "M4",
+   "kind": "MUTANT",
+   "expect": "REJECT",
+   "why": "negative NIS with PSD S and real innovation",
+   "mock": "ACCEPT",
+   "mock_false_pass": true,
+   "hardened": "REJECT",
+   "hardened_code": "IMPOSSIBLE_NIS",
+   "hardened_typed": true,
+   "hardened_meets_expect": true,
+   "hardened_false_pass": false
+  },
+  {
+   "case": "M5",
+   "kind": "MUTANT",
+   "expect": "NOT_COMPUTED",
+   "why": "NIS present but innovation null",
+   "mock": "ACCEPT",
+   "mock_false_pass": false,
+   "hardened": "ACCEPT",
+   "hardened_code": null,
+   "hardened_typed": false,
+   "hardened_meets_expect": true,
+   "hardened_false_pass": false
+  },
+  {
+   "case": "M6",
+   "kind": "MUTANT",
+   "expect": "REJECT",
+   "why": "unknown clock-map source",
+   "mock": "ACCEPT",
+   "mock_false_pass": true,
+   "hardened": "REJECT",
+   "hardened_code": "UNKNOWN_CLOCK_SOURCE",
+   "hardened_typed": true,
+   "hardened_meets_expect": true,
+   "hardened_false_pass": false
+  },
+  {
+   "case": "M7",
+   "kind": "MUTANT",
+   "expect": "REJECT",
+   "why": "future capture time vs source_now",
+   "mock": "ACCEPT",
+   "mock_false_pass": true,
+   "hardened": "REJECT",
+   "hardened_code": "FUTURE_SOURCE_TIME",
+   "hardened_typed": true,
+   "hardened_meets_expect": true,
+   "hardened_false_pass": false
+  },
+  {
+   "case": "M8",
+   "kind": "MUTANT",
+   "expect": "DROP_FLAG",
+   "why": "nested sensitive field under allowed container",
+   "mock": "ACCEPT",
+   "mock_false_pass": false,
+   "hardened": "ACCEPT",
+   "hardened_code": null,
+   "hardened_typed": false,
+   "hardened_meets_expect": true,
+   "hardened_false_pass": false
+  },
+  {
+   "case": "M9",
+   "kind": "MUTANT",
+   "expect": "TYPED_ERROR",
+   "why": "source identity as array",
+   "mock": "ACCEPT",
+   "mock_false_pass": true,
+   "hardened": "REJECT",
+   "hardened_code": "TYPE_MISMATCH",
+   "hardened_typed": true,
+   "hardened_meets_expect": true,
+   "hardened_false_pass": false
+  },
+  {
+   "case": "M10",
+   "kind": "MUTANT",
+   "expect": "REJECT",
+   "why": "digest missing under require-digest policy",
+   "mock": "ACCEPT",
+   "mock_false_pass": true,
+   "hardened": "REJECT",
+   "hardened_code": "DIGEST_REQUIRED",
+   "hardened_typed": true,
+   "hardened_meets_expect": true,
+   "hardened_false_pass": false
+  },
+  {
+   "case": "M11",
+   "kind": "MUTANT",
+   "expect": "REJECT",
+   "why": "non-finite number token 1e999",
+   "mock": "ACCEPT",
+   "mock_false_pass": true,
+   "hardened": "REJECT",
+   "hardened_code": "NON_FINITE",
+   "hardened_typed": true,
+   "hardened_meets_expect": true,
+   "hardened_false_pass": false
+  },
+  {
+   "case": "M12",
+   "kind": "MUTANT",
+   "expect": "REJECT",
+   "why": "depth overflow beyond 32",
+   "mock": "ACCEPT",
+   "mock_false_pass": true,
+   "hardened": "REJECT",
+   "hardened_code": "DEPTH_OVERFLOW",
+   "hardened_typed": true,
+   "hardened_meets_expect": true,
+   "hardened_false_pass": false
+  }
+ ]
+}

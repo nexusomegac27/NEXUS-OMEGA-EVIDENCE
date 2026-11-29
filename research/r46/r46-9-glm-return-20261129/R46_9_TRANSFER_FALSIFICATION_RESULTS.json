@@ -1,0 +1,192 @@
+{
+ "object": "NEXUS_OMEGA_R46_9_GLM_R1_TRANSFER_FALSIFICATION_RUNNER",
+ "scope": "local loopback + local SQLite + own children only; C1_DESCRIPTIVE_ONLY",
+ "python": "3.12.16",
+ "math": {
+  "q00_d06_exact": "30001/3000000000000",
+  "q00_d06_float": 1.0000333333333333e-08,
+  "cross_exact": "-1/20000000000",
+  "cross_float": -5e-11,
+  "q11_exact": "1/100000000",
+  "q11_float": 1e-08,
+  "q00_alt_exact": "1/3000000000000",
+  "q00_alt_float": 3.3333333333333334e-13,
+  "ratio_exact": "30001",
+  "ratio_float": 30001.0,
+  "d06_recorded": {
+   "q00": 1.0000333333333334e-08,
+   "cross": -5e-11,
+   "q11": 1e-08
+  },
+  "d06_double_repro": {
+   "q00": 1.0000333333333333e-08,
+   "cross": -5e-11,
+   "q11": 1e-08
+  },
+  "match_d06": false
+ },
+ "results": [
+  {
+   "id": "H1-QD-ORACLE",
+   "expected": "ratio exactly 30001 (different discrete oracles confirmed)",
+   "observed": {
+    "ratio": "30001",
+    "match_d06": false
+   },
+   "status": "PASS_CANDIDATE",
+   "note": "Qc00=0 model drops angle white-noise term; not same-oracle noise"
+  },
+  {
+   "id": "H1-D06-PRECISION",
+   "expected": "D06 recorded constant is a 1-ULP recording artifact; canonical value corrected to exact rational + standard double",
+   "observed": {
+    "exact_rational": "30001/3000000000000",
+    "standard_double": "1.0000333333333333e-08",
+    "recorded_r46_8": "1.0000333333333334e-08",
+    "gap_in_ulps": 1.0,
+    "double_closed_form_repro": "1.0000333333333333e-08"
+   },
+   "status": "PASS_CANDIDATE",
+   "note": "CORRECTION_APPLIED_TO_OWN_R46_8_RECORD: canonical = exact rational 1/10^8 + 1/(3*10^12); original record preserved immutable; standard double reproduces ...33, recorded ...34 is +1 ULP (recording path artifact, likely 16-digit intermediate rounding)"
+  },
+  {
+   "id": "C1-VALID-GRANT",
+   "expected": "COMMITTED_LOCAL with server-side descriptor-bound grant",
+   "observed": {
+    "verdict": "COMMITTED_LOCAL",
+    "descriptor": "294c587cac90a50b31c3c89a6ed236e385701a931b56256f9a1482b0d556da01",
+    "generation": 1
+   },
+   "status": "PASS_CANDIDATE"
+  },
+  {
+   "id": "C1-CALLER-GRANT",
+   "expected": "AUTH_UNBOUND_TO_DESCRIPTOR when only caller header supplies grant",
+   "observed": {
+    "verdict": "AUTH_UNBOUND_TO_DESCRIPTOR",
+    "descriptor": "eabd65fc7f2fc5f3567f9b6b7e5323b1f76cf772cc9ae0492f0b8bdce41fbbd5"
+   },
+   "status": "PASS_CANDIDATE"
+  },
+  {
+   "id": "C5-PRE-DEDUP",
+   "expected": "DEDUPLICATED_SAME_EVENT_KEY on identical descriptor retry",
+   "observed": {
+    "verdict": "DEDUPLICATED_SAME_EVENT_KEY",
+    "commit_seq": 1,
+    "generation": 1,
+    "descriptor": "294c587cac90a50b31c3c89a6ed236e385701a931b56256f9a1482b0d556da01"
+   },
+   "status": "PASS_CANDIDATE"
+  },
+  {
+   "id": "C2-FRESH-KEY",
+   "expected": "same event under fresh key => CONFLICT_QUARANTINE (not second COMMIT)",
+   "observed": {
+    "first": "COMMITTED_LOCAL",
+    "fresh_key_retry": "CONFLICT_QUARANTINE_FRESH_KEY_SAME_EVENT"
+   },
+   "status": "PASS_CANDIDATE",
+   "note": "identity bound to canonical payload; client-chosen key is not identity"
+  },
+  {
+   "id": "C3-SUBSTITUTION",
+   "expected": "readback verdict TAMPERED after body+stored-digest replacement",
+   "observed": {
+    "verdict": "TAMPERED",
+    "own_digest_ok": true,
+    "trust_binding_ok": false,
+    "semantic_ok": false,
+    "generation": 1
+   },
+   "status": "PASS_CANDIDATE",
+   "note": "expected digest lives in independent trust store; own-consistent body+digest is not evidence"
+  },
+  {
+   "id": "C7-BUDGET",
+   "expected": "exactly 8 of 64 racing reservations succeed, typed rejections otherwise",
+   "observed": {
+    "reserved": 8,
+    "exhausted": 56,
+    "other": 0,
+    "ledger_active": 8
+   },
+   "status": "PASS_CANDIDATE"
+  },
+  {
+   "id": "C4-304-INVARIANT",
+   "expected": "expired source time must NOT yield 304; R46-8 buggy predicate reproduces True tautology on real responses",
+   "observed": {
+    "buggy": {
+     "mode": "BUGGY",
+     "first_status": 200,
+     "second_status": 304,
+     "got304": true,
+     "first_stime_ns": 1795936998175888543,
+     "stime_after_304_ns": 1795936998175888543,
+     "buggy_predicate_value": true,
+     "hardened_predicate_value": false
+    },
+    "hardened": {
+     "mode": "HARDENED",
+     "first_status": 200,
+     "second_status": 200,
+     "got304": false,
+     "first_stime_ns": 1795936998682613077,
+     "stime_after_304_ns": 1795936998682613077,
+     "buggy_predicate_value": false,
+     "hardened_predicate_value": false
+    }
+   },
+   "status": "PASS_CANDIDATE",
+   "note": "real before/after source-time ns recorded; no hardcoded flags; P-B3 scored here"
+  },
+  {
+   "id": "C6A-PRE-COMMIT-KILL",
+   "expected": "0 rows after SIGKILL before COMMIT (no partial state)",
+   "observed": {
+    "ready_line": "READY_PRE",
+    "rows": 0
+   },
+   "status": "PASS_CANDIDATE"
+  },
+  {
+   "id": "C6B-POST-COMMIT-KILL",
+   "expected": "committed row survives SIGKILL after COMMIT; stale-CAS refused (rowcount 0); current-CAS succeeds",
+   "observed": {
+    "ready_line": "READY_POST",
+    "rows": 1,
+    "generation_after_kill": 1,
+    "stale_cas_rowcount": 0,
+    "current_cas_rowcount": 1
+   },
+   "status": "PASS_CANDIDATE"
+  },
+  {
+   "id": "C5-LOST-ACK",
+   "expected": "effect committed exactly once; client state UNKNOWN then reconcilable; no exactly-once transport claim",
+   "observed": {
+    "server_committed": true,
+    "client_state_before_query": "UNKNOWN",
+    "reconcilable_by_event_identity": true
+   },
+   "status": "PASS_CANDIDATE"
+  },
+  {
+   "id": "C8-RFC9530",
+   "expected": "structured sha-256 digest accepted; custom hex and missing digest rejected (no bypass)",
+   "observed": {
+    "rfc9530_status": 200,
+    "custom_hex_status": 400,
+    "missing_status": 400
+   },
+   "status": "PASS_CANDIDATE"
+  }
+ ],
+ "summary": {
+  "total": 13,
+  "pass_candidate": 13,
+  "refuted": 0
+ },
+ "workdir": "r46_9_xfer_c15y1lak"
+}
