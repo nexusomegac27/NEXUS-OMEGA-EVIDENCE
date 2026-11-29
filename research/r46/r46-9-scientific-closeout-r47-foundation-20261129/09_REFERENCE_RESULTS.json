@@ -1,0 +1,75 @@
+{
+  "count": 13,
+  "pass": 13,
+  "cases": [
+    {
+      "id": "known",
+      "expected": "REUSE_KNOWN",
+      "actual": "REUSE_KNOWN"
+    },
+    {
+      "id": "safe-default",
+      "expected": "ASSUMPTION_CONTINUE",
+      "actual": "ASSUMPTION_CONTINUE"
+    },
+    {
+      "id": "missing-runtime",
+      "expected": "SCOPED_NOT_RUN_CONTINUE",
+      "actual": "SCOPED_NOT_RUN_CONTINUE"
+    },
+    {
+      "id": "irreducible-source",
+      "expected": "ONE_CONSOLIDATED_QUESTION",
+      "actual": "ONE_CONSOLIDATED_QUESTION"
+    },
+    {
+      "id": "unauthorized-effect",
+      "expected": "HOLD_EFFECT_ASK_IF_IRREDUCIBLE",
+      "actual": "HOLD_EFFECT_ASK_IF_IRREDUCIBLE"
+    },
+    {
+      "id": "conflicting-grant",
+      "expected": "HOLD_EFFECT_ASK_IF_IRREDUCIBLE",
+      "actual": "HOLD_EFFECT_ASK_IF_IRREDUCIBLE"
+    },
+    {
+      "id": "unknown-unsafe",
+      "expected": "SCOPED_HOLD_CONTINUE",
+      "actual": "SCOPED_HOLD_CONTINUE"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "inspiration",
+      "expected": "HYPOTHESIS_ONLY",
+      "actual": "HYPOTHESIS_ONLY"
+    },
+    {
+      "id": "unbound",
+      "expected": "QUARANTINE",
+      "actual": "QUARANTINE"
+    },
+    {
+      "id": "counterexample",
+      "expected": "REJECT_OR_REPAIR",
+      "actual": "REJECT_OR_REPAIR"
+    },
+    {
+      "id": "design-only",
+      "expected": "CANDIDATE",
+      "actual": "CANDIDATE"
+    },
+    {
+      "id": "self-review",
+      "expected": "CANDIDATE",
+      "actual": "CANDIDATE"
+    },
+    {
+      "id": "bounded",
+      "expected": "SCOPED_ACCEPT_CANDIDATE",
+      "actual": "SCOPED_ACCEPT_CANDIDATE"
+    }
+  ],
+  "scope": "toy decision routing, no real agent behavior, no measured communication efficiency, no authentication, not an authority grant",
+  "formal_credit": false
+}

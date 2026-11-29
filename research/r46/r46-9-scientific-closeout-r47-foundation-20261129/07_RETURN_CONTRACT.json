@@ -1,0 +1,94 @@
+{
+  "protocol": "NEXUS_NEUTRAL_FULL_SCOPE_SCIENTIFIC_MANDATE_V1",
+  "domains": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H"
+  ],
+  "all_required_every_expert": true,
+  "neutral": true,
+  "self_disclosure": true,
+  "initial_seal": true,
+  "prior_exposure_required": true,
+  "allowed_status": [
+    "PASS_CANDIDATE",
+    "PARTIAL",
+    "NOT_RUN",
+    "HOLD",
+    "REJECT",
+    "NO_MATERIAL_DELTA"
+  ],
+  "deliverables": [
+    {
+      "name": "R46_SCIENTIFIC_CLOSEOUT",
+      "required": [
+        "rounds1-9 exact claim ledger",
+        "original and corrected values",
+        "evidence class and source pins",
+        "counterexamples",
+        "remaining gaps",
+        "no aggregate gate inflation"
+      ]
+    },
+    {
+      "name": "CURSOR_FINAL_INTEGRATION_MATRIX",
+      "state": "PREPARED_NOT_DISPATCHED",
+      "required": [
+        "M01-M09 modules",
+        "actual source path or SOURCE_GAP",
+        "dependency/version",
+        "input/output",
+        "test and expected result",
+        "scope and rollback",
+        "separate effect authority",
+        "phase and next action"
+      ]
+    },
+    {
+      "name": "R47_MANIFEST_REVIEW_DELTA",
+      "required": [
+        "methodological review",
+        "interaction learning records",
+        "positive/negative/inspiration",
+        "candidate rule and regression",
+        "research priorities",
+        "communication ambiguities",
+        "unresolved R46 evidence"
+      ]
+    }
+  ],
+  "required_files": [
+    "SELF_DISCLOSURE",
+    "SEALED_FIRST_FINDINGS",
+    "DOMAIN_COVERAGE",
+    "PREREG_AND_DEVIATIONS",
+    "SOURCE_REGISTER",
+    "RUNNABLE_CODE_FIXTURES_RESULTS",
+    "CLAIM_LEDGER",
+    "INTEGRATION_MATRIX",
+    "R47_MANIFEST_DELTA",
+    "INTERACTION_LEARNING_LEDGER",
+    "RESOURCE_RECEIPT",
+    "SHA256SUMS"
+  ],
+  "gates": {
+    "historical_physical": "0/14",
+    "historical_negative": "0/24",
+    "quorum": "0/3",
+    "full_science": "0/10",
+    "ALT_D": "ACTIVE",
+    "E23": "HOLD",
+    "W1_B01_B05": "OPEN",
+    "bodytwin_validated": false,
+    "formal_credit": "NONE",
+    "do_not_sum": true
+  },
+  "next": "R46_9_RETURN_FOR_AXIOM_ADJUDICATION",
+  "cursor": "NONE_UNTIL_OPERATOR_CLOSEOUT_AND_SEPARATE_ORDER",
+  "r47": "PREPARED_NOT_OPENED"
+}
