@@ -10,7 +10,7 @@
       "status": "COVERED",
       "classes_used": ["BYTE_VERIFIED", "COMPUTATIONAL_REPRODUCTION"],
       "artifacts": ["01_INTAKE_INTEGRITY.json", "04_ENTRY_EVIDENCE_ADJUDICATION.json C-0001..C-0003", "15_RESULTS.json W-A1..W-A4"],
-      "summary": "Alle Anker byte-verifiziert; Provenance-Graph 10 Knoten; Manifest-Nullraten als Defekt geflaggt; Build-Bindung PARTIAL; Hash-Beweiskraft prÃ¤zisiert."
+      "summary": "Alle Anker byte-verifiziert; Provenance-Graph 10 Knoten; Manifest-Nullraten als Defekt geflaggt; Build-Bindung PARTIAL; Hash-Beweiskraft präzisiert."
     },
     {
       "domain": "B",
@@ -18,7 +18,7 @@
       "status": "COVERED",
       "classes_used": ["EXECUTED_PHYSICAL_DESCRIPTIVE_PARENT", "COMPUTATIONAL_REPRODUCTION", "EXECUTED_SYNTHETIC", "HYPOTHESIS"],
       "artifacts": ["05_CAPTURE_TIME_FALSIFICATION.md", "04 C-0004..C-0007, X-0001..X-0004", "15_RESULTS.json W-B1..W-B8"],
-      "summary": "Trunkierung/LÃ¼cken/Rate als getrennte Estimanden; 80Ãdt-Muster als Hypothese gebunden; GYRO-Sub-Threshold-Schranken; fÃ¼nf Pflicht-Gegenbeispiele gefangen."
+      "summary": "Trunkierung/Lücken/Rate als getrennte Estimanden; 80×dt-Muster als Hypothese gebunden; GYRO-Sub-Threshold-Schranken; fünf Pflicht-Gegenbeispiele gefangen."
     },
     {
       "domain": "C",
@@ -26,7 +26,7 @@
       "status": "COVERED",
       "classes_used": ["COMPUTATIONAL_REPRODUCTION", "DESIGN"],
       "artifacts": ["06_EMPIRICAL_MODEL_LIMITS.md", "04 C-0008..C-0010", "15_RESULTS.json W-C1..W-C7"],
-      "summary": "IdentitÃ¤t 4.08e-10; SPD/Kondition; lag-1-HeterogenitÃ¤t mit ESS-Inflation; identifizierbar/nicht-identifizierbar trennscharf; NIS/NEES NOT_COMPUTED."
+      "summary": "Identität 4.08e-10; SPD/Kondition; lag-1-Heterogenität mit ESS-Inflation; identifizierbar/nicht-identifizierbar trennscharf; NIS/NEES NOT_COMPUTED."
     },
     {
       "domain": "D",
@@ -34,7 +34,7 @@
       "status": "COVERED",
       "classes_used": ["REPORTED", "DESIGN"],
       "artifacts": ["04 C-0011", "05 H6", "15_RESULTS.json W-D1..W-D3"],
-      "summary": "R47-OBS-0001 ohne kausale Zuschreibung; 7 Falsifikator-Kontrollen als Design; Nullmodell gebunden; keine physische AusfÃ¼hrung."
+      "summary": "R47-OBS-0001 ohne kausale Zuschreibung; 7 Falsifikator-Kontrollen als Design; Nullmodell gebunden; keine physische Ausführung."
     },
     {
       "domain": "E",
@@ -42,7 +42,7 @@
       "status": "COVERED",
       "classes_used": ["EXECUTED_SYNTHETIC", "COMPUTATIONAL_REPRODUCTION"],
       "artifacts": ["04 C-0012", "06 Abschnitt 4", "15_RESULTS.json W-E1..W-E3"],
-      "summary": "NIS/NEES-Semantik als Regression gebunden; Q00-Orakel-Trennung; naive-SE-InvaliditÃ¤t Monte-Carlo-belegt (4.24Ã)."
+      "summary": "NIS/NEES-Semantik als Regression gebunden; Q00-Orakel-Trennung; naive-SE-Invalidität Monte-Carlo-belegt (4.24×)."
     },
     {
       "domain": "F",
