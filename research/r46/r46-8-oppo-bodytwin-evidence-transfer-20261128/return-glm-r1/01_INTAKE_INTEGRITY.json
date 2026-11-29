@@ -1,0 +1,49 @@
+{
+  "object": "R46_8_EXTERNAL_NEUTRAL_EVIDENCE_TRANSFER_ORDER_R0",
+  "verification_utc_basis": "2026-11-29T03:30:00Z (Agentenzeit Europe/Berlin; nicht extern attestiert)",
+  "source": {
+    "repo": "nexusomegac27/NEXUS-OMEGA-EVIDENCE",
+    "issue": 485,
+    "draft_pr": 486,
+    "head": "92596bf50e63d3d65c9c381db9d4e4e31b03818d",
+    "path": "research/r46/r46-8-oppo-bodytwin-evidence-transfer-20261128/"
+  },
+  "order_zip": {
+    "name": "R46_8_EXTERNAL_NEUTRAL_EVIDENCE_TRANSFER_ORDER_R0.zip",
+    "bytes": 39410,
+    "sha256_local_computed": "b23bf61d6adbeba72c1cf0e83abfffc90f404985de762883b4f38a3ea5b3f154",
+    "sha256_sidecar": "b23bf61d6adbeba72c1cf0e83abfffc90f404985de762883b4f38a3ea5b3f154",
+    "sidecar": "MATCH",
+    "members": 10,
+    "crc": "10/10 PASS",
+    "compression": "STORED (method 0), alle Mitglieder",
+    "manifest": {
+      "file": "99_SHA256SUMS.txt",
+      "bytes": 752,
+      "sha256": "f81c28b26278e9a0533bcd17f13d9a505e0b1fb960f0b0e70dfcfa7b3d19b349",
+      "expected_manifest_sha256": "f81c28b26278e9a0533bcd17f13d9a505e0b1fb960f0b0e70dfcfa7b3d19b349",
+      "status": "MATCH"
+    },
+    "member_sha256": "10/10 MATCH gegen 99_SHA256SUMS.txt",
+    "loose_repo_members": "12 Eintraege im Auftragspfad (9 Manifest-Mitglieder + 99_SHA256SUMS.txt + ZIP + Sidecar); Git-Blob-SHAs via Readback registriert"
+  },
+  "method": "ZIP-Bytes via Base64-Bridge in TS-Sandbox; eigene Implementierungen: Base64-Decode, SHA-256 (FIPS 180-4, gegen Standard-Testvektoren in 03_WITNESSES_RUNNER.js W00 verifiziert), CRC32 (IEEE 802.3), ZIP-Central-Directory-Parser, DEFLATE-Inflater (nicht benoetigt, Mitglieder STORED), UTF-8-Decoder",
+  "parent_chain": {
+    "r46_7_parent": { "issue": 483, "pr": 484, "head": "31465a5d8c4c32894cb676216a6aedec9839c92f", "zip_bytes": 45110, "sha256": "d9a8ea0d4a9b59ad3df235feff49437adab1f8ff0ef6d849139a5474159e25b7", "verified_by": "AXIOM (02_ADJUDICATION.json des R46-8-Auftrags); von GLM-Lane nicht unabhaengig replayed" },
+    "r21_evidence_sha256": "e200a51eff049fcfc28d77524c850dcfe1b9061dee28f1fc08f1121630d002c6",
+    "r21_evidence_member_check": "MATCH (ZIP-Mitglied 08_R21_PARENT_EVIDENCE.json)"
+  },
+  "key_reference_facts": {
+    "05_REFERENCE_py_sha256": "47baa9967c4be937c6f79f3f9bd1b2da4502afa9d565bc9df31fd8dabd98cbce",
+    "axiom_executed_reference": { "checks": "14/14", "result_sha256": "6d0c1849415a0bb59092e7099d8dbe02ac73baad9447a985b38a81f5c9908605" },
+    "axiom_expected_public_digest": "0322b647c3c80f3b078df381a0413d4c50ac2de27d624ed60415ef4694dd1e42",
+    "original_r46_6_model_source_sha256": "d79c458572cdf958fd84743db9b8bbf163b5d1e77145b97a0395f56ff3f8bce9",
+    "original_A": [[0, -1], [0, 0]]
+  },
+  "holds_observed_at_intake": {
+    "physical14": "0/14", "canonical_negative": "0/24", "quorum": "0/3", "full_science": "0/10",
+    "alt_d": "ACTIVE", "e23": "HOLD", "w1": "OPEN", "b01_b05": "OPEN",
+    "claim_ceiling": "C1_DESCRIPTIVE_ONLY", "cursor": "PROHIBITED_UNTIL_R46_9_CLOSEOUT", "do_not_sum": true
+  },
+  "verdict": "INPUT_INTEGRITY_VERIFIED"
+}

@@ -1,0 +1,36 @@
+{
+  "object": "NEXUS_OMEGA_VIBE_R46_8_RESOURCE_RECEIPT_GLM_R1_20261129_R0",
+  "declaration_basis": "01_ORDER.md: tatsaechliche aggregierte Ressourcen angeben; unbekannt ist nicht null",
+  "window": "R46-8-GLM-Lane-Sitzung 2026-11-28 bis 2026-11-29 (inkl. Nachkompaktionsfortfuehrung; fruehere Segmente derselben Lane eingerechnet, soweit beobachtbar)",
+  "compute": {
+    "runtime": "Vibe-Sandbox (JavaScript/TypeScript, kein Node-Prozess, kein fs/crypto.subtle/TextEncoder)",
+    "runner_runtime_ms": 63,
+    "runner_executions": "mehrere Debug-Läufe + 2 finale Laeufe (kompakt + voll)",
+    "note": "Runner V2 nach dokumentierten Korrekturen; Laufzeit stabil ~55-67 ms"
+  },
+  "network": {
+    "unified_search_queries": 6,
+    "direct_url_opens": 8,
+    "distinct_primary_objects_retrieved": 12,
+    "retries": "<=2 pro Route (Auftragsdeckel eingehalten)",
+    "github_api_calls": "Branch-Erstellung 1, Pushes 2 (Seal + Final), Readback-Verifikationen gezaehlt im TRANSFER_NOTE",
+    "paid_calls": 0
+  },
+  "time": {
+    "user_timezone": "Europe/Berlin",
+    "session_start_reported": "2026-11-28 (vor Siegel)",
+    "final_assembly_utc": "2026-11-29T03:40Z-03:55Z",
+    "attestation": "keine unabhaengige Zeitattestierung; Sandbox-/Host-Uhr"
+  },
+  "tokens": {
+    "input_output_tokens": "UNKNOWN (kein Zaehler zugänglich offengelegt; nicht als 0 deklariert)",
+    "context_compactions": "mehrere (Dialog wurde komprimiert und fortgefuehrt)"
+  },
+  "children_subagents": 0,
+  "new_tools_installs_rights": "keine (keine Installation, keine neuen Rechte, keine bezahlten Aufrufe)",
+  "storage": {
+    "workspace_resets_observed": "mind. 1 in frueherem Segment; lokale Dateien als fluechtig behandelt; GitHub-Push frueh und haeufig",
+    "artifacts": "Siegel-ZIP 21375 B (gepusht), Return-ZIP (dieser Stack, gepusht)"
+  },
+  "cost_estimate": "UNKNOWN (keine Kostenangabe zugänglich)"
+}

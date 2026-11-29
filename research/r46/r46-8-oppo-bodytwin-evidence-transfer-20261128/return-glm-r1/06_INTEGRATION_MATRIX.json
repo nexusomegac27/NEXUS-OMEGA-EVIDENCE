@@ -1,0 +1,84 @@
+{
+  "object": "NEXUS_OMEGA_VIBE_R46_8_INTEGRATION_MATRIX_GLM_R1_20261129_R0",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "pipeline": "OPPO CPH2219 (Sensorik) -> NEXUS_APP (Erfassung/Outbox) -> private Evidenz (Intake/Snapshot/Pointer) -> BodyTwin-Oeffentlichansicht (https://www.nexus-mobile.de/bodytwin/)",
+  "matrix": [
+    {
+      "source": "R21-Historie (7014 ACC + 7004 GYRO, Produzenten-Aggregat, 09_R21_PARENT_EVIDENCE.json)",
+      "target_module": "NEXUS_APP: Erfassungslifecycle",
+      "binding": "nur historisches Aggregat; kein Rohdatenzugriff fuer externe Experten; Kalibrierung NICHT durchfuehrbar (W-E5: NOT_COMPUTED)",
+      "status": "PRESERVED_NOT_RECALIBRATED"
+    },
+    {
+      "source": "05_REFERENCE.py (R8-Referenz, SHA 47baa996…)",
+      "target_module": "private Evidenz: intake/snapshot/pointer + Observer",
+      "binding": "exakter TS-Port; 14/14 Checks; Digest-Gleichheit mit 06_RESULTS.json",
+      "status": "REPRODUCED_IN_SANDBOX"
+    },
+    {
+      "source": "04_CONTRACT.md (Transfer-Vertrag V0)",
+      "target_module": "private Evidenz: Zustandsmaschinen-Vertrag (DENIED/CONFLICT/HOLD_*/COMMITTED_LOCAL/DUPLICATE/VERIFIED_MOCK/UNKNOWN)",
+      "binding": "W-C1 bis W-C7 pruefen Vertragssemantik modelliert; kein Produktionsanspruch",
+      "status": "CONTRACT_WITNESSED"
+    },
+    {
+      "source": "RFC 9111 §4.3.4 / RFC 9110 (Conditional GET)",
+      "target_module": "Transport-Schicht: 304-Revalidierung",
+      "binding": "304 veraendert Quellen-Erfassungszeit nicht (W-D1); Transportzustand getrennt von Beobachtungsalter",
+      "status": "SEMANTIC_WITNESS_EXECUTED"
+    },
+    {
+      "source": "RFC 9530 (Digest Fields)",
+      "target_module": "Transport-Schicht: Content-Digest als Byte-Integritaet, nicht Autorisierung",
+      "binding": "Hash nicht Wahrheit (Vertrag + BodyTwin-Seite selbst: „HASH-MATCH ≠ WISSENSCHAFTLICHE WAHRHEIT“)",
+      "status": "SEMANTIC_BINDING_DOCUMENTED"
+    },
+    {
+      "source": "SQLite atomiccommit/WAL-Dokumentation",
+      "target_module": "private Evidenz: lokale Transaktionsebene",
+      "binding": "in-memory Store mit Journal-Staging ersetzt SQLite (D02); Einzeltransaktion-Atomaritaet modelliert; kein Power-Loss-Test",
+      "status": "MODELED"
+    },
+    {
+      "source": "Android WorkManager define-work/manage-work",
+      "target_module": "NEXUS_APP: Retry/Lifecycle-Adapter",
+      "binding": "design-only: geplante Arbeit ≠ Sensorzeit ≠ exactly-once; kein Listener nach approved STOP (W-D4 NOT_RUN-Eintraege)",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "source": "Android 17 QPR3 Beta4 (DP11.261030.003, 2026-11-12) + Beta2 Motion-Sensor-Issue 568078965",
+      "target_module": "NEXUS_APP: Regressionskandidat Lifecycle/Sensor-Listener",
+      "binding": "API33-Applizierbarkeit NOT_ESTABLISHED; Regression nur als Designkandidat",
+      "status": "REGISTERED_NOT_ESTABLISHED"
+    },
+    {
+      "source": "BodyTwin-Live-Seite (Abruf 2026-11-29 erfolgreich, zuvor fehlgeschlagen)",
+      "target_module": "BodyTwin-Oeffentlichansicht",
+      "binding": "gelesene Selbstauskunft: canon V8.4.5, last_verified 2026-09-12, wissenschaftliche Validierung NEIN, Trial 001 DESIGNED_NOT_EXECUTED, Governance SOURCE_GAP/HOLD_DEPLOY_GAP/HOLD_R9_MJS_PREREQUISITE; Abruf ≠ neue Messung",
+      "status": "OBSERVED_READBACK_C1"
+    },
+    {
+      "source": "arXiv 2611.03477 (HAC-DANIS, eingereicht 2026-11-02)",
+      "target_module": "Statistik-Layer: Prozessrauschen-Kalibrierungsdiagnose",
+      "binding": "relevanter Neufund fuer Domäne E: NIS-basierte HAC-Dimensionstestung ohne Ground Truth; Quadrierung der R7-HAC-Groessenproblematik, aber NOCH NICHT in W-E1/E2 integriert (offene Arbeit fuer R46-9)",
+      "status": "REGISTERED_CANDIDATE_NOT_INTEGRATED"
+    }
+  ],
+  "r46_9_preparation": {
+    "acceptance_map": "R8-N01 bis N30/P01 bis P06 in 08_GATES_AND_HOLDS.json mit Ist-Status; Uebergabe an Cursor erst nach operatordeklarierter R46-9-Closeout",
+    "rollback_map": [
+      "Pointer-Generierung vergleichen-und-tauschen (CAS); kein Rollback durch alte Retries (W-C1: old_retry_no_rollback)",
+      "Verlorener ACK: Sender bleibt pending, Retry liefert DUPLICATE ohne neuen Effekt (W-C2)",
+      "Vor Commit: Journal-Rollback ohne Effekt (W-C1: rollback_before_pointer)",
+      "Tamper: Observer liefert HOLD_MISMATCH statt stiller Aktualisierung (W-C1/W-C7)"
+    ],
+    "open_for_r46_9": [
+      "echte SQLite-/HTTP-Schleife statt Modell (D02/D03 aufloesen, wo Laufzeit verfuegbar)",
+      "Java/Kotlin-Paritaet (D04)",
+      "HAC-DANIS als Kandidat gegen W-E1/E2-Budgets testen",
+      "D1-D3-awaiting-owner-Punkte und ALT_D bleiben unangetastet"
+    ]
+  },
+  "cursor_handoff": "PROHIBITED_UNTIL_R46_9_CLOSEOUT",
+  "do_not_sum": true
+}

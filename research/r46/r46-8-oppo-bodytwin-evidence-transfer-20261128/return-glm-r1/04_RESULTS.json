@@ -1,0 +1,1143 @@
+{
+  "summary": {
+    "totalWitnesses": 30,
+    "passed": 30,
+    "failed": [],
+    "acceptance": "ALL_PREREG_CHECKS_PASS",
+    "runtimeMs": 63,
+    "divergences": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06"
+    ],
+    "next": "R46_8_RETURN_FOR_AXIOM_ADJUDICATION"
+  },
+  "checks": [],
+  "witnesses": {
+    "W00": {
+      "id": "W00",
+      "name": "crypto/selftest",
+      "sub": [
+        {
+          "t": "sha256(\"abc\")",
+          "ok": true
+        },
+        {
+          "t": "sha256(\"\")",
+          "ok": true
+        },
+        {
+          "t": "sha256(fox)",
+          "ok": true
+        },
+        {
+          "t": "sha256(448x\"a\")",
+          "ok": true
+        },
+        {
+          "t": "crc32(\"123456789\")",
+          "ok": true
+        },
+        {
+          "t": "utf8 roundtrip",
+          "ok": true
+        },
+        {
+          "t": "b64 roundtrip",
+          "ok": true
+        },
+        {
+          "t": "sha256 vs known 56B",
+          "ok": true
+        }
+      ],
+      "pass": true
+    },
+    "W01": {
+      "id": "W01",
+      "name": "intake integrity",
+      "sub": [
+        {
+          "t": "zip sha256 == sidecar",
+          "ok": true
+        },
+        {
+          "t": "zip bytes == 39410",
+          "ok": true
+        },
+        {
+          "t": "members==10",
+          "ok": true
+        },
+        {
+          "t": "crc 10/10",
+          "ok": true
+        },
+        {
+          "t": "member sha 9/9 vs 99-list",
+          "ok": true
+        },
+        {
+          "t": "manifest sha == f81c28b2…",
+          "ok": true
+        }
+      ],
+      "pass": true
+    },
+    "W-SEAL": {
+      "id": "W-SEAL",
+      "name": "first findings seal self-verification",
+      "sub": [
+        {
+          "t": "seal zip sha256",
+          "ok": true
+        },
+        {
+          "t": "seal crc",
+          "ok": true
+        },
+        {
+          "t": "seal member shas 3/3",
+          "ok": true
+        }
+      ],
+      "pass": true
+    },
+    "W-A1": {
+      "id": "W-A1",
+      "name": "Van-Loan exactness A=[[0,-1],[0,0]], Qc=diag(1e-6,1e-6), dt=0.01",
+      "sub": [
+        {
+          "t": "VL==analytic <=1e-15",
+          "ok": true
+        },
+        {
+          "t": "symmetry",
+          "ok": true
+        },
+        {
+          "t": "SPD (Cholesky)",
+          "ok": true
+        },
+        {
+          "t": "semigroup Phi^2==Phi(2dt)",
+          "ok": true
+        },
+        {
+          "t": "additivity Qd(d1+d2)",
+          "ok": true
+        }
+      ],
+      "vals": {
+        "QdVL": [
+          [
+            1.0000333333333334e-8,
+            -5e-11
+          ],
+          [
+            -5e-11,
+            1e-8
+          ]
+        ],
+        "QdEx": [
+          [
+            1.0000333333333333e-8,
+            -5e-11
+          ],
+          [
+            -5e-11,
+            1e-8
+          ]
+        ],
+        "maxRel": 1.654306081570003e-16,
+        "additivityRel": 1.2924697071141057e-16
+      },
+      "pass": true
+    },
+    "W-A2/A3/A4": {
+      "id": "W-A2/A3/A4",
+      "name": "model binding + block multiplication + R7A fixture",
+      "sub": [
+        {
+          "t": "A_neg + Qd_neg bound OK",
+          "ok": true
+        },
+        {
+          "t": "A_pos + Qd_pos bound OK",
+          "ok": true
+        },
+        {
+          "t": "A_pos + Qd_neg REJECTED (R8-N01)",
+          "ok": true
+        },
+        {
+          "t": "A_neg + Qd_pos REJECTED",
+          "ok": true
+        },
+        {
+          "t": "R7A golden fixture invalid linkage detected",
+          "ok": true
+        },
+        {
+          "t": "Phi@U deviates from exact Qd (>1e-12)",
+          "ok": true
+        },
+        {
+          "t": "defect detected by consistency (residual > 100x correct)",
+          "ok": true
+        }
+      ],
+      "vals": {
+        "QdDefect": [
+          [
+            9.999333333333333e-9,
+            -1.5e-10
+          ],
+          [
+            5e-11,
+            1e-8
+          ]
+        ],
+        "defectDeviation": 2.0099999999999946e-10,
+        "integralResidualCorrect": 4.466775307786349e-22,
+        "integralResidualDefect": 2.0100000000040643e-10
+      },
+      "pass": true
+    },
+    "W-A5": {
+      "id": "W-A5",
+      "name": "AXIOM reported scipy matrix comparison (D06)",
+      "sub": [
+        {
+          "t": "exact reference == analytic qb*(dt+dt^3/3) (<=1e-15 rel)",
+          "ok": true
+        },
+        {
+          "t": "AXIOM scipy Qd00 matches exact reference (<=1e-15 rel)",
+          "ok": true
+        },
+        {
+          "t": "cross terms exact match (-5e-11 / +5e-11)",
+          "ok": true
+        },
+        {
+          "t": "Phi@U defect matrix far from exact (>1e-12)",
+          "ok": true
+        },
+        {
+          "t": "draft expectation \"scipy deviates ~3.33e-11\" REFUTED (draft reference constant omitted coupling term)",
+          "ok": true
+        }
+      ],
+      "vals": {
+        "exactQd00": 1.0000333333333333e-8,
+        "axiomQd00": 1.0000333333333334e-8,
+        "devAxiomVsExact": 1.6543612251060553e-24,
+        "relAxiomVsExact": 1.654306081570003e-16,
+        "devPhiUDefectVsExact": 2.0099999999999946e-10,
+        "couplingTerm": 3.333333333333334e-13
+      },
+      "pass": true
+    },
+    "W-A6": {
+      "id": "W-A6",
+      "name": "covariance validity under overflow (R8-N03)",
+      "sub": [
+        {
+          "t": "naive determinant indeterminate under overflow",
+          "ok": true
+        },
+        {
+          "t": "scaled check: INDEFINITE",
+          "ok": true
+        },
+        {
+          "t": "scaled cholesky rejects",
+          "ok": true
+        },
+        {
+          "t": "PSD-not-SPD classified SEMIDEFINITE_TOL",
+          "ok": true
+        }
+      ],
+      "vals": {
+        "detNaive": null,
+        "psdNotSpdCholesky": true
+      },
+      "pass": true
+    },
+    "W-A7": {
+      "id": "W-A7",
+      "name": "UKF negative weights / downdate (R8-N04)",
+      "sub": [
+        {
+          "t": "Wm0 strongly negative",
+          "ok": true
+        },
+        {
+          "t": "Wc0 strongly negative",
+          "ok": true
+        },
+        {
+          "t": "UKF(neg weights) == KF <=1e-9",
+          "ok": true
+        },
+        {
+          "t": "clamped-weight defect deviates (>1e-6, prereg W-A7)",
+          "ok": true
+        },
+        {
+          "t": "downdate path exercised",
+          "ok": true
+        }
+      ],
+      "vals": {
+        "Wm0": -999998.9999712444,
+        "Wi": 249999.9999928111,
+        "Wc0": -999995.9999722444,
+        "kf": {
+          "x": [
+            0.0005528336010806345,
+            0.000023766701547130826
+          ],
+          "P": [
+            [
+              6.491378377712935e-7,
+              -3.8383665061782296e-8
+            ],
+            [
+              -3.8383665061782296e-8,
+              1.0482841426864627e-8
+            ]
+          ]
+        },
+        "ukf": {
+          "x": [
+            0.0005528336010049646,
+            0.000023766701548378366
+          ],
+          "P": [
+            [
+              6.491378377715297e-7,
+              -3.838366506178778e-8
+            ],
+            [
+              -3.838366506178778e-8,
+              1.0482841426863317e-8
+            ]
+          ],
+          "downdates": 48
+        },
+        "ukfDefect": {
+          "x": [
+            null,
+            null
+          ],
+          "P": [
+            [
+              null,
+              null
+            ],
+            [
+              null,
+              null
+            ]
+          ],
+          "downdates": 0
+        },
+        "dState": 7.69173712624003e-14,
+        "dCov": 2.37526567255827e-19,
+        "defectDeviation": null,
+        "defectDeviationEffective": null
+      },
+      "pass": true
+    },
+    "W-B1": {
+      "id": "W-B1",
+      "name": "strict JSON parser",
+      "sub": [
+        {
+          "t": "{\"a\":1,\"a\":2} => DUPLICATE_KEY",
+          "ok": true
+        },
+        {
+          "t": "{\"a\":1,\"\\u0061\":2} => DUPLICATE_KEY",
+          "ok": true
+        },
+        {
+          "t": "{\"a\":{\"k\":1},\"b\":{\"k\":2}} => OK",
+          "ok": true
+        },
+        {
+          "t": "{\"note\":\"NaN is a string\"} => OK",
+          "ok": true
+        },
+        {
+          "t": "{\"a\":NaN} => NONFINITE",
+          "ok": true
+        },
+        {
+          "t": "{\"a\":Infinity} => NONFINITE",
+          "ok": true
+        },
+        {
+          "t": "{\"a\":-Infinity} => NONFINITE",
+          "ok": true
+        },
+        {
+          "t": "{\"a\":01} => NUMBER_FORMAT",
+          "ok": true
+        },
+        {
+          "t": "{\"a\":+1} => NUMBER_FORMAT",
+          "ok": true
+        },
+        {
+          "t": "{\"a\":1,} => EXPECTED_KEY",
+          "ok": true
+        },
+        {
+          "t": "{\"a\":1} x => TRAILING_CONTENT",
+          "ok": true
+        },
+        {
+          "t": "{\"n\":9007199254740992} => OK",
+          "ok": true
+        },
+        {
+          "t": "{\"s\":\"\\ud801\"} => LONE_SURROGATE",
+          "ok": true
+        },
+        {
+          "t": "{\"s\":\"\\ud83d\\ude00\"} => OK",
+          "ok": true
+        },
+        {
+          "t": "{\"a\":1e999} => NONFINITE",
+          "ok": true
+        },
+        {
+          "t": "depth>32 REJECT",
+          "ok": true
+        }
+      ],
+      "pass": true
+    },
+    "W-B2": {
+      "id": "W-B2",
+      "name": "decimal ns strings",
+      "sub": [
+        {
+          "t": "\"1\" -> OK",
+          "ok": true
+        },
+        {
+          "t": "\"-1\" -> OK",
+          "ok": true
+        },
+        {
+          "t": "\"0\" -> OK",
+          "ok": true
+        },
+        {
+          "t": "\"9223372036854775807\" -> OK",
+          "ok": true
+        },
+        {
+          "t": "\"1\\n\" -> DECIMAL_FORMAT",
+          "ok": true
+        },
+        {
+          "t": "\"-0\" -> NEGATIVE_ZERO",
+          "ok": true
+        },
+        {
+          "t": "\"--1\" -> DECIMAL_FORMAT",
+          "ok": true
+        },
+        {
+          "t": "\"9223372036854775808\" -> LONG_OVERFLOW",
+          "ok": true
+        },
+        {
+          "t": "\"+5\" -> DECIMAL_FORMAT",
+          "ok": true
+        },
+        {
+          "t": "\" 5\" -> DECIMAL_FORMAT",
+          "ok": true
+        },
+        {
+          "t": "\"5 \" -> DECIMAL_FORMAT",
+          "ok": true
+        },
+        {
+          "t": "\"18446744073709551616\" -> LONG_OVERFLOW",
+          "ok": true
+        },
+        {
+          "t": "\"1.0\" -> DECIMAL_FORMAT",
+          "ok": true
+        },
+        {
+          "t": "\"٥\" -> DECIMAL_FORMAT",
+          "ok": true
+        },
+        {
+          "t": "\"0x10\" -> DECIMAL_FORMAT",
+          "ok": true
+        },
+        {
+          "t": "\"-9223372036854775809\" -> LONG_OVERFLOW",
+          "ok": true
+        }
+      ],
+      "pass": true
+    },
+    "W-B3": {
+      "id": "W-B3",
+      "name": "public entrypoint (R8-N05/N06/N07/N08/N13/N28)",
+      "sub": [
+        {
+          "t": "baseline OK",
+          "ok": true,
+          "got": "OK"
+        },
+        {
+          "t": "schema bypass: unknown schema via public entry",
+          "ok": true,
+          "got": "REJECT:UNKNOWN_SCHEMA"
+        },
+        {
+          "t": "synthetic relabeled historical physical (R8-N06/N28)",
+          "ok": true,
+          "got": "REJECT:UNVERIFIABLE_SOURCE_CLASS"
+        },
+        {
+          "t": "unregistered source",
+          "ok": true,
+          "got": "REJECT:SOURCE_UNKNOWN"
+        },
+        {
+          "t": "newline in tick decimal (R8-N07)",
+          "ok": true,
+          "got": "REJECT:TICK_DECIMAL_DECIMAL_FORMAT"
+        },
+        {
+          "t": "malformed signed offset (R8-N08)",
+          "ok": true,
+          "got": "REJECT:TICK_DECIMAL_DECIMAL_FORMAT"
+        },
+        {
+          "t": "NIS without innovation evidence (R8-N13)",
+          "ok": true,
+          "got": "REJECT:NIS_PREREQ_MISSING"
+        },
+        {
+          "t": "NIS with evidence accepted",
+          "ok": true,
+          "got": "OK"
+        },
+        {
+          "t": "nonfinite value",
+          "ok": true,
+          "got": "REJECT:VALUE_NONFINITE"
+        },
+        {
+          "t": "duplicate key via entrypoint",
+          "ok": true
+        }
+      ],
+      "pass": true
+    },
+    "W-B4": {
+      "id": "W-B4",
+      "name": "clock mapping validity vs source age TTL (R8-N14)",
+      "sub": [
+        {
+          "t": "valid mapping + fresh -> FRESH",
+          "ok": true
+        },
+        {
+          "t": "valid mapping + old -> STALE",
+          "ok": true
+        },
+        {
+          "t": "expired mapping + fresh age -> AMBIGUOUS (not FRESH/STALE)",
+          "ok": true
+        },
+        {
+          "t": "future event -> INVALID_FUTURE",
+          "ok": true
+        },
+        {
+          "t": "no mapping -> UNKNOWN",
+          "ok": true
+        },
+        {
+          "t": "4 distinct statuses pairwise",
+          "ok": true
+        }
+      ],
+      "pass": true
+    },
+    "W-B5": {
+      "id": "W-B5",
+      "name": "L3 projection (R8-N15/N27)",
+      "sub": [
+        {
+          "t": "clean record projects, private absent",
+          "ok": true,
+          "got": "OK"
+        },
+        {
+          "t": "private_note stripped",
+          "ok": true,
+          "got": "OK"
+        },
+        {
+          "t": "nested private raw leak",
+          "ok": true,
+          "got": "OK"
+        },
+        {
+          "t": "nonfinite projection",
+          "ok": true,
+          "got": "REJECT:NONFINITE"
+        },
+        {
+          "t": "unregistered sensor class",
+          "ok": true,
+          "got": "REJECT:NO_DATA_NUMERIC"
+        },
+        {
+          "t": "path-like string in public field",
+          "ok": true,
+          "got": "REJECT:PATH_LIKE"
+        },
+        {
+          "t": "digest in public field",
+          "ok": true,
+          "got": "REJECT:DIGEST"
+        },
+        {
+          "t": "value without evidence class",
+          "ok": true,
+          "got": "REJECT:NO_DATA_NUMERIC"
+        }
+      ],
+      "pass": true
+    },
+    "W-B6": {
+      "id": "W-B6",
+      "name": "parser differential vs JSON.parse",
+      "sub": [],
+      "diffs": [
+        {
+          "raw": "{\"a\":1,\"a\":2}",
+          "mine": "DUPLICATE_KEY",
+          "std": "OK"
+        },
+        {
+          "raw": "{\"a\":1,\"\\u0061\":2}",
+          "mine": "DUPLICATE_KEY",
+          "std": "OK"
+        },
+        {
+          "raw": "{\"s\":\"\\ud801\"}",
+          "mine": "LONE_SURROGATE",
+          "std": "OK"
+        },
+        {
+          "raw": "{\"a\":1e999}",
+          "mine": "NONFINITE",
+          "std": "OK"
+        },
+        {
+          "raw": "{\"a\":1,\"a\":2,\"a\":3}",
+          "mine": "DUPLICATE_KEY",
+          "std": "OK"
+        },
+        {
+          "raw": "{\"\\u0061\":1,\"a\":2}",
+          "mine": "DUPLICATE_KEY",
+          "std": "OK"
+        },
+        {
+          "raw": "{\"s\":\"\\udFFF\"}",
+          "mine": "LONE_SURROGATE",
+          "std": "OK"
+        },
+        {
+          "raw": "{\"a\":1e309}",
+          "mine": "NONFINITE",
+          "std": "OK"
+        },
+        {
+          "raw": "{\"a\":-1e999}",
+          "mine": "NONFINITE",
+          "std": "OK"
+        }
+      ],
+      "vals": {
+        "corpus": 43,
+        "agree": 34,
+        "intentionalStrict": 9,
+        "unexplained": 0
+      },
+      "pass": true
+    },
+    "W-C1": {
+      "id": "W-C1",
+      "name": "AXIOM 14-check transfer reference replay (D02)",
+      "sub": [
+        {
+          "t": "14/14 checks true",
+          "ok": true
+        },
+        {
+          "t": "digest == AXIOM 0322b647…",
+          "ok": true
+        },
+        {
+          "t": "freshness FRESH -> STALE, same digest",
+          "ok": true
+        }
+      ],
+      "vals": {
+        "checks": {
+          "reorder_denied": true,
+          "rollback_before_pointer": true,
+          "commit": true,
+          "lost_ack_sender_pending": true,
+          "independent_readback": true,
+          "retry_no_new_effect": true,
+          "conflict": true,
+          "validate_before_duplicate": true,
+          "new_generation": true,
+          "fetch_not_source_refresh": true,
+          "projection": true,
+          "old_retry_no_rollback": true,
+          "tamper_readback": true,
+          "local_integrity": true
+        },
+        "count": 14,
+        "allTrue": true,
+        "first": {
+          "seq": 2,
+          "digest": "0322b647c3c80f3b078df381a0413d4c50ac2de27d624ed60415ef4694dd1e42",
+          "kind": "SYNTHETIC",
+          "freshness": "FRESH",
+          "private_absent": true
+        },
+        "later": {
+          "seq": 2,
+          "digest": "0322b647c3c80f3b078df381a0413d4c50ac2de27d624ed60415ef4694dd1e42",
+          "kind": "SYNTHETIC",
+          "freshness": "STALE",
+          "private_absent": true
+        },
+        "digestMatch": true,
+        "publicWire": "{\"capture\":100,\"kind\":\"SYNTHETIC\",\"seq\":2,\"value\":1}"
+      },
+      "pass": true
+    },
+    "W-C2": {
+      "id": "W-C2",
+      "name": "idempotency key binding + lost ACK retry (R8-N16/N18)",
+      "sub": [
+        {
+          "t": "key binds epoch (different epochs differ)",
+          "ok": true
+        },
+        {
+          "t": "same key different digest -> CONFLICT",
+          "ok": true,
+          "got": "COMMITTED_LOCAL/CONFLICT"
+        },
+        {
+          "t": "lost ACK: retry returns DUPLICATE, no second effect",
+          "ok": true
+        },
+        {
+          "t": "bounded retry: third attempt still DUPLICATE",
+          "ok": true
+        }
+      ],
+      "pass": true
+    },
+    "W-C3": {
+      "id": "W-C3",
+      "name": "pre-commit failure & post-commit lost ACK crash (simulated, R8-N19/N20, D02)",
+      "sub": [
+        {
+          "t": "pre-commit failure -> ROLLED_BACK, observer sees nothing",
+          "ok": true
+        },
+        {
+          "t": "post-commit before ACK: receiver has effect, sender pending",
+          "ok": true
+        },
+        {
+          "t": "restart + retry: idempotent, no duplicate effect",
+          "ok": true
+        },
+        {
+          "t": "typed abstention: real OS crash/power-loss NOT_RUN (D02)",
+          "ok": true
+        }
+      ],
+      "pass": true
+    },
+    "W-C4": {
+      "id": "W-C4",
+      "name": "stale generation CAS (R8-N21)",
+      "sub": [
+        {
+          "t": "late generation-1 retry does not roll back pointer",
+          "ok": true
+        },
+        {
+          "t": "reordered send with stale expected -> HOLD_ORDER, pointer stays 2",
+          "ok": true
+        },
+        {
+          "t": "correct expected -> COMMITTED_LOCAL, generation 3",
+          "ok": true
+        }
+      ],
+      "pass": true
+    },
+    "W-C5": {
+      "id": "W-C5",
+      "name": "STOP/lease expiry at commit + budget reservation (R8-N23/N24)",
+      "sub": [
+        {
+          "t": "commit 1 within lease+budget",
+          "ok": true
+        },
+        {
+          "t": "commit 2 within budget",
+          "ok": true
+        },
+        {
+          "t": "budget exhausted -> typed HOLD, no effect",
+          "ok": true
+        },
+        {
+          "t": "STOP/lease expired at commit -> HOLD_ORDER even with budget",
+          "ok": true
+        }
+      ],
+      "pass": true
+    },
+    "W-C6": {
+      "id": "W-C6",
+      "name": "wire canonicity",
+      "sub": [
+        {
+          "t": "sorted keys, compact separators",
+          "ok": true
+        },
+        {
+          "t": "NaN payload -> WIRE_REJECTED",
+          "ok": true
+        },
+        {
+          "t": "Infinity payload -> WIRE_REJECTED",
+          "ok": true
+        }
+      ],
+      "vals": {
+        "wire": "{\"capture\":100,\"kind\":\"SYNTHETIC\",\"seq\":2,\"value\":1}"
+      },
+      "pass": true
+    },
+    "W-C7": {
+      "id": "W-C7",
+      "name": "tampering paths",
+      "sub": [
+        {
+          "t": "intact readback OK",
+          "ok": true
+        },
+        {
+          "t": "tampered digest -> HOLD_MISMATCH",
+          "ok": true
+        },
+        {
+          "t": "evidence-chain hash alone is not semantic truth (documented)",
+          "ok": true
+        }
+      ],
+      "pass": true
+    },
+    "W-D1": {
+      "id": "W-D1",
+      "name": "304 transport revalidation does not refresh source age (R8-N25)",
+      "sub": [
+        {
+          "t": "304 returned, cache reused",
+          "ok": true
+        },
+        {
+          "t": "capture time unchanged by 304",
+          "ok": true
+        },
+        {
+          "t": "age grows across 304 (10 -> 20)",
+          "ok": true
+        },
+        {
+          "t": "transport state separated from observation age",
+          "ok": true
+        }
+      ],
+      "pass": true
+    },
+    "W-D2": {
+      "id": "W-D2",
+      "name": "fetch failure -> typed UNKNOWN, no outage claim (R8-N26)",
+      "sub": [
+        {
+          "t": "unreachable -> UNKNOWN/FETCH_FAILED",
+          "ok": true
+        },
+        {
+          "t": "no outage assertion derived",
+          "ok": true
+        },
+        {
+          "t": "reachable path distinct status",
+          "ok": true
+        }
+      ],
+      "pass": true
+    },
+    "W-D3": {
+      "id": "W-D3",
+      "name": "age classes + 20000 random invariants (BigInt ns)",
+      "sub": [
+        {
+          "t": "no invariant violations in 20000 draws",
+          "ok": true
+        },
+        {
+          "t": "all classes exercised",
+          "ok": true
+        },
+        {
+          "t": "INVALID_FUTURE precedence over TTL logic",
+          "ok": true
+        }
+      ],
+      "vals": {
+        "cls": {
+          "FRESH": 425,
+          "STALE": 8146,
+          "AMBIGUOUS": 2857,
+          "UNKNOWN": 2858,
+          "INVALID_FUTURE": 2857,
+          "INVALID": 2857
+        },
+        "violations": 0
+      },
+      "pass": true
+    },
+    "W-D4": {
+      "id": "W-D4",
+      "name": "Android lifecycle source register (design-only)",
+      "sub": [
+        {
+          "t": "runtime items typed NOT_RUN (no claimed pass)",
+          "ok": true
+        },
+        {
+          "t": "source revisions registered with applicability NOT_ESTABLISHED",
+          "ok": true
+        }
+      ],
+      "entries": [
+        {
+          "item": "WorkManager unique work/retry",
+          "status": "NOT_RUN",
+          "reason": "no Android runtime (D04)"
+        },
+        {
+          "item": "sensor listener after approved STOP",
+          "status": "NOT_RUN",
+          "reason": "no Android runtime (D04)"
+        },
+        {
+          "item": "Android 17 QPR3 Beta4 revision 2026-11-12 DP11.261030.003",
+          "status": "REGISTERED",
+          "applicability_api33": "NOT_ESTABLISHED"
+        },
+        {
+          "item": "Beta2 motion sensor issue 568078965",
+          "status": "REGISTERED",
+          "applicability_api33": "NOT_ESTABLISHED"
+        }
+      ],
+      "pass": true
+    },
+    "W-E1/E2": {
+      "id": "W-E1/E2",
+      "name": "HAC size AR(1) rho=0.9 N=200 + bandwidth sweep",
+      "sub": [
+        {
+          "t": "rate(b=4) in [0.30,0.45] (R7 magnitude ~0.36-0.384)",
+          "ok": true
+        },
+        {
+          "t": "rate decreasing in bandwidth (b=1..32)",
+          "ok": true
+        },
+        {
+          "t": "no bandwidth in {1..32} reaches <=0.06 (nominal 0.05 not restored)",
+          "ok": true
+        }
+      ],
+      "vals": {
+        "rates": {
+          "1": 0.55325,
+          "2": 0.4855,
+          "4": 0.38775,
+          "8": 0.28775,
+          "16": 0.2125,
+          "32": 0.18175
+        },
+        "sePerRate": 0.0034460121880225555,
+        "monotoneDecreasing": true
+      },
+      "pass": true
+    },
+    "W-E3": {
+      "id": "W-E3",
+      "name": "gate selection statistic (tau=9.210340372, M=200000)",
+      "sub": [
+        {
+          "t": "postCount >= 0.985*M",
+          "ok": true
+        },
+        {
+          "t": "selectedMean within 1% of theory",
+          "ok": true
+        },
+        {
+          "t": "selectedMean < unconditional 2",
+          "ok": true
+        }
+      ],
+      "vals": {
+        "kept": 198045,
+        "sim": 1.9040739723858218,
+        "theory": 1.906966258869806,
+        "relErr": 0.0015166951541651123
+      },
+      "pass": true
+    },
+    "W-E4": {
+      "id": "W-E4",
+      "name": "shared component cancellation needs matching binding",
+      "sub": [
+        {
+          "t": "matched mapping/time/gain: |rho| <= 0.05",
+          "ok": true
+        },
+        {
+          "t": "gain mismatch: rho > 0.3 (no cancellation)",
+          "ok": true
+        }
+      ],
+      "vals": {
+        "rhoMatched": 0.009177363945000426,
+        "rhoMismatch": 0.9665196287691092,
+        "design": {
+          "sigmaC": 100,
+          "sigmaE": 1,
+          "sigmaRef": 0.1,
+          "mismatch": "gain element of the shared compensation binding: 1.05 vs 1 (applied to both sensors)"
+        }
+      },
+      "pass": true
+    },
+    "W-E5": {
+      "id": "W-E5",
+      "name": "typed NIS/NEES abstention for historical aggregates (R8-P06)",
+      "sub": [
+        {
+          "t": "R21 NIS typed NOT_COMPUTED",
+          "ok": true
+        },
+        {
+          "t": "R21 NEES typed NOT_COMPUTED",
+          "ok": true
+        },
+        {
+          "t": "no numeric NIS/NEES invented",
+          "ok": true
+        }
+      ],
+      "pass": true
+    },
+    "W-F1/F2/F3": {
+      "id": "W-F1/F2/F3",
+      "name": "cross-runtime fixtures, determinism, runtime register",
+      "sub": [
+        {
+          "t": "deterministic double run (identical output hash)",
+          "ok": true
+        },
+        {
+          "t": "fixtures evaluated on identical bytes",
+          "ok": true
+        },
+        {
+          "t": "no runtime pass claimed without execution (R8-N30)",
+          "ok": true
+        },
+        {
+          "t": "registry-based source identity (no hash-syntax self-declaration)",
+          "ok": true
+        }
+      ],
+      "vals": {
+        "corpusSha": "2aec86aaebd39adee13b0c8794c000f136668aa3d6d98d0e3b38264548684fd3",
+        "corpusSize": 7,
+        "outSha": "df905b7a32ab01ff920710c0cd56caac5cfab82e4584918c381260c0f17b21c3",
+        "runtimes": [
+          {
+            "runtime": "JavaScript (Vibe TS-Sandbox)",
+            "status": "EXECUTED",
+            "note": "this runner"
+          },
+          {
+            "runtime": "Python 3.13.5",
+            "status": "NOT_RUN",
+            "note": "D01: no Python in environment"
+          },
+          {
+            "runtime": "Node.js",
+            "status": "NOT_RUN",
+            "note": "D04: no Node process available; sandbox JS only"
+          },
+          {
+            "runtime": "Java 21 (JVM)",
+            "status": "NOT_RUN",
+            "note": "D04: no JVM"
+          },
+          {
+            "runtime": "Kotlin (JVM)",
+            "status": "NOT_RUN",
+            "note": "D04: JVM Java is not Kotlin; explicit NOT_RUN"
+          }
+        ]
+      },
+      "pass": true
+    }
+  }
+}
