@@ -1,0 +1,55 @@
+{
+  "object": "R47_01_GLM_R1_RESOURCE_RECEIPT",
+  "date": "2026-11-29",
+  "lane": "GLM_R1",
+  "budget_ordered": { "search_queries": 12, "primary_objects": 20, "transient_retries_per_route": 2, "integrated_harness": 1, "correction_targets": 1 },
+  "budget_used": {
+    "search_queries": 9,
+    "primary_objects_directly_fetched": 6,
+    "transient_retries": 0,
+    "integrated_harness": 1,
+    "correction_targets": 1
+  },
+  "notes": "Budget nicht vollständig konsumiert (9/12, 6/20, 0 Retries) — kein erzwungenes Novum; Order erlaubt Nichtverbrauch.",
+  "primary_objects": [
+    "https://developer.android.com/reference/android/hardware/SensorEvent",
+    "https://source.android.com/docs/core/interaction/sensors/batching",
+    "https://www.bipm.org/en/committees/jc/jcgm/publications",
+    "https://arxiv.org/abs/2611.03477",
+    "https://www.nexus-mobile.de/bodytwin/",
+    "https://arxiv.org/abs/2512.18508"
+  ],
+  "compute": {
+    "runtime": "Sandbox TypeScript (run_typescript), deterministisch, kein Date/Math.random im Runner; Seeds dokumentiert (LCG 20261129, Monte-Carlo Seed 47011)",
+    "runner_executions": 2,
+    "first_execution": "33/36 PASS (W-B6, W-B8, W-E1 FAIL) — Runner-Fixture-Defekte",
+    "final_execution": "36/36 PASS, ALL_PREREG_CHECKS_PASS",
+    "sha256_implementation": "eigene Uint8Array-Implementierung (Validierung W-00c: 'abc' → ba7816bf…, CRC32 123456789 → cbf43926)",
+    "memory_ceiling": "16 MiB Sandbox — kompakte Uint8Array-Implementierungen verwendet"
+  },
+  "failed_operations_and_incidents": [
+    {
+      "id": "INC-01",
+      "type": "FILE_LOSS",
+      "description": "Bash-/Sandbox-geschriebene Arbeitsdateien unter /home/user/r47_1/ gingen nach einer Sitzungspause verloren; nur top-level geschriebene Dateien überlebten.",
+      "mitigation": "Order-Paket an pinned commit neu bezogen; byte-identisch (md5 d21f38a97c8da0949fbde021feb91bad beide Fetches); alle Anker re-verifiziert; Dauerhaftes via top-level write_file.",
+      "bound_as": "D-05, IL-R1-02"
+    },
+    {
+      "id": "INC-02",
+      "type": "RUNNER_FIRST_EXECUTION_FAILURE",
+      "description": "Erstausführung 33/36; W-B6/W-B8/W-E1 FAIL wegen Runner-Fixture-Defekten (Einheiten-Mismatch ms/s; fehlendes innovation_evidence-Feld).",
+      "mitigation": "Append-only Reparatur D-06; Prereg unverändert; Re-Lauf 36/36.",
+      "bound_as": "D-06, IL-R1-06, SC-R1-01"
+    },
+    {
+      "id": "INC-03",
+      "type": "ENV_CONSTRAINT",
+      "description": "Kein sha256sum/sha1sum/openssl/zip/python/node in der Bash-Umgebung; read_file ~64KB-Cap; run_typescript 16 MiB Memory-Ceiling.",
+      "mitigation": "Eigene Hash-/ZIP-Implementierungen im Sandbox-TS; Seitencaching mit offset/limit; kompakte Arrays.",
+      "bound_as": "D-01"
+    }
+  ],
+  "custody_repo_writes": 0,
+  "prohibited_actions_performed": []
+}

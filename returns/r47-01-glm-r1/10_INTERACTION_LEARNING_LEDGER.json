@@ -1,0 +1,96 @@
+{
+  "object": "R47_01_GLM_R1_INTERACTION_LEARNING_LEDGER",
+  "date": "2026-11-29",
+  "lane": "GLM_R1",
+  "policy": "append-only; V0 und V1-Kandidaten werden erhalten, nicht überschrieben; keine Behauptung von Modelllernen oder Bewusstsein",
+  "entries": [
+    {
+      "id": "IL-R1-01",
+      "category": "POSITIVE",
+      "source": "Eigene Erstausführung (33/36 FAIL)",
+      "observation": "Mutation-of-the-test-Struktur (W-B8) fängt runnerseitige Fixture-Defekte zuverlässig: drei defekte Fixtures produzierten genau drei FAILs statt stillen PASS.",
+      "alternative": "Ohne Pflicht-Gegenbeispiele wären die Defekte unbemerkt geblieben.",
+      "proposed_rule": "Jeder Witness-Block enthält mindestens ein positives und ein Defekt-Fixture (mutation-of-the-test).",
+      "falsifier": "Ein Run mit defektem Fixture, der trotzdem PASS meldet.",
+      "regression_binding": "R46-9 W-B8-Tradition fortgeführt; bindet für R47-02..10 Runner.",
+      "reviewer": "GLM_R1 (self)",
+      "scope": "R47-01",
+      "rollback": "Regel nur in Runner-Vorlage, nicht in Order-Semantik"
+    },
+    {
+      "id": "IL-R1-02",
+      "category": "NEGATIVE",
+      "source": "Sitzungsunterbrechung im Arbeitsverzeichnis",
+      "observation": "Bash-/Sandbox-geschriebene Arbeitsdateien gingen nach einer Pause verloren; nur top-level geschriebene Dateien überlebten.",
+      "alternative": "Spezulation über Dateisystem-Garantien wäre fehlgeschlagen.",
+      "proposed_rule": "Dauerhafte Stack-Dateien ausschließlich mit dem persistenten Schreibpfad anlegen; Sandbox-Artefakte als flüchtig behandeln; Order-Paket mit Anker-Hashes neu beziehbar halten.",
+      "falsifier": "Flüchtige Datei überlebt eine Pause erwartungsgemäß nicht — Regel beibt nur wertvoll, wenn Anker-Reproduktion funktioniert (tat sie: md5 identisch beider Fetches).",
+      "regression_binding": "D-05; bindet für alle weiteren Runden.",
+      "reviewer": "GLM_R1 (self)",
+      "scope": "R47-01",
+      "rollback": "n/a (Prozessregel)"
+    },
+    {
+      "id": "IL-R1-03",
+      "category": "INSPIRATION_ONLY",
+      "source": "S-01 (Android SensorEvent-Doku), abgerufen 2026-11-29",
+      "observation": "firstEventAfterDiscontinuity bietet einen herstellerseitigen Lücken-Diskriminator, der das reine dt-Clustering (W-B3) ergänzen könnte.",
+      "alternative": "Reine dt-Statistik bleibt ohne Sequenznummern schrankenbeschränkt.",
+      "proposed_rule": "R47-02 sollte Diskriminator-Priorität: Sequenznummern > firstEventAfterDiscontinuity > dt-Cluster geben.",
+      "falsifier": "Falls Feld in der konkreten Android-Version/Build nicht gesetzt wird.",
+      "regression_binding": "keine",
+      "reviewer": "GLM_R1 (self)",
+      "scope": "R47-02 Empfehlung",
+      "rollback": "n/a"
+    },
+    {
+      "id": "IL-R1-04",
+      "category": "CONFLICT",
+      "source": "Inneres Manifest (acc_hz_measured_last=0) vs. 03_EMPIRICAL_AGGREGATES.json (96–100 Hz)",
+      "observation": "Harter Zahlenkonflikt zwischen Producer-Manifest und reproduzierten Daten.",
+      "alternative": "Andere Denominator-Konvention des Manifests plausibel, aber unbewiesen.",
+      "proposed_rule": "Nullraten-Felder niemals als Messwerte lesen; als Defekt führen bis Konvention dokumentiert ist.",
+      "falsifier": "Produzermanifest erklärt Konvention konsistent → Umklassifizierung.",
+      "regression_binding": "X-0005 / CON-006; offen für R47-02 T-05.",
+      "reviewer": "GLM_R1 (self)",
+      "scope": "R47-01/R47-02",
+      "rollback": "Offenlassen zulässig; keine Verschmelzung der Werte"
+    },
+    {
+      "id": "IL-R1-05",
+      "category": "POSITIVE",
+      "source": "W-C1 Identitätsprüfung über alle sechs Streams",
+      "observation": "Zweite-Moment-Identität mit Residuum ≤ 4.08e-10: Producer-Aggregate sind intern konsistent; Wiederverwendung in Folgerunden ohne Neuberechnung zulässig.",
+      "alternative": "Ohne Identitätsprüfung wäre jede Folgerunde auf ungeprüften Aggregaten aufgebaut.",
+      "proposed_rule": "Aggregate-Integritätsidentität als Standard-Regressionstest je Runde wiederholen.",
+      "falsifier": "Residuum > Toleranz in einer Folgerunde.",
+      "regression_binding": "bindet für R47-03..10",
+      "reviewer": "GLM_R1 (self)",
+      "scope": "R47-01",
+      "rollback": "n/a"
+    },
+    {
+      "id": "IL-R1-06",
+      "category": "NEGATIVE",
+      "source": "Eigener Runner-Fehler (D-06)",
+      "observation": "Einheiten-Mismatch (ms vs. s) im Shift-Fixture und ein fehlendes Fixture-Feld — beide selbst verursacht, beide durch Pflicht-Gegenbeispiele gefangen.",
+      "alternative": "Keine; Fehler ehrlich als D-06 append-only dokumentiert statt still repariert.",
+      "proposed_rule": "Runner-Fehler nach freeze werden ausschließlich als nummerierte Abweichung dokumentiert; Prereg-Digest bleibt unverändert gültig.",
+      "falsifier": "Stille Änderung des Prereg nach Siegel würde das gesamte Rückgabepaket invalidieren.",
+      "regression_binding": "D-06; Self-Correction SC-R1-01.",
+      "reviewer": "GLM_R1 (self)",
+      "scope": "R47-01",
+      "rollback": "Original-Runner reproduziert 33/36 (falsifier-fähig archiviert in CON-001)"
+    }
+  ],
+  "self_corrections": [
+    {
+      "id": "SC-R1-01",
+      "append_only": true,
+      "references": ["IL-R1-06", "D-06", "R47-01-CON-001", "R47-01-CON-002"],
+      "correction": "Erstfassung des Runners hatte zwei Fixture-Defekte; Erstausführung 33/36 dokumentiert, Re-Lauf mit repariertem Runner 36/36; Prereg 02 unverändert (Digest 17704e15…c64161b bindend)."
+    }
+  ],
+  "no_overwrite_of": ["R47_MANIFEST V0 ad045baa…", "V1 candidate (private cb59387c)"],
+  "no_model_learning_or_consciousness_claim": true
+}

@@ -1,0 +1,46 @@
+{
+  "object": "R47_01_GLM_R1_FINAL_SEAL",
+  "date": "2026-11-29",
+  "lane": "GLM_R1",
+  "seal_type": "FINAL_PACKAGE_SEAL",
+  "first_seal": {
+    "file": "03_SEALED_FIRST_FINDINGS.md",
+    "prereg_sha256": "17704e15780fd78011d5843243442e0d96d517bede6971f884af67d59c64161b",
+    "self_disclosure_sha256": "ca5d17923c756289731a4390d8c49b394cfb4783433526ff104edbc9095a0b3f",
+    "peer_exposure_at_first_seal": "NONE",
+    "first_seal_before_peer_review": true
+  },
+  "acceptance": "ALL_PREREG_CHECKS_PASS",
+  "witness_summary": { "total": 36, "pass": 36, "fail": 0 },
+  "deviations": ["D-01", "D-02", "D-03", "D-04", "D-05", "D-06"],
+  "anchors": {
+    "order_zip_sha256": "dfa6900b6599466f082fb9e17fd95f3e2ac402b20d54e264d9f9abf1a7c14d96",
+    "order_sha256": "518351dd7bfd5bd96a43e4bd75407b6ebf9107abecee199925b086e24e21f138",
+    "navigation_sha256": "db1b6992a0d8eec86bff347e7ecd5afaea73875871aeba3784b7459c3e71276f",
+    "entry_adjudication_sha256": "c3284c26de294153ad6c1da4dc9070fb1da5baef70fdb6c6880d8c099f28ab09",
+    "manifest_sha256": "89af1eed99a92391039bc5e9f46d1165313dce1aeadca7222d4ce0c0cf0a11a9",
+    "parent_physical_return_sha256": "c0691c7fe6c290e941259b422ea1e96ba69ad6969cfe7c7ad16a64c7cb86c6c3",
+    "r47_manifest_v0_sha256": "ad045baa3620cd260f9ebdbe59b4d14abe0b18a0deca38106b8a9705a2a5378d"
+  },
+  "gates": {
+    "do_not_sum": true,
+    "formal_credit": "NONE",
+    "physical14": "0/14",
+    "canonical_negative": "0/24",
+    "quorum": "0/3",
+    "full_science": "0/10",
+    "alt_d": "ACTIVE",
+    "e23": "HOLD",
+    "w1_b01_b05": "OPEN"
+  },
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "claim_promotion": "NO",
+  "bodytwin_validated": "NO",
+  "raw_replay": "NOT_RUN/SOURCE_GAP",
+  "custody_repo_writes": 0,
+  "delivery_route": "PUBLIC_EVIDENCE_MIRROR_BRANCH_AND_DRAFT_PR (operator-authorized 2026-11-29) + FULL_STACK_ZIP_WITH_SHA256_SIDECAR",
+  "next_state": "R47_01_RETURN_FOR_AXIOM_ADJUDICATION",
+  "cursor_dispatch": "BLOCKED_UNTIL_R47_10_ADJUDICATION_AND_OPERATOR_CLOSEOUT",
+  "next_round_autorized_by_this_package": false,
+  "prohibited_actions_performed": []
+}
