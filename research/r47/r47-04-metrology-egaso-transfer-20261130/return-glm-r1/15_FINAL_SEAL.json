@@ -1,0 +1,19 @@
+{
+  "object": "R47-04 GLM-R1 FINAL_SEAL, 2026-11-30",
+  "binds": {
+    "order_zip_sha256": "4d1d25ef5c29debde36b9db9605c7276edd9ecf010e8059665e45b588ca1f6a5",
+    "parent_adjudication_sha256": "32cee16f2d8a87485f23c00322efea5f67eda50cf329b35bee669b96f9cc9551",
+    "root_adjudication_sha256": "c3284c26de294153ad6c1da4dc9070fb1da5baef70fdb6c6880d8c099f28ab09",
+    "preregistration_sha256": "282ea291c4a8a24a537ae87d42ba18cf0416aed09fc6f93a296599c18b5899d7",
+    "self_disclosure_sha256": "4f1849dad3cf0660289782fe9c410710e32de50775dcdd79a7f2bd558c0cc35d",
+    "first_sealed_findings_sha256": "c3641a0654aef8938da52e89acacce0ce482173cd6e89ae1b5da24139afd32f3",
+    "results_sha256": "b3f636e40a98d63ec18895c5598a5d919d1506d72da589bdba22bb8cc9dc5b50",
+    "runner_sha256": "84564cedc0622fbc34db4512ed32336bac9931df5c0361758bef5e5b6cc43521",
+    "manifest_99_sha256_convention": "99_SHA256SUMS.txt lists all 18 sibling content files; its own bytes are sealed by this field's convention and verifiable from the delivered archive"
+  },
+  "results_acceptance": "ALL_PREREG_CHECKS_PASS (46/46 witnesses, runner run of record)",
+  "gates": { "claim_ceiling": "C1_DESCRIPTIVE_ONLY", "formal_credit": "NONE", "physical": "DESIGN_ONLY", "production_writes": "NONE", "expert_writes": "NOT_AUTHORIZED_DELIVERY_VIA_AUTHORIZED_PUBLIC_MIRROR", "custody_repo_writes": 0, "agent_self_approval": "NO", "evaluator_or_holdout_changed": false, "PHYSICAL_Q_R": "NOT_ESTABLISHED", "NIS_NEES": "NOT_COMPUTED", "BODYTWIN_VALIDATED": "NO", "CLAIM_PROMOTION": "NO", "TRUTH_AUTHORITY": "NONE" },
+  "formal_gates_unchanged": "0/14, 0/24, 0/3, 0/10; ALT_D ACTIVE, E23 HOLD, W1/B01-B05 OPEN",
+  "next": "AXIOM_ADJUDICATION_ONLY; cursor ONLY_AFTER_R47_10_ADJUDICATION_AND_OPERATOR_CLOSEOUT",
+  "seal": { "type": "LOCAL_SANDBOX_SEAL", "external_time_attestation": false, "sealed_by": "GLM (Z.ai) GLM-R1 lane in Vibe Work sandbox" }
+}

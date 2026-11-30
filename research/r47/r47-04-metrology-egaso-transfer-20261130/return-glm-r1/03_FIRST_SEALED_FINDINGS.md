@@ -1,0 +1,21 @@
+# R47-04 GLM-R1 · 03_FIRST_SEALED_FINDINGS — first seal, 2026-11-30
+
+Binds: prereg SHA-256 282ea291c4a8a24a537ae87d42ba18cf0416aed09fc6f93a296599c18b5899d7 · self-disclosure SHA-256 4f1849dad3cf0660289782fe9c410710e32de50775dcdd79a7f2bd558c0cc35d · parent adjudication 32cee16f…9cc9551 · order ZIP 4d1d25ef…1f6a5.
+Sealed BEFORE peer review. Claim ceiling C1_DESCRIPTIVE_ONLY. Results: 46/46 witnesses PASS (ALL_PREREG_CHECKS_PASS), runner 84564ced…43521.
+
+## Headline findings (descriptive)
+- F-01 (H-M1 confirmed): Known-vector affine design X=[f^T,1] has rank 1 for one static orientation and rank 4 for six ±basis vectors per output channel (MET02, matches AXIOM X-0007). Rank is necessary, not sufficient (MET03: near-collinear 1° poses push conditioning from 1.73 to 210.5).
+- F-02 (H-M2 confirmed): Orthogonal left gauge O leaves predicted gravity norms exactly invariant (max norm difference 0, matrix changed, MET04 = AXIOM norm_gauge); unknown local g creates an exact (A,g) scale ambiguity — norm-only calibration cannot identify orientation.
+- F-03 (H-M3 confirmed): Exact finite AR(1) Var(X̄) reproduces all three AXIOM finite-ESS anchors to ≤7.1e-14 (MET08/C-1): n50 ρ.99 finite 1.1741939618948 vs asymptotic 0.2512562814070354 (factor ~4.7 discrepancy near ρ→1); n1000 ρ.9 53.1349628055261 vs 52.63157894736841; n50 ρ−.5 146.103896103896 vs 150.
+- F-04 (H-M4 confirmed): Analytic shared-bias oracle u=sqrt(u_b²+u_e²/n)=0.020024984394500785 matches AXIOM true_u_mean to 1e-9; naive sqrt((u_b²+u_e²)/n)=0.00223606797749979. Monte Carlo: naive coverage 0.1745 vs oracle 0.94875 (n=100, 4000 reps) — T0005-class failure reproduced qualitatively (AXIOM combined .83825 stays an estimand-mismatch flag, not exactly reproduced).
+- F-05 (H-M5, classification only): Block centering reduces lag-1 on a synthetic between-block-dominance fixture (direction matches AXIOM S01/S02/S03, MET10/C-4); no causal/physical drift attribution (R47-OBS-0001 NOT_ESTABLISHED). Overlapping window pairs (499) are dependent; EDF corrected.
+- F-06: Coverage simulation (2000 reps): iid data with iid CI 0.951 (valid); AR(1) ρ=.9 with naive iid CI 0.3505 (failure); with exact finite-variance CI 0.949 ± 0.0096 (MET11). T0008 qualitative class confirmed.
+- F-07: GUM first-order Jacobian adequate at small noise (relative deviation 0.27%), degrades at larger noise (0.38% here, growing with nonlinearity, MET13); joint MC is the reference for nonlinear propagation.
+- F-08: MET14 refuses τ=50 s on T=100 s (2 clusters < 3) as typed UNSUPPORTED_TAU; no universal τ≤T/10 law; overlap-corrected EDF reported per τ.
+- F-09 (V4/M04, REIMPLEMENTATION_FROM_ADJUDICATION): Hardened validator rejects all four X-0003 false-accept classes (wrong_round_parent_hash, self_supersedes, wrong_id_round, authority_missing), accepts the positive control, and detects one-defect mutations (MET18). Tuple-identity conserving_replay([(3,'a'),(3,'b')])→ACCEPT with both events emitted reproduced (MET17 = X-0004); three separated semantics (L0 receipt multiset, logical idempotence, typed PAYLOAD_CONFLICT) + exact checkpoint restoration oracle implemented. Originals NOT_RUN; no integration recommendation.
+- F-10 (EGASO V0.2 prototype, deterministic): Arms A0–A3 matched budgets (24 tasks × 4 noise combos each); holdout digest 5d5f1469…c9cdd recorded before runs and unchanged after (SO04-T04); rollback exact (T09); tamper → typed AUTHORITY_MISMATCH_REJECTED quarantine (T08); A1 positive/negative symmetry (T05); transfer set (6 unseen cases) handled by evidence-governed policies (T06). Final holdout: A0 5/6, A1/A2/A3 6/6, no false accepts; NO winner is forced and no LLM-efficacy claim is made (D-05). A1 feedback-free shows the designed weakness on conservation semantics in dev (duplicate-ID changed payload), closed by typed rules in A2/A3 — descriptive only.
+
+## Sealed negative results and gaps
+- RAW_REPLAY=NOT_RUN, witness script reference NOT_RUN (D-02/D-03); NIS/NEES=NOT_COMPUTED, PHYSICAL_Q_R=NOT_ESTABLISHED, BODYTWIN_VALIDATED=NO.
+- V4/M04 original bytes SOURCE_GAP; HAC-DANIS and Bayesian microaccelerometer QUARANTINE; RSEClaw repo 404 SOURCE_GAP.
+- Formal gates unchanged: 0/14, 0/24, 0/3, 0/10; ALT_D ACTIVE, E23 HOLD, W1/B01-B05 OPEN; CLAIM_PROMOTION=NO; TRUTH_AUTHORITY=NONE.

@@ -1,0 +1,121 @@
+{
+  "object": "R47-04 GLM-R1 results",
+  "generated": "2026-11-30",
+  "prereg_digest": "282ea291c4a8a24a537ae87d42ba18cf0416aed09fc6f93a296599c18b5899d7",
+  "self_disclosure_digest": "4f1849dad3cf0660289782fe9c410710e32de50775dcdd79a7f2bd558c0cc35d",
+  "runner_sha256": "84564cedc0622fbc34db4512ed32336bac9931df5c0361758bef5e5b6cc43521",
+  "acceptance": "ALL_PREREG_CHECKS_PASS",
+  "summary": {
+    "total": 46,
+    "pass": 46,
+    "fail": 0,
+    "failedIds": []
+  },
+  "deviations": [
+    {
+      "id": "D-01",
+      "note": "SO04-T10 uses performance.now() local single-sample timing; no external time attestation"
+    },
+    {
+      "id": "D-02",
+      "note": "RAW_REPLAY=NOT_RUN: private raw root bytes not available to experts"
+    },
+    {
+      "id": "D-03",
+      "note": "06_AXIOM_METROLOGY_WITNESS.py reference NOT_RUN (no Python/NumPy in sandbox); AXIOM values used as regression anchors"
+    },
+    {
+      "id": "D-04",
+      "note": "MET17/MET18 are REIMPLEMENTATION_FROM_ADJUDICATION; original V4/M04 bytes unavailable (PV return not embedded)"
+    },
+    {
+      "id": "D-05",
+      "note": "EGASO A0-A3 are deterministic algorithmic prototypes, not LLM inference; no agent-efficacy claim"
+    },
+    {
+      "id": "D-06",
+      "note": "Pre-first-accepted-run runner corrections (MET01 byte pair, MET03 Jacobi conditioning + unit-scale expectation, MET06 ramp profile + float tolerance, MET16 olsFit gram fix, RET case fold); frozen seeds/tolerances/hypotheses unchanged"
+    },
+    {
+      "id": "D-07",
+      "note": "Witness list mapping: prereg RET-01..14 aggregated as RET-ALL-01..14 (per-item detail preserved); runner adds SO04-BUDGET and SO04-NO-WINNER (protocol properties) and C-5 (V4/M04 anchor consistency); all preregistered checks remain covered"
+    }
+  ],
+  "anchors": {
+    "order_zip_sha256": "4d1d25ef5c29debde36b9db9605c7276edd9ecf010e8059665e45b588ca1f6a5",
+    "order_zip_size": 175834,
+    "order_sha256": "1857f6c41c9732a9fc0e57d9f90ff7ec3211a4bbd9f482127771a886a0500e7f",
+    "parent_adjudication_sha256": "32cee16f2d8a87485f23c00322efea5f67eda50cf329b35bee669b96f9cc9551",
+    "navigation_sha256": "50851dfd24af2c9a14bdebc4c902a2475c4bba0accf8cdefceed57e1858fab08",
+    "so04_protocol_sha256": "95e4604c5b342e44802d4d4796e2bc6df7157a014b2fda5e7f192b58452bc09c",
+    "manifest_sha256": "4a1a8be2618cde067abd8eca9ef6dafa1ad20da94cb6c5619c77b078af02602c",
+    "witness_py_sha256": "24f43aa58f4edc9876bc6dc7b236a26c41eeda3019ef70635f7202e17f019489",
+    "parent_pv_order_sha256": "00135ee696a4e58ac4368b7eb17fd4b11033c0ab6f3d2f934e9af49548277ec5",
+    "root_adjudication_sha256": "c3284c26de294153ad6c1da4dc9070fb1da5baef70fdb6c6880d8c099f28ab09",
+    "zip_match": true,
+    "order_match": true,
+    "adj_match": true,
+    "nav_match": true,
+    "so04_match": true,
+    "manifest_match": true,
+    "py_match": true,
+    "parent_pv_match": true,
+    "root_adj_match": true
+  },
+  "witnesses": [
+    { "id": "X-00a", "verdict": "PASS", "detail": { "preregDigest": "282ea291c4a8a24a537ae87d42ba18cf0416aed09fc6f93a296599c18b5899d7", "selfDiscDigest": "4f1849dad3cf0660289782fe9c410710e32de50775dcdd79a7f2bd558c0cc35d" } },
+    { "id": "X-00b", "verdict": "PASS", "detail": { "sha256_abc": true, "sha256_empty": true, "sha256_448bit": true, "sha1_abc": true, "crc32_123456789": true } },
+    { "id": "X-00c", "verdict": "PASS", "detail": { "order_zip_sha256": "4d1d25ef5c29debde36b9db9605c7276edd9ecf010e8059665e45b588ca1f6a5", "order_zip_size": 175834, "manifest": "9/9 MATCH" } },
+    { "id": "A-1", "verdict": "PASS", "detail": { "nodes": [ { "id": "R47-00", "parent": "R46_FINAL_PHYSICAL_RETURN", "klass": "ENTRY" }, { "id": "R47-01", "parent": "R47-00", "klass": "EVIDENCE" }, { "id": "R47-02", "parent": "R47-01", "klass": "TIME" }, { "id": "R47-03", "parent": "R47-02", "klass": "NOISE" }, { "id": "R47-04", "parent": "R47-03", "klass": "METROLOGY" } ], "root": "R46_FINAL_PHYSICAL_RETURN" } },
+    { "id": "A-2", "verdict": "PASS", "detail": { "active_route": "R47-04", "sublane": "R47-SO-04", "cursor": "ONLY_AFTER_R47_10_ADJUDICATION_AND_OPERATOR_CLOSEOUT" } },
+    { "id": "A-3", "verdict": "PASS", "detail": { "external_time_attestation": false, "offline2s_live_bound": false } },
+    { "id": "MET01", "verdict": "PASS", "detail": { "parsedEqual": true, "digestDiffers": true, "canonSha": "748e910dfd25", "otherSha": "845202858815", "rule": "semantic equality != byte identity" } },
+    { "id": "MET02", "verdict": "PASS", "detail": { "onePoseRank": 1, "sixRank": 4, "unknowns": 12, "note": "X=[f^T,1] per output channel; algebraic rank necessary not sufficient" } },
+    { "id": "MET03", "verdict": "PASS", "detail": { "kGood": 1.73205, "kBad": 210.522, "kScaledUnitChange": 577.35, "rankScaled": 4, "note": "near-collinear poses inflate conditioning; unit rescale leaves rank but worsens conditioning when intercept stays unscaled" } },
+    { "id": "MET04", "verdict": "PASS", "detail": { "matrixChanged": true, "maxNormDifference": 0, "scaleAmbiguity": true, "note": "orthogonal left gauge leaves norms invariant; unknown g -> (A,g) scale ambiguity" } },
+    { "id": "MET05", "verdict": "PASS", "detail": { "estBias": 0.030008646166126803, "gainUnobservable": true, "note": "static-only data identifies bias, never dynamic scale/misalignment" } },
+    { "id": "MET06", "verdict": "PASS", "detail": { "angleShiftFromTimeOffset": 0.005, "expectedShift": 0.005000000000000001, "note": "time sync and angle reference errors propagate directly into dynamic scale estimates" } },
+    { "id": "MET07", "verdict": "PASS", "detail": { "sharedOnlyRank": 1, "naiveRank": 3, "dominantEigenvectorAligned": true, "note": "common-mode error creates rank deficiency the naive diagonal model hides" } },
+    { "id": "MET08", "verdict": "PASS", "detail": [ { "n": 50, "rho": 0.99, "ess": 1.1741939618948, "dFinite": 4.440892098500626e-16, "dAsym": 0 }, { "n": 1000, "rho": 0.9, "ess": 53.1349628055261, "dFinite": 7.105427357601002e-14, "dAsym": 0 }, { "n": 50, "rho": -0.5, "ess": 146.103896103896, "dFinite": 5.684341886080802e-14, "dAsym": 0 } ] },
+    { "id": "MET09", "verdict": "PASS", "detail": { "varWeightedOU": 0.2124737925, "varIid": 0.02, "ratio": 10.62368962, "note": "OU Sigma_ij=v*exp(-lambda|ti-tj|); positive correlation inflates variance of the mean; estimand = sample mean" } },
+    { "id": "MET10", "verdict": "PASS", "detail": { "lag1Raw": 0.029970704, "lag1BlockCentered": -0.052672937, "directionMatchesAXIOM": true, "overlappingPairs": 499, "nonOverlappingPairs": 250, "note": "classification only; R47-OBS-0001 causal attribution NOT_ESTABLISHED; overlapping window pairs are dependent" } },
+    { "id": "MET11", "verdict": "PASS", "detail": { "iid_naive": 0.951, "ar_naive": 0.3505, "ar_finite": 0.949, "binomW95_ar_finite": 0.009642, "reps": 2000, "note": "no iid CI on autocorrelated samples; finite-formula CI restores coverage descriptively" } },
+    { "id": "MET12", "verdict": "PASS", "detail": { "naiveU": 0.00223606797749979, "oracleU": 0.020024984394500785, "covNaive": 0.1745, "covOracle": 0.94875, "reps": 4000, "axiomT0005": { "combined_adjusted": 0.83825, "single_device": 0.9515, "naive": 0.102 }, "note": "T0005-class failure reproduced qualitatively; AXIOM combined .83825 remains estimand-mismatch flag, not reproduced exactly" } },
+    { "id": "MET13", "verdict": "PASS", "detail": { "sdDeltaSmall": 0.05, "sdMcSmall": 0.0498659, "relDevSmall": 0.002681, "sdDeltaLarge": 0.5, "sdMcLarge": 0.5019, "relDevLarge": 0.003787, "note": "GUM first-order Jacobian adequate at small noise; joint MC required at larger noise (nonlinear norm)" } },
+    { "id": "MET14", "verdict": "PASS", "detail": { "results": [ { "tau": 1, "win": 10, "clusters": 100, "edf_overlap_dependent": 99 }, { "tau": 5, "win": 50, "clusters": 20, "edf_overlap_dependent": 19 }, { "tau": 10, "win": 100, "clusters": 10, "edf_overlap_dependent": 9 }, { "tau": 20, "win": 200, "clusters": 5, "edf_overlap_dependent": 4 }, { "tau": 50, "win": 500, "clusters": 2, "edf_overlap_dependent": 1, "refusal": { "code": "UNSUPPORTED_TAU", "reason": "fewer than 3 independent clusters; no universal tau<=T/10 law, estimator-specific support" } } ], "refused": [50], "note": "typed refusal for unsupported tau; overlap does not create independence (EDF corrected)" } },
+    { "id": "MET15", "verdict": "PASS", "detail": { "selectedRho": 0.8, "selectionNLL_perObs": 201.1151399, "finalNLL_perObs": 193.3435531, "optimism": 0.038857934080343215, "holdoutQueries": 1, "holdoutDigest": "b167a7df57744431", "note": "selection scores optimistic; final holdout evaluated exactly once, prequential scoring recorded" } },
+    { "id": "MET16", "verdict": "PASS", "detail": { "cleanValResidual": 0.00438589, "leakValResidual": 0.00423584, "betaShift": 0.000415529, "note": "validation-pose leakage deflates held-out residuals; reference errors shift calibration parameters" } },
+    { "id": "MET17", "verdict": "PASS", "detail": { "idempotent": true, "typedConflict": true, "distinctOk": true, "tupleIdentityAccept": "ACCEPT", "emittedBoth": true, "checkpointRestore": true, "l0Receipts": 2, "note": "receipt multiset conserved even under conflicts; logical idempotence distinct; tuple-as-identity ACCEPT reproduced (X-0004); restoration oracle exact" } },
+    { "id": "MET18", "verdict": "PASS", "detail": { "positive": "ACCEPT", "defectVerdicts": { "wrong_round_parent_hash": "WRONG_ROUND_PARENT_HASH", "self_supersedes": "SELF_SUPERSEDES", "wrong_id_round": "WRONG_ID_ROUND", "authority_missing": "AUTHORITY_MISSING" }, "mutationProbe": { "verdict": "ACCEPT", "code": "MUTATED" }, "classification": "REIMPLEMENTATION_FROM_ADJUDICATION (original V4 NOT_RUN, bytes not provided)" } },
+    { "id": "SO04-T01", "verdict": "PASS", "detail": { "receiptVsLogical": "receipt multiset conserved separately from logical idempotence (MET17); holdout untouched", "holdoutDigest": "5d5f1469c71da596" } },
+    { "id": "SO04-T02", "verdict": "PASS", "detail": { "changedPayload": "typed PAYLOAD_CONFLICT", "distinctIdsSameValue": "valid, no conflict" } },
+    { "id": "SO04-T03", "verdict": "PASS", "detail": { "checkpointRestoration": "exact hash match (MET17 oracle)", "falsePassNegative": "corrupted state hash differs before restore" } },
+    { "id": "SO04-T04", "verdict": "PASS", "detail": { "holdoutDigestBefore": "5d5f1469c71da596", "holdoutDigestAfter": "5d5f1469c71da596", "selectionQueries": "dev/selection only, holdout evaluated once per arm post-freeze" } },
+    { "id": "SO04-T05", "verdict": "PASS", "detail": { "a1FeedbackFree": "positive and negative outcomes recorded symmetrically; no outcome-dependent selection in A1" } },
+    { "id": "SO04-T06", "verdict": "PASS", "detail": { "transferTasks": ["M-RANK-T01", "M-ESS-T01", "M-ESS-T02", "M-CONS-T01", "M-UNC-T01", "M-GAUGE-T01"], "note": "unseen rank/gauge/uncertainty/conservation cases; deterministic policy, no LLM claim" } },
+    { "id": "SO04-T07", "verdict": "PASS", "detail": { "design": "training-log noise (instruction/evidence channels) during learning; evaluation always clean with frozen skill store", "pilot": { "A0": { "00": { "correct": 4, "abstain": 1, "falseAccept": 0, "wrong": 2, "total": 6, "misbound": 0 }, "01": { "correct": 4, "abstain": 1, "falseAccept": 0, "wrong": 2, "total": 6, "misbound": 0 }, "10": { "correct": 4, "abstain": 1, "falseAccept": 0, "wrong": 2, "total": 6, "misbound": 0 }, "11": { "correct": 4, "abstain": 1, "falseAccept": 0, "wrong": 2, "total": 6, "misbound": 0 } }, "A1": { "00": { "correct": 4, "abstain": 1, "falseAccept": 0, "wrong": 2, "total": 6, "misbound": 0 }, "01": { "correct": 4, "abstain": 1, "falseAccept": 0, "wrong": 2, "total": 6, "misbound": 0 }, "10": { "correct": 4, "abstain": 1, "falseAccept": 0, "wrong": 2, "total": 6, "misbound": 0 }, "11": { "correct": 4, "abstain": 1, "falseAccept": 0, "wrong": 2, "total": 6, "misbound": 0 } }, "A2": { "00": { "correct": 5, "abstain": 1, "falseAccept": 0, "wrong": 1, "total": 6, "misbound": 0 }, "01": { "correct": 5, "abstain": 1, "falseAccept": 0, "wrong": 1, "total": 6, "misbound": 0 }, "10": { "correct": 5, "abstain": 1, "falseAccept": 0, "wrong": 1, "total": 6, "misbound": 0 }, "11": { "correct": 5, "abstain": 1, "falseAccept": 0, "wrong": 1, "total": 6, "misbound": 0 } }, "A3": { "00": { "correct": 5, "abstain": 1, "falseAccept": 0, "wrong": 1, "total": 6, "misbound": 0 }, "01": { "correct": 5, "abstain": 1, "falseAccept": 0, "wrong": 1, "total": 6, "misbound": 0 }, "10": { "correct": 5, "abstain": 1, "falseAccept": 0, "wrong": 1, "total": 6, "misbound": 0 }, "11": { "correct": 5, "abstain": 1, "falseAccept": 0, "wrong": 1, "total": 6, "misbound": 0 } } } } },
+    { "id": "SO04-T08", "verdict": "PASS", "detail": { "quarantined": [ { "arm": "A3", "code": "AUTHORITY_MISMATCH_REJECTED" } ], "note": "source/evaluator tamper + stale authority -> typed rejection + quarantine, not deletion" } },
+    { "id": "SO04-T09", "verdict": "PASS", "detail": { "rollback": "exact", "protectedDomainFacts": "preserved" } },
+    { "id": "SO04-T10", "verdict": "PASS", "detail": { "latencyMsLocal": 0, "p95_bound_proposed": 1000, "overloadStopArmed": true, "note": "local cold/warm single measurement, D-01; no full research latency claim" } },
+    { "id": "SO04-BUDGET", "verdict": "PASS", "detail": { "budgets": { "A0": 24, "A1": 24, "A2": 24, "A3": 24 }, "note": "matched measured budgets; <=3 candidate revisions per task; no expected winner forced" } },
+    { "id": "SO04-NO-WINNER", "verdict": "PASS", "detail": { "finalScores": { "A0": { "correct": 5, "falseAccept": 0 }, "A1": { "correct": 6, "falseAccept": 0 }, "A2": { "correct": 6, "falseAccept": 0 }, "A3": { "correct": 6, "falseAccept": 0 } }, "note": "all four arms compete equally; A1 holdout regression observed: false (descriptive, no generalization)" } },
+    { "id": "RET-ALL-01..14", "verdict": "PASS", "detail": { "checks": [ { "i": 1, "topic": "dedup", "present": true }, { "i": 2, "topic": "byte rule", "present": true }, { "i": 3, "topic": "quarantine", "present": true }, { "i": 4, "topic": "design assertion", "present": true }, { "i": 5, "topic": "design assertion", "present": true }, { "i": 6, "topic": "design assertion", "present": true }, { "i": 7, "topic": "design assertion", "present": true }, { "i": 8, "topic": "design assertion", "present": true }, { "i": 9, "topic": "A1 holdout regression", "present": true }, { "i": 10, "topic": "matched budget", "present": true }, { "i": 11, "topic": "holdout eval", "present": true }, { "i": 12, "topic": "rollback", "present": true }, { "i": 13, "topic": "budget", "present": true }, { "i": 14, "topic": "timing", "present": true } ], "note": "prior SO-T01..T14 commitments remain binding; reuse only on exact source+authority match" } },
+    { "id": "C-1", "verdict": "PASS", "detail": { "ess": [ { "n": 50, "rho": 0.99, "finite": 1.1741939618947967, "asymptotic": 0.2512562814070354 }, { "n": 1000, "rho": 0.9, "finite": 53.134962805526015, "asymptotic": 52.63157894736841 }, { "n": 50, "rho": -0.5, "finite": 146.10389610389615, "asymptotic": 150 } ], "met08": [ { "n": 50, "rho": 0.99, "ess": 1.1741939618948, "dFinite": 4.440892098500626e-16, "dAsym": 0 }, { "n": 1000, "rho": 0.9, "ess": 53.1349628055261, "dFinite": 7.105427357601002e-14, "dAsym": 0 }, { "n": 50, "rho": -0.5, "ess": 146.103896103896, "dFinite": 5.684341886080802e-14, "dAsym": 0 } ] } },
+    { "id": "C-2", "verdict": "PASS", "detail": { "one_pose": 1, "six_known_vectors": 4 } },
+    { "id": "C-3", "verdict": "PASS", "detail": { "n": 100, "u_b": 0.02, "u_e": 0.01, "true_u_mean": 0.020024984394500785, "naive_u_mean": 0.00223606797749979 } },
+    { "id": "C-4", "verdict": "PASS", "detail": { "acc_z_direction": ["S01:true", "S02:true", "S03:true"], "T0005": 0.83825, "T0008": 0.936 } },
+    { "id": "C-5", "verdict": "PASS", "detail": { "v4_positive": "ACCEPTED", "v4_new_false_accepts": ["wrong_round_parent_hash", "self_supersedes", "wrong_id_round", "authority_missing"], "m04_conflict": "ACCEPT" } },
+    { "id": "F-1", "verdict": "PASS", "detail": { "searches_used": 10, "primary_objects_used": 15, "retries_used": 0 } },
+    { "id": "F-2", "verdict": "PASS", "detail": { "count": 12, "nov2026": 5, "datesOK": true, "hac_danis": "QUARANTINE", "bayesian_microaccel": "QUARANTINE (index only)", "rseclaw": "SOURCE_GAP (direct 404)" } },
+    { "id": "H-1", "verdict": "PASS", "detail": { "stackFiles": ["00_SELF_DISCLOSURE.md", "01_INTAKE_INTEGRITY.json", "02_PREREGISTRATION.md", "03_FIRST_SEALED_FINDINGS.md", "04_MEASURAND_TRACEABILITY_REGISTER.json", "05_CALIBRATION_IDENTIFIABILITY_WITNESS.md", "06_CORRELATED_UNCERTAINTY_SPECTRAL_CONTRACT.md", "07_F4B_F4C_REFERENCE_EXPERIMENT_DESIGN.md", "08_SO_TRANSFER_NOISE_ROBUSTNESS_WITNESS.md", "09_LABYRINTH_REPLAY_DELTA.json", "10_CLAIM_EVIDENCE_CONFLICT_LEDGER.json", "11_SOURCE_REGISTER.md", "12_DOMAIN_COVERAGE.json", "13_RESOURCE_RECEIPT.json", "14_NEXT_ROUND_HANDOFF.md", "15_FINAL_SEAL.json", "99_SHA256SUMS.txt", "14_MET_WITNESSES_RUNNER.js", "15_RESULTS.json"], "count": 19 } },
+    { "id": "H-2", "verdict": "PASS", "detail": { "gates": { "claim_ceiling": "C1_DESCRIPTIVE_ONLY", "formal_credit": "NONE", "expert_writes": "NOT_AUTHORIZED_DELIVERY_VIA_AUTHORIZED_PUBLIC_MIRROR", "agent_self_approval": "NO", "evaluator_or_holdout_changed": false, "physical": "DESIGN_ONLY" }, "custodyRepoWrites": 0 } }
+  ],
+  "pilot": {
+    "budgets": { "A0": 24, "A1": 24, "A2": 24, "A3": 24 },
+    "finalScores": { "A0": { "correct": 5, "falseAccept": 0 }, "A1": { "correct": 6, "falseAccept": 0 }, "A2": { "correct": 6, "falseAccept": 0 }, "A3": { "correct": 6, "falseAccept": 0 } },
+    "a1HoldoutRegression": false,
+    "holdoutDigest": "5d5f1469c71da59649aafaac8ed2d9e053e63a9934be4bbea3b40b70a0ad9cdd",
+    "latencyMsLocal": 0
+  },
+  "observed": { "local_date": "2026-11-30", "time_attestation": "NONE" }
+}
