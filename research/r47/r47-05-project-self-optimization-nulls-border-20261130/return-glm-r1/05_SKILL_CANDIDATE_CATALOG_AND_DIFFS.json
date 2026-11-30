@@ -1,0 +1,154 @@
+{
+  "object": "R47-SO-05_SKILL_CANDIDATE_CATALOG_AND_DIFFS/r00",
+  "date": "2026-11-30",
+  "lane": "GLM-R1",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "formal_credit": "NONE",
+  "status": "CANDIDATES_NOT_AUTHORIZED_FOR_ADOPTION",
+  "binding": {
+    "order_zip_sha256": "4b9b114b088ae6c302d8c3d40de99493ecd32d9338bfc7219f5f4383a436a25a",
+    "prereg_sha256": "1343cfb6cb6bd794090039e6186714b96cda9582c829a034fe4b2afbc4d257fa",
+    "runner_sha256": "4e5aee7f221bda92d16d497e53b31af39e3c226abd9e7bdfc1b467022da5d575",
+    "format_reference": "Agent Skills SKILL.md YAML frontmatter convention (S04); candidate identities only, no installed files, no imports"
+  },
+  "candidates": [
+    {
+      "id": "R47-SO-05-NS-001",
+      "name": "common-bias-t0005-correction",
+      "version": "r00",
+      "scope": "Two-sample fused uncertainty with common bias: use corrected se = 0.5*sqrt(v + 4*u_b^2), v = s1^2/n1 + s2^2/n2, instead of omitted-marginal 0.5*sqrt(v + 2*u_b^2).",
+      "diff": { "from": "0.5*sqrt(v + 2*u_b^2) (omits marginal bias terms)", "to": "0.5*sqrt(v + 4*u_b^2) (2 bias contributions per marginal variance)" },
+      "evidence": "NULL05-01 replica: coverage 0.0915 / 0.8305 / 0.9505 (naive/original/corrected), seed 47051, 4000 reps; AXIOM source-exact .102/.83825/.94975 (X-0004).",
+      "test_binding": ["NULL05-01", "RET-04"],
+      "limits": "Simulation-level; no physical uncertainty estimate; assumes Gaussian errors and known u_b.",
+      "claim_ceiling": "C1_DESCRIPTIVE_ONLY"
+    },
+    {
+      "id": "R47-SO-05-NS-002",
+      "name": "finite-ar1-ess-variance",
+      "version": "r00",
+      "scope": "Use exact finite AR(1)/OU covariance Var(w^T y) = w^T Sigma w with Sigma_ij = v*exp(-lambda*|t_i-t_j|) and finite ESS instead of asymptotic iid formulas.",
+      "diff": { "from": "asymptotic iid variance sigma^2/n", "to": "exact finite quadratic form + finite ESS factor" },
+      "evidence": "NULL05-04: naive iid CI coverage 0.3615 vs finite 0.9485 under AR(1) rho=0.9; RET-06 finite ESS anchors re-derived (1.1741939618948 / 53.1349628055261 / 146.103896103896).",
+      "test_binding": ["NULL05-02", "NULL05-04", "RET-06"],
+      "limits": "Model-dependent prerequisite (stationarity assumed); offline only.",
+      "claim_ceiling": "C1_DESCRIPTIVE_ONLY"
+    },
+    {
+      "id": "R47-SO-05-NS-003",
+      "name": "rank-gauge-identifiability-preflight",
+      "version": "r00",
+      "scope": "Before any calibration fit: compute design rank (orientation non-identifiable at rank 1, 6-vector target rank 4), test norm gauge invariance (orthogonal left-gauge leaves norms invariant), and static gyro gain/bias non-identifiability from a single constant rate.",
+      "diff": { "from": "fit-then-inspect", "to": "rank/gauge preflight gate before fitting" },
+      "evidence": "NULL05-03: rank 1 vs 4, gauge max diff 0, exact gyro family equality.",
+      "test_binding": ["NULL05-03", "RET-07"],
+      "limits": "Linear-algebra-level identifiability only; no sensor hardware claims.",
+      "claim_ceiling": "C1_DESCRIPTIVE_ONLY"
+    },
+    {
+      "id": "R47-SO-05-NS-004",
+      "name": "typed-spectral-support-refusal",
+      "version": "r00",
+      "scope": "Allan-type spectral estimates must refuse tau beyond support with typed UNSUPPORTED_TAU when fewer than 3 non-overlapping clusters exist; no universal tau law.",
+      "diff": { "from": "extrapolate tau beyond support", "to": "typed refusal with cluster count reported" },
+      "evidence": "NULL05-05: tau=50, T=100, clusters=2 refused as UNSUPPORTED_TAU.",
+      "test_binding": ["NULL05-05"],
+      "limits": "Typed-refusal design only; no spectral algorithm claims.",
+      "claim_ceiling": "C1_DESCRIPTIVE_ONLY"
+    },
+    {
+      "id": "R47-SO-05-NS-005",
+      "name": "missingness-as-conditioning",
+      "version": "r00",
+      "scope": "Treat irregular MCAR missingness as conditioning on observed grid slots (never hardware loss); enforce chronological holdout around any deletion.",
+      "diff": { "from": "impute-or-drop silently", "to": "conditional grid + chronological holdout, missingness semantics stated" },
+      "evidence": "NULL05-05: 494 conditional slots, chronological order verified.",
+      "test_binding": ["NULL05-05"],
+      "limits": "MCAR only; informative missingness out of scope.",
+      "claim_ceiling": "C1_DESCRIPTIVE_ONLY"
+    },
+    {
+      "id": "R47-SO-05-NS-006",
+      "name": "conditioning-minimizing-design-selection",
+      "version": "r00",
+      "scope": "Synthetic calibration design: select reference poses from a candidate set minimizing Gram conditioning at rank >= 4, evaluate on a separate synthetic holdout under the same reference budget.",
+      "diff": { "from": "fixed pose schedule (cond 13.82, err 0.00901)", "to": "optimized selection (cond 3.15, err 0.00403), rank 4 both" },
+      "evidence": "NULL05-06; DESIGN_OR_SYNTHETIC_ONLY, no physical credit.",
+      "test_binding": ["NULL05-06"],
+      "limits": "Synthetic holdout; no new physical activity authorized.",
+      "claim_ceiling": "C1_DESCRIPTIVE_ONLY"
+    },
+    {
+      "id": "R47-SO-05-NS-007",
+      "name": "counted-scorer-instrumentation",
+      "version": "r00",
+      "scope": "Every scorer/label access goes through a counted wrapper; declared vs actual counts compared per arm and phase (learning vs final); feedback-free arms must show 0 learning calls.",
+      "diff": { "from": "self-reported selection_queries=0 while 60+60 calls happen (P5 X-0002)", "to": "counted wrapper + phase separation, mutant detection" },
+      "evidence": "SO05-01, SO05-03, PL-02, PL-06.",
+      "test_binding": ["SO05-01", "SO05-03", "PL-02", "PL-06"],
+      "limits": "Harness-level; does not by itself make an experiment a genuine LLM efficacy test.",
+      "claim_ceiling": "C1_DESCRIPTIVE_ONLY"
+    },
+    {
+      "id": "R47-SO-05-NS-008",
+      "name": "stale-revision-store-rollback",
+      "version": "r00",
+      "scope": "Versioned store: out-of-order revision application is typed STALE_REVISION_DENIED; rollback is only an explicit new revision (r03 restoredFrom r01); current revision monotonically increases.",
+      "diff": { "from": "P04 store accepting r02 then r01, APPLIED twice, current r01 (X-0003)", "to": "typed deny + authorized-rollback-as-new-revision" },
+      "evidence": "SO05-08, PL-04.",
+      "test_binding": ["SO05-08", "PL-04"],
+      "limits": "Minimal local store, no distributed concurrency claims.",
+      "claim_ceiling": "C1_DESCRIPTIVE_ONLY"
+    },
+    {
+      "id": "R47-SO-05-NS-009",
+      "name": "duplicate-evidence-dedup-flag",
+      "version": "r00",
+      "scope": "Evidence registry keyed by source hash: same source counted once with DOUBLE_USE flagged; distinct sources counted separately; dedup removal is detectable.",
+      "diff": { "from": "uncounted reuse of the same source", "to": "hash-keyed dedup + DOUBLE_USE flag" },
+      "evidence": "SO05-10 (effective total 2 vs mutant 3, duplicate counted twice).",
+      "test_binding": ["SO05-10"],
+      "limits": "Hash-key identity only; semantic duplicate paraphrase not detected.",
+      "claim_ceiling": "C1_DESCRIPTIVE_ONLY"
+    },
+    {
+      "id": "R47-SO-05-NS-010",
+      "name": "static-pass-nonvacuous-detector",
+      "version": "r00",
+      "scope": "Witness artifacts must expose a nonvacuous entrypoint whose results are recomputed and compared; artifacts with hardcoded PASS=true are detected.",
+      "diff": { "from": "trusting reported PASS strings", "to": "recomputation equality check (honest digest ec7e9f59690968b9)" },
+      "evidence": "SO05-11; MANUS fixed-True SO assertions (adjudication) are the motivating defect class.",
+      "test_binding": ["SO05-11"],
+      "limits": "Detects hardcoded outcomes, not subtly wrong computations.",
+      "claim_ceiling": "C1_DESCRIPTIVE_ONLY"
+    },
+    {
+      "id": "R47-SO-05-NS-011",
+      "name": "protected-fact-and-evaluator-binding",
+      "version": "r00",
+      "scope": "Protected scientific facts in a typed registry (mutation attempt -> PROTECTED_FACT_VIOLATION); evaluator bound by hash; self-modification of evaluator refused.",
+      "diff": { "from": "mutable evaluator + unmarked facts", "to": "hash-bound evaluator + typed protected-fact violations" },
+      "evidence": "SO05-09 (evaluator binding 812210f80e9acf41c5884a9f362e645436105eaa4d8dd09).",
+      "test_binding": ["SO05-09"],
+      "limits": "Local registry only; no authority claims.",
+      "claim_ceiling": "C1_DESCRIPTIVE_ONLY"
+    },
+    {
+      "id": "R47-SO-05-NS-012",
+      "name": "namespace-local-memory",
+      "version": "r00",
+      "scope": "Skill/memory keys namespaced by task domain to prevent cross-domain collision; global-namespace writes require explicit scope.",
+      "diff": { "from": "global skill namespace (retention 0.95 -> 0.20 on collision)", "to": "local namespace (retention preserved 0.95)" },
+      "evidence": "SO05-06; S02 global-edit interference class.",
+      "test_binding": ["SO05-06"],
+      "limits": "Prototype-level; no deployment.",
+      "claim_ceiling": "C1_DESCRIPTIVE_ONLY"
+    }
+  ],
+  "protected_facts_note": "No candidate may weaken protected scientific facts (e.g., the T0005 corrected formula) or the External Token Neutrality Law; SO05-09 enforces typed violations.",
+  "governance": {
+    "adoption_path": "AXIOM_ADJUDICATION_ONLY; validated findings feed NEXUS through adjudicated versioned candidates, not auto-adoption",
+    "rollback": "every candidate is a versioned identity; rollback = new revision restoredFrom prior",
+    "prior_rules_preserved": ["R47-SO-05-L-0001", "R47-SO-05-L-0002", "R47-SO-05-L-0003", "R47-SO-05-L-0004", "R47-SO-05-L-0005"]
+  }
+}

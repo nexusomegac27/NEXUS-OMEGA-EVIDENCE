@@ -1,0 +1,47 @@
+{
+  "object": "R47-05_FINAL_SEAL/r00",
+  "date": "2026-11-30",
+  "lane": "GLM-R1",
+  "seal_type": "FINAL_SEAL",
+  "binding": {
+    "order_zip_sha256": "4b9b114b088ae6c302d8c3d40de99493ecd32d9338bfc7219f5f4383a436a25a",
+    "order_zip_bytes": 215076,
+    "parent_order_zip_sha256": "4d1d25ef5c29debde36b9db9605c7276edd9ecf010e8059665e45b588ca1f6a5",
+    "parent_adjudication_sha256": "125748748a94e897d545b31daf987db1838956cdd2e22b7f0092250daa7467af",
+    "root_physical_sha256": "c0691c7fe6c290e941259b422ea1e96ba69ad6969cfe7c7ad16a64c7cb86c6c3",
+    "navigation_registry": "R47_NAVIGATION_REGISTRY_V1_r04 (b96f6b26…, member of order)",
+    "self_disclosure_sha256": "1ac0ea67a10103cced9b594aca797b81c4167e97ab62d236ccfe83b7ad957630",
+    "intake_integrity_sha256": "ee147976f6d4fd05d0425b5e7db4fc84d7cf0e1c368fa7ead32d357ee034cad6",
+    "preregistration_sha256": "1343cfb6cb6bd794090039e6186714b96cda9582c829a034fe4b2afbc4d257fa",
+    "first_sealed_findings_sha256": "8282e6af90c19605e0c19a7eb28b27c908666936997f82ebc3b2629c432748b3",
+    "results_sha256": "4f440fb06d1d76a29a41c9c0328e93876fdb71554cc23236322775fded00495f",
+    "runner_sha256": "4e5aee7f221bda92d16d497e53b31af39e3c226abd9e7bdfc1b467022da5d575",
+    "sha256sums_manifest": "99_SHA256SUMS.txt (covers all content files incl. this seal; independent of self-referential self-hash)"
+  },
+  "acceptance": {
+    "verdict": "ALL_PREREG_CHECKS_PASS",
+    "witnesses_passed": 48,
+    "witnesses_total": 48,
+    "sections": { "X00": "6/6", "SO05": "12/12", "NULL05": "6/6", "AB05": "10/10", "PL": "6/6", "RET": "8/8" },
+    "execution": "section-wise on final runner version (X00+RET, SO05, NULL05, AB05+PL); deterministic, offline, Vibe sandbox"
+  },
+  "governance": {
+    "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+    "formal_credit": "NONE",
+    "physical": "DESIGN_OR_SYNTHETIC_ONLY",
+    "production": "NOT_AUTHORIZED",
+    "next": "AXIOM_ADJUDICATION_ONLY",
+    "cursor": "ONLY_AFTER_AXIOM_ADJUDICATION",
+    "custody_repo_writes": 0,
+    "round_unlock": "NONE (R47-06 recommendation only, 13_NEXT_ROUND_HANDOFF.md)",
+    "r47_09_ab": "PLANNED_OPERATOR_DIRECTIVE_BOUND_NOT_DISPATCHED (Issue #48)"
+  },
+  "material_caveats": [
+    "Custodian NOT_ESTABLISHED (self-held digest-frozen holdout, flagged).",
+    "Agent-Border live surface CACHE_MISS (SOURCE_GAP, not downtime proof).",
+    "T0005 replica is own-generator; source-exact mechanism bound via adjudication only.",
+    "V4/M04 originals NOT_RUN (SOURCE_GAP preserved).",
+    "SO05-12 timing sandbox-local only.",
+    "Pilot NOT_LLM_EFFICACY; no winner declared."
+  ]
+}

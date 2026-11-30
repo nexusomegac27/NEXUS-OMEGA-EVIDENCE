@@ -1,0 +1,45 @@
+{
+  "object": "R47-05_LABYRINTH_CLAIM_AND_GAP_LEDGER/r00",
+  "date": "2026-11-30",
+  "lane": "GLM-R1",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "append_only": true,
+  "prior_ids_preserved": ["R47-04-X-0001", "R47-04-X-0002", "R47-04-X-0003", "R47-04-X-0004", "R47-04-X-0005", "R47-03 X-0003/X-0004 classes", "SO-T01..T14", "SO04-T01..T10", "MET01..MET18"],
+  "historical_gates_unchanged": { "formal_gates": "0/14, 0/24, 0/3, 0/10", "ALT_D": "ACTIVE", "E23": "HOLD", "W1": "OPEN", "B01_B05": "OPEN", "BODYTWIN_VALIDATED": "NO", "PHYSICAL_Q_R": "NOT_ESTABLISHED", "NIS_NEES": "NOT_COMPUTED", "CLAIM_PROMOTION": "NO", "TRUTH_AUTHORITY": "NONE" },
+  "new_claims": [
+    { "id": "R47-05-C-0001", "claim": "T0005 corrected formula 0.5*sqrt(v+4*u_b^2) restores nominal coverage in an independent generator (0.9505, seed 47051, 4000 reps).", "status": "SIMULATION_SCOPED", "evidence": ["NULL05-01", "R47-04-A-0001 X-0004 source-exact .102/.83825/.94975"], "ceiling": "no physical uncertainty estimate" },
+    { "id": "R47-05-C-0002", "claim": "Var(w^T y)=w^T Sigma w holds to <=0.0149 rel dev on the 6-cell grid; common error not averaged away.", "status": "VERIFIED_SYNTHETIC", "evidence": ["NULL05-02"] },
+    { "id": "R47-05-C-0003", "claim": "Rank/gauge/gyro identifiability nulls are exact: rank1 vs 4, gauge max diff 0, gyro gain/bias non-identifiable from constant rate.", "status": "VERIFIED_EXACT", "evidence": ["NULL05-03", "RET-07"] },
+    { "id": "R47-05-C-0004", "claim": "Correlation-naive CI coverage collapses under AR(1) rho=0.9 (0.3615); finite-variance CI 0.9485.", "status": "VERIFIED_SYNTHETIC", "evidence": ["NULL05-04", "RET-06"] },
+    { "id": "R47-05-C-0005", "claim": "Conditioning-minimizing design selection improves conditioning 13.82->3.15 and holdout error 0.00901->0.00403 at same reference budget.", "status": "DESIGN_OR_SYNTHETIC_ONLY", "evidence": ["NULL05-06"] },
+    { "id": "R47-05-C-0006", "claim": "Counted scorer instrumentation mechanically closes the X-0002 defect class (declared 0 learning queries vs actual 60+60 calls).", "status": "HARNESS_DEMONSTRATED", "evidence": ["SO05-01", "SO05-03", "PL-02"] },
+    { "id": "R47-05-C-0007", "claim": "Stale-revision denial + rollback-as-new-revision mechanically closes the P04 store defect pattern (r02 then r01 APPLIED, current r01).", "status": "HARNESS_DEMONSTRATED", "evidence": ["SO05-08", "PL-04"] },
+    { "id": "R47-05-C-0008", "claim": "Global-namespace memory collision destroys old-task retention (0.95->0.20); local namespace preserves it.", "status": "HARNESS_DEMONSTRATED", "evidence": ["SO05-06"] },
+    { "id": "R47-05-C-0009", "claim": "Hidden-truth cache routing advantage collapses when truth is withheld (40/40 -> unusable); outcome-misbinding caught as ID/score conflict.", "status": "HARNESS_DEMONSTRATED", "evidence": ["SO05-07"] },
+    { "id": "R47-05-C-0010", "claim": "Pilot holdout: A2 leads final (1.0), A1 leads retention (0.833); no winner declared; NOT_LLM_EFFICACY.", "status": "DESCRIPTIVE_ONLY", "evidence": ["PL-01..PL-06", "04_PROJECT_LEARNING_BASELINE_AND_TRANSFER.md"] },
+    { "id": "R47-05-C-0011", "claim": "AB05 typed pipeline: 10/10 witnesses show positive nonvacuous + one-defect mutant detection incl. revocation between validation and effect and no auto-promotion.", "status": "LOCAL_FIXTURES_ONLY", "evidence": ["AB05-01..AB05-10"] }
+  ],
+  "new_gaps": [
+    { "id": "R47-05-G-0001", "gap": "Agent-Border live surface CACHE_MISS (www + non-www) in this lane as in R47-04; live source parity gap unresolved.", "classification": "SOURCE_GAP_NOT_DOWNTIME_PROOF" },
+    { "id": "R47-05-G-0002", "gap": "No independent external custodian for the frozen holdout; custodian NOT_ESTABLISHED (self-held digest-frozen, flagged).", "classification": "PREREGISTERED_ACCEPTABLE_GAP" },
+    { "id": "R47-05-G-0003", "gap": "RecurSciBench own benchmark code/license availability NOT_ESTABLISHED; results cited as reported.", "classification": "SOURCE_GAP" },
+    { "id": "R47-05-G-0004", "gap": "T0005 replica is own-generator, not the AXIOM source program bytes (5b0c8c2a…); source-exact mechanism bound via adjudication only.", "classification": "REIMPLEMENTATION_FROM_ADJUDICATION" },
+    { "id": "R47-05-G-0005", "gap": "V4/M04 originals NOT_RUN (SOURCE_GAP preserved); bindings via adjudication SHAs only (RET-08).", "classification": "SOURCE_GAP_PRESERVED" },
+    { "id": "R47-05-G-0006", "gap": "SO05-12 latency numbers sandbox-local (timer resolution p50=p95=p99=0); not transferable hardware evidence.", "classification": "MEASUREMENT_ENVIRONMENT_LIMIT" }
+  ],
+  "new_conflicts": [
+    { "id": "R47-05-D-0001", "conflict": "RecurSciBench reports aggregate gains up to +2.62% while half of evolved states are negative; aggregate success can mask critical per-task regression.", "resolution": "report per-task/per-domain and regressions explicitly; no aggregate-only reporting (order B)" },
+    { "id": "R47-05-D-0002", "conflict": "S03: source-specific skills help some models and hurt others (+31.1 vs -8.8 points in authors' abstract).", "resolution": "capability adaptation tested with invariants, not model ranking; no universal promotion" }
+  ],
+  "quarantines_preserved": [
+    { "id": "R47-05-Q-0001", "source": "RSEClaw", "status": "QUARANTINE (SOURCE_GAP, no new evidence)" },
+    { "id": "R47-05-Q-0002", "source": "HAC-DANIS (arXiv 2611.03477)", "status": "QUARANTINE (no new evidence)" }
+  ],
+  "false_learning_nulls": {
+    "hidden_truth_routing": "PROHIBITED (P04 defect class); SO05-07 demonstrates detection",
+    "outcome_misbinding": "must attach wrong score to DIFFERENT task ID; ledger catches ID/score conflict",
+    "static_pass": "hardcoded PASS detected by recomputation (SO05-11)",
+    "duplicate_sources": "hash-keyed dedup + DOUBLE_USE flag (SO05-10)"
+  },
+  "next": "AXIOM_ADJUDICATION_ONLY"
+}
