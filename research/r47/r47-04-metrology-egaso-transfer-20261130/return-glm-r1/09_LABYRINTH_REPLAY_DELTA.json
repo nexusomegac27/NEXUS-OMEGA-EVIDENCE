@@ -1,0 +1,30 @@
+{
+  "object": "R47-04_LABYRINTH_REPLAY_DELTA (GLM-R1, 2026-11-30, append-only, C1_DESCRIPTIVE_ONLY)",
+  "classification": "REIMPLEMENTATION_FROM_ADJUDICATION (original V4/M04 bytes not provided; execution of originals NOT_RUN)",
+  "parent_ids": ["R47-03-X-0003", "R47-03-X-0004", "R47-02-X-0004"],
+  "v4_reimplementation": {
+    "positive_control": { "entry": "R47-03-E-0001 (round R47-03, parent R47-03-O-0001, correct hash, state EXECUTED)", "verdict": "ACCEPT" },
+    "false_accept_classes_now_typed_rejects": {
+      "wrong_round_parent_hash": "REJECT (parent payload hash != registered predecessor hash)",
+      "self_supersedes": "REJECT (supersedes/id self-reference)",
+      "wrong_id_round": "REJECT (id round prefix != round field)",
+      "authority_missing": "REJECT (state ADJUDICATED without authority proof)"
+    },
+    "mutation_detection": "removing any single check lets exactly its defect class through (mutationProbe ACCEPT/MUTATED demonstrates detection capability of the battery)",
+    "delta_vs_AXIOM_X-0003": "AXIOM observed V4 accepting 4 new probe classes (24/24 designated rejects replayed); hardened reimplementation closes all four while preserving the positive control"
+  },
+  "m04_conflict": {
+    "tuple_identity_candidate": "conserving_replay([(3,'a'),(3,'b')]) -> ACCEPT, both events emitted (identity = full tuple)",
+    "producer_battery_would_mark": "multiset_conserved=false",
+    "three_separated_semantics": {
+      "L0_receipt_multiset": "all receipts retained, count conserved even under conflict",
+      "logical_idempotence": "identical ID+payload retransmission produces no new logical effect",
+      "typed_conflict": "same ID different payload -> PAYLOAD_CONFLICT typed rejection, no deletion"
+    },
+    "checkpoint_restoration_oracle": "exact state-hash restoration verified; corrupted state hash differs (no false PASS)",
+    "delta_vs_AXIOM_X-0004": "conflict reproduced in reimplementation; specific repair remains REJECTED_FOR_INTEGRATION (no actual checkpoint restoration in the original conserving function)"
+  },
+  "prior_aliases_preserved": true,
+  "no_rename_of_historical_M04": true,
+  "gates": { "production_authority": "REJECTED (V4 not production authority)", "integration_recommendation": "NONE", "claim_ceiling": "C1_DESCRIPTIVE_ONLY" }
+}
