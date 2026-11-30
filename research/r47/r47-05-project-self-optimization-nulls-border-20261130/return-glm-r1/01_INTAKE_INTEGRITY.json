@@ -1,0 +1,56 @@
+{
+  "object": "R47-05 GLM-R1 intake integrity, 2026-11-30",
+  "order_fetch": {
+    "repo": "nexusomegac27/NEXUS-OMEGA-PRIVATE-SCIENCE-CUSTODY",
+    "commit": "4a221c6ac7c2f02ba2f437837c374d7f9c278066",
+    "path": "research/r47/r47-05-project-self-optimization-nulls-border-20261130/NEXUS_OMEGA_AXIOM_R47_05_NEUTRAL_PROJECT_SELF_OPTIMIZATION_NULLS_ORDER_20261130_R0.zip",
+    "zip_bytes": 215076,
+    "zip_sha256": "4b9b114b088ae6c302d8c3d40de99493ecd32d9338bfc7219f5f4383a436a25a",
+    "sidecar_match": true,
+    "sidecar_blob_sha": "679081cb29420befc0d3c8e69c191669cb0befa6",
+    "expected_sidecar_line": "4b9b114b088ae6c302d8c3d40de99493ecd32d9338bfc7219f5f4383a436a25a  NEXUS_OMEGA_AXIOM_R47_05_NEUTRAL_PROJECT_SELF_OPTIMIZATION_NULLS_ORDER_20261130_R0.zip"
+  },
+  "zip_structure": {
+    "members": 10,
+    "all_stored_method0": true,
+    "crc_check": "10/10 PASS",
+    "eocd_geometry_ok": true,
+    "local_header_signatures_ok": true
+  },
+  "member_sha_table": {
+    "00_ORDER.md": "46f5ee413892c549e6c1ea3e3146f357116a27abbc35d57a175c1bed93fd8906",
+    "01_R47_04_ADJUDICATION.md": "125748748a94e897d545b31daf987db1838956cdd2e22b7f0092250daa7467af",
+    "02_NAVIGATION_REGISTRY_R04.json": "b96f6b26cd3cea76339acc62a8b32b2421c17b5289619a21ad214a7431d0c485",
+    "03_AXIOM_WITNESS_SUMMARY.json": "cab56995d4ed6aeed3b9851c85c559f44276c3f7a13e38174d3db91aa96d17ce",
+    "04_AGENT_BORDER_R09_PLAN.md": "54b87aefc13c1132b6b68cb5e1383526f1b15bd4deb2b5840ff1dd9ed93f3e3b",
+    "05_SOURCE_REGISTER.md": "2575ccdaffe486b540d4bf309007b7d73df9be235ae940f584c2908d97babcb2",
+    "06_AXIOM_SO_NULLS_WITNESS.py": "b38d6560784c6a25b068f24361202a66e52cb1c2169ab51c679fb7379d39b0c8",
+    "07_RETURN_CONTRACT.json": "d085a67a4b2331ac3f5265e591e62edc57f98993819091ca2d3394e4f1e3f203",
+    "PARENT/R47_04_ORDER.zip": "4d1d25ef5c29debde36b9db9605c7276edd9ecf010e8059665e45b588ca1f6a5",
+    "99_SHA256SUMS.txt": "self-hash bound in return stack; see 99_SHA256SUMS.txt row convention"
+  },
+  "manifest_check": "9/9 listed member SHA-256 MATCH (99_SHA256SUMS.txt lists 9 content files; self excluded)",
+  "causal_chain": {
+    "root_physical_sha256": "c0691c7fe6c290e941259b422ea1e96ba69ad6969cfe7c7ad16a64c7cb86c6c3",
+    "parent_adjudication": "R47-04-A-0001/r00 125748748a94e897d545b31daf987db1838956cdd2e22b7f0092250daa7467af",
+    "parent_order_zip_sha256": "4d1d25ef5c29debde36b9db9605c7276edd9ecf010e8059665e45b588ca1f6a5 (byte-identical nested; equals R47-04 canonical parent hashed by AXIOM)",
+    "navigation_registry": "R47_NAVIGATION_REGISTRY_V1_r04, active_route R47-05, prior_registry 50851dfd…8fab08"
+  },
+  "return_contract": {
+    "object": "R47-05_RETURN_CONTRACT_R0",
+    "same_scope_all": "A-H_PLUS_SO_AB",
+    "required_files": 16,
+    "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+    "formal_credit": "NONE",
+    "physical": "DESIGN_OR_SYNTHETIC_ONLY",
+    "production": "NOT_AUTHORIZED",
+    "next": "AXIOM_ADJUDICATION_ONLY"
+  },
+  "source_gaps_at_intake": [
+    "Live Agent-Border surface: LIVE_CONTENT=SOURCE_GAP (inherited from order; not re-fetched by this lane, L-03).",
+    "Original expert programs P5/P04/T0005 bytes not embedded in order (SOURCE_GAP); only AXIOM probe summaries bound by SHA.",
+    "RSEClaw repo and HAC-DANIS remain QUARANTINE per prior rounds.",
+    "RecurSciBench code availability NOT_ESTABLISHED (no code link found in primary text)."
+  ],
+  "notes": "Order ZIP fetched read-only via GitHub App at pinned commit; no custody writes; normalized/reconstructed bytes were never counted as original (intake from fetched bytes only)."
+}
