@@ -1,0 +1,61 @@
+{
+  "object": "R47-04-O-0001/r00 intake integrity, GLM-R1 lane, 2026-11-30",
+  "order": {
+    "zip": "NEXUS_OMEGA_AXIOM_R47_04_NEUTRAL_METROLOGY_EGASO_TRANSFER_ORDER_20261130_R0.zip",
+    "size_bytes": 175834,
+    "sha256": "4d1d25ef5c29debde36b9db9605c7276edd9ecf010e8059665e45b588ca1f6a5",
+    "sidecar_match": true,
+    "md5_local_recheck": "4022cb8ddebe23ab30d071e431595556",
+    "members": 10,
+    "crc_ok": "10/10",
+    "manifest_match": "9/9 (99 self-hash 4a1a8be2618cde067abd8eca9ef6dafa1ad20da94cb6c5619c77b078af02602c reconfirmed 2026-11-30)"
+  },
+  "source_commit": "4a026ad7cc6f34b12eab8c2fea19126fe0ea90ee",
+  "issue": "#46 (private custody repo, read-only)",
+  "member_sha256_table": {
+    "00_ORDER.md": "1857f6c41c9732a9fc0e57d9f90ff7ec3211a4bbd9f482127771a886a0500e7f",
+    "01_R47_03_ADJUDICATION.md": "32cee16f2d8a87485f23c00322efea5f67eda50cf329b35bee669b96f9cc9551",
+    "02_NAVIGATION_REGISTRY_R03.json": "50851dfd24af2c9a14bdebc4c902a2475c4bba0accf8cdefceed57e1858fab08",
+    "03_AXIOM_WITNESS_SUMMARY.json": "31f4a8cc834885dca12a1f06237f88125ff5bd99f38bb6543c00834c6a3f28c3",
+    "04_SO_04_PROTOCOL.md": "95e4604c5b342e44802d4d4796e2bc6df7157a014b2fda5e7f192b58452bc09c",
+    "05_SOURCE_REGISTER.md": "1262f898f9ae2248bd96537b637d10a570546c65615b1f671f892a1ecf979231",
+    "06_AXIOM_METROLOGY_WITNESS.py": "24f43aa58f4edc9876bc6dc7b236a26c41eeda3019ef70635f7202e17f019489",
+    "07_RETURN_CONTRACT.json": "253311462689c4b1459e73b6f83bfba3246038198993ea395f5047c0e917732e",
+    "PARENT/R47_03_PV_ORDER.zip": "00135ee696a4e58ac4368b7eb17fd4b11033c0ab6f3d2f934e9af49548277ec5",
+    "99_SHA256SUMS.txt": "4a1a8be2618cde067abd8eca9ef6dafa1ad20da94cb6c5619c77b078af02602c (self-hash, not listed in manifest)"
+  },
+  "parent_chain": {
+    "root_physical_sha256": "c0691c7fe6c290e941259b422ea1e96ba69ad6969cfe7c7ad16a64c7cb86c6c3",
+    "root_adjudication_sha256": "c3284c26de294153ad6c1da4dc9070fb1da5baef70fdb6c6880d8c099f28ab09",
+    "parent_adjudication": "R47-03-A-0001/r00 32cee16f…9cc9551 (byte-fetched and rehashed this round)",
+    "nested_pv_order": "PARENT/R47_03_PV_ORDER.zip 00135ee6…48277ec5 verified; contains R47-03 original order 80f1d7da…bee14bc byte-identical",
+    "final_pv_return": "7a666091…6d7d6 (74481 B) NOT embedded anywhere reachable -> SOURCE_GAP for V4/M04 original bytes"
+  },
+  "peer_exposure": "ADJUDICATION_RELAY_ONLY (R47-03 peer returns read exclusively via 01_R47_03_ADJUDICATION.md; no direct peer byte access)",
+  "registry_r03": {
+    "active_route": "R47-04",
+    "state": "READY_NOT_DISPATCHED",
+    "prior_registry_sha256": "49ce60c09d53cdf9805e0fe5be517cb80d616db87eececa7267eee82e5279b32",
+    "sublane": "R47-SO-04 READY_NOT_DISPATCHED",
+    "cursor": "ONLY_AFTER_R47_10_ADJUDICATION_AND_OPERATOR_CLOSEOUT"
+  },
+  "governance": {
+    "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+    "formal_credit": "NONE",
+    "physical": "DESIGN_ONLY",
+    "expert_writes": "NOT_AUTHORIZED_DELIVERY_VIA_AUTHORIZED_PUBLIC_MIRROR (R47-1/R47-3 precedent)",
+    "custody_repo_writes": 0,
+    "agent_self_approval": "NO",
+    "next": "AXIOM_ADJUDICATION_ONLY"
+  },
+  "source_gaps": [
+    "V4 validator original bytes (adjudication X-0003 only)",
+    "M04 original code (adjudication X-0004 only)",
+    "final PV return ZIP 7a666091… not embedded",
+    "private raw root bytes (RAW_REPLAY=NOT_RUN)",
+    "RSEClaw repository (direct 404)",
+    "HAC-DANIS 2611.03477 direct access failed (QUARANTINE)",
+    "Bayesian microaccelerometer 10.3390/act15120624 index-only (QUARANTINE)"
+  ],
+  "integrity_tools_note": "SHA-256/SHA-1/CRC32 implementations self-tested in-harness (witnesses X-00b) against published vectors; member digests recomputed from byte-identical fetched texts and matched against the embedded manifest."
+}
