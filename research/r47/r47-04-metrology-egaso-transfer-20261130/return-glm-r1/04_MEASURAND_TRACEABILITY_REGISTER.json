@@ -1,0 +1,19 @@
+{
+  "object": "R47-04_MEASURAND_TRACEABILITY_REGISTER (GLM-R1, C1_DESCRIPTIVE_ONLY)",
+  "measurands": [
+    { "id": "R47-04-C-0001/r00", "measurand": "delivered digital sample", "definition": "the actual recorded quantity in device memory (integer/float as captured, with timestamps and sequence)", "frame": "device-internal", "traceability": "NONE_ESTABLISHED without documented calibration chain" },
+    { "id": "R47-04-C-0002/r00", "measurand": "device-frame specific force / angular velocity", "definition": "physical quantity in the sensor frame conditional on reference", "unit": "m/s^2 ; rad/s", "traceability": "DESIGN_ONLY: requires Stage0/1/2 reference chain" },
+    { "id": "R47-04-C-0003/r00", "measurand": "sensor error conditional on reference", "definition": "y - A f - b (accelerometer), y_g - G omega - b_g (gyro), residual distribution conditional on traceable reference", "traceability": "NOT_ESTABLISHED (no independent reference executed)" },
+    { "id": "R47-04-C-0004/r00", "measurand": "calibration parameter", "definition": "A, b (12 unknowns across 3 outputs), G, b_g; identifiable only under observability conditions (see 05)", "traceability": "ALGEBRAIC_ONLY: rank conditions verified (MET02)" },
+    { "id": "R47-04-C-0005/r00", "measurand": "state estimate", "definition": "fused orientation/velocity/position estimate; NO human pose equivalence", "traceability": "NOT_ESTABLISHED" }
+  ],
+  "distinctions": {
+    "repeatability_reproducibility_accuracy_traceability": "kept distinct per VIM; hash integrity is a property of bytes, NOT metrological traceability (VIM 2.41: traceability is a property of a measurement result via a documented unbroken calibration chain, each contributing uncertainty)",
+    "calibration_vs_adjustment": "calibration = determination of the relation to a reference; adjustment = change of the instrument; not conflated",
+    "type_A_type_B": "methods of uncertainty evaluation (statistical vs other means), not synonyms for random/systematic",
+    "raw_vs_derived": "38734 historical events + 3 truncated sessions preserved as raw; block/window transforms are derived, labelled as such",
+    "physical_vs_synthetic_vs_design": "this round contributes synthetic witnesses and designs only (DESIGN_ONLY); no physical capture"
+  },
+  "provenance": { "capture_units_frames_clock_temperature_build": "NOT_ACCESSIBLE (raw bytes private); recorded as SOURCE_GAP", "reference_uncertainty": "NOT_COMPUTED", "preserved_prior_registers": "R47-03 X-0001..X-0007, R46 AX01..AX21" },
+  "gates": { "PHYSICAL_Q_R": "NOT_ESTABLISHED", "NIS_NEES": "NOT_COMPUTED", "BODYTWIN_VALIDATED": "NO", "F4b_F4c": "DESIGN_ONLY (NOT_AUTHORIZED for execution)" }
+}
