@@ -1,0 +1,29 @@
+{
+  "object": "R47-04_RESOURCE_RECEIPT (GLM-R1, 2026-11-30)",
+  "budget_frozen": { "searches": 12, "primary_objects": 20, "transient_retries": 2 },
+  "actual": { "searches_used": 10, "primary_objects_directly_inspected": 9, "primary_objects_total_counted": 15, "retries_used": 0 },
+  "search_ledger": [
+    "GUM-5:2026 BIPM JCGM verification", "NIST low-frequency accelerometer 2026 verification", "RSE-Bench 2610.19910 verification", "Dwork 1506.02629 verification",
+    "Tedaldi 2014 multi-position IMU calibration", "NIST Type-B 2022 triaxial accelerometer", "NIST Allan multiple data gaps 2022", "RSEClaw github direct", "SkillOpt Microsoft", "(one earlier batch call contained Tedaldi/NIST-TypeB/NIST-Allan/RSEClaw/SkillOpt queries; counted conservatively as separate query intents in the 10 above)"
+  ],
+  "directly_inspected_objects": [
+    "https://www.bipm.org/en/doi/10.59161/jcgmgum-5-2026",
+    "https://www.nist.gov/publications/low-frequency-calibration-accelerometers-rotation-gravitational-field-nist",
+    "https://arxiv.org/abs/2610.19910",
+    "https://arxiv.org/abs/1506.02629",
+    "https://github.com/microsoft/SkillOpt",
+    "https://github.com/gepa-ai/gepa",
+    "https://arxiv.org/abs/2611.21847",
+    "https://arxiv.org/abs/2611.25534",
+    "https://arxiv.org/abs/2604.20087"
+  ],
+  "computation": { "harness": "14_MET_WITNESSES_RUNNER.js (deterministic, no external calls during execution)", "runner_runs_total": 4, "accepted_runs": 2, "pre_freeze_corrections": "D-06", "monte_carlo_reps": { "MET11": 2000, "MET12": 4000, "MET13": 2000 } },
+  "incidents": [
+    "order-side: final PV return ZIP 7a666091… not embedded (SOURCE_GAP, D-04)",
+    "RSEClaw repository direct 404 (SOURCE_GAP)",
+    "HAC-DANIS direct access failed (QUARANTINE)",
+    "Bayesian microaccelerometer index-only (QUARANTINE)",
+    "environment: prior-round stack files lost between sessions; all primitives rebuilt and self-tested this round (X-00b)"
+  ],
+  "no_new_paid_calls": true, "no_new_connector_writes_to_custody": 0
+}

@@ -1,0 +1,17 @@
+{
+  "object": "R47-04_DOMAIN_COVERAGE (GLM-R1, 2026-11-30)",
+  "domains": {
+    "A_evidence_and_measurand": { "status": "COVERED", "files": ["01_INTAKE_INTEGRITY.json", "04_MEASURAND_TRACEABILITY_REGISTER.json"], "empty": false },
+    "B_reference_calibration_identifiability": { "status": "COVERED", "files": ["05_CALIBRATION_IDENTIFIABILITY_WITNESS.md", "07_F4B_F4C_REFERENCE_EXPERIMENT_DESIGN.md"], "witnesses": ["MET02", "MET03", "MET04", "MET05", "MET06", "MET16"], "empty": false },
+    "C_correlation_aware_finite_window_uncertainty": { "status": "COVERED", "files": ["06_CORRELATED_UNCERTAINTY_SPECTRAL_CONTRACT.md"], "witnesses": ["MET08", "MET09", "MET10", "MET11", "MET12", "MET13"], "empty": false },
+    "D_spectral_stability_and_experimental_planning": { "status": "COVERED_DESIGN_ONLY", "files": ["06_CORRELATED_UNCERTAINTY_SPECTRAL_CONTRACT.md", "07_F4B_F4C_REFERENCE_EXPERIMENT_DESIGN.md"], "witnesses": ["MET14"], "empty": false },
+    "E_MET_01_18_falsification_designs": { "status": "COVERED_EXECUTED", "files": ["15_RESULTS.json", "14_MET_WITNESSES_RUNNER.js"], "witnesses": ["MET01..MET18"], "empty": false },
+    "F_independent_deep_research": { "status": "COVERED", "files": ["11_SOURCE_REGISTER.md", "13_RESOURCE_RECEIPT.json"], "witnesses": ["F-1", "F-2"], "empty": false },
+    "G_SO04_EGASO_transfer_and_Labyrinth": { "status": "COVERED", "files": ["08_SO_TRANSFER_NOISE_ROBUSTNESS_WITNESS.md", "09_LABYRINTH_REPLAY_DELTA.json"], "witnesses": ["MET17", "MET18", "SO04-T01..T10", "SO04-BUDGET", "SO04-NO-WINNER"], "empty": false },
+    "H_return_and_next_path": { "status": "COVERED", "files": ["15_FINAL_SEAL.json", "14_NEXT_ROUND_HANDOFF.md", "99_SHA256SUMS.txt"], "witnesses": ["H-1", "H-2"], "empty": false },
+    "SO_sublane": { "status": "COVERED", "files": ["08_SO_TRANSFER_NOISE_ROBUSTNESS_WITNESS.md"], "prior_retained": "SO-T01..T14 commitments checked (RET-ALL-01..14)", "empty": false }
+  },
+  "none_empty": true,
+  "scope": "A-H_PLUS_SO (identical for all experts)",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY"
+}
