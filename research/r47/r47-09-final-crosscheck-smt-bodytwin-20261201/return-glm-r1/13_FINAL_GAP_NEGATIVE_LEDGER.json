@@ -1,0 +1,32 @@
+{
+  "object": "R47-09-FINAL-GAP-NEGATIVE-LEDGER/r00",
+  "date": "2026-12-01",
+  "author": "GLM R1",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "gaps": [
+    {"id": "GAP-09-01", "scope": "FW-02", "text": "Android adapter NOT_RUN; no device, no APK, no hardware clock reference", "impact": "SMT candidate is a pure reference; Android validation outstanding", "next": "CUR-02/03 with device in separately authorized scope"},
+    {"id": "GAP-09-02", "scope": "FW-07/08", "text": "No real HTTP/SQLite, no real OS process kill in sandbox; journal/fence semantics are in-memory", "impact": "crash-window and concurrency claims are model-level", "next": "CUR-03 real E2E"},
+    {"id": "GAP-09-03", "scope": "FW-06", "text": "No real LLM arms; CIA/ACE mechanics synthetic only", "impact": "NO agent efficacy claim possible", "next": "separately authorized real-LLM round or NOT_RUN stays"},
+    {"id": "GAP-09-04", "scope": "FW-09", "text": "BODY_TWIN checkpoint PLANNED_NOT_BOUND; BODYTWIN_VALIDATED NO", "impact": "no twin claims", "next": "bind after AXIOM adjudication"},
+    {"id": "GAP-09-05", "scope": "physical", "text": "PHYSICAL_Q_R NOT_ESTABLISHED; PHYSICAL_NIS_NEES NOT_COMPUTED; no OPPO capture", "impact": "formal counters 0/14, 0/24, 0/3, 0/10 unchanged", "next": "12 draft, separate authorization"},
+    {"id": "GAP-09-06", "scope": "intake", "text": "AXIOM full witness bundle (17597 B) LOCAL_ONLY, not accessible; SMT member CRCs not recomputed (DEFLATE, no inflate in sandbox)", "impact": "SOURCE_GAP on raw bytes; archive SHA-256 match is the anchor", "next": "AXIOM replay"},
+    {"id": "GAP-09-07", "scope": "R06/R07", "text": "R06 final reconciliation pending; R07 formal order gap preserved (no retroactive authorization)", "impact": "fusion core is ACCEPT_SCOPED, not final", "next": "AXIOM adjudication"}
+  ],
+  "negatives": [
+    {"id": "NEG-09-01", "text": "Conjunctive symbiosis gates do NOT protect against correlated validator failure (PHYANA09-02); validator independence must be designed"},
+    {"id": "NEG-09-02", "text": "fake-Joseph update is exactly optimal only for scalar measurements; vector gain error breaks it measurably (FUS09-03)"},
+    {"id": "NEG-09-03", "text": "Naive covariance update loses PD under adversarial non-optimal gains while Joseph stays PD (FUS09-02)"},
+    {"id": "NEG-09-04", "text": "Double-counting correlated sensors inflates NEES (ratio 1.75, synthetic); naive Q-addition overconfident"},
+    {"id": "NEG-09-05", "text": "Identical covariance does not imply identical observability (PHYANA09-01 effRank 1.25 vs 2.00)"},
+    {"id": "NEG-09-06", "text": "Caller-supplied receipts/verdicts never authorize effects without independently bound grants (12 counterprobes)"},
+    {"id": "NEG-09-07", "text": "Historical SMT sessions did not achieve nominal 120 s; cause UNKNOWN; never silently rerun"},
+    {"id": "NEG-09-08", "text": "Equal budget is not equal quality (SO09-01/04): transferred-arm benefit is scope-dependent; irrelevant control shows no benefit"}
+  ],
+  "conflicts": [
+    {"id": "CONF-09-01", "text": "R47-08 five-runner replays must not be aggregated into one pass count; semantic ID mismatches (QWEN) preserved"},
+    {"id": "CONF-09-02", "text": "Agent-Border CLAIM_AUTHORITY literal not re-confirmed in 2026-12-01 census; C1/WORM observed; recorded, not resolved"},
+    {"id": "CONF-09-03", "text": "GLM-family self-tests are not independent evidence; dispositions are producer recommendations only"}
+  ],
+  "holdouts": {"seeds": "491501..491599", "status": "UNTOUCHED"},
+  "superseded": {"R47-10": "SUPERSEDED_NOT_EXECUTED", "prior_wrong_stack_attribution": "superseded by R47-08-A-0001/r00"}
+}
