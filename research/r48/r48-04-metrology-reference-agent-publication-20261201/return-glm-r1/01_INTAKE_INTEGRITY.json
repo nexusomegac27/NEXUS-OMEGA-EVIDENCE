@@ -1,0 +1,24 @@
+{
+  "return_object": "R48-04-O-0001/r00",
+  "issue": 61,
+  "date": "2026-12-01",
+  "intake_verification": {
+    "annex_r48_04": {"bytes": 30407, "sha256": "fa55c0a89b8fb6a47756310a9c440df567df23ae80b51d096613dccf709721c9", "route": "bash-base64 der Originalbytes, JS-SHA (sha256sum in Sandbox defekt)"},
+    "order_zip": {"bytes": 251253, "sha256": "d144612955eea620f16294970f6fa28131e74ae09b9bdf0375e8483a15ab2cc1", "expected_match": true, "commit": "99ab262822edff0945514c0382b5a971cdfba9ac", "members": 10, "crc_checked": "9/9 zusaetzlich zu 99_SHA256SUMS"},
+    "manifest": {"entries": 9, "match": "9/9_MATCH", "note": "99_SHA256SUMS selbst-exkludiert"},
+    "parent_adjudication_r48_03": {"sha256": "89426ea5747044fd79432cd6798c42a2e077ca1be5b35696a456a9a0860fa31d", "match": true},
+    "parent_order_zip_r48_03": {"sha256": "8c315351fd2437d24aec5f810208dc7f4a53f9650f9bfde8d38da662e57cf87e", "match": true},
+    "witness_subset": {"sha256": "537409780c6e79b316f72ba799cfacc8d441cf57d249721cec3c93cfb54a79d7", "match": true, "crc": "5/5 OK", "probes": {"probe.py": "c2f3510788b44e38a575a09e2b015c4d376ebe8e384df27150a3355722c8c43c", "probe.json": "dc36f6a7db3993b5b3fc6111ce4281fb193ca7c594fa7f5f141da545749ad05d", "metrology_probe.py": "1e2bdbf9f1f0beb872992d7e04b9d6862c6a8cdacb9b08e69fe4cf276a2f5d5b", "metrology_probe.json": "28a6231c4b0462964dca4ffd10e1e976bce50c57172951acbf81d7b4c5aa0ef6"}, "probe_hash_match": "4/4_MATCH"},
+    "r48_3_runner_retention": {"sha256": "1ab47b3108e77a1c6d2fe7187a70e5b0e729e78fc27780ab82227984bdb18c08", "blob_sha1": "c4af55b9fa10d72f30c397c1736f3a82810f1875", "source": "Branch r48-03-return-glm-r1, EVIDENCE-Repo, quellenexakt zurueckgeladen", "reproduction": {"checks": 103, "verdict": "ALL_PREREG_CHECKS_PASS", "run_sha": "6020109611008650a022d01367e2e950f552150754aef86d4a69a3b3cab7088a", "identical": true, "evaluator": "FROZEN glm-r1/r48-03/evaluator-frozen-r0, kein Change"}}
+  },
+  "designs": {"new_r48_04": 42, "metrology": 16, "visual_v04": 8, "ioso": 6, "publication_iap": 12, "prior": "36 R48-03 + 30 R48-02 + 12 VIS + historische Negative, keine Doppelzaehlung"},
+  "witness_verbatim_anchors": {
+    "X0001_otto_guard": ["changed-body-same-id -> old receipt ok", "protected-same-id -> old receipt ok", "rollback -> v0", "replay-after-rollback -> stale APPLIED v1", "file_exists nach Rollback false"],
+    "X0002_ellipse": {"reported_area": 18.801453113280317, "correct_area": 114.33318578517678, "sqrt_det": 6.0810824087005315, "k_required": 6, "n_cal": 5, "rank_coverage_upper": "5/6", "constant_slope_rank": 1, "varying_rank": 2, "static_rank": 1},
+    "X0003_cairo": "FINAL-091..096 je 0 geaenderte Pixel (CairoSVG)",
+    "X0004_float32": {"P01": {"n": 3002, "abs_unique": 448}, "P02b": {"n": 11991, "abs_unique": 1785}, "P02c": {"n": 12019, "abs_unique": 1789}, "P02d": {"n": 11979, "abs_unique": 1783}, "relative": "ALL retained", "gyro_nearest_acc_abs_ms_max": {"P02c": 0.002397, "P02d": 0.001086}, "arrival_p95_acc_ms": {"P01": 6.6782842, "P02b": 855.288476, "P02c": 909.4061435, "P02d": 822.5637882}}
+  },
+  "physical_root": {"sha256": "b97a3edf4a619883c6bac0dbd9e129b3ca4eafca7211ca6812b2b899e077eb35", "access": "NOT_ACCESSED (NOT_RUN_RESOURCE)", "custody_writes": 0},
+  "smt_gate": "0_OF_4_PRESERVED (keine Umklassifikation)",
+  "prior_lanes_r48_03": "5 Lanes SEPARATE (AutoClaw/GLM-GROK/Otto-Sonnet/GLM-Zai/GLM-5.3-Flash), nur Adjudikationsaggregate, Archive nicht inspiziert"
+}
