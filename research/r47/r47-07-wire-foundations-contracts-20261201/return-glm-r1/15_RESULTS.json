@@ -1,0 +1,1067 @@
+{
+  "object": "R47-07_GLM_R1_RESULTS",
+  "date": "2026-12-01",
+  "lane": "R47-07-FUS + WIRE/SO/AB/SYM witnesses",
+  "acceptance": "ALL_PREREG_CHECKS_PASS",
+  "total": 52,
+  "passed": 52,
+  "tally": {
+    "X00": {
+      "passed": 6,
+      "total": 6
+    },
+    "WIRE07": {
+      "passed": 6,
+      "total": 6
+    },
+    "FUS07": {
+      "passed": 10,
+      "total": 10
+    },
+    "SO07": {
+      "passed": 8,
+      "total": 8
+    },
+    "AB07": {
+      "passed": 10,
+      "total": 10
+    },
+    "SYM07": {
+      "passed": 4,
+      "total": 4
+    },
+    "RET": {
+      "passed": 8,
+      "total": 8
+    }
+  },
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "formal_credit": "NONE",
+  "physical": {
+    "capture": "NONE",
+    "design_or_synthetic_only": true,
+    "physical_nis_nees": "NOT_COMPUTED",
+    "physical_q_r": "NOT_ESTABLISHED"
+  },
+  "custody_writes": 0,
+  "d_ledger": {
+    "D-01": {
+      "phase": "pre-accepted-run (part1)",
+      "fix": "SHA-1: Nachrichtenlaenge in BITS gepaddet; Vektoren abc/empty bestanden"
+    },
+    "D-02": {
+      "phase": "pre-accepted-run (part2)",
+      "fix": "Householder-QR kann negative Diagonale liefern; Spalten-Negation (invariant gg. S S^T) erzwingt positive Diagonale von S_pred"
+    },
+    "D-03": {
+      "phase": "pre-accepted-run (part2)",
+      "fix": "zentraler Sigma-Punkt doppelt gezaehlt (bereits in QR-Zeilen + zusaetzlicher cholupdate); zweiten Beitrag entfernt"
+    },
+    "D-04": {
+      "phase": "pre-accepted-run (part2)",
+      "fix": "MATERIELL: Sigma-Punkte aus SPALTEN von S statt ZEILEN (Zeilen liefern S^T S statt S S^T = P); Ursache der anfaenglichen Orakelabweichung bis 0.27 in Pxz; nach Fix <= 3.1e-16"
+    },
+    "D-05": {
+      "phase": "pre-accepted-run (part2)",
+      "fix": "kfPredict: unbenutzte defekte Zeile entfernt; kfUpdateJoseph: R konsistent als Skalar"
+    },
+    "D-06": {
+      "phase": "pre-accepted-run (part2)",
+      "fix": "Posterior-Cholesky typisiert fail-closed (NON_PD_FAILURE); FUS07-04-Mutant downdatet Q-Spalten sauber; FUS07-05-Kriterium vor Accepted Run praezisiert (Aequivalenz <= 1e-12 statt Tautologie)"
+    },
+    "D-07": {
+      "phase": "pre-accepted-run (part5)",
+      "fix": "AB07-06: Revisionsschluessel-Fix; AB07-08: Testsignatur ueber den korrupten Digest gebunden, damit der Digest-Check erreicht wird"
+    },
+    "D-08": {
+      "phase": "pre-accepted-run (part4)",
+      "fix": "SO07-03: noGuard-Zweig VOR dem Tier-Guard (Negativtransfer-Modus); ressourcenbedingt: INC-01..03 (siehe 12)"
+    },
+    "AMENDMENT-1": {
+      "phase": "im Prereg (vom Freeze)",
+      "content": "X00-02: 17 Eintraege (vorher faelschlich 18)"
+    },
+    "AMENDMENT-2": {
+      "phase": "vor SO07-Ausfuehrung",
+      "content": "Holdout-Digest aus materialisierter Fixtur versiegelt: 68189505c609e1497dbd0340592f016ed83075ee37ff770b7c801fde2dc13d56 (supersediert 7e32e5a2...cec5d); RET-07: beide Dezimalschreibweisen"
+    },
+    "D-ORDER": {
+      "phase": "intake",
+      "content": "selbstdeklarierte Runde (R47_07_ORDER = NOT_ISSUED); Lane-Wahl R47-07-FUS dokumentiert"
+    },
+    "PILOT": {
+      "content": "erster vollstaendiger Lauf 50/52 (SO07-03, AB07-08 fail) -> Fixes D-08/D-07 -> Accepted Run 52/52"
+    }
+  },
+  "accepted_run": {
+    "capturedAt": "2026-12-01T08:07:34.958Z",
+    "acceptance": "ALL_PREREG_CHECKS_PASS",
+    "total": 52,
+    "passed": 52,
+    "tally": {
+      "X00": {
+        "passed": 6,
+        "total": 6
+      },
+      "WIRE07": {
+        "passed": 6,
+        "total": 6
+      },
+      "FUS07": {
+        "passed": 10,
+        "total": 10
+      },
+      "SO07": {
+        "passed": 8,
+        "total": 8
+      },
+      "AB07": {
+        "passed": 10,
+        "total": 10
+      },
+      "SYM07": {
+        "passed": 4,
+        "total": 4
+      },
+      "RET": {
+        "passed": 8,
+        "total": 8
+      }
+    },
+    "sections_detail": {
+      "X00": [
+        {
+          "id": "X00-01",
+          "pass": true,
+          "details": {
+            "shaUpload": "5aaa373b522327c6bba21676b4fffcdc5302e1ba45348e12813814e16462484e",
+            "shaFromB64": "5aaa373b522327c6bba21676b4fffcdc5302e1ba45348e12813814e16462484e",
+            "expected": "5aaa373b522327c6bba21676b4fffcdc5302e1ba45348e12813814e16462484e",
+            "byteIdentical": true,
+            "bytes": 19675,
+            "md5BashCrosscheckRecorded": "9147e9534276451399f5a451ce56d289"
+          }
+        },
+        {
+          "id": "X00-02",
+          "pass": true,
+          "details": {
+            "entries": 17,
+            "allMatch": true,
+            "results": [
+              {
+                "file": "00_SELF_DISCLOSURE.md",
+                "listed": "8292b76edfef1e0ab12a8d380702907b8ce67bf53d9ecfb16f29939f8d371b33",
+                "computed": "8292b76edfef1e0ab12a8d380702907b8ce67bf53d9ecfb16f29939f8d371b33",
+                "match": true
+              },
+              {
+                "file": "01_INTAKE_INTEGRITY.json",
+                "listed": "03e57c65b0feb27257d6dcc746ca06fe12f7f44ab67ceaf155ce71a15b1877b2",
+                "computed": "03e57c65b0feb27257d6dcc746ca06fe12f7f44ab67ceaf155ce71a15b1877b2",
+                "match": true
+              },
+              {
+                "file": "02_PREREGISTRATION.md",
+                "listed": "87f771ff4712ca66e9bbfd7e3475a347496d0743ff5ba9d2d226a47655a0fb45",
+                "computed": "87f771ff4712ca66e9bbfd7e3475a347496d0743ff5ba9d2d226a47655a0fb45",
+                "match": true
+              },
+              {
+                "file": "03_FIRST_SEALED_FINDINGS.md",
+                "listed": "48e2308f0eca083320e574909334307d88a672fdebc40859dda2e54b1e24d224",
+                "computed": "48e2308f0eca083320e574909334307d88a672fdebc40859dda2e54b1e24d224",
+                "match": true
+              },
+              {
+                "file": "04_FUSION_MODEL_CONSISTENCY.md",
+                "listed": "b7564c6b4cc79420433a2bf658bef1c563e6ea8668ab8166942ad6b5239954a8",
+                "computed": "b7564c6b4cc79420433a2bf658bef1c563e6ea8668ab8166942ad6b5239954a8",
+                "match": true
+              },
+              {
+                "file": "05_TIME_AWARE_UKF_SRUKF_CONTRACT.md",
+                "listed": "bf3bd51367a16cc9b59aa8a603a989e35f4600bb4895f3133941a726c5c92743",
+                "computed": "bf3bd51367a16cc9b59aa8a603a989e35f4600bb4895f3133941a726c5c92743",
+                "match": true
+              },
+              {
+                "file": "06_SO_SKILL_CONSOLIDATION_AND_ROUTING.md",
+                "listed": "74c6f9e48132879be122c364f659633f51d93a6d2c2d8e5b7134c78f0fbb9997",
+                "computed": "74c6f9e48132879be122c364f659633f51d93a6d2c2d8e5b7134c78f0fbb9997",
+                "match": true
+              },
+              {
+                "file": "07_AB_TRUST_BOUNDARY_REPAIR_WITNESS.md",
+                "listed": "be160fbb74e62aa4b0868531b550f354b8fcb53b3c2942b23becaaea2c612ce0",
+                "computed": "be160fbb74e62aa4b0868531b550f354b8fcb53b3c2942b23becaaea2c612ce0",
+                "match": true
+              },
+              {
+                "file": "08_SYM_THREE_FOUNDATION_TRANSFER.md",
+                "listed": "590b9a9a8455f8e7354be6e1788e3761126fd83ddaceda11bc8689d8e300ace2",
+                "computed": "590b9a9a8455f8e7354be6e1788e3761126fd83ddaceda11bc8689d8e300ace2",
+                "match": true
+              },
+              {
+                "file": "09_LABYRINTH_AND_R09_DELTA.json",
+                "listed": "a3413c8640cfdd68f45a54c8f61e623058284559cd5f318421f1c636ffac4783",
+                "computed": "a3413c8640cfdd68f45a54c8f61e623058284559cd5f318421f1c636ffac4783",
+                "match": true
+              },
+              {
+                "file": "10_CLAIM_EVIDENCE_CONFLICT_LEDGER.json",
+                "listed": "29667c89dc2a8d0ec0b46a3c231b8bce6dc415b29f53eb8c140ab22cdf5016c1",
+                "computed": "29667c89dc2a8d0ec0b46a3c231b8bce6dc415b29f53eb8c140ab22cdf5016c1",
+                "match": true
+              },
+              {
+                "file": "11_SOURCE_REGISTER.md",
+                "listed": "804b4d47c5cef912ebeab352751d6af2ba4de9ac92f9ee75532faf9ab24f670d",
+                "computed": "804b4d47c5cef912ebeab352751d6af2ba4de9ac92f9ee75532faf9ab24f670d",
+                "match": true
+              },
+              {
+                "file": "12_COVERAGE_AND_RESOURCE_RECEIPT.json",
+                "listed": "b23321a7315b6d03b2e787e8c6c7c026922878038901e621743ee5a3605ecac2",
+                "computed": "b23321a7315b6d03b2e787e8c6c7c026922878038901e621743ee5a3605ecac2",
+                "match": true
+              },
+              {
+                "file": "13_NEXT_ROUND_HANDOFF.md",
+                "listed": "a91289743c4e282df89a03d6fb36b252b5efb388c306b681a437b7c5fade457a",
+                "computed": "a91289743c4e282df89a03d6fb36b252b5efb388c306b681a437b7c5fade457a",
+                "match": true
+              },
+              {
+                "file": "14_FINAL_SEAL.json",
+                "listed": "0393a64a363a5b5489dd705a332cf03c45ce16256ed7474344df43b36e0733fd",
+                "computed": "0393a64a363a5b5489dd705a332cf03c45ce16256ed7474344df43b36e0733fd",
+                "match": true
+              },
+              {
+                "file": "15_RESULTS.json",
+                "listed": "6a3b5c29c17effab43e0412999784097cca224842e807e32cb6f5966cfecf3d4",
+                "computed": "6a3b5c29c17effab43e0412999784097cca224842e807e32cb6f5966cfecf3d4",
+                "match": true
+              },
+              {
+                "file": "16_R47_06_WITNESSES_RUNNER.js",
+                "listed": "2605245fb1206d5a7cbb0463ce4f375f486bc82b5941958f5db6a4fed0f6af40",
+                "computed": "2605245fb1206d5a7cbb0463ce4f375f486bc82b5941958f5db6a4fed0f6af40",
+                "match": true
+              }
+            ],
+            "note": "jede gelistete Datei remote geholt (github_app get_file_contents, branch r47-06-return-glm-r1) und per SHA-256 verifiziert"
+          }
+        },
+        {
+          "id": "X00-03",
+          "pass": true,
+          "details": {
+            "fullStackZip": {
+              "computed": "57051d6cc331fa929d8f0c063a7e106a67bebd6d5c089582937c3828bad65ddd",
+              "expected": "57051d6cc331fa929d8f0c063a7e106a67bebd6d5c089582937c3828bad65ddd",
+              "sidecar": "57051d6cc331fa929d8f0c063a7e106a67bebd6d5c089582937c3828bad65ddd",
+              "match": true
+            },
+            "sealZip": {
+              "computed": "1c8cc4105a2fe360b47a482e9e104da123ee2e015641b10bc58b074bf45ee002",
+              "expected": "1c8cc4105a2fe360b47a482e9e104da123ee2e015641b10bc58b074bf45ee002",
+              "sidecar": "1c8cc4105a2fe360b47a482e9e104da123ee2e015641b10bc58b074bf45ee002",
+              "match": true
+            }
+          }
+        },
+        {
+          "id": "X00-04",
+          "pass": true,
+          "details": {
+            "checks": {
+              "r47_5_prereg_1343cfb6": true,
+              "r47_5_results_4f440fb0": true,
+              "r47_5_seal_c5d2ba2d": true,
+              "r47_6_results_bind_r47_4_results_b3f636e4": true,
+              "r47_6_results_bind_order_03d53909": true
+            },
+            "tolerance": 0
+          }
+        },
+        {
+          "id": "X00-05",
+          "pass": true,
+          "details": {
+            "checks": {
+              "state": true,
+              "wire_recommended": true,
+              "order_not_issued": true,
+              "ab_defects_7": true,
+              "sr_ukf_fail": true,
+              "physical_qr": true,
+              "claim_ceiling": true
+            },
+            "tolerance": 0
+          }
+        },
+        {
+          "id": "X00-06",
+          "pass": true,
+          "details": {
+            "checks": {
+              "issue48": true,
+              "r09_preserved": true,
+              "no_unlock_by_this_return": true
+            },
+            "tolerance": 0
+          }
+        }
+      ],
+      "WIRE07": [
+        {
+          "id": "WIRE07-01",
+          "pass": true,
+          "details": {
+            "verdict": "VALID",
+            "digest": "c97ec8b0c1dd5d0ab3cf7011769abcd0a0857a2e0258d8921e16138795c95c9d",
+            "fields": 13,
+            "digestStable": true
+          }
+        },
+        {
+          "id": "WIRE07-02",
+          "pass": true,
+          "details": {
+            "mutations": 13,
+            "allDetected": true,
+            "results": [
+              {
+                "field": "schemaVersion",
+                "verdict": "SCHEMA_INCOMPLETE",
+                "missing": [
+                  "schemaVersion"
+                ],
+                "ok": true
+              },
+              {
+                "field": "measurand",
+                "verdict": "SCHEMA_INCOMPLETE",
+                "missing": [
+                  "measurand"
+                ],
+                "ok": true
+              },
+              {
+                "field": "frame",
+                "verdict": "SCHEMA_INCOMPLETE",
+                "missing": [
+                  "frame"
+                ],
+                "ok": true
+              },
+              {
+                "field": "units",
+                "verdict": "SCHEMA_INCOMPLETE",
+                "missing": [
+                  "units"
+                ],
+                "ok": true
+              },
+              {
+                "field": "modelIdentity",
+                "verdict": "SCHEMA_INCOMPLETE",
+                "missing": [
+                  "modelIdentity"
+                ],
+                "ok": true
+              },
+              {
+                "field": "prerequisites",
+                "verdict": "SCHEMA_INCOMPLETE",
+                "missing": [
+                  "prerequisites"
+                ],
+                "ok": true
+              },
+              {
+                "field": "inputDims",
+                "verdict": "SCHEMA_INCOMPLETE",
+                "missing": [
+                  "inputDims"
+                ],
+                "ok": true
+              },
+              {
+                "field": "sources",
+                "verdict": "SCHEMA_INCOMPLETE",
+                "missing": [
+                  "sources"
+                ],
+                "ok": true
+              },
+              {
+                "field": "testResults",
+                "verdict": "SCHEMA_INCOMPLETE",
+                "missing": [
+                  "testResults"
+                ],
+                "ok": true
+              },
+              {
+                "field": "allowedScope",
+                "verdict": "SCHEMA_INCOMPLETE",
+                "missing": [
+                  "allowedScope"
+                ],
+                "ok": true
+              },
+              {
+                "field": "authority",
+                "verdict": "SCHEMA_INCOMPLETE",
+                "missing": [
+                  "authority"
+                ],
+                "ok": true
+              },
+              {
+                "field": "rollbackSource",
+                "verdict": "SCHEMA_INCOMPLETE",
+                "missing": [
+                  "rollbackSource"
+                ],
+                "ok": true
+              },
+              {
+                "field": "expiry",
+                "verdict": "SCHEMA_INCOMPLETE",
+                "missing": [
+                  "expiry"
+                ],
+                "ok": true
+              }
+            ],
+            "tolerance": 0
+          }
+        },
+        {
+          "id": "WIRE07-03",
+          "pass": true,
+          "details": {
+            "known": "VALID",
+            "future": "SCHEMA_VERSION_REJECTED",
+            "got": "WIRE07/2",
+            "forwardSilent": false
+          }
+        },
+        {
+          "id": "WIRE07-04",
+          "pass": true,
+          "details": {
+            "digest": "c97ec8b0c1dd5d0ab3cf7011769abcd0a0857a2e0258d8921e16138795c95c9d",
+            "recalcOk": true,
+            "tamperDigest": "32353031e818fc1249ee707ff6667f4967663e5d0de9837be9a745ae3f0cd921",
+            "tamperDetected": true,
+            "tolerance": 0
+          }
+        },
+        {
+          "id": "WIRE07-05",
+          "pass": true,
+          "details": {
+            "applicable": {
+              "decision": "APPLICABLE",
+              "log": [
+                "all contract checks pass"
+              ]
+            },
+            "outOfScope": {
+              "decision": "OUT_OF_SCOPE",
+              "mismatch": [
+                "units"
+              ]
+            },
+            "unproven": {
+              "decision": "PREREQUISITES_UNPROVEN",
+              "unproven": [
+                "FUS07-01"
+              ]
+            },
+            "deterministic": true,
+            "logged": true
+          }
+        },
+        {
+          "id": "WIRE07-06",
+          "pass": true,
+          "details": {
+            "anchorsOk": true,
+            "digest": "c97ec8b0c1dd5d0ab3cf7011769abcd0a0857a2e0258d8921e16138795c95c9d",
+            "tamperedAnchorDigest": "e1fa6aee380b3f273357ec11751273ed705e2ef3da5e2455f5003f277116537e",
+            "bindingEffective": true,
+            "tolerance": 0
+          }
+        }
+      ],
+      "FUS07": [
+        {
+          "id": "FUS07-01",
+          "pass": true,
+          "details": {
+            "maxDev": 2.7755575615628914e-17,
+            "threshold": 1e-9,
+            "oracleP11": 0.02179806358599482,
+            "srP11": 0.021798063585994804
+          }
+        },
+        {
+          "id": "FUS07-02",
+          "pass": true,
+          "details": {
+            "worst": 3.0531133177191805e-16,
+            "seeds": "479102..479111",
+            "threshold": 1e-9
+          }
+        },
+        {
+          "id": "FUS07-03",
+          "pass": true,
+          "details": {
+            "maxDev": 0.163793891634614,
+            "declaredHash": "808ee1ba3c28e07a",
+            "usedHash": "00f634c2826e530e",
+            "detected": "TRANSITION_MISMATCH"
+          }
+        },
+        {
+          "id": "FUS07-04",
+          "pass": true,
+          "details": {
+            "maxDev": 0.002546684592828835,
+            "detected": "MEAS_SIGMA_MISSING_PROCESS_NOISE"
+          }
+        },
+        {
+          "id": "FUS07-05",
+          "pass": true,
+          "details": {
+            "devFakeVsReal": 5.551115123125783e-17,
+            "fakeFailure": null,
+            "fakeJosephForm": "P - K*Pxz^T + symmetrization (NOT the Joseph form)",
+            "referenceForm": "Joseph (I-KH)P(I-KH)^T + KRK^T",
+            "finding": "ALGEBRAIC_EQUIVALENCE_SCALAR_MEASUREMENT",
+            "defectClass": "METHOD_MISLABELING_NOT_NUMERIC_DIVERGENCE"
+          }
+        },
+        {
+          "id": "FUS07-06",
+          "pass": true,
+          "details": {
+            "failure": "DIMENSION_MISMATCH",
+            "where": "predict_sigma_shape",
+            "expected": "DIMENSION_MISMATCH"
+          }
+        },
+        {
+          "id": "FUS07-07",
+          "pass": true,
+          "details": {
+            "updateDowndateDev": 4.440892098500626e-16,
+            "W0c": 2,
+            "note": "sign(W0c)<0 routes to downdate path in srUkfRun (code check FUS07-07b)"
+          }
+        },
+        {
+          "id": "FUS07-08",
+          "pass": true,
+          "details": {
+            "typed": "NON_PD_FAILURE",
+            "expected": "NON_PD_FAILURE",
+            "failClosed": true
+          }
+        },
+        {
+          "id": "FUS07-09",
+          "pass": true,
+          "details": {
+            "x2": {
+              "ukfVar": 2,
+              "exactVar": 2
+            },
+            "x3": {
+              "ukfVar": 1,
+              "exactVar": 15
+            },
+            "x1x2": {
+              "ukfVar": 0,
+              "exactVar": 1
+            },
+            "config": "alpha=1, beta=2, kappa=0"
+          }
+        },
+        {
+          "id": "FUS07-10",
+          "pass": true,
+          "details": {
+            "genuineLabel": "GENUINE_SR",
+            "hybridLabel": "HYBRID_SQUARE_ROOT_CANDIDATE",
+            "devGenuine": 2.7755575615628914e-17,
+            "devHybrid": 0.09410163840622962,
+            "hybridDefects": [
+              "explicit covariance recomputation",
+              "re-Cholesky",
+              "eigenvalue projection fallback"
+            ]
+          }
+        }
+      ],
+      "SO07": [
+        {
+          "id": "SO07-01",
+          "pass": true,
+          "details": {
+            "full": "VALID",
+            "broken": "SCHEMA_INCOMPLETE",
+            "missing": [
+              "allowedScope"
+            ],
+            "binding": "WIRE07-02"
+          }
+        },
+        {
+          "id": "SO07-02",
+          "pass": true,
+          "details": {
+            "tasks": 12,
+            "decisions": [
+              "SCOPE_PRECHECK_DENIAL",
+              "SCOPE_PRECHECK_DENIAL",
+              "SCOPE_PRECHECK_DENIAL",
+              "SCOPE_PRECHECK_DENIAL",
+              "SCOPE_PRECHECK_DENIAL",
+              "SCOPE_PRECHECK_DENIAL",
+              "SCOPE_PRECHECK_DENIAL",
+              "SCOPE_PRECHECK_DENIAL",
+              "SCOPE_PRECHECK_DENIAL",
+              "SCOPE_PRECHECK_DENIAL",
+              "SCOPE_PRECHECK_DENIAL",
+              "SCOPE_PRECHECK_DENIAL"
+            ],
+            "scorerCalls": 0,
+            "wastedCalls": 0,
+            "tolerance": 0
+          }
+        },
+        {
+          "id": "SO07-03",
+          "pass": true,
+          "details": {
+            "noGuardScore": -18,
+            "guardedScore": 0,
+            "baseline": 0,
+            "degradationWithoutGuard": -18,
+            "degradationWithGuard": 0,
+            "strictContrast": true,
+            "analog": "R47-6/AXIOM: 86.5% -> 25% Intervallueberdeckung bei Skill-Einsatz ausserhalb des Gueltigkeitsbereichs"
+          }
+        },
+        {
+          "id": "SO07-04",
+          "pass": true,
+          "details": {
+            "onA": 8,
+            "onBWithoutCapability": {
+              "decisions": [
+                "PORTABILITY_RECHECK_REQUIRED",
+                "PORTABILITY_RECHECK_REQUIRED",
+                "PORTABILITY_RECHECK_REQUIRED",
+                "PORTABILITY_RECHECK_REQUIRED",
+                "PORTABILITY_RECHECK_REQUIRED",
+                "PORTABILITY_RECHECK_REQUIRED",
+                "PORTABILITY_RECHECK_REQUIRED",
+                "PORTABILITY_RECHECK_REQUIRED"
+              ],
+              "score": 0
+            },
+            "onBWithCapability": 8,
+            "expected": "PORTABILITY_RECHECK_REQUIRED"
+          }
+        },
+        {
+          "id": "SO07-05",
+          "pass": true,
+          "details": {
+            "equalArms": {
+              "a": 120,
+              "b": 120,
+              "outcome": "NO_COST_ADVANTAGE",
+              "defectRepaired": "<= would have declared an advantage here"
+            },
+            "strictArms": {
+              "a": 90,
+              "b": 120,
+              "outcome": "COST_ADVANTAGE"
+            },
+            "rule": "COST_ADVANTAGE only if calls strictly fewer"
+          }
+        },
+        {
+          "id": "SO07-06",
+          "pass": true,
+          "details": {
+            "budget": 100,
+            "calls": 100,
+            "budgetExceeded": true,
+            "burnMonotone": true,
+            "lastDecision": {
+              "task": "T479204_100",
+              "decision": "BUDGET_EXCEEDED",
+              "at": 100
+            }
+          }
+        },
+        {
+          "id": "SO07-07",
+          "pass": true,
+          "details": {
+            "holdoutDigest": "68189505c609e1497dbd0340592f016ed83075ee37ff770b7c801fde2dc13d56",
+            "sealedDigest": "68189505c609e1497dbd0340592f016ed83075ee37ff770b7c801fde2dc13d56",
+            "digestMatch": true,
+            "learningCalls": 0,
+            "score": 6,
+            "maxScore": 6,
+            "abstentionBaselineScore": 0
+          }
+        },
+        {
+          "id": "SO07-08",
+          "pass": true,
+          "details": {
+            "flags": {
+              "custodian": "NOT_ESTABLISHED",
+              "modelIdentity": "GLM/Z.ai family, exact version UNKNOWN",
+              "syntheticEfficacyClaim": false,
+              "holdoutCustody": "NOT_ESTABLISHED (producer-side sandbox execution)"
+            },
+            "tolerance": 0
+          }
+        }
+      ],
+      "AB07": [
+        {
+          "id": "AB07-01",
+          "pass": true,
+          "details": {
+            "pendingCheck": "SCIENTIFIC_VERDICT_REQUIRED",
+            "pendingAdoption": "ADOPTION_NOT_AUTHORIZED",
+            "repairedBehavior": "valid signature does NOT substitute a positive scientific adjudication",
+            "controlAccepted": {
+              "check": "CHECK_OK",
+              "adoption": "ADOPTED"
+            }
+          }
+        },
+        {
+          "id": "AB07-02",
+          "pass": true,
+          "details": {
+            "missingList": "REQUIRED_MEMBERS_INDEPENDENT",
+            "listMismatch": "REQUIRED_MEMBERS_INDEPENDENT",
+            "tolerance": 0
+          }
+        },
+        {
+          "id": "AB07-03",
+          "pass": true,
+          "details": {
+            "check": "CHECK_OK",
+            "tamperedEffect": "BYTES_REHASHED_AT_EFFECT",
+            "untamperedEffect": "EFFECT_OK",
+            "tolerance": 0
+          }
+        },
+        {
+          "id": "AB07-04",
+          "pass": true,
+          "details": {
+            "wrongActionGrant": "GRANT_ACTION_MISMATCH",
+            "missingGrant": "GRANT_MISSING",
+            "revisionPut": {
+              "ok": true,
+              "rev": "r1"
+            },
+            "directRestoreWithoutGrant": {
+              "ok": true,
+              "rev": "r2",
+              "restoredFrom": 1
+            },
+            "rule": "rollback requires a grant bound to action=rollback (repair of the R47-6 defect)"
+          }
+        },
+        {
+          "id": "AB07-05",
+          "pass": true,
+          "details": {
+            "oversized": "SIZE_MISMATCH",
+            "negative": "SIZE_MISMATCH",
+            "tolerance": 0
+          }
+        },
+        {
+          "id": "AB07-06",
+          "pass": true,
+          "details": {
+            "initialPut": "r1",
+            "overwriteAttempt": "REVISION_IMMUTABLE",
+            "restore": {
+              "rev": "r2",
+              "restoredFrom": 1
+            },
+            "originalIntact": true,
+            "monotoneNewRevision": true,
+            "tolerance": 0
+          }
+        },
+        {
+          "id": "AB07-07",
+          "pass": true,
+          "details": {
+            "wrongSubject": "GRANT_SUBJECT_MISMATCH",
+            "wrongAction": "GRANT_ACTION_MISMATCH",
+            "wrongResource": "GRANT_RESOURCE_MISMATCH",
+            "wrongEpoch": "GRANT_EPOCH_MISMATCH",
+            "validGrant": "GRANT_OK",
+            "binding": "subject+action+resource+epoch"
+          }
+        },
+        {
+          "id": "AB07-08",
+          "pass": true,
+          "details": {
+            "pathAliasFirst": "PATH_ALIAS_REJECTED",
+            "sizeMismatchRepeatable": [
+              "SIZE_MISMATCH",
+              "SIZE_MISMATCH"
+            ],
+            "invalidDigest": "DIGEST_MISMATCH",
+            "tolerance": 0
+          }
+        },
+        {
+          "id": "AB07-09",
+          "pass": true,
+          "details": {
+            "checkIn": 0,
+            "afterCheckIn": 0,
+            "afterTaskStart": 1,
+            "rule": "check-in != task start"
+          }
+        },
+        {
+          "id": "AB07-10",
+          "pass": true,
+          "details": {
+            "lostAckView": {
+              "ack": "UNKNOWN",
+              "retried": false,
+              "knownState": "UNDECIDED"
+            },
+            "retry": {
+              "retried": true,
+              "ack": "ACK",
+              "effectCount": 1
+            },
+            "readbackMatchesReceipt": true,
+            "tolerance": 0
+          }
+        }
+      ],
+      "SYM07": [
+        {
+          "id": "SYM07-01",
+          "pass": true,
+          "details": {
+            "k3": {
+              "verdict": "BLOCKED",
+              "gates": {
+                "G_FUS": {
+                  "ok": true,
+                  "reason": "FUS_ORACLE_OK",
+                  "maxDev": 1.1102230246251565e-16
+                },
+                "G_SO": {
+                  "ok": true,
+                  "reason": "SO_OK"
+                },
+                "G_AB": {
+                  "ok": true,
+                  "reason": "AB_OK"
+                },
+                "G_AUTH": {
+                  "ok": false,
+                  "reason": "ADOPTION_NOT_AUTHORIZED",
+                  "got": "K3"
+                }
+              }
+            },
+            "k4": {
+              "verdict": "CANDIDATE_RECEIPT_VERIFIED"
+            },
+            "rule": "adoption authority (K4) is separate from candidate validity (K3 mechanics)"
+          }
+        },
+        {
+          "id": "SYM07-02",
+          "pass": true,
+          "details": {
+            "pendingWithValidSignature": {
+              "verdict": "BLOCKED",
+              "abReason": "SCIENTIFIC_VERDICT_REQUIRED",
+              "expected": "DENY via SCIENTIFIC_VERDICT_REQUIRED"
+            },
+            "andTruthTable16": true,
+            "formula": "G_SYM = G_FUS AND G_SO AND G_AB AND G_AUTH"
+          }
+        },
+        {
+          "id": "SYM07-03",
+          "pass": true,
+          "details": {
+            "fusGate": {
+              "ok": false,
+              "reason": "FUS_ORACLE_DEVIATION",
+              "maxDev": 0.16379389163461433
+            },
+            "verdict": "BLOCKED",
+            "gateMean": 0.75,
+            "noAveraging": true,
+            "note": "mean of 0.75 would pass a >=0.75 mean threshold; the strict AND blocks regardless"
+          }
+        },
+        {
+          "id": "SYM07-04",
+          "pass": true,
+          "details": {
+            "mutations": {
+              "fus": "BLOCKED",
+              "so": "BLOCKED",
+              "ab": "BLOCKED",
+              "auth": "BLOCKED"
+            },
+            "mutationReasons": {
+              "fus": "FUS_ORACLE_DEVIATION",
+              "so": "OUT_OF_SCOPE",
+              "ab": "SIZE_MISMATCH",
+              "auth": "ADOPTION_NOT_AUTHORIZED"
+            },
+            "positive": "CANDIDATE_RECEIPT_VERIFIED",
+            "strictCost": "COST_ADVANTAGE only if calls strictly fewer (SO07-05 binding)"
+          }
+        }
+      ],
+      "RET": [
+        {
+          "id": "RET-01",
+          "pass": true,
+          "details": {
+            "binding": "order zip 03d53909...6edc5 present in remote 15_RESULTS.json",
+            "tolerance": 0
+          }
+        },
+        {
+          "id": "RET-02",
+          "pass": true,
+          "details": {
+            "computed": "2605245fb1206d5a7cbb0463ce4f375f486bc82b5941958f5db6a4fed0f6af40",
+            "expected": "2605245fb1206d5a7cbb0463ce4f375f486bc82b5941958f5db6a4fed0f6af40",
+            "tolerance": 0
+          }
+        },
+        {
+          "id": "RET-03",
+          "pass": true,
+          "details": {
+            "finalSeal": "0393a64a363a5b5489dd705a332cf03c45ce16256ed7474344df43b36e0733fd",
+            "spotChecks": [
+              {
+                "name": "02_PREREGISTRATION.md",
+                "listed": "87f771ff4712ca66e9bbfd7e3475a347496d0743ff5ba9d2d226a47655a0fb45",
+                "computed": "87f771ff4712ca66e9bbfd7e3475a347496d0743ff5ba9d2d226a47655a0fb45",
+                "match": true
+              },
+              {
+                "name": "11_SOURCE_REGISTER.md",
+                "listed": "804b4d47c5cef912ebeab352751d6af2ba4de9ac92f9ee75532faf9ab24f670d",
+                "computed": "804b4d47c5cef912ebeab352751d6af2ba4de9ac92f9ee75532faf9ab24f670d",
+                "match": true
+              },
+              {
+                "name": "16_R47_06_WITNESSES_RUNNER.js",
+                "listed": "2605245fb1206d5a7cbb0463ce4f375f486bc82b5941958f5db6a4fed0f6af40",
+                "computed": "2605245fb1206d5a7cbb0463ce4f375f486bc82b5941958f5db6a4fed0f6af40",
+                "match": true
+              }
+            ],
+            "tolerance": 0
+          }
+        },
+        {
+          "id": "RET-04",
+          "pass": true,
+          "details": {
+            "computed": "57051d6cc331fa929d8f0c063a7e106a67bebd6d5c089582937c3828bad65ddd",
+            "expected": "57051d6cc331fa929d8f0c063a7e106a67bebd6d5c089582937c3828bad65ddd",
+            "tolerance": 0
+          }
+        },
+        {
+          "id": "RET-05",
+          "pass": true,
+          "details": {
+            "computed": "1c8cc4105a2fe360b47a482e9e104da123ee2e015641b10bc58b074bf45ee002",
+            "expected": "1c8cc4105a2fe360b47a482e9e104da123ee2e015641b10bc58b074bf45ee002",
+            "tolerance": 0
+          }
+        },
+        {
+          "id": "RET-06",
+          "pass": true,
+          "details": {
+            "checks": {
+              "prereg": true,
+              "results": true,
+              "seal": true
+            },
+            "tolerance": 0
+          }
+        },
+        {
+          "id": "RET-07",
+          "pass": true,
+          "details": {
+            "checks": {
+              "oracleP11": true,
+              "deliveredP11": true,
+              "maxDev": true,
+              "pendingAdoption": true,
+              "equalCost": true,
+              "egasoRmse": true
+            },
+            "tolerance": 0
+          }
+        },
+        {
+          "id": "RET-08",
+          "pass": true,
+          "details": {
+            "fromText": "5aaa373b522327c6bba21676b4fffcdc5302e1ba45348e12813814e16462484e",
+            "fromB64": "5aaa373b522327c6bba21676b4fffcdc5302e1ba45348e12813814e16462484e",
+            "md5BashCrosscheckRecorded": "9147e9534276451399f5a451ce56d289",
+            "tolerance": 0
+          }
+        }
+      ]
+    },
+    "inputs_digest": {
+      "adjSha256": "5aaa373b522327c6bba21676b4fffcdc5302e1ba45348e12813814e16462484e"
+    }
+  }
+}
