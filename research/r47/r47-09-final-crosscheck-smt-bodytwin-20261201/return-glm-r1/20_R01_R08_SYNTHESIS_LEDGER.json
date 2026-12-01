@@ -1,0 +1,26 @@
+{
+  "object": "R47-09-R01-R08-SYNTHESIS-LEDGER/r00",
+  "date": "2026-12-01",
+  "author": "GLM R1",
+  "verification_classes": {"C": "carried from hash-verified order documents", "X": "executed in this sandbox", "G": "source gap"},
+  "rounds": [
+    {"id": "R47-00", "lane": "ENTRY", "question": "historical static OPPO root", "evidence": "root c0691c7f...", "result": "BOUND_WITH_CAVEATS", "counterevidence": "not a calibrated reference", "uncertainty": "device implementation unknown", "applicability": "L0 provenance only", "dependencies": [], "candidate_impl": "FW-01 identity rules", "residual_blocker": "physical reference missing", "class": "C"},
+    {"id": "R47-01", "lane": "EVIDENCE", "question": "immutable L0 identity", "evidence": "manifest/receipt ledger", "result": "CLOSED_WITH_CAVEATS", "counterevidence": "duplicate-path risks", "uncertainty": "alias coverage", "applicability": "all rounds", "dependencies": [], "candidate_impl": "FW-01", "residual_blocker": "none scoped", "class": "C"},
+    {"id": "R47-02", "lane": "TIME", "question": "event vs arrival vs wall time", "evidence": "timer receipts; historical truncation aggregates", "result": "CLOSED_WITH_CAVEATS", "counterevidence": "nominal 120 s not achieved, cause UNKNOWN", "uncertainty": "hardware timing", "applicability": "acquisition design", "dependencies": ["R47-01"], "candidate_impl": "FW-02 (SMT09-01..11 executed)", "residual_blocker": "Android adapter", "class": "C+X"},
+    {"id": "R47-03", "lane": "NOISE", "question": "autocorrelation, shared errors", "evidence": "noise analyses", "result": "CLOSED_WITH_CAVEATS", "counterevidence": "gap handling", "uncertainty": "EDF", "applicability": "FUS caution", "dependencies": ["R47-02"], "candidate_impl": "FW-03/FUS06", "residual_blocker": "none scoped", "class": "C"},
+    {"id": "R47-04", "lane": "METROLOGY", "question": "reference scope, identifiability", "evidence": "Fisher rank demo executed", "result": "CLOSED_WITH_CAVEATS", "counterevidence": "identical covariance != identical observability", "uncertainty": "no external reference", "applicability": "measurement design", "dependencies": ["R47-02"], "candidate_impl": "FW-03 (MET09-01..03)", "residual_blocker": "traceability", "class": "C+X"},
+    {"id": "R47-05", "lane": "NULLS", "question": "null controls, shared bias, skill safety", "evidence": "null designs", "result": "CLOSED_WITH_CAVEATS", "counterevidence": "negative transfer real", "uncertainty": "LLM arms absent", "applicability": "experiment design", "dependencies": ["R47-04"], "candidate_impl": "FW-05 (SO09-01..04)", "residual_blocker": "real arms", "class": "C+X"},
+    {"id": "R47-06", "lane": "FUSION", "question": "variable dt, conjunctive symmetry", "evidence": "oracles", "result": "INTERIM_ADJUDICATED_FINAL_RECONCILIATION_PENDING", "counterevidence": "SR-superiority not claimable", "uncertainty": "model scope", "applicability": "fusion core", "dependencies": ["R47-05"], "candidate_impl": "FW-04 (FUS09-01..06)", "residual_blocker": "final reconciliation pending", "class": "C+X"},
+    {"id": "R47-07", "lane": "WIRE", "question": "strict wire, SR-UKF corrections", "evidence": "wire designs", "result": "RESEARCH_INTAKE_BOUND_FORMAL_ORDER_GAP", "counterevidence": "formal gap preserved", "uncertainty": "authorization history", "applicability": "wire kernel", "dependencies": ["R47-06"], "candidate_impl": "FW-07", "residual_blocker": "no retroactive authorization", "class": "C"},
+    {"id": "R47-08", "lane": "SYSTEM_CIA_ACE", "question": "local system, CIA/ACE, corrected stack", "evidence": "five runner replays [C] + 12 counterprobes [C], re-implemented [X]", "result": "CLOSED_WITH_MATERIAL_CAVEATS", "counterevidence": "semantic ID mismatches (QWEN), GLM runner not AXIOM-replayed", "uncertainty": "model families", "applicability": "wire/system mechanics", "dependencies": ["R47-07"], "candidate_impl": "FW-07/FW-08", "residual_blocker": "real HTTP/SQLite/process kill", "class": "C+X"},
+    {"id": "R47-09", "lane": "CROSSCHECK_CLOSEOUT_SMT", "question": "final synthesis + framework", "evidence": "63 executed checks, two deterministic runs", "result": "RETURNED (this stack)", "counterevidence": "all C1, no adoption authority", "uncertainty": "see 13", "applicability": "Cursor handoff after adjudication", "dependencies": ["R47-01..08"], "candidate_impl": "this framework", "residual_blocker": "AXIOM adjudication", "class": "X"}
+  ],
+  "explicit_reconciliations": {
+    "R06_final": "PENDING, carried, not forced",
+    "R07_formal_gap": "PRESERVED, no retroactive authorization",
+    "historical_late_returns": "recorded as historical, not current evidence",
+    "duplicate_evidence": "superseded stacks quarantined by R47-08-A-0001/r00",
+    "formal_counters": "0/14, 0/24, 0/3, 0/10 unchanged",
+    "alt_d_e23_w1_b01_b05": "ALT_D ACTIVE, E23 HOLD, W1/B01-B05 OPEN"
+  }
+}
