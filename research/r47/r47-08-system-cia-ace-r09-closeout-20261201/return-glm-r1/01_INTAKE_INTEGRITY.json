@@ -1,0 +1,64 @@
+{
+  "object": "R47_08_GLM_R1_INTAKE_INTEGRITY",
+  "date": "2026-12-01",
+  "producer": "GLM-R1-Lane",
+  "order_directive_upload": {
+    "file": "AXIOMR~1.TXT (Operator-Upload, 2026-12-01)",
+    "bytes": 35401,
+    "sha256": "56a30d706af893985b6df2f0725ecb5a7d91b4ed46e6ac36b975b4043ecd1440",
+    "md5": "c62e75f859f1a7f397bf1d11212b7077",
+    "role": "Operator-Direktive (R47-8 kausal-kanonisch) + eingebetteter COPY-READY MAXIAUFTRAG"
+  },
+  "sealed_order_package": {
+    "source": "NEXUS-OMEGA-PRIVATE-SCIENCE-CUSTODY @ commit 74e6da92da1a0ea17de8a69c9e0af18871a0e609 (Issue #50)",
+    "path": "research/r47/r47-08-system-cia-ace-r09-closeout-20261201/NEXUS_OMEGA_AXIOM_R47_08_NEUTRAL_SYSTEM_CIA_ACE_R09_CLOSEOUT_ORDER_20261201_R0.zip",
+    "bytes": 287633,
+    "sha256_observed": "340e31d49c7c928b5a571ec6f82cccc9ab85d960d1fbccb337f682f21a610112",
+    "sha256_canonical": "340e31d49c7c928b5a571ec6f82cccc9ab85d960d1fbccb337f682f21a610112",
+    "match": true,
+    "sidecar": "340e31d4...  NEXUS_OMEGA_AXIOM_R47_08_...zip (MATCH, 149 B)",
+    "members": 9,
+    "member_crc_pass": "9_OF_9",
+    "manifest_check": "8_OF_8_MATCH",
+    "member_hashes": {
+      "00_ORDER.md": "3ab277469c3df52ca30b0a2f02fc70427db194b5aa7dd348c3dc2f4d9656cfed",
+      "01_R47_07_CONTINUITY_EVIDENCE_DISPOSITION.md": "5695ac5ff95203a0bc409be71c8664dbe49aa98298570742d6aa7fd5292aec5b",
+      "02_NAVIGATION_REGISTRY_R06.json": "69d6a12de9b190f8fc2a62b3816ae6f24e12ac9772b4e067c13991ae924f9c79",
+      "03_R09_CLOSEOUT_CURSOR_CHECKPOINT.md": "b05c8bedc07d30dce424a1d83429128fa76ee9182ac52ef93cb3d1b2ba22ab47",
+      "04_CIA_ACE_PROTOCOL.md": "b7ddec7772d6c6ecc3e1d772960dbf372bba98fd2a60eff4c8d5de38701cca47",
+      "05_SOURCE_REGISTER.md": "a53409e3fa80b3bb03ee107b3da07b2a42e4252138579eb1460575fe728deebe",
+      "06_RETURN_CONTRACT.json": "77300d0136cbe5ae537330b190032815c92c48ec119ef1e0d9970a71cabc0a47",
+      "PARENT/R47_06_ORDER.zip": "03d53909433f0ce359a057e385d8caa4e359ddf72763df81273ef8a6d1e6edc5",
+      "99_SHA256SUMS.txt": "618f81b0f33c466f83801b7181906c5b088bbc2f7cd9f453d13b774313ec128b"
+    }
+  },
+  "canonical_identities_check": {
+    "ZIP_SHA256": "MATCH",
+    "R47_07_CONTINUITY_SHA256": "MATCH",
+    "R47_09_CLOSEOUT_PLAN_SHA256": "MATCH",
+    "CIA_ACE_PROTOCOL_SHA256": "MATCH",
+    "NAVIGATION_SHA256": "MATCH",
+    "MANIFEST_SHA256": "MATCH",
+    "PARENT_EVIDENCE_SHA256_5695ac5f": "MATCH (01_R47_07_CONTINUITY_EVIDENCE_DISPOSITION.md)"
+  },
+  "chain_bindings": {
+    "last_sealed_order_R47_06": "03d53909433f0ce359a057e385d8caa4e359ddf72763df81273ef8a6d1e6edc5",
+    "r47_06_parent_zip_embedded": "BYTE_IDENTISCH (PARENT/R47_06_ORDER.zip = Order-Anker der R47-6/7-Kette)",
+    "r47_06_final_seal": "0393a64a363a5b5489dd705a332cf03c45ce16256ed7474344df43b36e0733fd",
+    "r47_06_runner": "2605245fb1206d5a7cbb0463ce4f375f486bc82b5941958f5db6a4fed0f6af40",
+    "r47_05_prereg": "1343cfb6cb6bd794090039e6186714b96cda9582c829a034fe4b2afbc4d257fa",
+    "r47_05_results": "4f440fb06d1d76a29a41c9c0328e93876fdb71554cc23236322775fded00495f",
+    "r47_05_seal": "c5d2ba2dee9861b63086b399bc9b0fb6bfb86bc58a8f7db10351c88b458ec56e",
+    "r47_07_interim_adjudication": "5aaa373b522327c6bba21676b4fffcdc5302e1ba45348e12813814e16462484e",
+    "r47_07_runner_remote_readback": {
+      "sha256_observed": "2ed6d49155db92d9080dfa1899062658c535eb30fce359ee0277c6945e074a0d",
+      "sha256_sealed": "2ed6d49155db92d9080dfa1899062658c535eb30fce359ee0277c6945e074a0d",
+      "match": true,
+      "source": "NEXUS-OMEGA-EVIDENCE, branch r47-07-return-glm-r1 (PR #496), 83137 B"
+    },
+    "note": "Der R47-7-Runner wurde im Gegensatz zur R47-6-Zwischenadjudikation DIESMAL byte-verifiziert remote zuruckgelesen; seine Wiederausfuhrung bleibt AXIOM vorbehalten."
+  },
+  "formal_order_gap_preserved": "R47-07 hatte keinen formal versiegelten AXIOM-Order; diese Lucke wird erhalten (Vorwartsbindung an R47-06 + R47-07-Beitrage, keine nachträgliche Erfindung).",
+  "custody_writes": 0,
+  "intake_verdict": "BOUND_WITH_VERIFIED_SEALED_ORDER"
+}
