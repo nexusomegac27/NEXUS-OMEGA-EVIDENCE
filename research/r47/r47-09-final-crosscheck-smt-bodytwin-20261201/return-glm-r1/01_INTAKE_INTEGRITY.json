@@ -1,0 +1,62 @@
+{
+  "object": "R47-09-INTAKE-INTEGRITY/r00",
+  "date": "2026-12-01",
+  "author": "GLM R1",
+  "order_r1": {
+    "name": "NEXUS_OMEGA_AXIOM_R47_09_FINAL_SYNTHESIS_CURSOR_FRAMEWORK_ORDER_20261201_R1.zip",
+    "bytes": 349220,
+    "sha256": "b797e1f5e685b1622b26c418ef68b3c9e09a6b165acdef578e04255c450377c6",
+    "sha256_sidecar": "MATCH",
+    "commit": "1a8daf4d4bdad1fbf2200aef2c98fea074614753",
+    "repo": "NEXUS-OMEGA-PRIVATE-SCIENCE-CUSTODY",
+    "issue": 53,
+    "comment": 7310132774,
+    "members": 5,
+    "crc_pass": "5_OF_5",
+    "member_sha256_vs_manifest": "4_OF_4_MATCH",
+    "members_detail": [
+      {"name": "00_R09_R1_SYNTHESIS_DIRECTIVE.md", "sha256": "8ecbbbdd3d157e2fe2862bba925dd8f2a4d7c188591695e78ad8be409d61e592", "match": true, "crc": true},
+      {"name": "01_AX_IOM_SCIENTIFIC_RESEARCH_DELTA.md", "sha256": "53fc30363416b446210aa043811e45b9d2c24fd84aed3ef96b3c3fb65c1f6dc4", "match": true, "crc": true},
+      {"name": "02_FRAMEWORK_CONTRACT.json", "sha256": "60c90d08455ac2eee7e6bd130300d21df5acad7acdd1168714b7992d0b219ab1", "match": true, "crc": true},
+      {"name": "PARENT/R47_09_R0_ORDER.zip", "sha256": "9790200416d074f6f9eb3eb6a11d68c2ff4c430e357dcd391e0a33fd469dd6a0", "match": true, "crc": true},
+      {"name": "99_SHA256SUMS.txt", "crc": true}
+    ]
+  },
+  "parent_r0": {
+    "name": "R47_09_R0_ORDER.zip",
+    "bytes": 332273,
+    "sha256": "9790200416d074f6f9eb3eb6a11d68c2ff4c430e357dcd391e0a33fd469dd6a0",
+    "members": 11,
+    "crc_pass": "11_OF_11",
+    "key_bindings": {
+      "root_physical_sha256": "c0691c7fe6c290e941259b422ea1e96ba69ad6969cfe7c7ad16a64c7cb86c6c3",
+      "parent_adjudication_R47-08-A-0001_r00": "917a46c83ecd5d4ab6aabb35a8661b6c2dcddadbce8eaa549485b24616ca04f6",
+      "exact_predecessor_R47_08_order": "340e31d49c7c928b5a571ec6f82cccc9ab85d960d1fbccb337f682f21a610112"
+    }
+  },
+  "nested_anchors": {
+    "PARENT/R47_08_ORDER.zip": {"sha256": "340e31d49c7c928b5a571ec6f82cccc9ab85d960d1fbccb337f682f21a610112", "match": true, "note": "byte-identical to the R47-08 order verified in the R47-08 return"},
+    "WITNESSES/SMT_REFERENCE.zip": {"sha256": "5081cf196940025d0e16543ba90891c23de1fc779df557b6cf8fc84a688028dc", "match": true, "members": 9, "member_compression": "DEFLATE", "member_crc_note": "member-level CRC over uncompressed data not recomputed in this sandbox (no inflate implemented); archive-level SHA-256 match is the binding integrity anchor; member readback reserved to AXIOM replay"}
+  },
+  "issue_comment_readback": {
+    "id": 7310132774,
+    "fetched": true,
+    "commit_in_comment": "1a8daf4d4bdad1fbf2200aef2c98fea074614753",
+    "zip_bytes_in_comment": 349220,
+    "zip_sha256_in_comment": "b797e1f5e685b1622b26c418ef68b3c9e09a6b165acdef578e04255c450377c6",
+    "consistent": true
+  },
+  "live_census": {
+    "agent_border": "https://www.nexus-mobile.de/ai/agent-border/",
+    "status": "ACCESSIBLE",
+    "chars": 18180,
+    "observed": ["C1 ceiling markers", "WORM principle", "API paths", "issue #48 reference"],
+    "claim_authority_literal": "not re-confirmed by literal string match in this census round; C1/WORM/API observed",
+    "date": "2026-12-01"
+  },
+  "custody_writes": 0,
+  "gaps": [
+    "AXIOM full witness bundle (17597 B, a568bc20...) referenced as LOCAL_ONLY in 07_AXIOM_REPLAY_RECEIPT.json: NOT accessible to this expert, SOURCE_GAP for its raw bytes",
+    "R47-08 GLM R1 runner was NOT re-executed by AXIOM (07_AXIOM_REPLAY_RECEIPT: glm_r1_runner NOT_RUN); carried as producer claim"
+  ]
+}

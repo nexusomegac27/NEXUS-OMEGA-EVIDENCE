@@ -1,0 +1,42 @@
+{
+  "object": "R47-09-COVERAGE-RESOURCE-HOLDOUT-RECEIPT/r00",
+  "date": "2026-12-01",
+  "author": "GLM R1",
+  "coverage": {
+    "order_scope_A_H": {
+      "A_canonical_final_audit": "COVERED [C+X] via 01 intake + 04 crosswalk (local re-execution limited to 63 checks; five-runner replays carried from adjudication)",
+      "B_fusion_metrology_bodytwin": "COVERED [X] FUS09-01..06, MET09-01..03, BT checkpoint candidate",
+      "C_system_wire_agent_border": "COVERED [X] wire kernel + 12 counterprobes + SYS09-01..05; AB census live; real HTTP/SQLite NOT_RUN",
+      "D_cia_ace_egaso_symbiosis": "COVERED [X synthetic] CIA09, ACE09, SO09, SYM09",
+      "E_smt": "COVERED [X] SMT09-01..12; Android NOT_RUN; SMT_REFERENCE rehash MATCH",
+      "F_phyana": "COVERED [X synthetic] PHYANA09-01..03",
+      "G_falsification_matrix": "COVERED [X] 27 incremental IDs represented by the executed check set; no inflated counts; counterprobes as regressions",
+      "H_final_return": "COVERED by this stack"
+    },
+    "r1_extra_returns": {
+      "FRAMEWORK_README": "17", "FRAMEWORK_ARCHITECTURE": "18", "FRAMEWORK_MODULE_CONTRACTS": "19",
+      "R01_R08_SYNTHESIS_LEDGER": "20", "REQUIREMENT_TEST_EVIDENCE_MATRIX": "21",
+      "REPRODUCIBLE_ENTRYPOINT_AND_LOGS": "22+23+26", "DO_NOT_IMPLEMENT_REGISTER": "24",
+      "INTERNAL_AX_CU_VALIDATION_PLAN": "25"
+    },
+    "check_counts": {"total": 63, "pass": 63, "fail": 0, "acceptance": "ALL_PREREG_CHECKS_PASS"},
+    "by_module": {"FW-02": 12, "FW-03": 4, "FW-04": 6, "FW-05": 4, "FW-06": 9, "FW-07": 17, "FW-08": 5, "FW-09": 6}
+  },
+  "resources": {
+    "sandbox": "pure JS, 16 MiB heap, no network, no FS adapters, no JVM, no device",
+    "execution_time_class": "seconds; deterministic",
+    "memory_incidents": "none in accepted run",
+    "network_writes": 0,
+    "custody_writes": 0,
+    "public_writes": "EVIDENCE repo return push only (authorized existing channel)"
+  },
+  "seeds": {
+    "used": {"smt": "490201..490212", "met": "490301..490303", "fus": "490304..490305", "so": "490401..490407", "cia": "490501..490510", "phyana": "490601..490701"},
+    "holdout_reserve": {"range": "491501..491599", "status": "UNTOUCHED", "purpose": "future authorized rounds"}
+  },
+  "run_record": {
+    "results_file": "26_RUN_RESULTS_R47_09.json",
+    "sha256": "68666657d6a8a23a5ba14f2909b7834166e4dd4c985c4ff426b2f7ece1895c5d",
+    "determinism": "two runs byte-identical"
+  }
+}

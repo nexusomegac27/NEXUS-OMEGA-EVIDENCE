@@ -1,0 +1,21 @@
+{
+  "object": "R47-09-DO-NOT-IMPLEMENT-REGISTER/r00",
+  "date": "2026-12-01",
+  "author": "GLM R1",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "do_not_implement": [
+    {"id": "DNI-01", "item": "Android adapter / device capture / ADB / APK handling", "reason": "no device evidence, separate authority required", "until": "separate physical grant"},
+    {"id": "DNI-02", "item": "Real LLM arms in CIA/ACE/EGASO", "reason": "no authorization; synthetic mechanics only", "until": "separately authorized round"},
+    {"id": "DNI-03", "item": "Direct reference implementations of other experts' runners, as-is", "reason": "R0 order: REJECT_AS_IS; scoped concepts only", "until": "never as-is"},
+    {"id": "DNI-04", "item": "Any production integration or auto-merge/auto-deploy", "reason": "no automatic adoption; internal validation first", "until": "AXIOM x Cursor joint release decision"},
+    {"id": "DNI-05", "item": "Self-approval paths: caller-submitted verdicts or self-signed grants authorizing effects", "reason": "counterprobes M01/A01/Q04", "until": "never"},
+    {"id": "DNI-06", "item": "Public writes beyond the authorized EVIDENCE return channel", "reason": "no public disclosure of private originals", "until": "separate public authority"},
+    {"id": "DNI-07", "item": "OPPO LIVE capture, physical Q/R estimation, physical NIS/NEES, human pose claims", "reason": "PHYSICAL NOT_AUTHORIZED in R47-09", "until": "12 draft + separate grant"},
+    {"id": "DNI-08", "item": "R47-10 execution or automatic R48 opening", "reason": "R47-10 SUPERSEDED_NOT_EXECUTED", "until": "new order"},
+    {"id": "DNI-09", "item": "Silent rerun or duration extension of failed timer sessions", "reason": "historical truncation cause UNKNOWN; L0 immutable", "until": "diagnosed under separate authority"},
+    {"id": "DNI-10", "item": "Model-weight/evaluator/authority modifications; privilege expansion; new paid tools", "reason": "bounded action authority", "until": "never in this program"},
+    {"id": "DNI-11", "item": "Claim promotion beyond C1_DESCRIPTIVE_ONLY anywhere in the framework", "reason": "CLAIM_CEILING binding", "until": "AXIOM adjudication changes it"},
+    {"id": "DNI-12", "item": "Conjunctive-gate bypass via correlated validators presented as independent", "reason": "PHYANA09-02: conjunction is not sufficient under correlated validator error", "until": "validator independence demonstrated"}
+  ],
+  "note": "This register is binding for this return's scope. It does not restrict AXIOM/Cursor internal work beyond the orders."
+}

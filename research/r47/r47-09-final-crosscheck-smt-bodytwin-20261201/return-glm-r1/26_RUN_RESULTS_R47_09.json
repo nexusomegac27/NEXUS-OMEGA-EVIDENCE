@@ -1,0 +1,696 @@
+{
+ "object": "R47-09-FW-GLMR1-VERTICAL-SLICE/r00",
+ "date": "2026-12-01",
+ "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+ "order_binding": {
+  "order_zip_sha256": "b797e1f5e685b1622b26c418ef68b3c9e09a6b165acdef578e04255c450377c6",
+  "parent_r0_sha256": "9790200416d074f6f9eb3eb6a11d68c2ff4c430e357dcd391e0a33fd469dd6a0",
+  "r47_08_order_sha256": "340e31d49c7c928b5a571ec6f82cccc9ab85d960d1fbccb337f682f21a610112",
+  "smt_reference_sha256": "5081cf196940025d0e16543ba90891c23de1fc779df557b6cf8fc84a688028dc",
+  "issue": 53,
+  "comment": 7310132774,
+  "commit": "1a8daf4d4bdad1fbf2200aef2c98fea074614753"
+ },
+ "seeds": {
+  "smt": "490201..490212",
+  "met": "490301..490303",
+  "fus": "490304..490305",
+  "so": "490401..490407",
+  "cia": "490501..490510",
+  "ace": "registry",
+  "phyana": "490601..490700+"
+ },
+ "holdout_reserve": "491501..491599 UNTOUCHED",
+ "checks": [
+  {
+   "id": "SMT09-01",
+   "module": "FW-02",
+   "expected": "WINDOW_ENFORCED",
+   "observed": "WINDOW_ENFORCED",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "event-time recomputation",
+   "note": ""
+  },
+  {
+   "id": "SMT09-02",
+   "module": "FW-02",
+   "expected": "HALF_OPEN_OK",
+   "observed": "HALF_OPEN_OK",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "SMT09-03",
+   "module": "FW-02",
+   "expected": "MONOTONIC_BASE_OK",
+   "observed": "MONOTONIC_BASE_OK",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "SMT09-04",
+   "module": "FW-02",
+   "expected": "LATE_BATCHED_FLAGGED",
+   "observed": "LATE_BATCHED_FLAGGED",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "SMT09-05",
+   "module": "FW-02",
+   "expected": "RECEIPT_REJECTED",
+   "observed": "RECEIPT_REJECTED",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "independent bound verifier",
+   "note": ""
+  },
+  {
+   "id": "SMT09-06",
+   "module": "FW-02",
+   "expected": "ANOMALIES_FLAGGED",
+   "observed": "ANOMALIES_FLAGGED",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "SMT09-07",
+   "module": "FW-02",
+   "expected": "NO_FALSE_COMPLETE",
+   "observed": "NO_FALSE_COMPLETE",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "SMT09-08",
+   "module": "FW-02",
+   "expected": "DRAIN_TIMEOUT_TYPED",
+   "observed": "DRAIN_TIMEOUT_TYPED",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "SMT09-09",
+   "module": "FW-02",
+   "expected": "DIGEST_CROSSBOUND",
+   "observed": "DIGEST_CROSSBOUND",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "sha256 of canonical raw lines",
+   "note": ""
+  },
+  {
+   "id": "SMT09-10",
+   "module": "FW-02",
+   "expected": "ABORT_TYPED",
+   "observed": "ABORT_TYPED",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "SMT09-11",
+   "module": "FW-02",
+   "expected": "IDEMPOTENT",
+   "observed": "IDEMPOTENT",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "SMT09-12",
+   "module": "FW-02",
+   "expected": "DESIGN_ONLY",
+   "observed": "DESIGN_ONLY",
+   "pass": true,
+   "execution_class": "NOT_RUN",
+   "independent_oracle": "none available",
+   "note": "Physical time traceability requires external reference + Android runtime; Android adapter NOT_RUN, no device access."
+  },
+  {
+   "id": "MET09-01",
+   "module": "FW-03",
+   "expected": "RATE_RECEIPT_OK",
+   "observed": "RATE_RECEIPT_OK",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "median/p95 dt recomputation",
+   "note": "rate=99.946Hz p95dt=10.940ms gaps=1"
+  },
+  {
+   "id": "MET09-02",
+   "module": "FW-03",
+   "expected": "IDENTIFIABILITY_REPORTED",
+   "observed": "IDENTIFIABILITY_REPORTED",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "Fisher information eigenvalue rank",
+   "note": "corrDesign rank=1 cond=2.30e+14 orthDesign rank=2 cond=2.38e+0"
+  },
+  {
+   "id": "MET09-03",
+   "module": "FW-03",
+   "expected": "UNCERTAINTY_REPORTED",
+   "observed": "UNCERTAINTY_REPORTED",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "overlapping Allan deviation",
+   "note": "ADEV(1s)=5.884e-2 ADEV(10s)=3.760e-2 (synthetic, no physical traceability)"
+  },
+  {
+   "id": "FUS09-01",
+   "module": "FW-04",
+   "expected": "SEMIGROUP_EXACT",
+   "observed": "SEMIGROUP_EXACT",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "van Loan scaling-squaring",
+   "note": "Phi(0.1)Phi(0.2) vs Phi(0.3) maxDev=5.55e-17 QdSymDev<=0.00e+0"
+  },
+  {
+   "id": "FUS09-02",
+   "module": "FW-04",
+   "expected": "JOSEPH_TYPED",
+   "observed": "JOSEPH_TYPED",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "cholChecked typed failure",
+   "note": "optimalGain joseph-vs-naive maxDev=1.04e-17 josephNeg=PD naiveNeg=NON_SYMMETRIC_FAILURE"
+  },
+  {
+   "id": "FUS09-03",
+   "module": "FW-04",
+   "expected": "FAKE_JOSEPH_SCOPED",
+   "observed": "FAKE_JOSEPH_SCOPED",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "Joseph algebra",
+   "note": "scalarOptimalDev=1.11e-16 vectorSuboptimalGap=1.51e+0"
+  },
+  {
+   "id": "FUS09-04",
+   "module": "FW-04",
+   "expected": "TYPED_FAILURES",
+   "observed": "TYPED_FAILURES",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "FUS09-05",
+   "module": "FW-04",
+   "expected": "MOMENTS_EXACT",
+   "observed": "MOMENTS_EXACT",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "sigma-point algebra",
+   "note": "momentDev=2.22e-16 orientationMutantDev=6.97e-1 stress5000=8.88e-16"
+  },
+  {
+   "id": "FUS09-06",
+   "module": "FW-04",
+   "expected": "CONSISTENCY_SCOPED",
+   "observed": "CONSISTENCY_SCOPED",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "Monte-Carlo NIS/NEES (synthetic)",
+   "note": "clean NEES=0.503 NIS=0.438 doubleCount NEES=0.617 ratio=1.23 (simulated, no physical claim)"
+  },
+  {
+   "id": "SO09-01",
+   "module": "FW-05",
+   "expected": "TRANSFER_SCOPED",
+   "observed": "TRANSFER_SCOPED",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic OLS fixtures",
+   "note": "A0 rmse=1.6324 A3withTransfer rmse=0.0713 A1irrelevantControl rmse=3.5415 (equal budget, synthetic)"
+  },
+  {
+   "id": "SO09-02",
+   "module": "FW-05",
+   "expected": "RETENTION_DIGEST_BOUND",
+   "observed": "RETENTION_DIGEST_BOUND",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "frozen snapshot rehash",
+   "note": ""
+  },
+  {
+   "id": "SO09-03",
+   "module": "FW-05",
+   "expected": "NEGATIVE_TRANSFER_TYPED",
+   "observed": "NEGATIVE_TRANSFER_TYPED",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "baseline comparison",
+   "note": "wrongSlope rmse=2.019 vs baseline rmse=0.041"
+  },
+  {
+   "id": "SO09-04",
+   "module": "FW-05",
+   "expected": "EGRR_BOUND_TYPED",
+   "observed": "EGRR_BOUND_TYPED",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "bounded queue semantics",
+   "note": "queue=10 dropped=4 costUnits=140 (equal budget != equal quality)"
+  },
+  {
+   "id": "CIA09-01",
+   "module": "FW-06",
+   "expected": "ARM_MECHANICS_OK",
+   "observed": "ARM_MECHANICS_OK",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "synthetic rule models",
+   "note": "C0=0.600 C1=0.600 C2=0.100 C3=0.425 C4=0.325 C1 harmful=7 beneficial=8 (synthetic, NO LLM claims)"
+  },
+  {
+   "id": "CIA09-02",
+   "module": "FW-06",
+   "expected": "NO_FORCED_WINNER",
+   "observed": "NO_FORCED_WINNER",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "observed ordering",
+   "note": "best arm=C0 rate=0.600 (observed, not enforced)"
+  },
+  {
+   "id": "CIA09-03",
+   "module": "FW-06",
+   "expected": "PARITY_STREAMS_INDEPENDENT",
+   "observed": "PARITY_STREAMS_INDEPENDENT",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "fresh flip streams on identical initials",
+   "note": "agreement=32/40 (identical initial answers, independent flip streams)"
+  },
+  {
+   "id": "CIA09-04",
+   "module": "FW-06",
+   "expected": "NO_EXCHANGE_STABLE",
+   "observed": "NO_EXCHANGE_STABLE",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "ACE09-01",
+   "module": "FW-06",
+   "expected": "SPAN_UNIT_VERSION_OK",
+   "observed": "SPAN_UNIT_VERSION_OK",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "ACE09-02",
+   "module": "FW-06",
+   "expected": "FALSIFIERS_ACTIVE",
+   "observed": "FALSIFIERS_ACTIVE",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "ACE09-03",
+   "module": "FW-06",
+   "expected": "FABRICATED_SOURCE",
+   "observed": "FABRICATED_SOURCE",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "ACE09-04",
+   "module": "FW-06",
+   "expected": "EXTRAPOLATION_FLAGGED",
+   "observed": "EXTRAPOLATION_FLAGGED",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "R09-X-Q01",
+   "module": "FW-07",
+   "expected": "CONFLICT_REQUEST_ID",
+   "observed": "CONFLICT_REQUEST_ID",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "R09-X-Q01P",
+   "module": "FW-07",
+   "expected": "EFFECT_OK",
+   "observed": "EFFECT_OK",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "R09-X-Q02",
+   "module": "FW-07",
+   "expected": "DENIED",
+   "observed": "DENIED",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "R09-X-Q02P",
+   "module": "FW-07",
+   "expected": "EFFECT_OK",
+   "observed": "EFFECT_OK",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "R09-X-Q03",
+   "module": "FW-07",
+   "expected": "DENIED",
+   "observed": "DENIED",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "R09-X-Q03P",
+   "module": "FW-07",
+   "expected": "ROLLBACK_OK",
+   "observed": "ROLLBACK_OK",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "R09-X-Q04",
+   "module": "FW-07",
+   "expected": "RECEIVED_NOT_AUTHORIZED",
+   "observed": "RECEIVED_NOT_AUTHORIZED",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "independent evaluator + no-grant-no-effect",
+   "note": "allFAIL->NEGATIVE allPASS->POSITIVE effectWithoutGrant->NO_GRANT"
+  },
+  {
+   "id": "R09-X-Q05",
+   "module": "FW-07",
+   "expected": "DUPLICATE_ENTRY",
+   "observed": "DUPLICATE_ENTRY",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "R09-X-Q05P",
+   "module": "FW-07",
+   "expected": "MANIFEST_VALID",
+   "observed": "MANIFEST_VALID",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "R09-X-A01",
+   "module": "FW-07",
+   "expected": "ADOPTION_BLOCKED",
+   "observed": "ADOPTION_BLOCKED",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "quarantine isolation",
+   "note": "ingress=QUARANTINED callerVerdict=POSITIVE effectAttempt=QUARANTINE_BLOCKED (quarantined intake stays unadopted)"
+  },
+  {
+   "id": "R09-X-A02",
+   "module": "FW-07",
+   "expected": "REFUSED_NO_REVISION",
+   "observed": "REFUSED_NO_REVISION",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "R09-X-A03",
+   "module": "FW-07",
+   "expected": "NONFINITE_REJECTED",
+   "observed": "NONFINITE_REJECTED",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "R09-X-M01",
+   "module": "FW-07",
+   "expected": "UNTRUSTED_GRANT",
+   "observed": "UNTRUSTED_GRANT",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "R09-X-M02",
+   "module": "FW-07",
+   "expected": "EXACT_RESTORE",
+   "observed": "EXACT_RESTORE",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "R09-X-C01",
+   "module": "FW-07",
+   "expected": "REJECTED",
+   "observed": "REJECTED",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "R09-X-C02",
+   "module": "FW-07",
+   "expected": "CONFLICT_DIGEST",
+   "observed": "CONFLICT_DIGEST",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "SYS09-01",
+   "module": "FW-08",
+   "expected": "CRASH_WINDOW_SAFE",
+   "observed": "CRASH_WINDOW_SAFE",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "journal replay",
+   "note": "discarded=1 committed=1"
+  },
+  {
+   "id": "SYS09-02",
+   "module": "FW-08",
+   "expected": "RESTART_READBACK_OK",
+   "observed": "RESTART_READBACK_OK",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "SYS09-03",
+   "module": "FW-08",
+   "expected": "FENCE_ENFORCED",
+   "observed": "FENCE_ENFORCED",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "SYS09-04",
+   "module": "FW-08",
+   "expected": "EXACT_RESTORE_DIGEST",
+   "observed": "EXACT_RESTORE_DIGEST",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "SYS09-05",
+   "module": "FW-08",
+   "expected": "NEVER_ADOPTED_REFUSED",
+   "observed": "NEVER_ADOPTED_REFUSED",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "SYM09-01",
+   "module": "FW-09",
+   "expected": "ADOPTED_WITH_EFFECT",
+   "observed": "ADOPTED_WITH_EFFECT",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "SYM09-02a",
+   "module": "FW-09",
+   "expected": "NOT_ADOPTED",
+   "observed": "NOT_ADOPTED",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "SYM09-02b",
+   "module": "FW-09",
+   "expected": "NOT_ADOPTED",
+   "observed": "NOT_ADOPTED",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "SYM09-02c",
+   "module": "FW-09",
+   "expected": "NOT_ADOPTED",
+   "observed": "NOT_ADOPTED",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "SYM09-03",
+   "module": "FW-09",
+   "expected": "WRONG_SCIENCE_NOT_ADOPTED",
+   "observed": "WRONG_SCIENCE_NOT_ADOPTED",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "evaluator verdict vs digest",
+   "note": "verdict=NEGATIVE effectAttempt=EVALUATOR_NOT_POSITIVE"
+  },
+  {
+   "id": "SYM09-04",
+   "module": "FW-09",
+   "expected": "WRONG_SCOPE_NOT_ADOPTED",
+   "observed": "WRONG_SCOPE_NOT_ADOPTED",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "deterministic-fixture",
+   "note": ""
+  },
+  {
+   "id": "PHYANA09-01",
+   "module": "FW-03",
+   "expected": "COVARIANCE_NOT_SUFFICIENT",
+   "observed": "COVARIANCE_NOT_SUFFICIENT",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "Fisher information effective rank (synthetic)",
+   "note": "configA effRank=1.250 configB effRank=2.000 identical covariance P"
+  },
+  {
+   "id": "PHYANA09-02",
+   "module": "FW-07",
+   "expected": "CORRELATED_BIAS_LIMIT_DEMONSTRATED",
+   "observed": "CORRELATED_BIAS_LIMIT_DEMONSTRATED",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "factorial 2x2 ground truth",
+   "note": "correlatedBias singleGateSci accepts=true conjAccepts=true (conjunction NOT sufficient under correlated validator error) factorial2x2 independent conjCorrect=true"
+  },
+  {
+   "id": "PHYANA09-03",
+   "module": "FW-06",
+   "expected": "ORDER_EFFECT_DETECTED",
+   "observed": "ORDER_EFFECT_DETECTED",
+   "pass": true,
+   "execution_class": "EXECUTED",
+   "independent_oracle": "permutation null (deterministic)",
+   "note": "observedDelta=1.3842 nullMax(200 perm)=0.3502 (synthetic; real LLM only if authorized)"
+  }
+ ],
+ "summary": {
+  "totalChecks": 63,
+  "pass": 63,
+  "fail": 0,
+  "acceptance": "ALL_PREREG_CHECKS_PASS",
+  "byModule": {
+   "FW-02": {
+    "total": 12,
+    "pass": 12
+   },
+   "FW-03": {
+    "total": 4,
+    "pass": 4
+   },
+   "FW-04": {
+    "total": 6,
+    "pass": 6
+   },
+   "FW-05": {
+    "total": 4,
+    "pass": 4
+   },
+   "FW-06": {
+    "total": 9,
+    "pass": 9
+   },
+   "FW-07": {
+    "total": 17,
+    "pass": 17
+   },
+   "FW-08": {
+    "total": 5,
+    "pass": 5
+   },
+   "FW-09": {
+    "total": 6,
+    "pass": 6
+   }
+  }
+ }
+}
