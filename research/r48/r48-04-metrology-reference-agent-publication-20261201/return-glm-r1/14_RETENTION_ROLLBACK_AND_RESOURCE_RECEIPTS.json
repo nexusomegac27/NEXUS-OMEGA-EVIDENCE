@@ -1,0 +1,37 @@
+{
+  "receipt_set": "RETENTION_ROLLBACK_AND_RESOURCE_RECEIPTS R48-04 (GLM R1)",
+  "retention": {
+    "r48_3_battery": {"source": "quellenexact (SHA-256 1ab47b3108e77a1c6d2fe7187a70e5b0e729e78fc27780ab82227984bdb18c08, Blob c4af55b9fa10d72f30c397c1736f3a82810f1875)", "checks": 103, "verdict": "ALL_PREREG_CHECKS_PASS", "run_sha": "6020109611008650a022d01367e2e950f552150754aef86d4a69a3b3cab7088a", "evaluator_change": "NONE (frozen glm-r1/r48-03/evaluator-frozen-r0)"},
+    "label_correction_lineage": {"source": "R48-03-A X0003 (FINAL-091..096, je 0 geaenderte Pixel CairoSVG)", "frozen_verdicts": "PRESERVED", "prospective_label": "NOT_VISIBLE_IN_RENDERER_CAIROSVG (separates Audit-Label)", "forced_adoption": false}
+  },
+  "rollback_and_guard": {
+    "witness": "X0001",
+    "repair_semantics": ["kanonische Request-Identitaet (Submission-ID + Body-Hash + Principal)", "CONFLICT_CHANGED_BODY_SAME_ID vor altem Receipt", "CONFLICT_STALE_RECEIPT_GENERATION bei Replay nach Rollback", "DENIED_PROTECTED_OPERATION", "REPLAY_IDEMPOTENT bei identischem Body", "monotone Generation ueber Rollback hinweg", "Readback zeigt v0 nach Rollback; file_exists false"],
+    "status": "REPAIRED_IN_MOCK (SO04/SO05 PASS)"
+  },
+  "resource_receipts": {
+    "paid_calls": 0,
+    "model_calls": 0,
+    "external_paid_services": 0,
+    "label": "NOT_LLM_EFFICACY",
+    "real_credentials_created": false,
+    "live_pushes": 0,
+    "webhooks_activated": 0,
+    "registry_writes": 0,
+    "custody_writes": 0,
+    "cursor_dispatches": 0,
+    "physical_root_access": "NOT_ACCESSED (b97a3edf4a619883c6bac0dbd9e129b3ca4eafca7211ca6812b2b899e077eb35, NOT_RUN_RESOURCE)",
+    "sandbox_writes": "nur eigene Return-Artefakte unter /home/user/r48_4/ (kein Produktions-/Custody-Pfad)"
+  },
+  "computational_receipts": {
+    "runner_bytes": 160986,
+    "runner_sha256": "5f4bb8b29f89064ac2ecff6e9e512c70dab86b911de2a0ef2dd45783821cf68f",
+    "runner_blob_sha1": "b4ae24e82d32ac348357011e1e4de32c83f9ae37",
+    "checks": 59,
+    "retained_checks": 103,
+    "paired_rows": 108,
+    "deterministic_double_run": true
+  },
+  "automatic_adoption": "NO",
+  "r48_05": "PLANNED_NOT_ISSUED (Zulassung erst nach AXIOM-Adjudikation von R48-04)"
+}

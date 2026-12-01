@@ -1,0 +1,38 @@
+{
+  "receipt_set": "LOCAL_MOCK_PUBLICATION_RECEIPTS R48-04 (GLM R1)",
+  "mode": "LOCAL_DRY_RUN_MOCK_SYNTHETIC_CREDENTIALS_ONLY",
+  "real_credentials": false,
+  "live_push": false,
+  "webhook_activation": false,
+  "paid_calls": 0,
+  "synthetic_objects": {
+    "principal": "principal://nexus.synthetic.glm-r1",
+    "uploader": "actor://broker.synthetic.service",
+    "repo": "intake-repo-SYNTHETIC",
+    "token_value": "SYNTHETIC_INERT_TOKEN_NOT_A_CREDENTIAL",
+    "hmac_key_label": "synthetic-inert-key-NOT-A-REAL-SECRET"
+  },
+  "receipts": [
+    {"check": "PUB03", "object": "installation_token_mock", "result": "PASS", "facts": {"expires_in": "1h", "repositories": 1, "branch_scoped_claim": false, "inert_value": true}},
+    {"check": "PUB04", "object": "private_payload_submission", "result": "REJECTED_PRIVATE_PAYLOAD_NO_PUBLIC_PUSH", "facts": {"public_safe_projection_requires_reviewer": true, "allowlist": ["summary", "seal"]}},
+    {"check": "PUB05", "object": "strict_base64", "result": "PASS", "facts": {"pr500_negative_A=== rejected": true, "pr501_positive_rehash": true}},
+    {"check": "PUB06", "object": "archive_safety", "result": "PASS", "facts": {"traversal": "REJECTED", "symlink": "REJECTED", "duplicate": "REJECTED", "case_collision": "REJECTED", "size_limit": "ENFORCED", "schema": "STRICT"}},
+    {"check": "PUB07", "object": "hull_envelope", "result": "PASS", "facts": {"good_signature": "ACCEPTED", "bad_signature": "REJECTED_BAD_SIGNATURE", "expired": "REJECTED_EXPIRED", "wrong_audience": "REJECTED_WRONG_AUDIENCE", "caller_flags_without_signature": "NEVER_TRUSTED"}},
+    {"check": "PUB08", "object": "idempotency", "result": "PASS", "facts": {"replay_same_body": "REPLAY_IDEMPOTENT", "changed_body_same_id": "CONFLICT_SAME_ID_CHANGED_BODY_OR_PRINCIPAL"}},
+    {"check": "PUB09", "object": "cas_and_lost_ack", "result": "PASS", "facts": {"cas_mismatch": "CAS_MISMATCH_NO_FORCE_PUSH", "lost_ack": "UNKNOWN_EFFECT_THEN_READBACK_MATCH", "blind_retry": "NEVER"}},
+    {"check": "PUB10", "object": "webhook_mock", "result": "PASS", "facts": {"hmac_raw_body": true, "delivery_dedup": "DUPLICATE_DELIVERY_DROPPED", "bad_hmac": "REJECTED_BAD_HMAC", "privileged_run_on_untrusted_pr": false}},
+    {"check": "PUB11", "object": "offline_fallback", "result": "PASS", "facts": {"offline": "SUBMITTED_PRIVATE_FALLBACK", "revoked": "CREDENTIALS_REVOKED_WRITES_BLOCKED", "task_auto_start": false}},
+    {"check": "PUB12", "object": "transport_vs_science", "result": "PASS", "facts": {"transport_verdict": "OK", "scientific_verdict": null, "publication_authorization": "SCOPED_SYNTHETIC_ONLY", "attestation_scope": "BUILD_PROVENANCE_ONLY"}}
+  ],
+  "example_published_receipt_mock": {
+    "submissionId": "s-sig",
+    "status": "PUBLISHED_VERIFIED_MOCK",
+    "principal": "principal://nexus.synthetic.glm-r1",
+    "uploader": "actor://broker.synthetic.service",
+    "transportVerdict": "OK",
+    "scientificVerdict": null,
+    "publicationAuthorization": "SCOPED_SYNTHETIC_ONLY",
+    "readback": {"match": true, "note": "Commit/Tree/ZIP+Sidecar-Readback im Mock; kein echter Commit existiert"}
+  },
+  "governance": "Kein Registrierungs-, Berechtigungs-, Registry- oder Produktions-Write. Die bestehende autorisierte Return-Route (EVIDENCE-Repo) bleibt unberuehrt und wird nur fuer den eigenen versiegelten Return benutzt (kein erweiterter Scope)."
+}
