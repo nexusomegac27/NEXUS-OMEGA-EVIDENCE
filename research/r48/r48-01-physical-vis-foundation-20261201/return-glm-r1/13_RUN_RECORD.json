@@ -1,0 +1,31 @@
+{
+  "record": {
+    "object": "NEXUS_OMEGA_R48_01_NEUTRAL_FUNDAMENTAL_RESEARCH_GLM_R1",
+    "generatedBy": "GLM R1 external expert return",
+    "claimCeiling": "C1_DESCRIPTIVE_ONLY",
+    "claimPromotion": "NO",
+    "truthAuthority": "NONE",
+    "custodyWrites": 0,
+    "formalCredit": "NONE",
+    "totalChecks": 53,
+    "failedChecks": [],
+    "byModule": {
+      "FW": 9,
+      "INT": 7,
+      "GRAV": 4,
+      "COV": 5,
+      "FUS": 4,
+      "VIS": 12,
+      "WIT": 4,
+      "SMT": 2,
+      "GATE": 2,
+      "EVID": 4
+    },
+    "acceptance": "ALL_PREREG_CHECKS_PASS",
+    "inputsHash": "109b3efa418832bd46567e559339e2078ef40ab9fb43c9fe198917571762e854",
+    "engine": "pure JS, deterministic, no I/O"
+  },
+  "runSha256_of_recordAndChecks": "d47793c3cb50c387d0479ebd77e0314450320b1d6017aee21a808740f704e1a4",
+  "deterministicTwoRuns": true,
+  "note": "Zeitfrei; Zeitstempel nur in 19_REPRODUCIBLE_ENTRYPOINT_AND_LOGS.md."
+}

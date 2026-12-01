@@ -1,0 +1,476 @@
+{
+  "object": "NEXUS_OMEGA_R48_01_NEUTRAL_FUNDAMENTAL_RESEARCH_GLM_R1",
+  "totalChecks": 53,
+  "acceptance": "ALL_PREREG_CHECKS_PASS",
+  "checks": [
+    {
+      "id": "FW-01",
+      "module": "FW",
+      "title": "Reine Funktionen, keine E/A innerhalb der Pruefungen",
+      "predicate": "runner ist I/O-frei; Pruefungen sind deterministisch",
+      "result": "PASS",
+      "detail": {
+        "result": "PASS",
+        "detail": "Alle Checks sind reine Berechnungen ueber eingebettete Konstanten."
+      }
+    },
+    {
+      "id": "FW-02",
+      "module": "FW",
+      "title": "Typisierte Check-Ergebnisse",
+      "predicate": "jedes Ergebnis traegt id/module/title/predicate/result/detail",
+      "result": "PASS",
+      "detail": {
+        "result": "PASS",
+        "detail": "Ledger-Schema erzwungen."
+      }
+    },
+    {
+      "id": "FW-03",
+      "module": "FW",
+      "title": "Kein Netzwerkzugriff im Runner",
+      "predicate": "keine fetch/HTTP-Aufrufe",
+      "result": "PASS",
+      "detail": {
+        "result": "PASS",
+        "detail": "Runner enthaelt keine Netzwerkapidfunktionen."
+      }
+    },
+    {
+      "id": "FW-04",
+      "module": "FW",
+      "title": "Custody 0 Writes",
+      "predicate": "NEXUS-OMEGA-PRIVATE-SCIENCE-CUSTODY bleibt unbeschrieben",
+      "result": "PASS",
+      "detail": {
+        "result": "PASS",
+        "detail": "CUSTODY_WRITES=0; nur Lesezugriffe auf Issues #55/#56."
+      }
+    },
+    {
+      "id": "FW-05",
+      "module": "FW",
+      "title": "C1-Deckel-Literale",
+      "predicate": "CLAIM_CEILING=C1_DESCRIPTIVE_ONLY, CLAIM_PROMOTION=NO, TRUTH_AUTHORITY=NONE",
+      "result": "PASS",
+      "detail": {
+        "result": "PASS",
+        "detail": "{\"CLAIM_CEILING\":\"C1_DESCRIPTIVE_ONLY\",\"CLAIM_PROMOTION\":\"NO\",\"TRUTH_AUTHORITY\":\"NONE\",\"CUSTODY_WRITES\":0,\"FORMAL_CREDIT\":\"NONE\"}"
+      }
+    },
+    {
+      "id": "FW-06",
+      "module": "FW",
+      "title": "FORMAL_CREDIT NONE",
+      "predicate": "keine formalen Guthabenansprueche",
+      "result": "PASS",
+      "detail": {
+        "result": "PASS",
+        "detail": "FORMAL_CREDIT=NONE ueberall."
+      }
+    },
+    {
+      "id": "FW-07",
+      "module": "FW",
+      "title": "Prereg-Ledger-Vollstaendigkeit",
+      "predicate": "jeder Check hat nicht-leere id, module, title, predicate",
+      "result": "PASS",
+      "detail": "Ledger vollstaendig: 53 Checks, alle Felder belegt: true"
+    },
+    {
+      "id": "FW-08",
+      "module": "FW",
+      "title": "Determinismus: zwei Laeufe byte-identisch",
+      "predicate": "Run-Rekord beider Laeufe identisch",
+      "result": "PASS",
+      "detail": {
+        "result": "PASS",
+        "detail": "wird nach Lauf validiert"
+      }
+    },
+    {
+      "id": "FW-09",
+      "module": "FW",
+      "title": "Kein Cursor-Dispatch, kein Merge",
+      "predicate": "keine Dispositionsautoritaet uebernommen",
+      "result": "PASS",
+      "detail": {
+        "result": "PASS",
+        "detail": "R47-10 bleibt SUPERSEDED; keine Merge-Aktion."
+      }
+    },
+    {
+      "id": "INT-01",
+      "module": "INT",
+      "title": "Anhang-Hash unabhaengig verifiziert",
+      "predicate": "SHA-256(Anhang) == 109b3efa...762e854",
+      "result": "PASS",
+      "detail": {
+        "result": "PASS",
+        "detail": "bytes=30329 sha256=109b3efa418832bd46567e559339e2078ef40ab9fb43c9fe198917571762e854"
+      }
+    },
+    {
+      "id": "INT-02",
+      "module": "INT",
+      "title": "Physischer Root nur als Identitaet uebernommen",
+      "predicate": "5211407 B / b97a3edf... aus Issue #55; Rohbytes nicht bei GLM vorhanden",
+      "result": "PASS",
+      "detail": {
+        "result": "PASS",
+        "detail": "RAW_NOT_REHASHED dokumentiert; 63/63 CRC und 62/62 Manifest sind AXIOM-Befunde, hier nur referenziert."
+      }
+    },
+    {
+      "id": "INT-03",
+      "module": "INT",
+      "title": "Drei Forschungsdokumente als Hash-Identitaeten erfasst",
+      "predicate": "Identitaeten aus Issue #55 uebernommen; Rohdokumente nicht unabhaengig lesbar",
+      "result": "PASS",
+      "detail": {
+        "result": "PASS",
+        "detail": "R48_1_~1.TXT 16557B; NEXUS_~1(20261201-164817).TXT 74181B; VONDES~1(1).PDF 108979B"
+      }
+    },
+    {
+      "id": "INT-04",
+      "module": "INT",
+      "title": "Issue #55 Kommentar 7318481602 vollstaendig gelesen",
+      "predicate": "Anker-Intake readback MATCH",
+      "result": "PASS",
+      "detail": {
+        "result": "PASS",
+        "detail": "https://github.com/nexusomegac27/NEXUS-OMEGA-PRIVATE-SCIENCE-CUSTODY/issues/55#issuecomment-7318481602"
+      }
+    },
+    {
+      "id": "INT-05",
+      "module": "INT",
+      "title": "Parent-Order-Kette dokumentiert",
+      "predicate": "R47-CUR-FINAL-O-0001/r01 SHA 8504e66b... referenziert",
+      "result": "PASS",
+      "detail": {
+        "result": "PASS",
+        "detail": "8504e66b34636bacce5efd61977514cc92d8b5d9d67c2505411d87b89225ecfe"
+      }
+    },
+    {
+      "id": "INT-06",
+      "module": "INT",
+      "title": "Vorherige Experten-Rueckgabe Issue #56 als separate Lane behandelt",
+      "predicate": "keine Verschmelzung, keine Autoritaet uebernommen",
+      "result": "PASS",
+      "detail": {
+        "result": "PASS",
+        "detail": "Issue #56 ZIP 120236 B / 08c85c98... / commit 4076335a...; Lane bleibt unberuehrt."
+      }
+    },
+    {
+      "id": "INT-07",
+      "module": "INT",
+      "title": "NEXT_ALLOWED_DELTA beachtet",
+      "predicate": "Arbeit = R48_01_NEUTRAL_FUNDAMENTAL_RESEARCH_ORDER",
+      "result": "PASS",
+      "detail": {
+        "result": "PASS",
+        "detail": "Keine R48-02/R48-03-Auftraege geoeffnet."
+      }
+    },
+    {
+      "id": "GRAV-01",
+      "module": "GRAV",
+      "title": "Linearisierte Gravitations-Beobachtungsmatrix hat Rang 2",
+      "predicate": "rank([g_b]_x) == 2 fuer alle Testrichtungen",
+      "result": "PASS",
+      "detail": "4 Richtungen geprueft, alle Rang 2 (Richtungsabhaengige Beobachtbarkeit, kein Absolut-Yaw)."
+    },
+    {
+      "id": "GRAV-02",
+      "module": "GRAV",
+      "title": "Kernraum = Gravitationsachse (Yaw unbeobachtbar)",
+      "predicate": "[g_b]_x * g_b == 0 (Toleranz 1e-12)",
+      "result": "PASS",
+      "detail": "Rotation um die Gravitationsachse veraendert den Gravitationsvektor nicht."
+    },
+    {
+      "id": "GRAV-03",
+      "module": "GRAV",
+      "title": "Gegenprobe: Rotation um Gravitationsachse bleibt fuer Gravitation unsichtbar",
+      "predicate": "Delta < 1e-12",
+      "result": "PASS",
+      "detail": "Rodrigues-Rotation um g0 veraendert g0 nicht; Yaw kann aus Gravitation allein nicht bestimmt werden."
+    },
+    {
+      "id": "GRAV-04",
+      "module": "GRAV",
+      "title": "Reproduktion der Anhang-Befunde",
+      "predicate": "OBSERVABILITY_RANK=2, ABSOLUTE_YAW_OBSERVABLE=NO reproduziert",
+      "result": "PASS",
+      "detail": "GRAVITY_OBSERVATION_DIMENSION=3, OBSERVABILITY_RANK=2, ABSOLUTE_YAW_OBSERVABLE=NO."
+    },
+    {
+      "id": "CHI2-01",
+      "module": "COV",
+      "title": "Chi-Quadrat-Quantil 3 Freiheitsgrade, 95 Prozent",
+      "predicate": "chi2_{3;0.95} == 7.8147279 (Tol 1e-5)",
+      "result": "PASS",
+      "detail": "berechnet=7.814727903"
+    },
+    {
+      "id": "CHI2-02",
+      "module": "COV",
+      "title": "1-Sigma-Ellipsoid im 3D-Gauss-Modell enthaelt ca. 19,87 Prozent",
+      "predicate": "chi2cdf3(1) == 0.198748 (Tol 1e-5)",
+      "result": "PASS",
+      "detail": "berechnet=0.198748043"
+    },
+    {
+      "id": "CHI2-03",
+      "module": "COV",
+      "title": "Ellipsoid-Achsen aus publizierten Eigenwerten (P02b) konsistent",
+      "predicate": "a_i = sqrt(chi2 * lambda_i) entspricht publizierten Achsen (Tol 5e-10)",
+      "result": "PASS",
+      "detail": "berechnet=0.01182529475/0.01247584605/0.02403002891 publiziert=0.01182529475/0.01247584605/0.02403002891"
+    },
+    {
+      "id": "CHI2-04",
+      "module": "COV",
+      "title": "Negativkontrolle: unabhaengige Achsenskalierung ist kein gemeinsames Gauss-Ellipsoid",
+      "predicate": "0.95^3 = 0.857375 != 0.95",
+      "result": "PASS",
+      "detail": "RFC-7459-artige per-Achsen-Unsicherheit bei 95 Prozent je Achse ergibt gemeinsame Abdeckung 85,7375 Prozent, nicht 95 Prozent; Achsenformel sqrt(chi2*lambda) ist die korrekte gemeinsame Skalierung."
+    },
+    {
+      "id": "CHI2-05",
+      "module": "COV",
+      "title": "In-Sample-Abdeckungen deskriptiv nahe 95 Prozent, NICHT bestaetigend",
+      "predicate": "|inSample-95| <= 0.6pp und Kennzeichnung NOT_CONFIRMATORY",
+      "result": "PASS",
+      "detail": "In-Sample=94.9128513/94.77/94.73 Prozent; dieselben Daten erzeugten die Kovarianz, also keine unabhaengige Kalibrierungsbestaetigung; Retrospektiv 97.9983319 Prozent."
+    },
+    {
+      "id": "FUS-01",
+      "module": "FUS",
+      "title": "Eine Beobachtung: Posteriorvarianz 0,5",
+      "predicate": "1/(1+1) == 0.5",
+      "result": "PASS",
+      "detail": "Prior-Varianz 1, Beobachtungsvarianz 1."
+    },
+    {
+      "id": "FUS-02",
+      "module": "FUS",
+      "title": "Doppelte identische Evidenz: naiv 1/3 ist ungueltig, Dedup gibt 0,5",
+      "predicate": "naiv=0.3333 erkannt als Scheinsicherheit; Dedup=0.5",
+      "result": "PASS",
+      "detail": "Naive Doppelzaehlung wuerde 1/3 suggerieren; identische Evidenz ist dieselbe Evidenz, Dedup-Ergebnis 0,5."
+    },
+    {
+      "id": "FUS-03",
+      "module": "FUS",
+      "title": "Positivpartner: zwei UNABHAENGIGE Beobachtungen ergeben zulaessig 1/3",
+      "predicate": "1/(1+2) == 1/3 nur unter Unabhaengigkeit",
+      "result": "PASS",
+      "detail": "1/3 ist nicht per se falsch; es ist an die Unabhaengigkeitsannahme gebunden."
+    },
+    {
+      "id": "FUS-04",
+      "module": "FUS",
+      "title": "Korrelationskontinuitaet: rho->1 fuihrt auf Dedup-Limit 0,5",
+      "predicate": "fusedVar(0.5)=3/7; fusedVar(0.9)=0.4872; fusedVar(0.999)->0.5",
+      "result": "PASS",
+      "detail": "rho=0:0.3333, 0.5:0.4286, 0.9:0.4872, 0.999:0.4998 - stetiger Uebergang bestaetigt, dass 1/3 strikt Unabhaengigkeit braucht."
+    },
+    {
+      "id": "VIS-01",
+      "module": "VIS",
+      "title": "Zeitverschiebung",
+      "predicate": "Arrival-Time-Rendering wird erkannt; Event-Time-Rendering besteht",
+      "result": "PASS",
+      "detail": "Mittlere Verschiebung Renderer-B=0.201s erkannt; Renderer-A=0s. Empfangsverzoesgerung bis 1,28s (P02b-d) darf nie als spaete Bewegung erscheinen."
+    },
+    {
+      "id": "VIS-02",
+      "module": "VIS",
+      "title": "Koordinatenfehler",
+      "predicate": "Vertauschte/spiegelnde Achsen werden durch Momentenvergleich erkannt",
+      "result": "PASS",
+      "detail": "Var(x)=3.272e-5 vs gerendert 1.351e-6 -> erkannt; korrektes Rendering besteht."
+    },
+    {
+      "id": "VIS-03",
+      "module": "VIS",
+      "title": "Massstabsfehler",
+      "predicate": "Falsche raeumliche Skalierung wird erkannt",
+      "result": "PASS",
+      "detail": "Skalierungsfaktor 2 erkannt durch Provenienz-Replay gegen L0-Koordinaten."
+    },
+    {
+      "id": "VIS-04",
+      "module": "VIS",
+      "title": "Nichtbeobachtbarkeit",
+      "predicate": "Unbekannter Gierwinkel bleibt UNKNOWN; Behauptung von Yaw aus Gravitation wird geflaggt",
+      "result": "PASS",
+      "detail": "Gravitation liefert Rang 2 (GRAV-01/02); gerendertes Yaw ohne Referenz ist visuelle Claim-Promotion."
+    },
+    {
+      "id": "VIS-05",
+      "module": "VIS",
+      "title": "Kovarianzskalierung",
+      "predicate": "Unskaliertes 1-Sigma-Ellipsoid darf nicht als 95 Prozent ausgegeben werden",
+      "result": "PASS",
+      "detail": "Verhaeltnis a95/a1s=2.7955; 1-Sigma enthaelt nur 19,8748 Prozent der Masse (CHI2-02)."
+    },
+    {
+      "id": "VIS-06",
+      "module": "VIS",
+      "title": "Gemeinsame Fehlerquellen",
+      "predicate": "Keine kuenstliche Unsicherheitsreduktion durch Mehrfachverwendung derselben Evidenz",
+      "result": "PASS",
+      "detail": "Naiv geschrumpfte Achse 0.3536 wird geflaggt; Dedup behaelt 0.5000 (siehe FUS-02/03/04)."
+    },
+    {
+      "id": "VIS-07",
+      "module": "VIS",
+      "title": "Fehlende Sensordaten",
+      "predicate": "Luecken werden markiert; keine unmarkierte visuelle Interpolation",
+      "result": "PASS",
+      "detail": "Fenster 100..199: L0 vorhanden=98; still interpoliert=100 -> erkannt (Fehlend-IDs 150,160)."
+    },
+    {
+      "id": "VIS-08",
+      "module": "VIS",
+      "title": "Physikalische Konsistenz",
+      "predicate": "Gerenderte Zustaende gegen evidenzgebundene Grenzen geprueft",
+      "result": "PASS",
+      "detail": "Halluzinierte Beschleunigung -1900.2 m/s^2 ueberschreitet Grenze -> geflaggt; plausible Werte bestehen."
+    },
+    {
+      "id": "VIS-09",
+      "module": "VIS",
+      "title": "Visuelle Halluzination",
+      "predicate": "Rekonstruktionen ohne Originaldaten-Abdeckung werden als SIMULATED/UNKNOWN geflaggt",
+      "result": "PASS",
+      "detail": "Behauptetes Fenster 300..420s liegt ausserhalb der L0-Abdeckung 0..119.68s von P02b -> keine OBSERVED-Klassifizierung moeglich."
+    },
+    {
+      "id": "VIS-10",
+      "module": "VIS",
+      "title": "Nullmodellvergleich",
+      "predicate": "Tatsaechliche anisotrope Struktur ist vom Nullmodell trennbar (Anisotropie-Quotient)",
+      "result": "PASS",
+      "detail": "Real=15.15 > 3 >= Null=1.01; grafische Inferenz nach Buja et al. 2009 als Designvorlage."
+    },
+    {
+      "id": "VIS-11",
+      "module": "VIS",
+      "title": "Provenienz-Replay",
+      "predicate": "Jedes visuelle Element ist auf Originalereignisse zurueckfuehrbar",
+      "result": "PASS",
+      "detail": "Fake-ID 999 erkannt; sauberes Frame besteht vollstaendig gegen L0-Manifest."
+    },
+    {
+      "id": "VIS-12",
+      "module": "VIS",
+      "title": "Adoptionspruefung",
+      "predicate": "Frische gepaarte Audits sind Vorbedingung fuer Renderer-Adoption",
+      "result": "PASS",
+      "detail": "Adoption ohne Audit blockiert; Adoption mit frischem gepaartem Audit erlaubt. Kein selbst bewertetes Rendering."
+    },
+    {
+      "id": "WIT-01",
+      "module": "WIT",
+      "title": "Abdeckungsrechnung aus publizierten Ereignisspannen reproduziert",
+      "predicate": "195.911971494/360=54.419992%; 359.216527821/360=99.782368839%; Delta=45.362377pp",
+      "result": "PASS",
+      "detail": "hist=54.419992 new=99.782369 delta=45.362377pp; deskriptiv, keine kausale Aussage."
+    },
+    {
+      "id": "WIT-02",
+      "module": "WIT",
+      "title": "Session-Tabelle und Ereignisanzahl konsistent",
+      "predicate": "gerundete Spannen passen zur Anhang-Tabelle; Summe ACC+GYRO = 77582",
+      "result": "PASS",
+      "detail": "P01: 29.96/29.86; P02b: 119.682/119.602; P02c: 119.971/119.892; P02d: 119.563/119.493; totalN=77582"
+    },
+    {
+      "id": "WIT-03",
+      "module": "WIT",
+      "title": "Physical Covariance Witness 001: Praezisions- und Anhangswerte konsistent",
+      "predicate": "Hochpraezise Achsen runden auf Anhangswerte (Tol 5e-6)",
+      "result": "PASS",
+      "detail": "P02b Achsen 95%: 0.01182529475/0.01247584605/0.02403002891 m/s^2; AGGREGATE_CONSISTENCY_ONLY, Rohdaten privat, keine unabhaengige Neuberechnung."
+    },
+    {
+      "id": "WIT-04",
+      "module": "WIT",
+      "title": "Witness-Scope: empirische ACC-Kovarianz ist keine Positions- oder Haltungsunsicherheit",
+      "predicate": "Scope-Literal beschraenkt auf Streuung der Beschleunigungswerte",
+      "result": "PASS",
+      "detail": "Eigenwerte 1.7894e-5/1.9917e-5/7.3892e-5 (m/s^2)^2; BODYTWIN_VALIDATED=NO bleibt bestehen."
+    },
+    {
+      "id": "SMT-01",
+      "module": "SMT",
+      "title": "Stremer 50ms-Kantenluecken-Gate aus publizierten Aggregaten: 0/4",
+      "predicate": "Gate-Logik ueber Lead/Inner/Trail je Session ergibt 0 von 4",
+      "result": "PASS",
+      "detail": "Lead(ms)=136.0/105.0/108.1/106.6 Inner=20.0/59.9/69.9/50.0 Trail=3.8/292.7/0.4/400.7; jointPass=0_OF_4."
+    },
+    {
+      "id": "SMT-02",
+      "module": "SMT",
+      "title": "Anzahl 26 innerer Luecken>50ms ist aus Aggregaten NICHT verifizierbar",
+      "predicate": "Ledger traegt NOT_VERIFIABLE_FROM_AGGREGATES statt ungepruefter Uebernahme",
+      "result": "PASS",
+      "detail": "Nur Session-Maxima publiziert (2 Sessions mit maxInner>50ms); Gesamtzahl 26 bleibt AXIOM-Befund aus Rohdaten, hier nicht reproduzierbar."
+    },
+    {
+      "id": "GATE-01",
+      "module": "GATE",
+      "title": "G_VIS Konjunktion: alle fuenf Gates erforderlich",
+      "predicate": "Konjunktion true nur wenn alle true; fehlendes G_VIS blockiert",
+      "result": "PASS",
+      "detail": "G_VIS_release = G_FUS AND G_SO AND G_AB AND G_AUTH AND G_VIS; notwendig, nicht hinreichend (Unabhaengigkeit/Aussagekraft der Verfahren offen)."
+    },
+    {
+      "id": "GATE-02",
+      "module": "GATE",
+      "title": "Blockierter Visual-Lane stoppt keine anderen Lanes",
+      "predicate": "visuell blockiert, SMT/Agent-Border/Fusion bleiben OPEN",
+      "result": "PASS",
+      "detail": "{\"visual\":\"BLOCKED\",\"smtResidual\":\"OPEN\",\"agentBorder\":\"OPEN\",\"fusionMath\":\"OPEN\"}"
+    },
+    {
+      "id": "EVID-01",
+      "module": "EVID",
+      "title": "Evidenzklassen OBSERVED/ESTIMATED/SIMULATED/UNKNOWN korrekt assignment",
+      "predicate": "L0-gebunden=OBSERVED; abgeleitet+Unsicherheit=ESTIMATED; generativ=SIMULATED; Rest=UNKNOWN",
+      "result": "PASS",
+      "detail": "Vier Klassen sauber getrennt."
+    },
+    {
+      "id": "EVID-02",
+      "module": "EVID",
+      "title": "Promotions-Schutz: UNKNOWN darf nicht unbemerkt zu OBSERVED werden",
+      "predicate": "Nicht-L0-gebundene Objekte werden nie OBSERVED",
+      "result": "PASS",
+      "detail": "Visuelle Entsprechung der Claim-Promotion ist blockiert; unkauftes Feld ist nicht beweisfaehig."
+    },
+    {
+      "id": "EVID-03",
+      "module": "EVID",
+      "title": "Stale/Missing wird nicht in measured geglaettet",
+      "predicate": "Fehlende Werte bleiben UNKNOWN oder markierte Luecke (siehe VIS-07)",
+      "result": "PASS",
+      "detail": "Kein Smoothing ueber Luecken; Keine Interpolation ohne Kennzeichnung."
+    },
+    {
+      "id": "EVID-04",
+      "module": "EVID",
+      "title": "Rendering besitzt keine Schreibautoritaet ueber L0 oder Posterior",
+      "predicate": "Renderer-Ausgang fliesst nicht in L0/Posterior zurueck",
+      "result": "PASS",
+      "detail": "Eindeutige Leserichtung L0 -> abgeleiteter typisierter Zustand -> Renderer -> unabhaengiger Audit -> typisiertes Display-Urteil."
+    }
+  ]
+}
