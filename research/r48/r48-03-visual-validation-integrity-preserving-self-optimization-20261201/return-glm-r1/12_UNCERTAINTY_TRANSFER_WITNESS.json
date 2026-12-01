@@ -1,0 +1,96 @@
+{
+  "witnessType": "UNCERTAINTY_TRANSFER",
+  "crossSessionAggregate": {
+    "source": "AXIOM-Aggregat aus R48-02-Adjudikation (zweite Lane), hier nur registriert, nicht neu berechnet",
+    "status": "RETROSPECTIVE_ONLY",
+    "identical": true
+  },
+  "uncChecks": [
+    {
+      "id": "UNC-01",
+      "claim": "Rangspezifische Unterstuetzung (1/2/3 dof)",
+      "result": "PASS",
+      "detail": {
+        "rank1": true,
+        "r1": 3.841458826883408,
+        "r2": 5.991464547,
+        "note": "1-dof Unterstuetzung vs 2-dof Marginal vs 3-dof Joint; Nullvarianz und Unbekannt typgetrennt",
+        "zeroVar": {
+          "sigma": 0,
+          "typed": "ZERO_VARIANCE_IS_DEGENERATE_NOT_UNKNOWN"
+        },
+        "unknown": {
+          "typed": "UNKNOWN_PHYSICAL"
+        }
+      }
+    },
+    {
+      "id": "UNC-02",
+      "claim": "Cross-Session nur retrospektiv, Aggregat-Identitaet exakt",
+      "result": "PASS",
+      "detail": {
+        "identical": true,
+        "status": "RETROSPECTIVE_ONLY",
+        "noConfirmatoryClaim": true,
+        "noTuning": true
+      }
+    },
+    {
+      "id": "UNC-03",
+      "claim": "Synthetisch AR1/Bias/Shift/Missingness nicht-IID",
+      "result": "PASS",
+      "detail": {
+        "n": 564,
+        "missing": 36,
+        "rho": 0.6587243560807423,
+        "nEff": 116.04065646281012,
+        "naiveCoverageApprox": 0.6206378219596288,
+        "typed": "DESCRIPTIVE_SYNTHETIC",
+        "note": "AR1+gemeinsamer Bias+Shift+Missingness; fehlende Werte = N-n (REV unc03 v2, Vorzeichen korrigiert); naive Gaussian-Region unterdeckt unter Nicht-IID"
+      }
+    },
+    {
+      "id": "UNC-04",
+      "claim": "Gaussian vs robust vs konform mit Annahmen",
+      "result": "PASS",
+      "detail": {
+        "rho": 0.599223454446581,
+        "gaussianHalf": 0.027899850104018426,
+        "robustHalf": 0.041849775156027634,
+        "conformalHalf": 0.505147724800413,
+        "nCal": 150,
+        "assumptions": {
+          "gaussian": "IID, verletzt bei rho>0",
+          "robust": "Inflationsfaktor 1.5 heuristisch",
+          "conformal": "Austauschbarkeit der Residuen nur bedingt (Bloecke)"
+        },
+        "areaOrder": true,
+        "note": "Breite vs Ueberdeckung dokumentiert; keine verteilungsfreie Garantie unter beliebiger Abhaengigkeit"
+      }
+    },
+    {
+      "id": "UNC-05",
+      "claim": "Abdeckung+Breite+Enthaltung, trivial unendlich abgelehnt",
+      "result": "PASS",
+      "detail": {
+        "abstention": true,
+        "trivialRegionRefused": true,
+        "typed": "ABSTENTION_EXPLICIT"
+      }
+    },
+    {
+      "id": "UNC-06",
+      "claim": "Frisches Transferdesign, endliche Kalibrierung, UNKNOWN",
+      "result": "PASS",
+      "detail": {
+        "calibrationN": 10,
+        "typed": "UNKNOWN_PHYSICAL_FOR_REAL_DATA",
+        "independentHoldout": "NOT_ESTABLISHED",
+        "status": "PENDING_INDEPENDENT_CUSTODY",
+        "noTuningTo95": true,
+        "note": "Frisches Block/Session-Design als Vertrag; kein Zugriff auf unabhaengigen Verwahrer in dieser Lane"
+      }
+    }
+  ],
+  "note": "keine IID-Signifikanz auf Cross-Session-Daten; frisches Holdout NOT_ESTABLISHED (PENDING_INDEPENDENT_CUSTODY)"
+}
