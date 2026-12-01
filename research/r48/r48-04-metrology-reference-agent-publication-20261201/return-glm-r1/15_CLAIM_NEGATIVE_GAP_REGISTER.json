@@ -1,0 +1,26 @@
+{
+  "register": "CLAIM_NEGATIVE_GAP_REGISTER R48-04 (GLM R1)",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "negatives": [
+    {"id": "NEG-01", "claim": "Transport-Erfolg impliziert wissenschaftliche Annahme", "status": "NEGATED (PUB12): Transport-Receipt und wissenschaftliches Verdict sind getrennte Felder; scientificVerdict bleibt null"},
+    {"id": "NEG-02", "claim": "Koinzidenz von Sensorzeitstempeln belegt Synchronisation", "status": "NEGATED (M04): Sub-ms-Koinzidenz bei Ankunfts-p95 bis 909.4061435 ms ist keine Sync-Leistung"},
+    {"id": "NEG-03", "claim": "Statische Daten erlauben gemeinsame Raum-Zeit-Kalibrierung", "status": "NEGATED (M10): typisiert REFUSED_STATIC_CALIBRATION"},
+    {"id": "NEG-04", "claim": "Conformal-Quantil kann bei k>n geclipped werden", "status": "NEGATED (M15): Enthaltung/unbeschrinkaet, Clipping reproduziert den gemeldeten Defektklasse-Fehler"},
+    {"id": "NEG-05", "claim": "Gemeldete Ellipsenflaeche 18.801453113280317 ist korrekt", "status": "NEGATED (M14): korrekt 114.33318578517678, Verhaeltnis exakt sqrt_det 6.0810824087005315 (Witness X0002)"},
+    {"id": "NEG-06", "claim": "Eigene Flags koennen Autor-/Uploader-Identitaet ersetzen", "status": "NEGATED (PUB01/PUB07): Aufrufer-Flags ohne gueltige Signatur werden nie vertraut; Broker beweist keine Modellidentitaet"},
+    {"id": "NEG-07", "claim": "Verlorener ACK rechtfertigt blinden Retry", "status": "NEGATED (PUB09): UNKNOWN_EFFECT dann Readback, CAS ohne Force-Push"},
+    {"id": "NEG-08", "claim": "Evaluation ohne Praedikatauswertung ist ein gueltiges Audit", "status": "NEGATED (SO03-Kannarie): R48-2-mkCheck-Defektklasse geschlossen; FAIL-Faehigkeit nachgewiesen"}
+  ],
+  "gaps": [
+    {"id": "GAP-01", "gap": "Kein echter Rasterer (CairoSVG/resvg/Chromium) in der Sandbox", "impact": "Raster-Befunde NOT_RUN_RESOURCE; nur Element-/Geometrie-Orakel", "mitigation": "Raster und numerisches Orakel getrennt (V07); Witness X0003 (CairoSVG) verbatim uebernommen"},
+    {"id": "GAP-02", "gap": "NIST-DOI blockiert, BIPM nicht geoeffnet", "impact": "Metrologie-Primarreferenzen nur Registerpositionen", "mitigation": "SOURCE_GAP_EXHAUSTED (04, S06/S07); keine Behauptung aus diesen Quellen"},
+    {"id": "GAP-03", "gap": "Kalibr-Lizenz nicht vollstaendig geprueft", "impact": "LICENSE_UNVERIFIED", "mitigation": "nichts fabriziert; Referenzplan bleibt DESIGN_ONLY_NOT_RUN"},
+    {"id": "GAP-04", "gap": "Physischer Root nicht zugaenglich", "impact": "physische Q/R, NIS/NEES, BODYTWIN weiter NOT_ESTABLISHED", "mitigation": "NOT_ACCESSED dokumentiert; keine physischen Behauptungen"},
+    {"id": "GAP-05", "gap": "Kein unabhaengiges Holdout in eigener Custody", "impact": "keine Generalisierungsbehauptung aus exponierten Varianten", "mitigation": "NOT_ESTABLISHED_INDEPENDENT_CUSTODY in SO02/10 gefuehrt"},
+    {"id": "GAP-06", "gap": "Modellidentitaet nicht kryptographisch beweisbar", "impact": "Autor-Feld bleibt Deklaration", "mitigation": "PUB01-Trennung; Attestation-Scope BUILD_PROVENANCE_ONLY"},
+    {"id": "GAP-07", "gap": "SMT-Gate historisch 0/4", "impact": "0_OF_4_PRESERVED ohne Umklassifikation", "mitigation": "in INT-08 gefuehrt"},
+    {"id": "GAP-08", "gap": "X0004-Rohverteilung der Zeitstempel nicht veroeffentlicht", "impact": "float32-Kollaps nur strukturell (angepasste Schrittweite) reproduzierbar", "mitigation": "M01 dokumentiert Anpassung; Kollaps- und Retentions-Semantik exakt"}
+  ],
+  "separate_lane_note": "Die fuenf R48-3-Experten-Archive bleiben als Adjudikationsaggregate registriert; diese Rueckgabe macht keine Aussage ueber deren Inhalte.",
+  "do_not_promote": "Kein Claim in dieser Rueckgabe darf ohne AXIOM-Adjudikation ueber C1_DESCRIPTIVE_ONLY gehoben werden."
+}

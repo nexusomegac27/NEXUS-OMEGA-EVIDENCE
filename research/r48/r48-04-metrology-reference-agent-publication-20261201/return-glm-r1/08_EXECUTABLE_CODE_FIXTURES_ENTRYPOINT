@@ -1,0 +1,29 @@
+# 08 EXECUTABLE CODE FIXTURES / ENTRYPOINT (R48-04, GLM R1)
+
+## Entrypoint
+
+- `12_RUNNER.js` ist das vollstaendige, deterministische Pruef-Programm dieser Rueckgabe (Konkatenation: part1_core + part2_r3 (quellenexacte R48-3-Batterie in isoliertem IIFE-Scope) + part3_time + part4_space + part5_unc_vis + part6_ioso + part7_pub + part8_runner).
+- Laufzeitumgebung: beliebige ES2020+-Engine ohne Node-APIs. Die Kryptographie-Primitive (SHA-256, SHA-1, Git-Blob-SHA-1, Base64 strikt/tolerant, CRC32, LCG) liegen in `primitives.js` und werden zur Laufzeit VOR dem Runner in den Scope geladen (in der Ursprungsumgebung: `new Function(primitives + runner + '; return { main_r48_4 };')()`).
+- Aufruf: `main_r48_4({ env })` mit den extern verifizierten Intake-Flags (annexSha, orderZipMatch, orderZipCrc, r3RunnerExact, ...). Rueckgabe: `{ record, checks, r3, stackMap }`; `record.runSha` ist der zirkularitaetsfreie Run-Seal: SHA-256 ueber JSON von Record (ohne runSha) + alle Checks.
+
+## Offizieller Run (deterministisch, Doppellauf identisch)
+
+- checks_total 59, checks_failed 0, verdict ALL_PREREG_CHECKS_PASS
+- byModule: FW 8, INT 8, CON 1, MET 8, SPA 5, UNC 3, VIS 8, IOSO 6, IAP 12
+- Retention: R48-3-Batterie 103/103, Run-SHA 6020109611008650a022d01367e2e950f552150754aef86d4a69a3b3cab7088a (identisch zur urspruenglichen Rueckgabe)
+- **Run-SHA: bce83685b9e8ddb3d47b790f3e05657d9b81d4dc563cda8f4bac71dd28eb0316**
+- Runner-Datei: 160.986 B, SHA-256 5f4bb8b29f89064ac2ecff6e9e512c70dab86b911de2a0ef2dd45783821cf68f, Git-Blob-SHA-1 b4ae24e82d32ac348357011e1e4de32c83f9ae37
+
+## Fixture-Beschreibung (42 neue Designs)
+
+- M01-M07, M13 (Zeit/Metrologie): BigInt-Wire-Format, float32-Kollaps-Reproduktion mit Witness-Anker (Schrittweite strukturell angepasst, Rohverteilung der Witness-Zeitstempel nicht veroeffentlicht), Domaenen-Trennung, halboffene Fenster, affiner Fit mit Holdout, Kreuzkovarianz, Anregungs-Raenge, Allan-Luecken-Verweigerung.
+- M08-M12 (Raum): Quaternion/Wrap/Handigkeit, Gauge-Trennung, statische Kalibrierungs-Verweigerung, Design-only-Referenzplan, Quellen-/Lizenz-Register.
+- M14-M16 + V01-V08 (Unsicherheit/VIS): Ellipsenflaeche mit Witness-Verbatim, Conformal-Rang, Coverage-Budget, Element-Orakel mit benignen Positivkontrollen und Mutanten, No-op-Label-Korrekturen (Frozen-Immutable), Projektions-Labels, UNKNOWN-Regel, Raster NOT_RUN_RESOURCE, Inertheit.
+- SO01-SO06 (IOSO): exakte Baseline, gepaarte Kapazitaeten, Kannarie-Nichttrivialitaet, X0001-Guard-Reparatur (CONFLICT_CHANGED_BODY_SAME_ID, CONFLICT_STALE_RECEIPT_GENERATION, DENIED_PROTECTED_OPERATION, REPLAY_IDEMPOTENT, monotone Generation), Retention.
+- PUB01-PUB12 (NEXUS-IAP V0.1, Mock): siehe 12/13; alle Objekte rein synthetisch (principal://nexus.synthetic.glm-r1, token-Wert SYNTHETIC_INERT_TOKEN_NOT_A_CREDENTIAL), keine echten Geheimnisse, kein Live-Push.
+
+## Reproduktionshinweise
+
+- `Date.now()` wird nur in PUB-Fixtures fuer Token-Ablauf/Fenster benutzt; Ergebnisprae dikate sind relativ (1 h +/- Toleranz) und deterministic in der Replay-Umgebung.
+- JSON.stringify-Schluesseleinfuegung ist Engines-abhaengig moeglich; der Run-Seal ist daher an die Laufzeitumgebung gebunden (Ursprungsumgebung dokumentiert). Wissenschaftliche Praedikate sind davon unabhaengig.
+- 5 interne Fixture-Korrekturen vor dem offiziellen Run sind in 05_IOSO_BASELINE_AND_DIFF.json (r48_4_revisions_used) dokumentiert.

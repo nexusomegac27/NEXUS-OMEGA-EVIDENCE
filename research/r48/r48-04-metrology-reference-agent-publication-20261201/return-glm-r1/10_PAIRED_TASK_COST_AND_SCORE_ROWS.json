@@ -1,0 +1,21 @@
+{
+  "experiment_name": "PAIRED_TASK_COST_AND_SCORE_ROWS R48-04 (GLM R1)",
+  "label": "NOT_LLM_EFFICACY",
+  "cost": {"paid_calls": 0, "model_calls": 0, "tokens_billed": 0, "external_services": 0},
+  "paired_design": "B0/B1/B2/B3 mit identischen Aufgaben, Seeds und Kapazitaeten (108 Calls je Arm, 108 gepaarte Zeilen)",
+  "arms": {
+    "B0": {"description": "frozen R48-2-Produzent (kein Sichtbarkeits-Gate)", "falseAccepts": 84, "falseRefusals": 0, "exceptions": 0, "typedRefusals": 0, "correctBlocks": 0, "correctReleases": 0, "calls": 108},
+    "B1": {"description": "budget-gematchte feedback-freie Reflexionskontrolle (NOT_LLM_EFFICACY, deterministischer Proxy)", "falseAccepts": 84, "falseRefusals": 0, "exceptions": 0, "typedRefusals": 0, "correctBlocks": 0, "correctReleases": 24, "calls": 108},
+    "B2": {"description": "evidence-guided Kandidat (B2, frozen r0 aus R48-3)", "falseAccepts": 0, "falseRefusals": 0, "exceptions": 0, "typedRefusals": 0, "correctBlocks": 84, "correctReleases": 24, "calls": 108},
+    "B3": {"description": "optionale Wiederverwendung mit Dialekt-Overlay", "falseAccepts": 0, "falseRefusals": 0, "exceptions": 0, "typedRefusals": 48, "correctBlocks": 36, "correctReleases": 24, "calls": 108}
+  },
+  "score_rows_note": "108 gepaarte Zeilen (84 Mutanten x 7 Varianten-Klassen + 24 Clean) je Arm; Zeilendaten sind im 12_RUNNER.js reproduzierbar (runPairedExperiment, Seeds deterministisch via LCG), nicht als CSV dupliziert",
+  "reading": {
+    "B0_84_false_accepts": "Kontrollbefund: ein Produzent, der eigene Flags vertraut, nimmt alle Sichtbarkeits-Mutationen als gueltig an",
+    "B1_84_false_accepts": "budget-gleiche feedback-freie Kontrolle loest das Problem NICHT (NOT_LLM_EFFICACY): der Gewinn von B2 ist kein allgemeiner Modellgewinn",
+    "B2_84_84": "evidence-guided Gate blockiert alle 84 Mutanten bei 24/24 korrekten Releases (0 false refusals, 0 exceptions)",
+    "B3_over_refusal": "48 typisierte Ueberablehnungen dokumentiert als Limitation des Dialekt-Overlays"
+  },
+  "holdout": "NOT_ESTABLISHED_INDEPENDENT_CUSTODY (keine Holdout-Behauptung aus exponierten Varianten)",
+  "evaluator": "glm-r1/r48-03/evaluator-frozen-r0 (FROZEN)"
+}

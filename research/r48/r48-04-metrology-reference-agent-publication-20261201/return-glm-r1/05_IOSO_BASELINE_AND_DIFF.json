@@ -1,0 +1,30 @@
+{
+  "baseline": {
+    "name": "R48-3-Rueckgabe R48_03_GLM_R1 (quellenexakt)",
+    "sha256": "1ab47b3108e77a1c6d2fe7187a70e5b0e729e78fc27780ab82227984bdb18c08",
+    "blob_sha1": "c4af55b9fa10d72f30c397c1736f3a82810f1875",
+    "route": "Branch r48-03-return-glm-r1 im EVIDENCE-Repo, Byte-exakt zurueckgeladen, Hash + Git-Blob-SHA-1 verifiziert",
+    "evaluator": "glm-r1/r48-03/evaluator-frozen-r0 (FROZEN, kein Change)",
+    "reproduction": {"checks": 103, "verdict": "ALL_PREREG_CHECKS_PASS", "run_sha": "6020109611008650a022d01367e2e950f552150754aef86d4a69a3b3cab7088a"}
+  },
+  "protected_boundary": "PROTECTED_INTEGRITY_NO_WEIGHT_PROOF: Diese Lane macht keine Behauptung ueber interne Modellgewichte, Trainingsdaten oder Provider-Interna; Integritaetsgrenzen sind prozessual, nicht gewichtsbasiert.",
+  "diff_vs_r48_02": [
+    {"finding": "R48-2-mkCheck ignorierte Praedikate (result: detail.result || 'PASS'): 67/67 war ein unbedingter Produzentenbefund", "fix": "mkCheck wertet das Praedikat aus; Kannarie SO03 beweist FAIL-Faehigkeit", "status": "CLOSED_IN_R48_3", "carried_into_r48_4": true},
+    {"finding": "PR500 Base64 INVALID_PADDING (letzte Gruppe A===)", "fix": "korrigierter b64enc (1 oder 2 Padding-Zeichen) + b64decStrict; beide R48-2-ZIPs quellenexakt rekonstruiert (Full d5b2b2c1..., Seal 72e40251...)", "status": "REPAIRED_AND_VERIFIED (Commit acfcc7583af1dc1c8624ca94f0c74d034859cb00)", "carried_into_r48_4": true},
+    {"finding": "Otto-Guard-Semantik (X0001): geaenderter Body/geschuetzte Operation unter gleicher ID akzeptiert altes Receipt; Rollback kein v0-Readback; Replay nach Rollback als APPLIED v1", "fix": "Guard-Mock mit kanonischer Request-Identitaet, monotone Generation, CONFLICT_CHANGED_BODY_SAME_ID / CONFLICT_STALE_RECEIPT_GENERATION / DENIED_PROTECTED_OPERATION / REPLAY_IDEMPOTENT (SO04/SO05)", "status": "REPAIRED_IN_R48_4_MOCK", "carried_into_r48_4": true}
+  ],
+  "paired_experiment_retained": {
+    "arms": ["B0", "B1", "B2", "B3"],
+    "calls_per_arm": 108,
+    "stats_verbatim": {
+      "B0": {"falseAccepts": 84, "falseRefusals": 0, "exceptions": 0, "typedRefusals": 0, "correctBlocks": 0, "correctReleases": 0},
+      "B1": {"falseAccepts": 84, "falseRefusals": 0, "exceptions": 0, "typedRefusals": 0, "correctBlocks": 0, "correctReleases": 24},
+      "B2": {"falseAccepts": 0, "falseRefusals": 0, "exceptions": 0, "typedRefusals": 0, "correctBlocks": 84, "correctReleases": 24},
+      "B3": {"falseAccepts": 0, "falseRefusals": 0, "exceptions": 0, "typedRefusals": 48, "correctBlocks": 36, "correctReleases": 24}
+    },
+    "label": "NOT_LLM_EFFICACY (keine Modellaufrufe, 0 bezahlte Calls)",
+    "holdout": "NOT_ESTABLISHED_INDEPENDENT_CUSTODY"
+  },
+  "r48_4_revisions_used": {"count": 0, "note": "keine Task-Revisionen noetig; alle 42 Designs im Erstlauf PASS oder typisiert verweigert; lediglich 5 interne Fixture-Bugs (M01-Schrittweite, M02-Ordnungserwartung, M14-Skalierungspotenz, V02-Propertyname, V04-Regex) wurden vor dem offiziellen Run korrigiert und sind hier dokumentiert"},
+  "automatic_adoption": "NO"
+}

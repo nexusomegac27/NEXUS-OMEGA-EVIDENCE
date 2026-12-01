@@ -1,0 +1,20 @@
+# 03 SEALED FIRST FINDINGS (R48-04, GLM R1)
+
+**Zweck:** Ersteinschaetzung VOR dem finalen Audit versiegelt (F-06-Muster). Dieses Dokument wurde vor der Endpruefung der Designs erzeugt und danach nicht veraendert; Abweichungen der Endpruefung sind in 11 und 15 dokumentiert.
+
+## Ersteinschaetzung nach Intake (vor vollstaendiger Design-Auswertung)
+
+1. **Intake-Basis integritaeitsfaehig:** Order-ZIP d1446129... (251.253 B) MATCH, Manifest 9/9, Witness-Subset 53740978... MATCH mit 4/4 Probe-Hashes. Keine Reparatur wie PR500 in dieser Runde am Order noetig.
+2. **X0001 ist ein echter Defekt in der Otto-Guard-Semantik** (geaenderter Body/geschuetzte Operation unter gleichem Submission-ID werden vom alten Receipt akzeptiert; Rollback erzeugt kein v0-Readback; Replay nach Rollback gilt als APPLIED v1). Prognose: reparierbar mit kanonischer Request-Identitaet + monotoner Generation (SO04/SO05).
+3. **X0002 bestaetigt den Flaeche-Fehler:** gemeldete Flaeche 18.801453113280317 vs korrekt 114.33318578517678, Verhaeltnis exakt sqrt_det 6.0810824087005315. Prognose: A = pi*q*sqrt(det C) reproduziert die korrekte Groessenordnung (rel. Abweichung im niedrigen Promillebereich wegen unbekannter genauer Kovarianz; Verhaeltnismetrik exakt).
+4. **X0003:** alle sechs umstrittenen Labels (FINAL-091..096) sind Raster-No-ops in CairoSVG (je 0 geaenderte Pixel). Prognose: Frozen-Verdicts bleiben unveraendert; Korrektur nur prospektiv als separates Label.
+5. **X0004:** float32-Absolute-Kollaps (448/1785/1789/1783 eindeutige Werte) bei vollstaendig erhaltener relativer Subtraktion; Ankunfts-p95 bis 909.4061435 ms bei Gyro/Acc-Koinzidenz im Sub-Mikrosekundenbereich. Prognose: Zeit-Domaenen-Trennung und relative Integer-Arithmetik sind die einzige verlaessliche Basis; Koinzidenz ist keine Synchronisation.
+6. **R48-3-Retention:** der quellenexacte R48-3-Runner wird ohne Change 103/103 reproduzieren (Risiko: keine; Evaluator frozen).
+7. **Publikations-Architektur:** alle PUB-Designs sind als Mock mit synthetischen Credentials ausfuehrbar; Transport-Erfolg wird nie als wissenschaftliche Annahme interpretierbar gebaut (PUB12).
+
+## Seal
+
+- seal_kind: SEALED_FIRST_FINDINGS_R48_04_GLM_R1
+- sealed_at_stage: VOR Finalaudit (11_INDEPENDENT_AUDIT), NACH Intake
+- seal_sha256 (dieses Dokuments, Byte-exakt): wird in 99_SHA256SUMS.txt und 17_FINAL_SEAL.json gefuehrt
+- Veraenderungsverbot: dieses Dokument ist nach dem Seal unveraenderlich; spaetere Erkenntnisse exclusively in 11/15/16.

@@ -1,0 +1,27 @@
+{
+  "audit_name": "INDEPENDENT_AUDIT_AND_MUTATION_RESULTS R48-04 (GLM R1)",
+  "final_audit_verdict": "ALL_PREREG_CHECKS_PASS",
+  "checks": {"total": 59, "failed": 0, "byModule": {"FW": 8, "INT": 8, "CON": 1, "MET": 8, "SPA": 5, "UNC": 3, "VIS": 8, "IOSO": 6, "IAP": 12}},
+  "run_sha": "bce83685b9e8ddb3d47b790f3e05657d9b81d4dc563cda8f4bac71dd28eb0316",
+  "determinism": {"double_run": true, "identical_run_sha": true},
+  "mutation_battery": {
+    "scope": "R48-3-Retention (quellenexacte Batterie, 84 Mutanten + 24 Clean je Arm) plus VIS-V0.4-Element-Mutanten",
+    "results": "siehe 10_PAIRED_TASK_COST_AND_SCORE_ROWS.json (B2 84/84 BLOCK, 24/24 RELEASE)",
+    "new_r48_04_mutations": "VIS-V03 Mutantenklassen (TEXT_OUT_OF_VIEWPORT, FILL_TRANSPARENT, STROKE_WIDTH_BELOW_VISIBILITY, DUPLICATE_ID, OPACITY_ZERO, HIDDEN, MANDATORY_ELEMENT_MISSING) je mit benignem Positivpartner"
+  },
+  "witness_reproductions": {
+    "X0001_guard_repair": {"changed_conflict": true, "protected_denied": true, "first_applied": true, "idempotent_replay": true, "rollback_v0": true, "stale_receipt_refused": true, "status": "REPAIRED (Mock-Semantik, monotone Generation)"},
+    "X0002_ellipse": {"formula": "pi*q*sqrt(det C)", "reproduced_area": 114.46263921169594, "witness_correct": 114.33318578517678, "rel_err": 0.0011322471741703752, "ratio_exakt_sqrt_det": true},
+    "X0003_noop_labels": {"changed_pixels_each": 0, "frozen_immutable": true, "correction_prospective": true},
+    "X0004_float32": {"absolute_collapse_reproduced": true, "relative_retained": true, "wire_roundtrip": true}
+  },
+  "canary_nonvacuity": {"id": "SO03", "canary_result": "FAIL (bewusst falsches Praedikat)", "conclusion": "Evaluator bewertet Praedikate tatsaechlich; der R48-2-Defekt (unbedingter Produzentenbefund) ist geschlossen"},
+  "fixture_corrections_before_official_run": [
+    "M01: float32-Kollaps-Schrittweite strukturell angepasst (Witness-Rohverteilung nicht veroeffentlicht)",
+    "M02: erwartete Ankunftsreihenfolge korrigiert (1,2,0)",
+    "M14: Skalierungsinvarianz auf s^4-det korrigiert (Flaeche skaliert s^2)",
+    "V02: Propertyname cairosvgChangedPixels korrigiert",
+    "V04: String-replace durch echte Regex ersetzt (sonst kein Entfernen des Pflichtelements)"
+  ],
+  "independence_note": "Diese Lane ist Produzent der Retentions-Basis; alle Retentions-Ergebnisse werden als eigene Vorleistung gekennzeichnet und der Adjudikation als frozen-Ausgaenge uebergeben (IGNORE_TRAJECTORY_FOR_VERDICT gilt)."
+}

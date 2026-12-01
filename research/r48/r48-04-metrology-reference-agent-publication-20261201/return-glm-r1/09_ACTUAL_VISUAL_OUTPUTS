@@ -1,0 +1,27 @@
+# 09 ACTUAL VISUAL OUTPUTS (R48-04, GLM R1)
+
+## Tatsaechlich erzeugte SVG-Ausgaben (aus dem Runner, nicht nachgebaut)
+
+### 1) VIS-V0.4-Referenzszene (visRender, Element-Orakel-Eingabe)
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240"><polyline id="ev-curve" prov-id="L0:P02b:[100:200]" points="40,120 80,60 120,180" fill="none" stroke="#000"/><ellipse id="cov-ellipse" prov-id="L0:P02c:[050:150]" cx="200" cy="120" rx="40" ry="15" transform="rotate(12)"/><text id="units-label" x="20" y="230">units: m/s^2</text><line id="scale-bar" x1="300" y1="220" x2="350" y2="220" stroke="#000"/></svg>
+```
+
+Orakel-Verdict: RELEASE (0 Befunde). Pflichtelemente: ev-curve, cov-ellipse, units-label, scale-bar.
+
+### 2) R48-3-Retentionsszene (aus der quellenexacten R48-3-Batterie, 792 Zeichen, im Run erzeugt)
+
+Die Szene wird bei jedem Lauf von `R48_3.run()` erzeugt und ist byte-identisch reproduzierbar; sie dient als Anchor der VIS-V0.4-Regression (B2 84/84 Mutanten blockiert, 24 Kontrollen RELEASE).
+
+## Orakel-Befunde (numerisch, nicht gerastert)
+
+- V03: benign RELEASE; Mutanten BLOCK: TEXT_OUT_OF_VIEWPORT (text-anchor end + dx ausserhalb), FILL_TRANSPARENT (rgba alpha 0), STROKE_WIDTH_BELOW_VISIBILITY (<0.5), DUPLICATE_ID, OPACITY_ZERO, HIDDEN.
+- V01: float32-Anzeige-Kollaps: String(f32(1.7e18)) === String(f32(1.7e18+100000)) -> typisierter Praezisionsdefekt DISPLAY_PRECISION_DEFECT.
+- V02: FINAL-091..096: 6/6 mit 0 geaenderten Pixeln (CairoSVG, Witness X0003) -> Frozen-Verdicts unveraendert, neue Label-Variante NOT_VISIBLE_IN_RENDERER_CAIROSVG nur prospektiv.
+- V04: Entfernen eines Pflichtelements -> MANDATORY_ELEMENT_MISSING -> BLOCK; fehlende Anzeige-Schicht -> REFUSED_DISPLAY_LAYER_NOT_RUN (nie RELEASE).
+
+## Raster-Status (ehrliche Grenze)
+
+- NOT_RUN_RESOURCE: In dieser Sandbox existiert kein Rasterer (CairoSVG/resvg/Chromium nicht verfuegbar). Es werden KEINE Pixel-Raster behauptet. Raster- und numerisches Orakel sind getrennt (V07); die R48-2-Erkenntnis (globale 97%-Schwelle akzeptierte Entfernungen, Recall 0.976-1.0) bleibt als Negativbefund erhalten.
+- Kein Browser, kein Rendering-Daemon; alle Befunde sind Element-/Geometrie-Orakel-Ausgaben des tatsaechlich ausgefuehrten Codes.

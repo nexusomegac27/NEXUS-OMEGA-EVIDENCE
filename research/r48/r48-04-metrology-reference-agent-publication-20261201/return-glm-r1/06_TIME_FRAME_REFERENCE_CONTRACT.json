@@ -1,0 +1,35 @@
+{
+  "contract_name": "TIME_FRAME_REFERENCE_CONTRACT V0.1 (R48-04, GLM R1)",
+  "time_domains": {
+    "event": "Sensorzeitstempel (Android: elapsedRealtimeNanos, monotone Boot-Zeit; Quelle S05)",
+    "receive": "Treiber-/Empfangszeit (eigene Domaene, nie mit event identifiziert)",
+    "render": "Anzeige-/Rendertime (eigene Domaene)",
+    "rule": "Gleiche Zahl in verschiedenen Domaenen ist nicht dieselbe Groesse; Domaenen werden nie verrechnet ohne explizites Modell."
+  },
+  "precision_contract": {
+    "wire": "Int64-Nanosekunden als Dezimalstring (Roundtrip exakt via BigInt)",
+    "storage": "relative Integer-Subtraktion ab Anker; absolute float32 verboten (Witness X0004: 12019 Samples kollabieren auf 1789 float32-eindeutige Werte, relative ALL retained)",
+    "display": "float32-Labels sind typisierter Praezisionsdefekt (V01), nicht kosmetisch"
+  },
+  "windowing": {"interval": "halboffen [lo, hi)", "missing_t0": "typisiert REFUSED, kein retrospektiver PASS"},
+  "coincidence_vs_sync": {
+    "statement": "Zeitstempel-Koinzidenz im Sub-Mikrosekundenbereich ist keine Synchronisationsleistung, solange die Ankunftsdomaene Luecken zeigt (Witness X0004: arrival p95 6.6782842/855.288476/909.4061435/822.5637882 ms bei |gyro-nearest-acc| max 0.002397/0.001086 ms)",
+    "consequence": "keine Sync-Inferenz aus Koinzidenz; Luecken bleiben sichtbar"
+  },
+  "clock_model": {
+    "form": "t_local = a * t_ref + b",
+    "uncertainty": "beide Uhren fuehren Unsicherheit ins Budget (kein einseitiger Fit)",
+    "diagnostics": "Rest-Mittelwert/Standardabweichung, Holdout-Teilmenge (max Z), Reset-Erkennung (typisiert)",
+    "shared_clock_terms": "Kreuzkovarianz bei gemeinsamer Referenzuhr; Jacobian-Term v*delta-t explizit (M06)",
+    "identifiability": "Anregungs-Rang muss Witness-Struktur entsprechen (konstant 1 / variierend 2 / statisch 1, M07); unangeregte Moden sind nicht identifizierbar und werden nicht behauptet"
+  },
+  "allan_rule": "Allan-Varianz nur ohne Luecken; Luecken werden typisiert verweigert (REFUSED_INVALID_ALLAN_WITH_GAPS), nie interpoliert; Nichtstationaritaet getrennt gemeldet (M13)",
+  "frame_reference": {
+    "conventions": "SO(3)/SE(3), rechtshaendig, Quaternion-Vorzeicheninvarianz, Winkel-Wrap (M08)",
+    "gauge": "Gier und Translation sind Eichfreiheiten (RANK2_TILT_SUPPORTED_YAW_GAUGE); keine Behauptung ueber unbeobachtbare Moden (M09)",
+    "static_joint_calibration": "verweigert (REFUSED_STATIC_CALIBRATION, M10)",
+    "reference_plan": "6 +/-g-Lagen + Temperatur-Lagen, Design-only, Status DESIGN_ONLY_NOT_RUN; Vendor-Default-Kalibrierung ist nicht rueckfuehrbar und wird nicht als Referenz behauptet (M11)",
+    "source_license_rule": "nur inspizierte Quellen; LICENSE_UNVERIFIED/SOURCE_GAP_EXHAUSTED typisiert (M12, siehe 04_SOURCE_AND_SPR_LEDGER.json)"
+  },
+  "space_time_cross_terms": ["v * delta-t (Zeitfehler x Geschwindigkeit)", "Kreuzkovarianz gemeinsamer Uhr", "Referenzunsicherheit im Budget (M06/M16)"]
+}
