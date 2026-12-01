@@ -1,0 +1,93 @@
+{
+  "object": "R47-08_GLM_R1_FINAL_SEAL",
+  "date": "2026-12-01",
+  "producer": "GLM-R1-Lane (externer Gutachter, GLM/Z.ai family, version UNKNOWN)",
+  "order": "R47-08-O-0001/r00 (sealed ZIP 340e31d49c7c928b5a571ec6f82cccc9ab85d960d1fbccb337f682f21a610112, Issue #50, custody commit 74e6da92da1a0ea17de8a69c9e0af18871a0e609)",
+  "acceptance": "ALL_PREREG_CHECKS_PASS",
+  "witnesses": {
+    "total": 40,
+    "passed": 40,
+    "tally": {
+      "SYS08": {
+        "passed": 12,
+        "total": 12
+      },
+      "FUS08": {
+        "passed": 6,
+        "total": 6
+      },
+      "CIA08": {
+        "passed": 6,
+        "total": 6
+      },
+      "ACE08": {
+        "passed": 6,
+        "total": 6
+      },
+      "SO08": {
+        "passed": 4,
+        "total": 4
+      },
+      "SYM08": {
+        "passed": 4,
+        "total": 4
+      },
+      "BT08": {
+        "passed": 2,
+        "total": 2
+      }
+    }
+  },
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "formal_credit": "NONE",
+  "next": "AXIOM_ADJUDICATION_THEN_R09_ORDER_ONLY",
+  "custody_writes": 0,
+  "bindings": {
+    "order_directive_upload_sha256": "56a30d706af893985b6df2f0725ecb5a7d91b4ed46e6ac36b975b4043ecd1440",
+    "order_zip_sha256": "340e31d49c7c928b5a571ec6f82cccc9ab85d960d1fbccb337f682f21a610112",
+    "order_00_ORDER_md": "3ab277469c3df52ca30b0a2f02fc70427db194b5aa7dd348c3dc2f4d9656cfed",
+    "order_continuity_sha256": "5695ac5ff95203a0bc409be71c8664dbe49aa98298570742d6aa7fd5292aec5b",
+    "parent_r47_06_order_zip_sha256": "03d53909433f0ce359a057e385d8caa4e359ddf72763df81273ef8a6d1e6edc5",
+    "r47_06_final_seal_sha256": "0393a64a363a5b5489dd705a332cf03c45ce16256ed7474344df43b36e0733fd",
+    "r47_06_runner_sha256": "2605245fb1206d5a7cbb0463ce4f375f486bc82b5941958f5db6a4fed0f6af40",
+    "r47_05_prereg_sha256": "1343cfb6cb6bd794090039e6186714b96cda9582c829a034fe4b2afbc4d257fa",
+    "r47_05_results_sha256": "4f440fb06d1d76a29a41c9c0328e93876fdb71554cc23236322775fded00495f",
+    "r47_05_seal_sha256": "c5d2ba2dee9861b63086b399bc9b0fb6bfb86bc58a8f7db10351c88b458ec56e",
+    "r47_07_interim_adjudication_sha256": "5aaa373b522327c6bba21676b4fffcdc5302e1ba45348e12813814e16462484e",
+    "r47_07_runner_sha256_remote_readback": "2ed6d49155db92d9080dfa1899062658c535eb30fce359ee0277c6945e074a0d"
+  },
+  "accepted_run_record_sha256": "82d3f777305f42f0eb9f1ed2c859e294233bd07fbde76da084fba856b3122b65",
+  "runner_sha256": "3bbfd01c664cfa7e50fb95291fbdb40f63cca517f9d341c3bb27778dab8c44c1",
+  "holdout": "NOT_APPLICABLE_SYNTHETIC (Reserve 480501..480599 unberuehrt)",
+  "physical": "DESIGN_OR_SYNTHETIC_ONLY; PHYSICAL_Q_R NOT_ESTABLISHED; PHYSICAL_NIS_NEES NOT_COMPUTED; BODYTWIN_VALIDATED NO; F4B_F4C_F5 NOT_AUTHORIZED",
+  "amendments": [
+    "D-01 rawKeyScan (JSON.parse-Duplikate)",
+    "D-02 cholChecked NaN/PD",
+    "D-03 vanLoan Phi",
+    "D-04 CIA-Baseline Instabilitaet",
+    "D-05 EGRR Queue-Bound 10",
+    "Speicher: Stress 20000->5000 Schritte"
+  ],
+  "note": "Dieser Seal wurde nach dem Accepted Run und nach Abschluss aller Inhaltsdokumente erstellt; 99_SHA256SUMS.txt listet 00..18 inkl. dieses Seals sowie 19_R47_08_WITNESSES_RUNNER.js; 99 selbst ist ausgenommen.",
+  "content_hashes": {
+    "00_SELF_DISCLOSURE.md": "09a6b8d6d3f57790585bd069264301f1492f7e10258fb588f49f412c942e80a7",
+    "01_INTAKE_INTEGRITY.json": "49c406fca7933136d7a50d6b7f33e5c755ac69d7e777098fc3603fca1312e5e9",
+    "02_PREREGISTRATION.md": "b017da189ff5f31755c140d53ab14eba1eb00c8dd5c5d6a41c1a459442abf0ea",
+    "03_FIRST_SEALED_FINDINGS.md": "49a35190ead032e4f63db7a3eea62c4073a8184f18b1bda3d07b65b0c66fc5fa",
+    "04_SYSTEM_WIRE_E2E_WITNESS.md": "5a6eea897ceca5031053e972cfca116cf54d2b8e42b0c22babadf82471e41add",
+    "05_FUSION_ORACLE_AND_METROLOGY.md": "ba1b6b706eb255153d5c49ef0d39c4f19ffc8f69186b1daceddf1355dfb4ea5c",
+    "06_CIA_INDEPENDENCE_REVISION.md": "ecec247f23e382b3385b23d142dbed35bb59cd977c18fc5fbe448f211b722176",
+    "07_ACE_CONTEXTUAL_EXTRACTION.md": "4aa76f3105e2e823c8454d45cb8a064a63c32a220e40ce4b9646a099d5c7c126",
+    "08_EGASO_TRANSFER_RETENTION.md": "0a2e0ba3e6c16d780ead167abc8313801b9094700444ca31baab5cc7f534ad75",
+    "09_AB_AUTHORITY_RECOVERY.md": "27b9ae942f5ffac32d6f93cd9644f9354dd272939c8b6988cad4bc2a5c741167",
+    "10_SYM_INTEGRATED_WITNESS.md": "846c6a16a5fe3d9e7c70901f7c0da96eab79149874616894b251e70ff880867b",
+    "11_BODY_TWIN_CHECKPOINT_CANDIDATE.md": "5613fb49dfbd1cc2624b382afe83c454962c39b56823dd0219346dd8427cd670",
+    "12_CLAIM_EVIDENCE_CONFLICT_LEDGER.json": "90bf520a68f88a74868ff5c8a4f22ef564f6640e1759952100ae5c9e669f8537",
+    "13_SOURCE_REGISTER.md": "1af6b93839ee8364ea45ba4265880c99f2889f6216d32d3c755a94fd0266d770",
+    "14_COVERAGE_RESOURCE_HOLDOUT_RECEIPT.json": "6a299569a78793a2bf02b5d19e0d8fb3075965730f28e1e46131761f1848f0cc",
+    "15_R09_INTEGRATION_MATRIX.json": "f0d86fb518258c7aaa8fba1670748a9ff9c51a0597e262228b0ded511217ef79",
+    "16_R09_CURSOR_HANDOFF_DRAFT.md": "b6b6228fe5e5318fe4989bf6cb78188aa517a6a7c4c1831c471702be24b2fbdd",
+    "17_R09_AGENT_BORDER_DELTA.md": "1b5439253339fe9cb0bbd4aa7efe3570f0b2a6e36c9dfbb386ec3e481e65c571",
+    "19_R47_08_WITNESSES_RUNNER.js": "3bbfd01c664cfa7e50fb95291fbdb40f63cca517f9d341c3bb27778dab8c44c1"
+  }
+}
