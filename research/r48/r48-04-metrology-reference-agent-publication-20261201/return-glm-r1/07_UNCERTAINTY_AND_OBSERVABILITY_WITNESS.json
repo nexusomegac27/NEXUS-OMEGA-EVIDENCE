@@ -1,0 +1,32 @@
+{
+  "witness_name": "UNCERTAINTY_AND_OBSERVABILITY_WITNESS V0.1 (R48-04, GLM R1)",
+  "X0002_ellipse_reproduction": {
+    "reported_area_verbatim": 18.801453113280317,
+    "correct_area_verbatim": 114.33318578517678,
+    "sqrt_det_verbatim": 6.0810824087005315,
+    "formula": "A = pi * q * sqrt(det C), q = -2*ln(1-alpha) = 5.99146454710798 (alpha=0.05, 2 dof)",
+    "reproduced_area": 114.46263921169594,
+    "relative_error_vs_witness": 0.0011322471741703752,
+    "ratio_check": "correct/reported = 114.33318578517678/18.801453113280317 = 6.0810824087005315 (exakt sqrt_det, wie probe.json scale_area_ratio)",
+    "note": "Die verbleibende relative Abweichung von 0.11 Prozent entspricht der unbekannten exakten Kovarianzstruktur des AXIOM-Falls; Verhaeltnis- und Skalierungsmetrik sind exakt.",
+    "scaling_invariance": "Einheitenskalierung s auf beide Achsen: C -> s^2*C, det -> s^4*det, Flaeche -> s^2*A (s=3: Faktor 9, exakt)"
+  },
+  "conformal_rank": {
+    "rule": "k = ceil((n+1)*(1-alpha)); fuer k > n: Enthaltung bzw. explizit unbeschrinkaet, KEIN Clipping",
+    "witness_anchor": "X0002: k_required 6 bei n_cal 5, rank_coverage_upper 5/6",
+    "defect_class": "Clipping des Quantils bei k>n reproduziert den gemeldeten Defekt und wird abgelehnt"
+  },
+  "coverage_budget": {
+    "type_A": "Stichprobenunsicherheit der Kalibrationsmenge",
+    "type_B": "MC-Quantilfehler der Monte-Carlo-Schaetzung",
+    "3d_separation": "3D-Region getrennt von 2D-Marginal/Projektion/Schnitt (V05-Labels)",
+    "no_physical_transfer": "keine physische Kovarianz-Uebertragung ohne Modell (UNC-Regel); Enthaltung statt Interpolation (V06)"
+  },
+  "observability": {
+    "gauge": "RANK2_TILT_SUPPORTED_YAW_GAUGE: Gier/Translation Eichfreiheiten, keine Behauptung (M09)",
+    "excitation_ranks": {"constant_slope": 1, "varying": 2, "static": 1, "source": "X0002 verbatim"},
+    "unobservable": "UNKNOWN bleibt UNKNOWN; kein stillschweigendes Interpolieren (V06)"
+  },
+  "raster_status": "NOT_RUN_RESOURCE: kein echter Rasterer in dieser Sandbox; Raster- und numerisches Orakel getrennt (V07), Globalschwelle allein abgelehnt",
+  "label": "NOT_LLM_EFFICACY (0 Modellaufrufe, 0 bezahlte Calls)"
+}
