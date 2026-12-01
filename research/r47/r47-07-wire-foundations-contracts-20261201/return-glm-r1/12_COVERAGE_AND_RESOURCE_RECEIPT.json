@@ -1,0 +1,59 @@
+{
+  "object": "R47-07_COVERAGE_AND_RESOURCE_RECEIPT",
+  "date": "2026-12-01",
+  "producer": "GLM-R1-Lane (externer Gutachter)",
+  "coverage": {
+    "preregistered_witnesses": 52,
+    "executed": 52,
+    "passed": 52,
+    "sections": {
+      "X00": {"passed": 6, "total": 6},
+      "WIRE07": {"passed": 6, "total": 6},
+      "FUS07": {"passed": 10, "total": 10},
+      "SO07": {"passed": 8, "total": 8},
+      "AB07": {"passed": 10, "total": 10},
+      "SYM07": {"passed": 4, "total": 4},
+      "RET": {"passed": 8, "total": 8}
+    },
+    "acceptance": "ALL_PREREG_CHECKS_PASS",
+    "accepted_run_duration_ms": 302,
+    "accepted_run_record": "results/R47_07_ACCEPTED_RUN.json (produzentenseitig archiviert; im Stack als 15_RESULTS.json eingebettet)"
+  },
+  "resource_receipt": {
+    "web_searches": 3,
+    "web_search_retries": 0,
+    "directly_inspected_web_sources": 6,
+    "remote_fetches": {
+      "r47_06_return_files": 18,
+      "r47_06_zip_blobs": 4,
+      "r47_05_sums": 1,
+      "total": 23,
+      "transport": "github_app.get_file_contents, branch refs, keine Schreibzugriffe"
+    },
+    "sandbox_incidents": [
+      {
+        "id": "INC-01",
+        "type": "read_file silent truncation ~64 KiB",
+        "resolution": "gepagintes Lesen (offset/limit 500 Zeilen, was_truncated/next_offset) fuer alle Dateien > 64 KiB; Runner 83137 B byte-exakt rekonstruiert und verifiziert"
+      },
+      {
+        "id": "INC-02",
+        "type": "kein numpy/PCG64, kein node/python in der Sandbox",
+        "resolution": "deterministische Eigenimplementierungen (LCG + Box-Muller, SHA-256/SHA-1/CRC-32); D-REP-Klasse; keine statistischen Checks, die einen PCG64-Vergleich benoetigen wuerden"
+      },
+      {
+        "id": "INC-03",
+        "type": "ProgramBudgetExceeded-Risiko bei Eingabebettung",
+        "resolution": "Eingaben werden im Sandbox-Programm von Disk gelesen, nicht als Literal eingebettet; Runner bleibt rein (keine tools.*-Abhaengigkeit)"
+      }
+    ],
+    "fix_budget": "alle Code-Fixes (D-01..D-08) vor dem jeweiligen Accepted Run; nach Accepted Run: Freeze"
+  },
+  "honest_gaps": [
+    "unabhaengige Holdout-Verwahrung NOT_ESTABLISHED",
+    "kein physischer Bezug (NIS/NEES physisch NOT_COMPUTED)",
+    "produktive Live-Oberflaeche nicht geprueft",
+    "Modellfamilien-Unabhaengigkeit nicht gegeben (GLM-Familie)"
+  ],
+  "next": "AXIOM_ADJUDICATION_ONLY"
+}

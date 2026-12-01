@@ -1,0 +1,39 @@
+{
+  "object": "R47-07_LABYRINTH_AND_R09_DELTA",
+  "date": "2026-12-01",
+  "producer": "GLM-R1-Lane (externer Gutachter)",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "formal_credit": "NONE",
+  "r47_09_agent_border_milestone": {
+    "issue": 48,
+    "issue_url": "https://github.com/nexusomegac27/NEXUS-OMEGA-PRIVATE-SCIENCE-CUSTODY/issues/48",
+    "state": "PRESERVED",
+    "round_unlock_by_this_return": false,
+    "note": "Der Agent-Border-Aktualisierungsauftrag fuer R47-09 bleibt unveraendert bestehen; dieser Return nimmt KEINE Aenderung am Meilenstein vor."
+  },
+  "delta_vs_r47_06": {
+    "new_evidence": [
+      "SR-UKF-Orakelabweichung im Replikat auf Spalten/Zeilen-Verwechslung der Sigma-Punkt-Konstruktion zurueckgefuehrt und repariert (D-04); Linear-Orakel-Exaktheit <= 3.1e-16 ueber 11 Seeds",
+      "Defektklasse 'fake Joseph' praezisiert: fuer Skalarmessungen algebraisch aequivalent zur Joseph-Form (Fehlbeschriftungsdefekt, kein numerischer Divergenzbefund)",
+      "WIRE07/1 maschinenlesbare Evidenzkapsel (13 Pflichtfelder, Digest-Bindung, Schemaversionierung, Applicability, Cross-Round-Anker) implementiert und geprueft",
+      "SO07: Pre-Execution-Verweigerung mit exakt 0 Scorer-Aufrufen, Negativtransfer-Waechter, strikter Kostenclaim, gefrorener Holdout-Digest 68189505...13d56",
+      "AB07: saemtliche sieben AXIOM-Defektklassen AB-X01..X07 in der Referenzimplementierung geschlossen",
+      "SYM07: G_SYM als strikte Konjunktion durchgesetzt; PENDING + valide Signatur -> DENY; keine Gate-Mittelung"
+    ],
+    "unchanged": [
+      "R47-09 Meilenstein (Issue #48)",
+      "Claim Ceiling C1, Formal Credit NONE",
+      "Custody-Repo: 0 Schreibzugriffe",
+      "Physischer Anker R47-00"
+    ]
+  },
+  "labyrinth_gaps": [
+    {"gap": "unabhaengige Holdout-Verwahrung", "state": "NOT_ESTABLISHED"},
+    {"gap": "tatsaechlicher LLM-Lernvorteil", "state": "NOT_ESTABLISHED"},
+    {"gap": "physische NIS/NEES-Bewertung", "state": "NOT_COMPUTED"},
+    {"gap": "physische Q/R-Identifikation", "state": "NOT_ESTABLISHED"},
+    {"gap": "unabhaengige Modellfamilien-Validierung", "state": "NOT_ESTABLISHED (alle Returns GLM-Familie)"},
+    {"gap": "produktive Agent-Border-Live-Oberflaeche geprueft", "state": "NOT_CHECKED (ausdruecklich ausgeschlossen)"}
+  ],
+  "next": "AXIOM_ADJUDICATION_ONLY"
+}

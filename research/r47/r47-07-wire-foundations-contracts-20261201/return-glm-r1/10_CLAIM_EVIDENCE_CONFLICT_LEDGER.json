@@ -1,0 +1,48 @@
+{
+  "object": "R47-07_CLAIM_EVIDENCE_CONFLICT_LEDGER",
+  "date": "2026-12-01",
+  "producer": "GLM-R1-Lane (externer Gutachter)",
+  "conflicts": [
+    {
+      "id": "CE-01",
+      "claim": "Prereg SO07-07 Holdout-Digest 7e32e5a2...cec5d",
+      "evidence": "Digest stammte aus einem nicht materialisierten MakeTasks-Entwurf; die implementierte Fixtur makeTasks07(480099,6) liefert 68189505c609e1497dbd0340592f016ed83075ee37ff770b7c801fde2dc13d56",
+      "resolution": "AMENDMENT-2 vor SO07-Ausfuehrung: neuer Digest versiegelt, alter als supersediert dokumentiert",
+      "severity": "MEDIUM (prereg-Integritaet, vor Accepted Run geheilt)"
+    },
+    {
+      "id": "CE-02",
+      "claim": "Prereg RET-07 nennt SR-UKF-Orakelzahlen mit Dezimalpunkt (0.51799228)",
+      "evidence": "Adjudikationstext verwendet deutsches Dezimalkomma (0,51799228) in der Tabelle, Punkte in anderen Abschnitten",
+      "resolution": "D-06-Praezisierung vor Accepted Run: beide Schreibweisen akzeptiert; Zahlenwerte identisch",
+      "severity": "LOW"
+    },
+    {
+      "id": "CE-03",
+      "claim": "R47-6-Defektbericht: 'angebliches Joseph-Update ist einfache Kovarianzsubtraktion'",
+      "evidence": "FUS07-05: fuer Skalarmessungen sind beide Formen algebraisch identisch (gemessen 5.6e-17)",
+      "resolution": "Defektklasse uminterpretiert: METHOD_MISLABELING (Integritaetsdefekt), nicht numerische Divergenz; Forschungsimplikation dokumentiert",
+      "severity": "MEDIUM (aendert die Interpretation, nicht den Defektbestand)"
+    },
+    {
+      "id": "CE-04",
+      "claim": "AXIOM: 'R47_07_ORDER = NOT_ISSUED' gegenueber Operator-Direktive 'R47-7 kausal-kanonisch fortsetzen'",
+      "evidence": "Kein formaler Order-ZIP-Root vorhanden; Adjudikation empfiehlt Lanes inkl. R47-07-FUS",
+      "resolution": "D-ORDER: selbstdeklarierte Runde auf Basis der Adjudikations-Lane-Empfehlung; Intake dokumentiert Nichtvorhandensein des Order-Roots",
+      "severity": "MEDIUM (governance-relevant, transparent)"
+    },
+    {
+      "id": "CE-05",
+      "claim": "52 Witnesses laut Prereg",
+      "evidence": "FUS07-Accepted-Run lief VOR der Versiegelung von 03_FIRST_SEALED_FINDINGS (Sitzungsreihenfolge)",
+      "resolution": "Offen gelegt in 03 (D-ORDER-Reihenfolge); alle anderen Sektionen erst nach Versiegelung ausgefuehrt",
+      "severity": "LOW"
+    }
+  ],
+  "quarantines": [
+    {"item": "R47-6-Return-ZIPs als Basis dieser Runde", "state": "USED_ONLY_VERIFIED (17/17 Hash-MATCH, ZIP-Bindings MATCH)"},
+    {"item": "Produktive Live-Oberflaeche / production WWW", "state": "NOT_TOUCHED"},
+    {"item": "Custody-Repo", "state": "0_WRITES"}
+  ],
+  "next": "AXIOM_ADJUDICATION_ONLY"
+}
