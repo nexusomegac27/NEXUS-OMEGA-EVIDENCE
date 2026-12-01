@@ -1,0 +1,74 @@
+{
+  "seal_name": "FINAL_SEAL_R48_04_GLM_R1",
+  "return_object": "R48-04-O-0001/r00",
+  "issue": 61,
+  "date": "2026-12-01",
+  "lane": "GLM R1 (Fortsetzung R48_03_GLM_R1)",
+  "seals_chain": [
+    {
+      "stage": "ORDER",
+      "sha256": "d144612955eea620f16294970f6fa28131e74ae09b9bdf0375e8483a15ab2cc1",
+      "note": "R48-04-Order-ZIP, 251253 B, Commit 99ab262822edff0945514c0382b5a971cdfba9ac, Issue 61"
+    },
+    {
+      "stage": "INTAKE",
+      "sha256": "fa55c0a89b8fb6a47756310a9c440df567df23ae80b51d096613dccf709721c9",
+      "note": "R48-4-Anhang, 30407 B, Originalbytes"
+    },
+    {
+      "stage": "SEALED_FIRST_FINDINGS",
+      "sha256": "07899c322260dea6a3548d66c50984b7a6d5b794ab2828c55b8f1933f9eaaf10",
+      "note": "vor Finalaudit versiegelt (F-06-Muster)"
+    },
+    {
+      "stage": "FINAL_AUDIT",
+      "run_sha": "bce83685b9e8ddb3d47b790f3e05657d9b81d4dc563cda8f4bac71dd28eb0316",
+      "note": "59/59 ALL_PREREG_CHECKS_PASS, deterministischer Doppellauf identisch; Retention 103/103, Run-SHA 6020109611008650a022d01367e2e950f552150754aef86d4a69a3b3cab7088a"
+    },
+    {
+      "stage": "RUNNER",
+      "sha256": "5f4bb8b29f89064ac2ecff6e9e512c70dab86b911de2a0ef2dd45783821cf68f",
+      "note": "12_RUNNER.js 160986 B, Blob-SHA-1 b4ae24e82d32ac348357011e1e4de32c83f9ae37 (im EVIDENCE-Repo pusht)"
+    },
+    {
+      "stage": "PARENT_ADJUDICATION",
+      "sha256": "89426ea5747044fd79432cd6798c42a2e077ca1be5b35696a456a9a0860fa31d",
+      "note": "R48-03 CLOSED_WITH_MATERIAL_CAVEATS_C1"
+    }
+  ],
+  "members": {
+    "00_SELF_DISCLOSURE.md": "331e19c7b5cf24d6abf112e549ed315dd373ed15d8c7080ce35051aeacbb7cca",
+    "01_INTAKE_INTEGRITY.json": "745089b90cb56c8743e9094ac1d9ed4850414dbe14ff2941c5d45bb94e5ed83c",
+    "02_PREREGISTRATION.md": "c9d570fb01fb857f6b753c5e71dc94d7e97c9c3a304ae2b6b3a69c216c2bcf6d",
+    "03_SEALED_FIRST_FINDINGS": "07899c322260dea6a3548d66c50984b7a6d5b794ab2828c55b8f1933f9eaaf10",
+    "04_SOURCE_AND_SPR_LEDGER.json": "e1aba81fcc24616831f7945fbc33266447126a596ac4f36a14441c101b1d046b",
+    "05_IOSO_BASELINE_AND_DIFF.json": "cb66dc3797f57615e67f3028246ff757c2c3b74474870fe64f17553c58fec52f",
+    "06_TIME_FRAME_REFERENCE_CONTRACT.json": "4d67532883b035f4a49914e3dc9afbd76be78a25d9f38330ea52b6b4be197507",
+    "07_UNCERTAINTY_AND_OBSERVABILITY_WITNESS.json": "44439f8c103c36f450b6e73a9590253d0214eb03a295e39a43809737297dcfc5",
+    "08_EXECUTABLE_CODE_FIXTURES_ENTRYPOINT": "ed0d224bd7570244f6294672bcb9fd265ab06916bec8eecb0578e2c4906b703b",
+    "09_ACTUAL_VISUAL_OUTPUTS": "6b068c5041779d66f14fe73ac032e4140fb6380be26c5b0edea0c18e30adf4c9",
+    "10_PAIRED_TASK_COST_AND_SCORE_ROWS.json": "f64f4fda8f8f910fd4ee402b7c85b2ba0b4c88f09f94c492328e0f80eacedcf7",
+    "11_INDEPENDENT_AUDIT_AND_MUTATION_RESULTS.json": "dbb623ed9e2d29a7a7ee4ed47e1770ef43c76a7cfd4b8530ad25c82a843f3252",
+    "12_PUBLICATION_ARCHITECTURE_PERMISSION_MATRIX.md": "59cf84ce4f333bc7179c41c07889bc9e82f619246846ba3086b49c27da0c75c7",
+    "13_LOCAL_MOCK_PUBLICATION_RECEIPTS.json": "adfec5c27dba470e5c9ef34088ef33df02944a961191b77d8046f64afd76288c",
+    "14_RETENTION_ROLLBACK_AND_RESOURCE_RECEIPTS.json": "c11afb8fdf304913de6eb28d7c5c2e1afeb4b4a4b621d71ff09b0952e39c03a5",
+    "15_CLAIM_NEGATIVE_GAP_REGISTER.json": "2272e3b8fe7613b9c543b5cff494a8231bcb66cbc8b4a9fceac340eb9824cfe4",
+    "16_DO_NOT_IMPLEMENT_AND_NEXT_HANDOFF.md": "563a0c1b77a36a1d28ff39ef73491a9c38dd2500080ccdfd8cb5636e491d4e07"
+  },
+  "members_manifest": {
+    "99_SHA256SUMS.txt": "SELF_EXCLUDED_FROM_MANIFEST (Manifest fuehrt 00..16; dieser Seal fuehrt 00..16 und das Manifest selbst nicht, da es hier nicht vorliegt als Hash im Manifest-Pfad)"
+  },
+  "governance": {
+    "CLAIM_CEILING": "C1_DESCRIPTIVE_ONLY",
+    "CLAIM_PROMOTION": "NO",
+    "TRUTH_AUTHORITY": "NONE",
+    "CUSTODY_WRITES": 0,
+    "PHYSICAL": "NOT_AUTHORIZED (NOT_ACCESSED)",
+    "NEW_PAID_CALLS": 0,
+    "MODEL_WEIGHT_CHANGE": "NO",
+    "EVALUATOR_CHANGE": "NO",
+    "AUTOMATIC_ADOPTION": "NO",
+    "R48_05": "PLANNED_NOT_ISSUED"
+  },
+  "note": "Zirkularitaetsfrei: Dieser Seal hash-t die Mitglieder 00..16; 99_SHA256SUMS.txt hash-t dieselben Mitglieder; der Seal selbst und das Manifest sind nicht in den Membership-Hashes enthalten. ZIP-Archive dieser Rueckgabe werden aus diesen exakten Bytes gebaut; ihre Archiv-SHA-256 wird ausserhalb des Stacks (Return-Nachricht, GitHub-Sidecars) gefuehrt."
+}
