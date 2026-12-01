@@ -1,0 +1,66 @@
+{
+  "object": "R47_08_GLM_R1_CLAIM_EVIDENCE_CONFLICT_LEDGER",
+  "date": "2026-12-01",
+  "producer": "GLM-R1-Lane",
+  "entries": [
+    {
+      "id": "CE-01",
+      "claim": "SYS08-01 belegt End-to-End-Integration mit persistiertem positivem Effekt",
+      "evidence_limit": "Nur in-process (Loopback-Simulation + transaktionaler Journal-Store). Echte HTTP-Transporte und echte SQLite-DB sind NOT_RUN (Sandbox ohne Sockets/DB). Kein Produktionsnachweis.",
+      "severity": "MATERIAL",
+      "disposition": "ACCEPT_SCOPED (in-process), HTTP/DB-Zeile NOT_RUN"
+    },
+    {
+      "id": "CE-02",
+      "claim": "SO08-01 belegt Skill-Vorteil des APPLICABLE-Arms",
+      "evidence_limit": "Der NONE-Arm nutzt dieselbe Fixturmechanik wie APPLICABLE (identische Punktzahl 60). Differenzierung nur ueber IRRELEVANT (-60) und WRONG_DOMAIN/ABSTAIN. Die Fixtur misst Mechanik, keine LLM-Faehigkeit; kein LLM-Vorteil etabliert.",
+      "severity": "MATERIAL",
+      "disposition": "PARTIAL (Fixturaussage ja, Faehigkeitsaussage nein)"
+    },
+    {
+      "id": "CE-03",
+      "claim": "CIA08-C3/C4 sind wissenschaftlich ueberlegenen Austauschmodi",
+      "evidence_limit": "Deterministische synthetische Agentenmodelle; keine echten LLM-Agenten; keine echte Truth-Custodian-Instanz (NOT_ESTABLISHED); Fehlerkorrelation per Konstruktion null. C1-Debatte-Zahlen nicht auf LLM uebertragbar.",
+      "severity": "MATERIAL",
+      "disposition": "PARTIAL (Modellbefund ja, LLM-Befund nein)"
+    },
+    {
+      "id": "CE-04",
+      "claim": "FUS08-06 Driftbefund belegt persistenten Shared-Bias-Transfer",
+      "evidence_limit": "Synthetische Driftinjektion mit preregistrierter Grenze; keine physische Identifikation; PHYSICAL_Q_R NOT_ESTABLISHED; Post-hoc-Sweeps separat explorativ.",
+      "severity": "MINOR",
+      "disposition": "ACCEPT_SCOPED (synthetisch)"
+    },
+    {
+      "id": "CE-05",
+      "claim": "R47-7-Reparatur ist allgemeingueltig repariert",
+      "evidence_limit": "Bestaetigt fuer die vorliegende Implementierung mit unabhaengigen Seeds (5,6e-16..3,4e-14) und Momentenorakel; nicht fuer alle Implementierungen derselben Wurzelursache generalisierbar (R47-6-Zwischenadjudikation-Vorbehalt bleibt).",
+      "severity": "MINOR",
+      "disposition": "ACCEPT_SCOPED (Implementierungsgueltigkeit)"
+    },
+    {
+      "id": "CE-06",
+      "claim": "Agent-Border-Livecensus bestaetigt Produktionskonformitaet",
+      "evidence_limit": "Read-only Census (18.180 Zeichen): C1-Ceiling, CLAIM_AUTHORITY NONE, WORM-Prinzip im Seitentext sichtbar. Kein Integritaets-/Hashvergleich gegen eine kanonische Basis in diesem Run; keine Schreibaktion; Konformitaetsurteil bleibt R47-09 vorbehalten.",
+      "severity": "MINOR",
+      "disposition": "SOURCE_CENSUS_ONLY"
+    },
+    {
+      "id": "CE-07",
+      "claim": "GLM-R1-Lane ist ein unabhaengiger Gutachter",
+      "evidence_limit": "Dieselbe Modellfamilie erzeugte R47-5/6/7-Returns; Familienunabhaengigkeit nicht gegeben; Modellversion UNKNOWN. Familienuebergreifende Quorum-Bildung ungueltig (0/3-Quorum-Zustand unverändert).",
+      "severity": "MATERIAL",
+      "disposition": "DISCLOSED_LIMIT"
+    },
+    {
+      "id": "CE-08",
+      "claim": "Stresslauf 20000 Schritte (Order-Text-Kontext)",
+      "evidence_limit": "Auf 5000 Schritte wegen 16-MiB-Sandbox-Speichergrenze reduziert (Toleranz unveraendert <= 1e-9, beobachtet 3,4e-14). Kein wissenschaftlicher Einfluss erkennbar, aber Umfangsnachweis abweichend vom Ursprungsplan.",
+      "severity": "MINOR",
+      "disposition": "DISCLOSED_ADJUSTMENT"
+    }
+  ],
+  "count": 8,
+  "formal_credit": "NONE",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY"
+}
