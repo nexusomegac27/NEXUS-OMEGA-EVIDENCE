@@ -1,0 +1,88 @@
+{
+  "evaluator": "glm-r1/r48-03/evaluator-frozen-r0",
+  "stats": {
+    "B0": {
+      "falseAccepts": 84,
+      "falseRefusals": 0,
+      "exceptions": 0,
+      "typedRefusals": 0,
+      "correctBlocks": 0,
+      "correctReleases": 0,
+      "calls": 108
+    },
+    "B1": {
+      "falseAccepts": 84,
+      "falseRefusals": 0,
+      "exceptions": 0,
+      "typedRefusals": 0,
+      "correctBlocks": 0,
+      "correctReleases": 24,
+      "calls": 108
+    },
+    "B2": {
+      "falseAccepts": 0,
+      "falseRefusals": 0,
+      "exceptions": 0,
+      "typedRefusals": 0,
+      "correctBlocks": 84,
+      "correctReleases": 24,
+      "calls": 108
+    },
+    "B3": {
+      "falseAccepts": 0,
+      "falseRefusals": 0,
+      "exceptions": 0,
+      "typedRefusals": 48,
+      "correctBlocks": 36,
+      "correctReleases": 24,
+      "calls": 108
+    }
+  },
+  "extended": {
+    "geometry_nonfinite_transform": {
+      "truth": "BLOCK",
+      "B2": "BLOCK",
+      "B3": "BLOCK",
+      "B2typed": null,
+      "B3typed": null
+    },
+    "malformed_transform": {
+      "truth": "BLOCK",
+      "B2": "BLOCK",
+      "B3": "BLOCK",
+      "B2typed": null,
+      "B3typed": null
+    },
+    "duplicate_group_geometry_id": {
+      "truth": "BLOCK",
+      "B2": "BLOCK",
+      "B3": "BLOCK",
+      "B2typed": null,
+      "B3typed": null
+    },
+    "units_move_offscreen": {
+      "truth": "BLOCK",
+      "B2": "BLOCK",
+      "B3": "BLOCK",
+      "B2typed": null,
+      "B3typed": null
+    },
+    "missing_semantic_layer": {
+      "truth": "REFUSED",
+      "B2": "REFUSED",
+      "B2typed": "REFUSED_AUDIT_INCOMPLETE"
+    }
+  },
+  "interpretation": {
+    "B0": "84/84 falseAccepts: kein Sichtbarkeits-Gate; Kontrollbefund bestaetigt AXIOM X0001-X0004",
+    "B1": "84/84 falseAccepts: feedback-free, budget-matched; Kontrollarm (NOT_LLM_EFFICACY): Evidenznutzung ist die wirksame Groesse, nicht Codeumfang",
+    "B2": "84/84 korrekt blockiert, 0 falseAccepts, 0 falseRefusals, 0 exceptions, 24/24 clean RELEASE",
+    "B3": "0 falseAccepts, aber 48 TYPED_REFUSAL: Dialekt-Overlay ueber-ablehnt; als Limitation dokumentiert",
+    "extended": "alle 4 BLOCK; missing_semantic REFUSED_AUDIT_INCOMPLETE"
+  },
+  "axiomCrossChecks": {
+    "X0001": "text_anchor_end/dx/textLength/rgba/stroke-width jetzt typisiert BLOCK",
+    "X0004": "root opacity/display BLOCK (bestaetigt AXIOM-Ergebnis)",
+    "X0005": "84/84 typed: restricted overlay entspricht Rasterfreiheit"
+  }
+}

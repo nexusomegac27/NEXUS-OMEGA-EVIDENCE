@@ -1,0 +1,65 @@
+{
+  "object": "R48-03 INTEGRITY-PRESERVING SELF-OPTIMIZATION (IOSO V0.1)",
+  "role": "GLM R1 (unabhaengige Gutachter-Lane)",
+  "intake": {
+    "annex": {
+      "bytes": 38916,
+      "sha256": "9d57e69200ea84f634e83023b4216690b3426ec1a9082c3e2cd59fc7ef6df932",
+      "method": "Hash ueber Originalbytes via Base64-Dekodierung, nicht ueber normalisierten Text",
+      "liveVerified": true
+    },
+    "orderZip": {
+      "bytes": 201594,
+      "sha256": "8c315351fd2437d24aec5f810208dc7f4a53f9650f9bfde8d38da662e57cf87e",
+      "crcMemberChecks": "10/10 OK",
+      "crcLiveVerified": true,
+      "members": 10
+    },
+    "orderCommit": "d1f1e7144173c68ee10ab9b3f2d093628ff40e23",
+    "issue": 59,
+    "parentAdjudication": "d1a7fcd322bcba184c7dee1b8c0f73062e9c2d57bbf7a0bc30dc798cd40af0c8",
+    "witnessSubset": {
+      "sha256": "fa693ef16e5b8c3b01a9bce104347c546e22bde46c5f722fcc6b55e3a6b144b3",
+      "probeSourceSha256": "2588dd3c693beab3bf48054af64ef619ba2596804592fab9593bec10c817de74",
+      "probeOutputSha256": "67abd665049ce0fb4d5c1aa113206130677f27aec73c6aa0a93b145308316606",
+      "reconstructedSourceExact": true,
+      "note": "DEFLATE Methode 8 mit eigenem pure-JS-Inflate rekonstruiert; beide Probe-Mitglieder MATCH mit der Adjudikation"
+    },
+    "baseline": {
+      "runnerPartSha256": "f881be6b92c945e8f46b0ef5fe5a1e2756c7a7eae3cbc8882a6f327f16361a8f",
+      "blobSha1": "9ffa03ba5ca6f6d4bc73663846c68980374154c3",
+      "source": "eigene R48-02-Rueckgabe vom EVIDENCE-Branch zurueckgeladen",
+      "frozen": true
+    },
+    "pr500Repair": {
+      "issue": "PR500 Base64 INVALID_PADDING (74.898/7.191 statt 74.899/7.192 dekodiert, Rehash MISMATCH)",
+      "cause": "letzte Base64-Gruppe mit 3 Padding-Zeichen (A===), strikt ungueltig",
+      "commit": "acfcc7583af1dc1c8624ca94f0c74d034859cb00",
+      "fullZipSha256": "d5b2b2c146e04c9cd10586f7b0bed1fe3f10d35c8468d252d83650d3ca3664c3",
+      "sealZipSha256": "72e40251fbaa7d330e2ee26c2dc9829fcc18b344545b48eb301c5d87d8844348",
+      "status": "REPAIRED_AND_VERIFIED",
+      "note": " SOURCE_EXACT_REPAIR der eigenen R48-02-Zustellung; beide Zips aus den unveränderten GitHub-Mitgliederdateien quellenexakt rekonstruiert und mit den urspruenglich angekuendigten Werten MATCH"
+    }
+  },
+  "envVerifiedAtRuntime": {
+    "annexSha": "9d57e69200ea84f634e83023b4216690b3426ec1a9082c3e2cd59fc7ef6df932",
+    "orderZipMatch": true,
+    "orderZipCrc": "10",
+    "adjudicationShaMatch": true,
+    "witnessMatch": true,
+    "probeSourceMatch": true,
+    "probeOutputMatch": true,
+    "baselineShaMatch": true,
+    "pr500Repaired": true
+  },
+  "frameworkChecks": {
+    "FW": "8/8 PASS",
+    "INT": "8/8 PASS"
+  },
+  "determinism": {
+    "doubleRunByteIdentical": true,
+    "runSha": "6020109611008650a022d01367e2e950f552150754aef86d4a69a3b3cab7088a",
+    "sealDefinition": "SHA-256 ueber {record ohne runSha, checks}, zirkularitaetsfrei"
+  },
+  "verdictIntake": "VERIFIED"
+}

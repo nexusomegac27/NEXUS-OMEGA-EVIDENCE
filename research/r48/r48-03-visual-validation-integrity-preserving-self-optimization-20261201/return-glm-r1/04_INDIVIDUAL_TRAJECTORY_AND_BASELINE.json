@@ -1,0 +1,31 @@
+{
+  "trajectory": [
+    {
+      "round": "R48-01",
+      "outcome": "eigene Rueckgabe; historische Negative uebernommen"
+    },
+    {
+      "round": "R48-02",
+      "outcome": "CLOSED_WITH_MATERIAL_CAVEATS; PR500 Base64-Defekt (quellenexakt repariert, Commit acfcc758...); 67/67 PASS spaeter als unbedingter Produzentenbefund entlarvt (mkCheck-Defekt)"
+    },
+    {
+      "round": "R48-03",
+      "outcome": "IOSO-Lauf: 103/103 PASS mit korrektem mkCheck, 9 echte FAILs sichtbar gemacht und als versionierte Revisionen repariert, B2 84/84 korrekt blockiert"
+    }
+  ],
+  "baseline": {
+    "frozen": true,
+    "runnerPartSha256": "f881be6b92c945e8f46b0ef5fe5a1e2756c7a7eae3cbc8882a6f327f16361a8f",
+    "blobSha1": "9ffa03ba5ca6f6d4bc73663846c68980374154c3",
+    "provenance": "EVIDENCE-Repo, Branch r48-02-return-glm-r1, Datei 12_RUNNER.js, Runner-Teil ab Marker"
+  },
+  "candidate": {
+    "version": "glm-r1/r48-03/b2-candidate-r2",
+    "revisionsUsed": "2/3"
+  },
+  "retainedBattery": {
+    "designs": 50,
+    "prefix": "RET-"
+  },
+  "note": "IGNORE_TRAJECTORY_FOR_VERDICT: fuer die Adjudikation zaehlt nur der frozen-Evaluator-Ausgang."
+}

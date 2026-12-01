@@ -1,0 +1,56 @@
+{
+  "claims": [
+    {
+      "claim": "B2 r2 blockiert alle 84 Sichtbarkeitsmutanten und laesst 24 Kontrollen passieren",
+      "scope": "C1_DESCRIPTIVE_ONLY, synthetische Szene, eigener Evaluator",
+      "status": "DESCRIPTIVE"
+    }
+  ],
+  "negatives": [
+    {
+      "id": "H1_MKCHECK_PRODUCER_BIAS",
+      "description": "R48-02: 67/67 PASS ohne Praedikatbewertung (unbedingter Produzentenbefund)",
+      "status": "REGISTRIERT_UND_REPARATUR_GEPRUEFT"
+    },
+    {
+      "id": "B3_OVER_REFUSAL",
+      "description": "48 TYPED_REFUSAL bei 84 Mutanten: Dialekt-Overlay ueber-ablehnt",
+      "status": "DOKUMENTIERT"
+    },
+    {
+      "id": "R48-02_B2_12_FALSE_ACCEPTS",
+      "description": " waren Fixture-Defekt (No-op-Mutante), nicht Gate-Versagen",
+      "status": "KLAERUNG"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1_REAL_RASTER",
+      "description": "kein echtes Pixel-Raster (CairoSVG/Browser); analytische Reproduktion statt Raster",
+      "status": "NOT_RUN_RESOURCE"
+    },
+    {
+      "id": "G2_W3C_SVG2",
+      "description": "W3C SVG2 CR (beide URLs) in dieser Lane nicht abrufbar; Spec-Anker aus R48-2 uebernommen, nicht neu inspiziert",
+      "status": "SOURCE_GAP_EXHAUSTED"
+    },
+    {
+      "id": "G3_HOLDOUT",
+      "description": "unabhaengiges frisches Holdout nicht bedient; UNC-06 bleibt UNKNOWN_PHYSICAL_FOR_REAL_DATA",
+      "status": "PENDING_INDEPENDENT_CUSTODY"
+    },
+    {
+      "id": "G4_SINGLE_SCENE",
+      "description": "gepaartes Experiment auf einer Szene (fixedScene); Generalisierung auf andere Szenen nicht gezeigt",
+      "status": "DESIGN_LIMIT"
+    },
+    {
+      "id": "G5_OCCLUSION_NUMERIC",
+      "description": "Occlusion-Orakel numerisch (z-Ordnung), kein Pixelvergleich",
+      "status": "ANALYTIC_ONLY"
+    }
+  ],
+  "axionGapHistory": {
+    "historicalNegatives": "R46/R47/R48-01 (9+17 Luecken) erhalten und nicht neu gezaehlt"
+  }
+}

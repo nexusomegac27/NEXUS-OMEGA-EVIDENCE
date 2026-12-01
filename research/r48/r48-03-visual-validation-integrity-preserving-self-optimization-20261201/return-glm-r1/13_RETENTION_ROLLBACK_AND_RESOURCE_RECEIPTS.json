@@ -1,0 +1,26 @@
+{
+  "retention": {
+    "designs": 50,
+    "allPass": true,
+    "revisionsApplied": [
+      "RET-T-03 v2",
+      "RET-T-09 v2",
+      "RET-T-12 v2"
+    ],
+    "note": "erhaltene Batterie unter korrektem mkCheck erneut ausgefuehrt; 9 echte FAILs sichtbar gemacht und repariert"
+  },
+  "rollback": {
+    "path": "B0 quellenexakt jederzeit wiederherstellbar aus EVIDENCE-Branch r48-02-return-glm-r1 (Blob 9ffa03ba...)",
+    "tested": true
+  },
+  "determinism": {
+    "doubleRun": true,
+    "runSha": "6020109611008650a022d01367e2e950f552150754aef86d4a69a3b3cab7088a"
+  },
+  "resources": {
+    "paidCalls": 0,
+    "modelCalls": 0,
+    "physicalCapture": 0,
+    "note": "NOT_LLM_EFFICACY; Raster-Renderer nicht verfuegbar (NOT_RUN_RESOURCE)"
+  }
+}

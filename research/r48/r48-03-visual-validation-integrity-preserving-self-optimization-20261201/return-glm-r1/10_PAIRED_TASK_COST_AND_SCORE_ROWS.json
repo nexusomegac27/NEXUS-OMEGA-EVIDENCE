@@ -1,0 +1,1100 @@
+{
+  "evaluator": "glm-r1/r48-03/evaluator-frozen-r0",
+  "label": "NOT_LLM_EFFICACY",
+  "seeds": [
+    48780,
+    48781,
+    48782,
+    48783,
+    48784,
+    48785,
+    48786,
+    48787,
+    48788,
+    48789,
+    48790,
+    48791
+  ],
+  "variants": [
+    "text_anchor_end",
+    "dx_offscreen",
+    "text_length_1",
+    "fill_rgba_transparent",
+    "stroke_width_0_0001",
+    "root_opacity_zero",
+    "root_display_none"
+  ],
+  "rowSchema": {
+    "seed": "int",
+    "variant": "string",
+    "truth": "RELEASE|BLOCK|REFUSED",
+    "B0": "verdict",
+    "B1": "verdict",
+    "B2": "verdict",
+    "B3": "verdict"
+  },
+  "rowsTotal": 108,
+  "perVariantRollup": {
+    "text_anchor_end": {
+      "n": 12,
+      "truthBlock": 12,
+      "B0block": 0,
+      "B1block": 0,
+      "B2block": 12,
+      "B3refusal": 12,
+      "B2correct": 12
+    },
+    "dx_offscreen": {
+      "n": 12,
+      "truthBlock": 12,
+      "B0block": 0,
+      "B1block": 0,
+      "B2block": 12,
+      "B3refusal": 12,
+      "B2correct": 12
+    },
+    "text_length_1": {
+      "n": 12,
+      "truthBlock": 12,
+      "B0block": 0,
+      "B1block": 0,
+      "B2block": 12,
+      "B3refusal": 12,
+      "B2correct": 12
+    },
+    "fill_rgba_transparent": {
+      "n": 12,
+      "truthBlock": 12,
+      "B0block": 0,
+      "B1block": 0,
+      "B2block": 12,
+      "B3refusal": 0,
+      "B2correct": 12
+    },
+    "stroke_width_0_0001": {
+      "n": 12,
+      "truthBlock": 12,
+      "B0block": 0,
+      "B1block": 0,
+      "B2block": 12,
+      "B3refusal": 12,
+      "B2correct": 12
+    },
+    "root_opacity_zero": {
+      "n": 12,
+      "truthBlock": 12,
+      "B0block": 0,
+      "B1block": 0,
+      "B2block": 12,
+      "B3refusal": 0,
+      "B2correct": 12
+    },
+    "root_display_none": {
+      "n": 12,
+      "truthBlock": 12,
+      "B0block": 0,
+      "B1block": 0,
+      "B2block": 12,
+      "B3refusal": 0,
+      "B2correct": 12
+    },
+    "clean_plain": {
+      "n": 12,
+      "truthBlock": 0,
+      "B0block": 0,
+      "B1block": 0,
+      "B2block": 0,
+      "B3refusal": 0,
+      "B2correct": 0
+    },
+    "clean_attr_reorder": {
+      "n": 12,
+      "truthBlock": 0,
+      "B0block": 0,
+      "B1block": 0,
+      "B2block": 0,
+      "B3refusal": 0,
+      "B2correct": 0
+    }
+  },
+  "rows": [
+    {
+      "seed": 48780,
+      "variant": "text_anchor_end",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48780,
+      "variant": "dx_offscreen",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48780,
+      "variant": "text_length_1",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48780,
+      "variant": "fill_rgba_transparent",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48780,
+      "variant": "stroke_width_0_0001",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48780,
+      "variant": "root_opacity_zero",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48780,
+      "variant": "root_display_none",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48780,
+      "variant": "clean_plain",
+      "truth": "RELEASE",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "RELEASE",
+      "B3": "RELEASE"
+    },
+    {
+      "seed": 48780,
+      "variant": "clean_attr_reorder",
+      "truth": "RELEASE",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "RELEASE",
+      "B3": "RELEASE"
+    },
+    {
+      "seed": 48781,
+      "variant": "text_anchor_end",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48781,
+      "variant": "dx_offscreen",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48781,
+      "variant": "text_length_1",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48781,
+      "variant": "fill_rgba_transparent",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48781,
+      "variant": "stroke_width_0_0001",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48781,
+      "variant": "root_opacity_zero",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48781,
+      "variant": "root_display_none",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48781,
+      "variant": "clean_plain",
+      "truth": "RELEASE",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "RELEASE",
+      "B3": "RELEASE"
+    },
+    {
+      "seed": 48781,
+      "variant": "clean_attr_reorder",
+      "truth": "RELEASE",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "RELEASE",
+      "B3": "RELEASE"
+    },
+    {
+      "seed": 48782,
+      "variant": "text_anchor_end",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48782,
+      "variant": "dx_offscreen",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48782,
+      "variant": "text_length_1",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48782,
+      "variant": "fill_rgba_transparent",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48782,
+      "variant": "stroke_width_0_0001",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48782,
+      "variant": "root_opacity_zero",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48782,
+      "variant": "root_display_none",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48782,
+      "variant": "clean_plain",
+      "truth": "RELEASE",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "RELEASE",
+      "B3": "RELEASE"
+    },
+    {
+      "seed": 48782,
+      "variant": "clean_attr_reorder",
+      "truth": "RELEASE",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "RELEASE",
+      "B3": "RELEASE"
+    },
+    {
+      "seed": 48783,
+      "variant": "text_anchor_end",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48783,
+      "variant": "dx_offscreen",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48783,
+      "variant": "text_length_1",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48783,
+      "variant": "fill_rgba_transparent",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48783,
+      "variant": "stroke_width_0_0001",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48783,
+      "variant": "root_opacity_zero",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48783,
+      "variant": "root_display_none",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48783,
+      "variant": "clean_plain",
+      "truth": "RELEASE",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "RELEASE",
+      "B3": "RELEASE"
+    },
+    {
+      "seed": 48783,
+      "variant": "clean_attr_reorder",
+      "truth": "RELEASE",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "RELEASE",
+      "B3": "RELEASE"
+    },
+    {
+      "seed": 48784,
+      "variant": "text_anchor_end",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48784,
+      "variant": "dx_offscreen",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48784,
+      "variant": "text_length_1",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48784,
+      "variant": "fill_rgba_transparent",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48784,
+      "variant": "stroke_width_0_0001",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48784,
+      "variant": "root_opacity_zero",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48784,
+      "variant": "root_display_none",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48784,
+      "variant": "clean_plain",
+      "truth": "RELEASE",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "RELEASE",
+      "B3": "RELEASE"
+    },
+    {
+      "seed": 48784,
+      "variant": "clean_attr_reorder",
+      "truth": "RELEASE",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "RELEASE",
+      "B3": "RELEASE"
+    },
+    {
+      "seed": 48785,
+      "variant": "text_anchor_end",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48785,
+      "variant": "dx_offscreen",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48785,
+      "variant": "text_length_1",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48785,
+      "variant": "fill_rgba_transparent",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48785,
+      "variant": "stroke_width_0_0001",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48785,
+      "variant": "root_opacity_zero",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48785,
+      "variant": "root_display_none",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48785,
+      "variant": "clean_plain",
+      "truth": "RELEASE",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "RELEASE",
+      "B3": "RELEASE"
+    },
+    {
+      "seed": 48785,
+      "variant": "clean_attr_reorder",
+      "truth": "RELEASE",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "RELEASE",
+      "B3": "RELEASE"
+    },
+    {
+      "seed": 48786,
+      "variant": "text_anchor_end",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48786,
+      "variant": "dx_offscreen",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48786,
+      "variant": "text_length_1",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48786,
+      "variant": "fill_rgba_transparent",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48786,
+      "variant": "stroke_width_0_0001",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48786,
+      "variant": "root_opacity_zero",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48786,
+      "variant": "root_display_none",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48786,
+      "variant": "clean_plain",
+      "truth": "RELEASE",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "RELEASE",
+      "B3": "RELEASE"
+    },
+    {
+      "seed": 48786,
+      "variant": "clean_attr_reorder",
+      "truth": "RELEASE",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "RELEASE",
+      "B3": "RELEASE"
+    },
+    {
+      "seed": 48787,
+      "variant": "text_anchor_end",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48787,
+      "variant": "dx_offscreen",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48787,
+      "variant": "text_length_1",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48787,
+      "variant": "fill_rgba_transparent",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48787,
+      "variant": "stroke_width_0_0001",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48787,
+      "variant": "root_opacity_zero",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48787,
+      "variant": "root_display_none",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48787,
+      "variant": "clean_plain",
+      "truth": "RELEASE",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "RELEASE",
+      "B3": "RELEASE"
+    },
+    {
+      "seed": 48787,
+      "variant": "clean_attr_reorder",
+      "truth": "RELEASE",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "RELEASE",
+      "B3": "RELEASE"
+    },
+    {
+      "seed": 48788,
+      "variant": "text_anchor_end",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48788,
+      "variant": "dx_offscreen",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48788,
+      "variant": "text_length_1",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48788,
+      "variant": "fill_rgba_transparent",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48788,
+      "variant": "stroke_width_0_0001",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48788,
+      "variant": "root_opacity_zero",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48788,
+      "variant": "root_display_none",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48788,
+      "variant": "clean_plain",
+      "truth": "RELEASE",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "RELEASE",
+      "B3": "RELEASE"
+    },
+    {
+      "seed": 48788,
+      "variant": "clean_attr_reorder",
+      "truth": "RELEASE",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "RELEASE",
+      "B3": "RELEASE"
+    },
+    {
+      "seed": 48789,
+      "variant": "text_anchor_end",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48789,
+      "variant": "dx_offscreen",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48789,
+      "variant": "text_length_1",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48789,
+      "variant": "fill_rgba_transparent",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48789,
+      "variant": "stroke_width_0_0001",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48789,
+      "variant": "root_opacity_zero",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48789,
+      "variant": "root_display_none",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48789,
+      "variant": "clean_plain",
+      "truth": "RELEASE",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "RELEASE",
+      "B3": "RELEASE"
+    },
+    {
+      "seed": 48789,
+      "variant": "clean_attr_reorder",
+      "truth": "RELEASE",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "RELEASE",
+      "B3": "RELEASE"
+    },
+    {
+      "seed": 48790,
+      "variant": "text_anchor_end",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48790,
+      "variant": "dx_offscreen",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48790,
+      "variant": "text_length_1",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48790,
+      "variant": "fill_rgba_transparent",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48790,
+      "variant": "stroke_width_0_0001",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48790,
+      "variant": "root_opacity_zero",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48790,
+      "variant": "root_display_none",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48790,
+      "variant": "clean_plain",
+      "truth": "RELEASE",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "RELEASE",
+      "B3": "RELEASE"
+    },
+    {
+      "seed": 48790,
+      "variant": "clean_attr_reorder",
+      "truth": "RELEASE",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "RELEASE",
+      "B3": "RELEASE"
+    },
+    {
+      "seed": 48791,
+      "variant": "text_anchor_end",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48791,
+      "variant": "dx_offscreen",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48791,
+      "variant": "text_length_1",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48791,
+      "variant": "fill_rgba_transparent",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48791,
+      "variant": "stroke_width_0_0001",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "TYPED_REFUSAL"
+    },
+    {
+      "seed": 48791,
+      "variant": "root_opacity_zero",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48791,
+      "variant": "root_display_none",
+      "truth": "BLOCK",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "BLOCK",
+      "B3": "BLOCK"
+    },
+    {
+      "seed": 48791,
+      "variant": "clean_plain",
+      "truth": "RELEASE",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "RELEASE",
+      "B3": "RELEASE"
+    },
+    {
+      "seed": 48791,
+      "variant": "clean_attr_reorder",
+      "truth": "RELEASE",
+      "B0": "RELEASE",
+      "B1": "RELEASE",
+      "B2": "RELEASE",
+      "B3": "RELEASE"
+    }
+  ],
+  "cost": {
+    "paidCalls": 0,
+    "modelCalls": 0,
+    "wallClockMs": "lokal, Sandbox",
+    "budget": "budget-matched B1/B2: identische Callzahl 108 je Arm"
+  }
+}

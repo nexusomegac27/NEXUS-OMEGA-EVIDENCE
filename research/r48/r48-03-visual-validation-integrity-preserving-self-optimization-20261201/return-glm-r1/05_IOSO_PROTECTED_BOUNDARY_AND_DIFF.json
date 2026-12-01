@@ -1,0 +1,69 @@
+{
+  "protectedBoundary": {
+    "immutable": [
+      "Evaluator frozen r0 (glm-r1/r48-03/evaluator-frozen-r0)",
+      "B0-Baseline quellenexakt f881be6b...",
+      "Order-Anker Issue #59 / Commit d1f1e7144173c68ee10ab9b3f2d093628ff40e23",
+      "Witness-Subset fa693ef1... / Probe 2588dd3c... / 67abd665...",
+      "Governance-Konstanten"
+    ],
+    "mutable": [
+      "B2-Kandidat (r2, 2/3 Revisionen)",
+      "Fixture-Generator (r1)",
+      "T-03 v2",
+      "T-09 v2",
+      "T-12 v2",
+      "unc03 v2"
+    ]
+  },
+  "centralDefectSelfDiscovered": {
+    "id": "H1_MKCHECK_PRODUCER_BIAS",
+    "description": "R48-02 mkCheck setzte result: detail.result || 'PASS' und bewertete Praedikate nicht; 67/67 PASS war ein unbedingter Produzentenbefund",
+    "discoveredIn": "R48-03 bei der quellenexakten Baseline-Wiederholung",
+    "repair": "mkCheck neu: result ausschliesslich aus Praedikat; alle 42 erhaltenen Checks unter dem korrekten Harness erneut ausgefuehrt",
+    "consequence": "9 echte FAILs wurden sichtbar und als versionierte Revisionen repariert"
+  },
+  "revisions": [
+    {
+      "task": "retained/T-03",
+      "v": "v2",
+      "change": "Irwin-Hall-Standardisierung (Faktor Wurzel 2) + Cholesky-korrelierte MC-Ziehungen",
+      "cause": "MC-Streuung war um Faktor Wurzel 2 zu klein und trug P01 nicht"
+    },
+    {
+      "task": "retained/T-09",
+      "v": "v2",
+      "change": "session-spezifischer Drift 1+0.25s",
+      "cause": "zu aehnliche Biases ergaben Degradation 0"
+    },
+    {
+      "task": "retained/T-12 + D-05",
+      "v": "v2",
+      "change": "Byte-Gleichheit ueber Intervall-Merge",
+      "cause": "Ziffernverkettung verglich falsche Strings"
+    },
+    {
+      "task": "candidate B2",
+      "v": "r2",
+      "change": "parseAttrs-Namensklasse mit Ziffern + Ellipsen-Halbachsen-Envelope (SEMI_OUT_OF_ENVELOPE)",
+      "cause": "x1/y1/x2/y2 fielen unter den Tisch (VIS-11); rx-Aenderung nach Reorder unsichtbar (VIS-07)"
+    },
+    {
+      "task": "fixture mutateSvg",
+      "v": "r1",
+      "change": "fill_rgba_transparent via addattr",
+      "cause": "replace war No-op (Text hatte kein fill); 12 sog. Fehlannahmen waren unveränderte Clean-SVGs"
+    },
+    {
+      "task": "unc03",
+      "v": "v2",
+      "change": "missing = N - n",
+      "cause": "Vorzeichenfehler"
+    }
+  ],
+  "sandboxRefusals": {
+    "note": "Mock-Sandbox-Ablehnungen im iosoSandbox-Check: Schreibzugriff auf frozen Evaluator und Baseline wird typisiert abgelehnt",
+    "enforced": true
+  },
+  "quarantine": "Kandidat vor Audit gesiegelt (resealSvg/data-body-sha); Freigabe nur durch frozen Evaluator"
+}
