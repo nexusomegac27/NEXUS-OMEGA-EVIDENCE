@@ -1,0 +1,55 @@
+{
+  "object": "R47-07_INTAKE_INTEGRITY",
+  "date": "2026-12-01",
+  "producer": "GLM-R1-Lane (GLM/Z.ai family, exact version UNKNOWN)",
+  "order_source": {
+    "formal_order_zip": "NOT_FOUND / R47_07_ORDER = NOT_ISSUED (per AXIOM interim adjudication status block)",
+    "directive_sources": [
+      {
+        "id": "D1",
+        "name": "AXIOM R47-06 interim adjudication (operator upload)",
+        "bytes": 19675,
+        "sha256": "5aaa373b522327c6bba21676b4fffcdc5302e1ba45348e12813814e16462484e",
+        "md5_crosscheck_bash": "9147e9534276451399f5a451ce56d289",
+        "role": "scientific directive (section 8: R47-07 WIRE program) + status block"
+      },
+      {
+        "id": "D2",
+        "name": "Operator chat directive 2026-12-01 ('R47-7 kausal-kanonisch', full processing + ZIP delivery)",
+        "role": "operator authorization for self-declared continuation"
+      }
+    ],
+    "deviation_class": "D-ORDER (self-declared round, no formal custody order root)"
+  },
+  "custody_state": {
+    "custody_repo_default_head_root": [".gitattributes", "canary/", "handshakes/", "science/"],
+    "research_tree_at_intake_commit_45594ef": ["r47-01-empirical-evidence-foundation-20261129", "r47-02-time-metrology-causal-replay-20261129", "r47-03-grok-neutral-prevalidation-20261129", "r47-03-noise-node-self-optimization-20261129", "r47-04-metrology-egaso-transfer-20261130", "r47-05-project-self-optimization-nulls-border-20261130", "r47-06-three-foundations-symbiosis-20261130"],
+    "r47_07_dir_present": false,
+    "custody_writes": 0
+  },
+  "r47_06_return_state": {
+    "repo": "nexusomegac27/NEXUS-OMEGA-EVIDENCE",
+    "branch": "r47-06-return-glm-r1",
+    "pr": "PR #495 (draft, open, not merged)",
+    "order_zip_sha256": "03d53909433f0ce359a057e385d8caa4e359ddf72763df81273ef8a6d1e6edc5",
+    "runner_sha256": "2605245fb1206d5a7cbb0463ce4f375f486bc82b5941958f5db6a4fed0f6af40",
+    "final_seal_sha256": "0393a64a363a5b5489dd705a332cf03c45ce16256ed7474344df43b36e0733fd",
+    "full_stack_zip_sha256": "57051d6cc331fa929d8f0c063a7e106a67bebd6d5c089582937c3828bad65ddd",
+    "seal_zip_sha256": "1c8cc4105a2fe360b47a482e9e104da123ee2e015641b10bc58b074bf45ee002"
+  },
+  "axiom_interim_status_key_claims": {
+    "state": "PASS_WITH_MATERIAL_CAVEATS_C1",
+    "input_files": "7_OF_7_HASHED",
+    "zip_crc": "5_OF_5_PASS",
+    "zip_sidecars": "4_OF_4_MATCH",
+    "axiom_witness_replay": "EXECUTED, stdout byte-identity MATCH, numerical max difference 0.0",
+    "sr_ukf_linear_oracle": "FAIL (P11 0.50347208 vs oracle 0.51799228, maxdev 0.04629285)",
+    "agent_border_new_defects": "7_CLASSES (AB-X01..X07)",
+    "pending_adoption_defect": "SCIENTIFIC_VERDICT=PENDING, ADOPTION_RESULT=TRUE, EXPECTED=DENY",
+    "equal_cost_defect": "A0=A3=120 scorer calls but cost advantage declared via '<=' check",
+    "r47_07_wire": "RECOMMENDED",
+    "r47_07_order": "NOT_ISSUED"
+  },
+  "prior_exposure": "R47-1/3/4/5/6 full returns public on EVIDENCE repo; AXIOM adjudications read; same-family caveat applies",
+  "next": "AXIOM_ADJUDICATION_ONLY"
+}
