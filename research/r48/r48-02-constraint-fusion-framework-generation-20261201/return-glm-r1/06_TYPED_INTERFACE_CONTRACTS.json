@@ -1,0 +1,20 @@
+{
+ "spatialDdsLike": {
+  "topic": "pose_estimate",
+  "fields": [
+   "stamp_ns:int",
+   "frame_id:string",
+   "position:vec3f",
+   "velocity:vec3f",
+   "covariance_type:enum{FULL,DIAGONAL,COV_NONE}"
+  ],
+  "covNoneSemantics": "COV_NONE ist expliziter Typ, NICHT Nullmatrix; Verbraucher muss anfragen, nicht raten"
+ },
+ "consumerRule": "Fehlende Kovarianz -> Anfrage mit typisierter Antwort; kein stiller Ersatz",
+ "rejection": [
+  "negative Eigenwerte",
+  "Rang-Mismatch",
+  "nicht-ganzzahlige ns",
+  "COV_NONE mit Nullmatrix interpretiert"
+ ]
+}

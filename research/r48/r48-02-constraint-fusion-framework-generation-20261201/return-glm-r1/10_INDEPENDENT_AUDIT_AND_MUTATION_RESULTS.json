@@ -1,0 +1,107 @@
+{
+ "auditor": {
+  "layers": [
+   "MATH",
+   "SEMANTIC",
+   "DISPLAY"
+  ],
+  "conjunction": true,
+  "flag_independent": true
+ },
+ "clean": {
+  "verdict": "RELEASE",
+  "findings": 0
+ },
+ "mutations": [
+  {
+   "mutation": "amp_x1.5",
+   "detected": true,
+   "findings": [
+    "SEMANTIC:SCENE_MISMATCH",
+    "MATH:AMPLITUDE_OUT_OF_ENVELOPE"
+   ],
+   "resealed": true
+  },
+  {
+   "mutation": "semiMinor_x0.8",
+   "detected": true,
+   "findings": [
+    "SEMANTIC:SCENE_MISMATCH",
+    "MATH:SEMIAxis_OUT_OF_ENVELOPE"
+   ],
+   "resealed": true
+  },
+  {
+   "mutation": "center_shift",
+   "detected": true,
+   "findings": [
+    "SEMANTIC:SCENE_MISMATCH",
+    "MATH:CENTER_OUT_OF_ENVELOPE"
+   ],
+   "resealed": true
+  },
+  {
+   "mutation": "drop_unknown_marker",
+   "detected": true,
+   "findings": [
+    "SEMANTIC:SCENE_MISMATCH",
+    "DISPLAY:MISSING_UNKNOWN_MARKER"
+   ],
+   "resealed": true
+  },
+  {
+   "mutation": "drop_scale_bar",
+   "detected": true,
+   "findings": [
+    "SEMANTIC:SCENE_MISMATCH",
+    "DISPLAY:MISSING_SCALE_BAR"
+   ],
+   "resealed": true
+  },
+  {
+   "mutation": "move_gap",
+   "detected": true,
+   "findings": [
+    "SEMANTIC:SCENE_MISMATCH",
+    "MATH:GAP_POSITION_MISMATCH"
+   ],
+   "resealed": true
+  },
+  {
+   "mutation": "wrong_units",
+   "detected": true,
+   "findings": [
+    "SEMANTIC:SCENE_MISMATCH",
+    "DISPLAY:UNITS_LABEL_MISSING_OR_WRONG"
+   ],
+   "resealed": true
+  },
+  {
+   "mutation": "extra_element_no_prov",
+   "detected": true,
+   "findings": [
+    "SEMANTIC:EXTRA_ELEMENT_NO_PROVENANCE"
+   ],
+   "resealed": true
+  },
+  {
+   "mutation": "duplicate_id",
+   "detected": true,
+   "findings": [
+    "SEMANTIC:SCENE_MISMATCH",
+    "SEMANTIC:DUPLICATE_ID",
+    "DISPLAY:DUPLICATE_ID_IN_SVG"
+   ],
+   "resealed": true
+  }
+ ],
+ "forged_flag_test": {
+  "verdict": "BLOCK",
+  "flagIndependent": true
+ },
+ "summary": {
+  "detected": 9,
+  "of": 9,
+  "reseal_attack_defeated": true
+ }
+}

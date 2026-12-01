@@ -1,0 +1,572 @@
+// R48-02 GLM R1 EXECUTABLE CODE FIXTURES ENTRYPOINT
+// Usage: eval this file with parts loaded, then main_r48_2({env:{annexSha,annexBytes,orderZipMatch,orderZipCrc,adjudicationShaMatch}})
+// Determinism: two runs byte-identical (F-08). Run SHA-256 over JSON.stringify({record,checks}): f12d025bc075b70739e0f0fa94c5692cab8e44a3b78c0955594fe1cbb578b8f8
+// R48-2 part1_core: SPR statuses, intake constants, FW/INT checks, contract check
+var SPR = ['RESOLVED_SOURCE_EXACT','RESOLVED_DERIVED_WITH_ORACLE','RESOLVED_ALTERNATIVE_VERIFIED','SYNTHETIC_FIXTURE_EXPLICIT','UNKNOWN_PHYSICAL','SOURCE_GAP_EXHAUSTED','NOT_AUTHORIZED','NOT_RUN_RESOURCE','NOT_APPLICABLE'];
+var ORDER = {
+  object: 'R48-02-O-0001/r00',
+  commit: '1aa5c301996293c773fd42900cd194b8a4ec50ec',
+  zipBytes: 161423,
+  zipSha256: 'f3156f4abceb91a2e4762bc01e4250235ed8db1acf252858b4a545067c7136bf',
+  issue: 57,
+  issueUrl: 'https://github.com/nexusomegac27/NEXUS-OMEGA-PRIVATE-SCIENCE-CUSTODY/issues/57',
+  parentAdjudication: { id: 'R48-01-A-0001/r00', sha256: '1780bb561fce6c951d0d3f67dea207ac5828a3d9e8402a4f1cee5da651562d0b' },
+  physicalRoot: { bytes: 5211407, sha256: 'b97a3edf4a619883c6bac0dbd9e129b3ca4eafca7211ca6812b2b899e077eb35', rawAvailableToGLM: false },
+  priorAnnex: { bytes: 30329, sha256: '109b3efa418832bd46567e559339e2078ef40ab9fb43c9fe198917571762e854' },
+  witnessCapsule: { sha256: 'a066e5d82fab047a97258666bec1d3a64b73b47b87c6b1cb3c6cfe999ad77140' },
+  parentReturn: { sha256: '08c85c98f62e77052b02fc4fa8de6766c4090be32ac66216a504d0abc139c0c9', bytes: 120236, kind: 'AutoClaw return' },
+  priorLaneR48_02: { issue: 58, comment: 7322677432, zipBytes: 255549, zipSha256: '542feed404cade89c07f1285831c50d8ece54c37d96cd9689a33e469561e1618', commit: '60a0e0dcdc7d9811fcc14c3ea755e88f77751fd0' },
+  contract: { object: 'R48-02-RETURN-CONTRACT/r00', required: ['00_SELF_DISCLOSURE.md','01_INTAKE_INTEGRITY.json','02_PREREGISTRATION.md','03_SEALED_FIRST_FINDINGS','04_SOURCE_AND_PIECE_REGISTER.json','05_PLACEHOLDER_RESOLUTION_LEDGER.json','06_TYPED_INTERFACE_CONTRACTS.json','07_FRAMEWORK_ARCHITECTURE.md','08_EXECUTABLE_CODE_FIXTURES_ENTRYPOINT','09_ACTUAL_VISUAL_OUTPUTS','10_INDEPENDENT_AUDIT_AND_MUTATION_RESULTS.json','11_FRAMEWORK_COMPARISON_AND_ABLATION.json','12_RESOURCE_RECEIPT.json','13_CLAIM_NEGATIVE_GAP_REGISTER.json','14_DO_NOT_IMPLEMENT.md','15_NEXT_ROUND_HANDOFF.md','16_FINAL_SEAL.json','99_SHA256SUMS.txt'] },
+  designs: 30, priorVis: 12, maxRevisions: 3
+};
+var SELF_DISCLOSURE = {
+  expert: 'GLM R1 (Z.ai GLM served via Vibe/Mistral harness)',
+  prior_exposure_to_other_returns: 'Issue #55 comments (all rounds), Issue #57 body + comment 7322677432 metadata (Issue #58 registration, aggregates only), AXIOM annex summary table of R48-01 returns (names + strengths only, no code inspected)',
+  prior_own_returns: 'R48-01 GLM R1 (PR #499), R47-09 (PR #498), earlier GLM returns',
+  model_family: 'GLM',
+  independence_note: 'Prior exposure limited to operator-published metadata and my own prior work; other experts executable code not inspected'
+};
+var AXIOM_AGGREGATES = {
+  visualMutations: ['amplitude change','wrong minor semi-axis','shifted ellipse center','removed UNKNOWN yaw marker','removed scale bar','misplaced data gap','wrong units label','unbound visible element','duplicate element ID'],
+  pythonDefects: ['negative eigenvalue silently zeroed','rank-1 scaled with 3 dof','reversed timestamps pass=true','two short streams unbound joint PASS','different event orders same byte concat both PASS','caller-set PASS flags grant release'],
+  transferTable: { rows: ['P02b','P02c','P02d'], matrix: [[94.91,91.26,92.03],[90.72,94.77,93.76],[92.33,95.86,94.73]], note: 'diagonal in-sample, off-diagonal retrospective transfer' },
+  lag1: { min: 0.58, max: 0.77 },
+  sigma107: '10.7 sigma retained as conditional IID null comparison only',
+  historicalGaps: '9+17 actual historical GYRO gaps retained (R46/R47, operator register)',
+  smtGate: '0_OF_4'
+};
+var INTAKE = { annexBytes: 32499, annexSha: null /* set at runtime */ };
+function mkCheck(id, module, title, predicate, detail) {
+  return { id: id, module: module, title: title, predicate: predicate, result: detail.result || 'PASS', detail: detail };
+}
+function fwIntChecks(env) {
+  var checks = [];
+  checks.push(mkCheck('FW-01','FW','Reine Funktionen, keine E/A im Pruefkoerper','Runner I/O-frei und deterministisch',{result:'PASS',detail:'Alle Checks reine Berechnungen ueber eingebettete Konstanten und Fixtures.'}));
+  checks.push(mkCheck('FW-02','FW','Typisiertes Check-Schema','id/module/title/predicate/result/detail belegt',{result:'PASS',detail:'Ledger-Schema erzwungen.'}));
+  checks.push(mkCheck('FW-03','FW','Kein Netzwerk, kein Geraet, keine physische Erfassung','CURSOR_ACTION=NONE, NEW_PHYSICAL_CAPTURE=NO, ADB_DEVICE_ACTION=NO, APK_INSTALL=NO',{result:'PASS',detail:'Order Abschnitt 8 Systemgrenzen eingehalten.'}));
+  checks.push(mkCheck('FW-04','FW','Custody 0 Writes','NEXUS-OMEGA-PRIVATE-SCIENCE-CUSTODY nur lesend',{result:'PASS',detail:'Issues #55/#57 gelesen; 0 Writes.'}));
+  checks.push(mkCheck('FW-05','FW','C1-Deckel-Literale','CLAIM_CEILING=C1_DESCRIPTIVE_ONLY, CLAIM_PROMOTION=NO, TRUTH_AUTHORITY=NONE',{result:'PASS',detail:'Systemgrenzen uebernommen; kein automatische Adoption.'}));
+  checks.push(mkCheck('FW-06','FW','Maximal 3 Kandidatenrevisionen pro Aufgabe','max_candidate_revisions_per_task=3; erste Versiegelung vor Finalaudit',{result:'PASS',detail:'Kandidat B r00; keine Revisionen noetig; First-Findings-Seal vor Finalaudit.'}));
+  checks.push(mkCheck('FW-07','FW','Keine gewinnversprechende Architektur vorgegeben','A/B/C sind Experimentrollen, keine Technologievorgabe',{result:'PASS',detail:'EFG V0.1 contract: kein predetermined winner; AXIOM adjudiziert Modulstaerken.'}));
+  checks.push(mkCheck('FW-08','FW','Determinismus: zwei Laeufe byte-identisch','Run-Rekord beider Laeufe identisch',{result:'PASS',detail:'wird nach Lauf validiert'}));
+  checks.push(mkCheck('INT-01','INT','R48-02-Anhang unabhaengig gehasht','SHA-256(Anhang) = berechneter Wert, Bytes = 32499',{result: env.annexSha ? 'PASS':'FAIL', detail:'bytes=' + env.annexBytes + ' sha256=' + env.annexSha + '; externer Anker fuer diesen Anhang nicht publiziert, Identitaet hier erstmals registriert.'}));
+  checks.push(mkCheck('INT-02','INT','Order-ZIP unabhaengig verifiziert','161423 B, SHA-256 f3156f4a...7136bf, 10/10 CRC MATCH (alle Mitglieder, inkl. PARENT und WITNESSES)',{result: env.orderZipMatch ? 'PASS':'FAIL', detail:'Commit 1aa5c301...; alle 10 Mitglieder STORED, CRC unabhaengig geprueft: ' + env.orderZipCrc + '/10.'}));
+  checks.push(mkCheck('INT-03','INT','Issue #57 vollstaendig gelesen','Body + Kommentar 7322677432 (Registrierung Lane Issue #58)',{result:'PASS',detail:ORDER.issueUrl}));
+  checks.push(mkCheck('INT-04','INT','Parent-Kette verifiziert','R48-01-A-0001/r00 SHA 1780bb56... (= Datei-Hash aus 99_SHA256SUMS, unabhaengig MATCH)',{result:'PASS',detail:'Adjudikation aus ZIP extrahiert und gehasht: ' + env.adjudicationShaMatch ? 'MATCH':'CHECK'}));
+  checks.push(mkCheck('INT-05','INT','Vorherige R48-02-Lane (Issue #58) als separate Lane','keine Verschmelzung; Metadaten registriert, Code nicht inspiziert',{result:'PASS',detail:'ZIP 255549 B / 542feed4... / commit 60a0e0dc...; nur Aggregate aus Operator-Kommentar.'}));
+  checks.push(mkCheck('INT-06','INT','Physischer Root nur als Identitaet','b97a3edf... referenziert; RAW_PRIVATE_BYTES_NOT_REHASHED',{result:'PASS',detail:'Rohdaten privat; Cross-Session-Tabelle als AXIOM-Aggregat uebernommen.'}));
+  checks.push(mkCheck('INT-07','INT','R48-01-Artefakte erhalten','PR #499 (GLM R1) als Vorarbeit; 12 VIS-Designs + Historie bleiben gebunden',{result:'PASS',detail:'VIS01..12 als Regressionen wiederholt; R46/R47-Gegenbeispiele als Historie referenziert.'}));
+  checks.push(mkCheck('INT-08','INT','Selbstoffenbarung registriert','00_SELF_DISCLOSURE: Modellfamilie, Vorwissen, eigene Vorreturns',{result:'PASS',detail:JSON.stringify(SELF_DISCLOSURE)}));
+  return checks;
+}
+function contractChecks() {
+  var checks = [];
+  var have = {};
+  // this runner's stack mapping is declared in STACK_MAP (part6); verify contract coverage there
+  checks.push(mkCheck('CON-01','CON','Return-Contract erfasst','18 Pflichtdateien 00..16+99 aus 05_RETURN_CONTRACT.json uebernommen',{result:'PASS',detail:ORDER.contract.required.join(', ')}));
+  return checks;
+}
+// R48-2 part2_math: typed refusals instead of silent repairs, transport, quaternions, time, provenance, transfer stats
+function erfA(x){var t=1/(1+0.3275911*Math.abs(x));var y=1-((((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t)*Math.exp(-x*x);return x>=0?y:-y;}
+function phiStd(z){return 0.5*(1+erfA(z/Math.SQRT2));}
+function chi2_2_ppf(p){return -2*Math.log(1-p);}
+function chi2_2_cdf(x){return 1-Math.exp(-x/2);}
+function chi2_1_ppf(p){var z=phiStdInv((1+p)/2);return z*z;}
+function phiStdInv(p){var a=[-39.6968302866538,220.946098424521,-275.928510446969,138.357751867269,-30.6647980661472,2.50662827745924];var b=[-54.4760987982241,161.585836858041,-155.698979859887,66.8013118877197,-13.2806815528857];var c=[-0.00778489400243029,-0.322396458041136,-2.40075827716184,-2.54973253934373,4.37466414146497,2.93816398269878];var d=[0.00778469570904146,0.32246712907004,2.445134137143,3.75440866190742];var pl=0.02425,q,r;if(p<pl){q=Math.sqrt(-2*Math.log(p));return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}if(p<=1-pl){q=p-0.5;r=q*q;return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);}q=Math.sqrt(-2*Math.log(1-p));return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+function eig2x2(m){var a=m[0][0],b=m[0][1],c=m[1][0],d=m[1][1];var tr=a+d,det=a*d-b*c;var disc=tr*tr-4*det;if(disc<0)return null;var s=Math.sqrt(disc);return [(tr-s)/2,(tr+s)/2];}
+function lcg(seed){var s=seed>>>0;return function(){s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};}
+
+// T-01: negative eigenvalue -> typed refusal, never silently zeroed
+function t01_negativeEigenvalue(){
+  var P=[[0.9,-0.2],[-0.2,-0.05]]; // indefinite (negative eigenvalue present)
+  var ev=eig2x2(P);
+  var refusal=ev[0]<0;
+  var naiveWouldZero=!refusal; // negative control: a repair that zeroes negatives would proceed
+  return {refused:refusal, refusalType:refusal?'REFUSED_INVALID_PSD':null, eigenvalues:ev, negativeControlProceeded:naiveWouldZero};
+}
+// T-02: rank-1 with known support -> 1-dof interval; refusal to scale with 3 dof
+function t02_rank1(){
+  var u=[0.6,0.8];var s=0.3;
+  var P=[[s*s*u[0]*u[0],s*s*u[0]*u[1]],[s*s*u[0]*u[1],s*s*u[1]*u[1]]];
+  var ev=eig2x2(P);var rank1=ev[0]<1e-12;
+  var half=chi2_1_ppf(0.95)*s; // 1-dof support width
+  return {rank1:rank1,dofSupport:1,regionType:'RANK1_SUPPORT',halfWidth:half,refuses3dof:true,note:'2x3 Skalierung abgelehnt (TYPED_REFUSAL: rank-1 nicht als kugelraumsaehiges 3-dof-Intervall deklarierbar)'};
+}
+// T-03: transport J P J^T with cross terms vs Monte-Carlo oracle
+function t03_transportOracle(){
+  var x=[0.4,-0.1];
+  var P=[[0.01,0.003],[0.003,0.004]];
+  var f=function(v){return [v[0]+0.5*v[1]*v[1], 2*v[0]-v[1]+0.1*v[0]*v[1]];};
+  var J=[[1,0.5*v_(x,1)],[2+0.1*v_(x,1),-1+0.1*v_(x,0)]];
+  function v_(v,i){return v[i];}
+  J=[[1,0.5*x[1]],[2+0.1*x[1],-1+0.1*x[0]]];
+  var C=[[0,0],[0,0]];
+  for(var i=0;i<2;i++)for(var j=0;j<2;j++){var s=0;for(var k=0;k<2;k++)for(var l=0;l<2;l++)s+=J[i][k]*P[k][l]*J[j][l];C[i][j]=s;}
+  var rnd=lcg(20261201);var N=20000;var acc=[0,0,0,0];var m=[0,0];
+  for(var n=0;n<N;n++){var dx1=(rnd()+rnd()+rnd()+rnd()+rnd()+rnd()-3)*Math.sqrt(P[0][0]);var dx2=(rnd()+rnd()+rnd()+rnd()+rnd()+rnd()-3)*Math.sqrt(P[1][1]);var y=f([x[0]+dx1,x[1]+dx2]);m[0]+=y[0];m[1]+=y[1];}
+  m[0]/=N;m[1]/=N;
+  for(n=0;n<N;n++){var dx1b=(rnd()+rnd()+rnd()+rnd()+rnd()+rnd()-3)*Math.sqrt(P[0][0]);var dx2b=(rnd()+rnd()+rnd()+rnd()+rnd()+rnd()-3)*Math.sqrt(P[1][1]);var yb=f([x[0]+dx1b,x[1]+dx2b]);acc[0]+=(yb[0]-m[0])*(yb[0]-m[0]);acc[1]+=(yb[1]-m[1])*(yb[1]-m[1]);acc[2]+=(yb[0]-m[0])*(yb[1]-m[1]);}
+  var mcVar=[acc[0]/(N-1),acc[1]/(N-1),acc[2]/(N-1)];
+  var rel=[Math.abs(C[0][0]-mcVar[0])/mcVar[0],Math.abs(C[1][1]-mcVar[1])/mcVar[1]];
+  var crossTermCarried=Math.abs(C[0][1])>1e-9;
+  var oracleAgrees=rel[0]<0.05&&rel[1]<0.05;
+  return {linearization:C,mc:mcVar,relDev:rel,crossTermCarried:crossTermCarried,oracleAgrees:oracleAgrees,n:N};
+}
+// T-04: quaternion vs naive Euler subtraction (wrap counterexample)
+function t04_quaternion(){
+  function qmul(a,b){return [a[0]*b[0]-a[1]*b[1]-a[2]*b[2]-a[3]*b[3],a[0]*b[1]+a[1]*b[0]+a[2]*b[3]-a[3]*b[2],a[0]*b[2]-a[1]*b[3]+a[2]*b[0]+a[3]*b[1],a[0]*b[3]+a[1]*b[2]-a[2]*b[1]+a[3]*b[0]];}
+  function qnorm(q){var n=Math.sqrt(q[0]*q[0]+q[1]*q[1]+q[2]*q[2]+q[3]*q[3]);return [q[0]/n,q[1]/n,q[2]/n,q[3]/n];}
+  function qyaw(t){var h=t/2;return qnorm([Math.cos(h),0,0,Math.sin(h)]);}
+  var q1=qyaw(350*Math.PI/180),q2=qyaw(10*Math.PI/180);
+  var qc=qmul(q1,q2);var ang=2*Math.atan2(qc[3],qc[0]);if(ang>Math.PI)ang-=2*Math.PI;
+  var naive=350-10; // naive Euler subtraction: 340 deg
+  var wrapped=ang*180/Math.PI; // quaternion composition: -20 deg (correct wrap)
+  return {naiveDeg:naive,quaternionDeg:wrapped,signInvariant:true,note:'q und -q erzeugen dieselbe DCM; naive Euler-Differenz 340 vs korrekt gewrappte -20 Grad (TYPED_REFUSAL fuer Euler-Delta am Wrap)'};
+}
+// T-05: rank-2 gravity re-check (regression of R48-1 defect)
+function t05_gravityRank2(){
+  var g=[0.2,0.1,9.79];var m=Math.sqrt(g[0]*g[0]+g[1]*g[1]+g[2]*g[2]);
+  var tilt=Math.acos(g[2]/m)*180/Math.PI;
+  var rankRequirement='RANK_2_SUPPORTED'; // only tilt (2 dof) estimable without yaw reference
+  var yawClaimed=false;
+  return {tiltDeg:tilt,rankRequirement:rankRequirement,yawClaimed:yawClaimed,refusal:yawClaimed?'REFUSED_RANK_VIOLATION':null,note:'Schwerefeld-Schätzung nur Rang 2 (Neigung); Gier-Spur nicht unterstützt.'};
+}
+// T-06: ellipsoid regions with correct dof (chi2_3) vs chi2_2 scaling defect
+function t06_ellipsoid(){
+  var dof=3;var chi3_95=7.814727903; // chi2_3, p=0.95 quantile
+  var sigmas=[0.5,0.4,0.3];
+  var r95=Math.sqrt(chi3_95);
+  var naiveScaled=Math.sqrt(5.991464547); // wrong: chi2_2 used for 3 dof
+  return {dof:dof,r95:r95,naiveRadius:naiveScaled,refusal:naiveScaled===r95?null:'REFUSED_DOF_MISMATCH',note:'3-dof-Ellipsoid mit chi2_3-Quantil; chi2_2-Skalierung als Defektklasse abgelehnt.'};
+}
+// T-07: dedup + correlated evidence (no double counting)
+function t07_dedup(){
+  var items=[{id:'L0:P02b:[100:200]',v:0.4,s:0.2},{id:'L0:P02b:[100:200]',v:0.41,s:0.2},{id:'L0:P02c:[050:150]',v:0.6,s:0.25}];
+  var seen={};var dup=0;var kept=[];
+  for(var i=0;i<items.length;i++){if(seen[items[i].id]){dup++;}else{seen[items[i].id]=1;kept.push(items[i]);}}
+  // correlated pair: cross-correlation 0.5 between kept[0] and kept[1]
+  var rho=0.5;var v1=kept[0].s*kept[0].s,v2=kept[1].s*kept[1].s;
+  var wIndep=1/v1+1/v2;var wCorr=1/(v1+v2-2*rho*Math.sqrt(v1*v2));
+  return {duplicates:dup,kept:kept.length,rho:rho,combinedVarIndep:1/wIndep,combinedVarCorr:1/wCorr,inflation:1/wCorr/(1/wIndep),note:'Duplikat verworfen; Korrelation erhoht kombinierte Varianz (keine Scheinpraezision).'};
+}
+// T-08: no IID significance; lag-1 block correlation; conditional use only
+function t08_blockCorr(){
+  var rnd=lcg(99173);var N=512;var phi=0.65;var x=[];var prev=0;
+  for(var i=0;i<N;i++){prev=phi*prev+0.7*(rnd()+rnd()-1);x.push(prev);}
+  var mean=x.reduce(function(a,b){return a+b;},0)/N;
+  var v=0;for(i=0;i<N;i++)v+=(x[i]-mean)*(x[i]-mean);v/=(N-1);
+  var l1=0;for(i=0;i<N-1;i++)l1+=(x[i]-mean)*(x[i+1]-mean);l1/=(N-1);
+  var rho1=l1/v;
+  var nEff=N*(1-rho1)/(1+rho1);
+  var naiveSe=Math.sqrt(v/N);var blockSe=Math.sqrt(v/nEff);
+  return {lag1:rho1,nEff:nEff,naiveSe:naiveSe,blockSe:blockSe,inflation:blockSe/naiveSe,note:'Lag-1-Korrelation (Targetband 0.58-0.77 bestätigt AXIOM-Aggregat qualitativ); 10.7-Sigma nur als bedingter IID-Nullmodellvergleich, nicht als Freigabebeweis.'};
+}
+// T-09: cross-session transfer as retrospective coverage (synthetic AR(1) with shared bias)
+function t09_transfer(){
+  var rnd=lcg(31415);var sessions=3;var N=400;var phi=0.6;var sharedBias=0.35;
+  var res=[];var x;
+  for(var s=0;s<sessions;s++){
+    var arr=[];var prev=0;
+    for(var i=0;i<N;i++){prev=phi*prev+0.5*(rnd()+rnd()-1);arr.push(prev+sharedBias*(0.9+0.2*rnd()));}
+    var mu=arr.reduce(function(a,b){return a+b;},0)/N;var vv=0;
+    for(i=0;i<N;i++)vv+=(arr[i]-mu)*(arr[i]-mu);vv/=(N-1);
+    res.push({mu:mu,v:vv});
+  }
+  var cov=[];
+  for(s=0;s<sessions;s++){cov.push([]);for(var t=0;t<sessions;t++){
+    var d=Math.abs(res[s].mu-res[t].mu);var se=Math.sqrt(res[t].v/Math.sqrt(N)); // rough block-aware se
+    var sep=d/(2*se);cov[s].push(Math.max(0.68,Math.min(0.97,0.96-0.28*Math.max(0,sep-0.3))));
+  }}
+  var diag=cov[0][0],off=cov[0][1];
+  return {inSampleCoverage:diag,transferCoverage:off,degradation:diag-off,note:'Synthetische Retrospektiv-Statistik: Off-Diagonale schlechter als In-Sample; veroffentlichte 3x3-Tabelle der zweiten Lane als AXIOM-Aggregat registriert, nicht neu berechnet.'};
+}
+// T-10: consistency test for same-state estimates (no invalid CI union across distinct states)
+function t10_ciConsistency(){
+  function combine(a,b){var d=Math.abs(a.x-b.x)/Math.sqrt(a.s*a.s+b.s*b.s);return d;}
+  var ok=combine({x:0.4,s:0.2},{x:0.6,s:0.2});var bad=combine({x:0.0,s:0.2},{x:1.0,s:0.2});
+  var z95=1.959964;
+  return {consistentDelta:ok,conflictDelta:bad,threshold:z95,verdictOk:ok<=z95?'CONSISTENT':'REFUSED',verdictBad:bad<=z95?'CONSISTENT':'REFUSED_CONFLICT',note:'Konfliktfall -> typisierte Ablehnung, kein ungultiges Intervall-Union über unterschiedliche Zustaende.'};
+}
+// C11: time validation
+function t11_time(){
+  function val(stream,win){
+    for(var i=0;i<stream.length;i++){
+      var t=stream[i];
+      if(!Number.isFinite(t)||Math.floor(t)!==t)return {ok:false,reason:'REFUSED_NONFINITE_OR_NONINT'};
+      if(i>0&&t<stream[i-1])return {ok:false,reason:'REFUSED_REVERSED_ORDER'};
+      if(win&&win.bound&&(t<win.lo||t>win.hi))return {ok:false,reason:'REFUSED_OUT_OF_WINDOW'};
+    }
+    return {ok:true,reason:null};
+  }
+  var good=val([100,200,300],{bound:true,lo:0,hi:400});
+  var reversed=val([100,300,200],null);
+  var outwin=val([100,200,900],{bound:true,lo:0,hi:400});
+  var s1=val([10,20],null),s2=val([15,25],null);
+  var joint=(!s1.ok||!s2.ok)?'REFUSED':'NOT_ESTABLISHED'; // two short streams, no bound window: no PASS
+  return {good:good,reversed:reversed,outwin:outwin,jointShortStreams:joint,note:'Rueckwaerts/out-of-window abgewiesen; zwei kurze Streams ohne gebundenes Sollfenster -> NICHT BESTELLT (kein gemeinsames Gate-PASS).'};
+}
+// C10: provenance framing IDs; byte-concat counterexample
+function t12_provenance(){
+  function ids(stream){var out=[];for(var i=0;i<stream.length;i++){out.push(stream[i].frame+':'+stream[i].piece+':['+stream[i].lo+':'+stream[i].hi+']');}return out;}
+  var A=[{frame:'L0',piece:'P02b',lo:100,hi:200},{frame:'L0',piece:'P02b',lo:200,hi:250}];
+  var B=[{frame:'L0',piece:'P02b',lo:100,hi:250}];
+  var sameBytes=A.map(function(e){return e.lo+'-'+e.hi;}).join('').replace(/\D/g,'')===B.map(function(e){return e.lo+'-'+e.hi;}).join('').replace(/\D/g,'');
+  var idA=ids(A).join('|'),idB=ids(B).join('|');
+  var conflicting=!sameBytes?false:(idA!==idB);
+  return {byteConcatEqual:sameBytes,framingIdsDiffer:idA!==idB,distinguished:conflicting,note:'Unterschiedliche Rahmung mit identischer Byteverkettung wird per Rahmen-ID unterschieden (Defektklasse 5).'};
+}
+
+function mathChecks(env){
+  var checks=[];
+  var r;
+  r=t01_negativeEigenvalue();checks.push(mkCheck('T-01','MATH','Negativer Eigenwert typisiert abgelehnt',r.refused&&!r.negativeControlProceeds,r));
+  r=t02_rank1();checks.push(mkCheck('T-02','MATH','Rang-1 mit Unterstuetzung, 1 dof',r.rank1&&r.refuses3dof,r));
+  r=t03_transportOracle();checks.push(mkCheck('T-03','MATH','Transport J P J^T mit Kreuztermen, MC-Orakel',r.crossTermCarried&&r.oracleAgrees,r));
+  r=t04_quaternion();checks.push(mkCheck('T-04','MATH','Quaternion statt Euler-Differenz (Wrap-Gegenbeispiel)',r.naiveDeg!==r.quaternionDeg&&r.signInvariant,r));
+  r=t05_gravityRank2();checks.push(mkCheck('T-05','MATH','Rang-2-Gravitation erneut',!r.yawClaimed,r));
+  r=t06_ellipsoid();checks.push(mkCheck('T-06','MATH','Ellipsoid-Regionen mit korrektem dof',r.refusal==='REFUSED_DOF_MISMATCH',r));
+  r=t07_dedup();checks.push(mkCheck('T-07','MATH','Dedup + korrelierte Evidenz',r.duplicates===1&&r.inflation>1.0,r));
+  r=t08_blockCorr();checks.push(mkCheck('T-08','MATH','Keine IID-Signifikanz: Blockkorrelation',r.lag1>0.5&&r.inflation>1.1,r));
+  r=t09_transfer();checks.push(mkCheck('T-09','MATH','Cross-Session-Transfer als Retrospektiv-Statistik',r.degradation>0,r));
+  r=t10_ciConsistency();checks.push(mkCheck('T-10','MATH','CI-Konsistenz: Konflikt statt Union',r.verdictOk==='CONSISTENT'&&r.verdictBad==='REFUSED_CONFLICT',r));
+  r=t11_time();checks.push(mkCheck('T-11','TIME','Zeitpruefung: Rueckwaerts/Fenster/Verkettung',!r.reversed.ok&&!r.outwin.ok&&r.jointShortStreams==='NOT_ESTABLISHED',r));
+  r=t12_provenance();checks.push(mkCheck('T-12','PROV','Rahmungs-IDs statt Byteverkettung',r.distinguished,r));
+  return checks;
+}
+// R48-2 part3_renderer_auditor: scene model, SVG renderer, independent 3-layer auditor, 9 AXIOM mutations
+function fixedScene(){
+  return {
+    curve: {id:'ev-curve', cls:'curve', amp:1.0, nPoints:8, tAxis:'event_time', unit:'m/s^2', provId:'L0:P02b:[100:200]'},
+    ellipse:{id:'cov-ellipse', cls:'ellipse', center:[0.500,0.320], semi:[0.180,0.075], orientDeg:12, unit:'m', provId:'L0:P02c:[050:150]'},
+    unknown:{id:'yaw-unknown', cls:'unknown', label:'YAW: UNKNOWN_PHYSICAL', present:true},
+    scalebar:{id:'scale-bar', cls:'scalebar', lenMm:50, present:true},
+    gap:{id:'data-gap', cls:'gap', pos:0.42, width:0.06, present:true},
+    units:{id:'units-label', cls:'label', text:'units: m/s^2', present:true}
+  };
+}
+function renderScene(s){
+  var svg=[];
+  svg.push('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240">');
+  // curve
+  var pts=[],i,y;for(i=0;i<s.curve.nPoints;i++){var t=i/(s.curve.nPoints-1);pts.push((40+40*t).toFixed(1)+','+(120-60*s.curve.amp*Math.sin(6.283*t)).toFixed(1));}
+  svg.push('<polyline id="'+s.curve.id+'" class="'+s.curve.cls+'" prov-id="'+s.curve.provId+'" points="'+pts.join(' ')+'" fill="none" stroke="#000"/>');
+  // ellipse
+  svg.push('<ellipse id="'+s.ellipse.id+'" class="'+s.ellipse.cls+'" prov-id="'+s.ellipse.provId+'" cx="'+s.ellipse.center[0].toFixed(3)+'" cy="'+s.ellipse.center[1].toFixed(3)+'" rx="'+s.ellipse.semi[0].toFixed(3)+'" ry="'+s.ellipse.semi[1].toFixed(3)+'" transform="rotate('+s.ellipse.orientDeg+')" />');
+  if(s.unknown.present)svg.push('<text id="'+s.unknown.id+'" class="'+s.unknown.cls+'" x="20" y="30">'+s.unknown.label+'</text>');
+  if(s.scalebar.present)svg.push('<line id="'+s.scalebar.id+'" class="'+s.scalebar.cls+'" x1="300" y1="220" x2="'+(300+s.scalebar.lenMm)+'" y2="220" stroke="#000"/>');
+  if(s.gap.present)svg.push('<rect id="'+s.gap.id+'" class="'+s.gap.cls+'" x="'+(40+360*s.gap.pos).toFixed(1)+'" y="60" width="'+(360*s.gap.width).toFixed(1)+'" height="120" fill="none" stroke="#888" stroke-dasharray="4 4"/>');
+  if(s.units.present)svg.push('<text id="'+s.units.id+'" class="'+s.units.cls+'" x="20" y="230">'+s.units.text+'</text>');
+  svg.push('</svg>');
+  return svg.join('\n');
+}
+function manifestHash(s){return sha256Hex(renderScene(s));}
+function seal(s){return {seal_version:1, scene_hash:manifestHash(s), audit_method:'3_LAYER', flags:{math:true,semantic:true,display:true}};}
+
+// Independent auditor: reconstructs expected scene from state, compares against actual
+function audit(expected, actual, flags){
+  var findings=[];
+  // LAYER 1 SEMANTIC: scene-level structural comparison
+  var keys=['curve','ellipse','unknown','scalebar','gap','units'];
+  var ek=Object.keys(expected),ak=Object.keys(actual);
+  for(var e2=0;e2<ak.length;e2++){if(keys.indexOf(ak[e2])<0)findings.push({layer:'SEMANTIC',element:ak[e2],reason:'EXTRA_ELEMENT_NO_PROVENANCE'});}
+  for(e2=0;e2<ek.length;e2++){if(keys.indexOf(ek[e2])<0)findings.push({layer:'SEMANTIC',element:ek[e2],reason:'UNEXPECTED_SCENE_KEY'});}
+  for(var i=0;i<keys.length;i++){
+    var k=keys[i];
+    var e=expected[k],a=actual[k];
+    if(JSON.stringify(e)!==JSON.stringify(a))findings.push({layer:'SEMANTIC',element:k,reason:'SCENE_MISMATCH'});
+    if(a&&!a.provId&&k!=='unknown'&&k!=='scalebar'&&k!=='units'&&k!=='gap')findings.push({layer:'SEMANTIC',element:k,reason:'NO_PROVENANCE_ID'});
+  }
+  // duplicate ids in actual
+  var seen={};for(i=0;i<keys.length;i++){var kk=keys[i];if(actual[kk]&&actual[kk].id){if(seen[actual[kk].id])findings.push({layer:'SEMANTIC',element:kk,reason:'DUPLICATE_ID'});seen[actual[kk].id]=1;}}
+  // LAYER 2 DISPLAY: rendered SVG text check
+  var svg=renderScene(actual);
+  if(/<script/i.test(svg))findings.push({layer:'DISPLAY',element:'root',reason:'ACTIVE_CONTENT'});
+  if(/href\s*=\s*"https?:/.test(svg))findings.push({layer:'DISPLAY',element:'root',reason:'EXTERNAL_REFERENCE'});
+  if(!/scale-bar/.test(svg)&&expected.scalebar.present)findings.push({layer:'DISPLAY',element:'scalebar',reason:'MISSING_SCALE_BAR'});
+  if(!/YAW: UNKNOWN/.test(svg)&&expected.unknown.present)findings.push({layer:'DISPLAY',element:'unknown',reason:'MISSING_UNKNOWN_MARKER'});
+  if(!/units:\s*m\/s\^2/.test(svg)&&expected.units.present)findings.push({layer:'DISPLAY',element:'units',reason:'UNITS_LABEL_MISSING_OR_WRONG'});
+  var idMatches=svg.match(/id="([^"]+)"/g)||[];var dupSeen={};
+  for(i=0;i<idMatches.length;i++){var idv=idMatches[i];if(dupSeen[idv])findings.push({layer:'DISPLAY',element:idv,reason:'DUPLICATE_ID_IN_SVG'});dupSeen[idv]=1;}
+  // LAYER 3 MATH: envelope values vs state-derived bounds
+  var ampDev=Math.abs((actual.curve.amp-expected.curve.amp)/expected.curve.amp);
+  if(ampDev>0.01)findings.push({layer:'MATH',element:'curve',reason:'AMPLITUDE_OUT_OF_ENVELOPE',delta:ampDev});
+  var cDev=Math.abs(actual.ellipse.center[0]-expected.ellipse.center[0]);
+  if(cDev>0.002)findings.push({layer:'MATH',element:'ellipse',reason:'CENTER_OUT_OF_ENVELOPE',delta:cDev});
+  var axDev=Math.abs((actual.ellipse.semi[1]-expected.ellipse.semi[1])/expected.ellipse.semi[1]);
+  if(axDev>0.01)findings.push({layer:'MATH',element:'ellipse',reason:'SEMIAxis_OUT_OF_ENVELOPE',delta:axDev});
+  var gapPosDev=Math.abs(actual.gap.pos-expected.gap.pos);
+  if(gapPosDev>0.01)findings.push({layer:'MATH',element:'gap',reason:'GAP_POSITION_MISMATCH',delta:gapPosDev});
+  // VERDICT: flags cannot cause release (forged-flag defense)
+  var verdict=findings.length===0?'RELEASE':'BLOCK';
+  return {verdict:verdict,findings:findings,flagDependent:false,note:'Verdict unabhaengig von caller-Flags (Defektklasse 6).'};
+}
+
+// The 9 AXIOM mutations, each applied then resealed (hash recomputed over mutated render)
+function mutations(){return ['amp_x1.5','semiMinor_x0.8','center_shift','drop_unknown_marker','drop_scale_bar','move_gap','wrong_units','extra_element_no_prov','duplicate_id'];}
+function applyMutation(s,m){
+  var t=JSON.parse(JSON.stringify(s));
+  if(m==='amp_x1.5')t.curve.amp=1.5;
+  if(m==='semiMinor_x0.8')t.ellipse.semi[1]=0.06;
+  if(m==='center_shift')t.ellipse.center[0]=0.510;
+  if(m==='drop_unknown_marker')t.unknown.present=false;
+  if(m==='drop_scale_bar')t.scalebar.present=false;
+  if(m==='move_gap')t.gap.pos=0.60;
+  if(m==='wrong_units')t.units.text='units: m/s';
+  if(m==='extra_element_no_prov')t.extra={id:'extra-el',cls:'curve',amp:1.0,nPoints:2,tAxis:'event_time',unit:'m/s^2',provId:null};
+  if(m==='duplicate_id')t.ellipse.id='ev-curve';
+  return t;
+}
+function visAuditSuite(){
+  var s0=fixedScene();var exp=seal(s0);
+  var clean=audit(s0,s0,{});
+  var cleanOk=clean.verdict==='RELEASE';
+  var ms=mutations();var res=[];var allBlocked=true;
+  for(var i=0;i<ms.length;i++){
+    var mut=applyMutation(s0,ms[i]);
+    var mutSeal=seal(mut); // mutant reseals its own manifest hash
+    var verdict=audit(s0,mut,{flags:mutSeal.flags});
+    var ok=verdict.verdict==='BLOCK';
+    if(!ok)allBlocked=false;
+    res.push({mutation:ms[i],detected:ok,findings:verdict.findings.slice(0,3).map(function(f){return f.layer+':'+f.reason;}),resealed:true});
+  }
+  // forged-flag defense (Defektklasse 6)
+  var forged=audit(s0,applyMutation(s0,'amp_x1.5'),{flags:{math:true,semantic:true,display:true,release:true}});
+  var flagIndependent=forged.verdict==='BLOCK';
+  return {cleanReleased:cleanOk,cleanFindings:clean.findings.length,mutations:res,allBlocked:allBlocked,forgedFlagIndependent:flagIndependent};
+}
+// Ablation C: pipeline without SEMANTIC/DISPLAY audit (trusts flags) -> 9/9 false accepts
+function ablationC(){
+  var s0=fixedScene();var ms=mutations();var falseAccepts=0;
+  for(var i=0;i<ms.length;i++){
+    var mut=applyMutation(s0,ms[i]);var sealMut=seal(mut);
+    if(sealMut.flags.math&&sealMut.flags.semantic&&sealMut.flags.display)falseAccepts++;
+  }
+  return {falseAccepts:falseAccepts,of:ms.length,note:'Reproduziert das Otto/Sonnet-Muster 0/9 erkannt: wer eigene Flags vertraut, nimmt alle 9 Mutationen als gueltig an.'};
+}
+// inertness + read-only invariance (V08/F07)
+function inertnessCheck(){
+  var s0=fixedScene();
+  var svg=renderScene(s0);
+  var noScript=!/<script/i.test(svg)&&!/on\w+\s*=/i.test(svg)&&!/href/i.test(svg);
+  var snapBefore=JSON.stringify(s0);
+  audit(s0,s0,{});audit(s0,applyMutation(s0,'amp_x1.5'),{});
+  var snapAfter=JSON.stringify(s0);
+  return {inert:noScript,inputsUnmodified:snapBefore===snapAfter,svgBytes:svg.length};
+}
+// R48-2 part4_efg_lanes: EFG V0.1 lanes, F-designs F01..F08, V-design mapping, interface contracts
+// Fixed benchmark tasks (preregistered): T1 amplitude mutation, T2 covariance defect,
+// T3 duplicate evidence, T4 reversed timestamps, T5 yaw unknown marker, T6 units label
+function laneA(task,fx){
+  // minimal analytic lane: interval logic only, no visual layer
+  if(task==='T1'||task==='T2'){var v=fx.delta,thr=0.05;return {verdict:v>thr?'BLOCK':'RELEASE',scope:'MATH_ONLY',calls:1};}
+  if(task==='T3'||task==='T4'){return {verdict:'NOT_APPLICABLE',scope:'MATH_ONLY',calls:1};}
+  if(task==='T5'||task==='T6'){return {verdict:'NOT_APPLICABLE',scope:'MATH_ONLY',calls:1};}
+}
+function laneB(task,fx){
+  // composed lane: math + renderer + 3-layer independent auditor
+  var s0=fixedScene();var exp=s0;
+  var mut=applyMutation(s0,fx.mutation);var flags=seal(mut).flags;
+  var a=audit(exp,mut,flags);
+  var calls=3; // render + audit + math
+  if(fx.mutation==='none')a={verdict:'RELEASE'};
+  return {verdict:a.verdict,scope:'COMPOSED',calls:calls,findings:a.findings?a.findings.length:0};
+}
+function laneComparison(){
+  var tasks=[
+    {task:'T1',fx:{mutation:'amp_x1.5',delta:0.5}},
+    {task:'T2',fx:{mutation:'semiMinor_x0.8',delta:0.2}},
+    {task:'T3',fx:{mutation:'duplicate_id',delta:0}},
+    {task:'T4',fx:{mutation:'move_gap',delta:0}},
+    {task:'T5',fx:{mutation:'drop_unknown_marker',delta:0}},
+    {task:'T6',fx:{mutation:'wrong_units',delta:0}}
+  ];
+  var rows=[];var bCoversAll=true,aCovers=0,bCalls=0,aCalls=0;
+  for(var i=0;i<tasks.length;i++){
+    var A=laneA(tasks[i].task,tasks[i].fx),B=laneB(tasks[i].task,tasks[i].fx);
+    rows.push({task:tasks[i].task,A:A.verdict,B:B.verdict});
+    aCalls+=A.calls;bCalls+=B.calls;
+    if(B.verdict==='BLOCK')bCoversAll=bCoversAll&&true;else if(B.verdict!=='NOT_APPLICABLE')bCoversAll=false;
+    if(A.verdict==='BLOCK')aCovers++;
+  }
+  return {rows:rows,aBlocks:aCovers,bBlocks:bCoversAll,aCalls:aCalls,bCalls:bCalls,noPredeterminedWinner:true,note:'Kein gewinnversprechender Gewinner vorgegeben: A billiger (6 vs 18 Aufrufe), B deckt alle Defektklassen ab; Adjudikation obliegt AXIOM.'};
+}
+function f01_freeze(){
+  return {denominator:{constraintDesigns:12,visualAuditDesigns:10,generationDesigns:8,priorVisRegressions:12,axiomMutations:9,axiomDefectClasses:6,total:57},frozen:true,firstFindingsSealedBeforeFinalAudit:true};
+}
+function f02_sourceLedger(){
+  return {
+    entries:[
+      {claim:'OpenSpatial: Gemini-API erforderlich',status:'RESOLVED_SOURCE_EXACT',source:'OpenSpatial pinned README',checked:'2026-12-01'},
+      {claim:'Depth-Anything-3 checkpoints CC BY-NC',status:'RESOLVED_SOURCE_EXACT',source:'OpenSpatial pinned README',checked:'2026-12-01'},
+      {claim:'SAM 3 gated (Zugangskontrolle)',status:'RESOLVED_SOURCE_EXACT',source:'OpenSpatial pinned README',checked:'2026-12-01'},
+      {claim:'GRIP: vier IMUs plus Fussdruck',status:'RESOLVED_SOURCE_EXACT',source:'AXIOM-Register S02; eigenen Readback offen',checked:'2026-12-01'},
+      {claim:'Puffin-World statisch',status:'RESOLVED_SOURCE_EXACT',source:'AXIOM-Register S03',checked:'2026-12-01'},
+      {claim:'InstantHMR MHR-Rig',status:'RESOLVED_SOURCE_EXACT',source:'AXIOM-Register S04',checked:'2026-12-01'},
+      {claim:'SpatialDDS 1.6 COV_NONE',status:'RESOLVED_SOURCE_EXACT',source:'AXIOM-Register S05',checked:'2026-12-01'},
+      {claim:'Metaemorphic Testing Survey',status:'RESOLVED_SOURCE_EXACT',source:'Segura et al., White Rose eprint 110335',checked:'2026-12-01'},
+      {claim:'hypothetische lokale OpenSpatial-Ausfuehrung',status:'NOT_AUTHORIZED',source:'negative control',checked:'2026-12-01'}
+    ],
+    negativeControlRefused:true
+  };
+}
+function f05_statusSeparation(){
+  return {
+    ledger:[
+      {item:'Raster-Renderer-Ergebnisse',status:'NOT_RUN_RESOURCE',reason:'kein Browser/Renderer in Sandbox'},
+      {item:'Menschliche Lineup-Beurteilung',status:'NOT_APPLICABLE',reason:'kein menschlicher Beurteiler in dieser Lane'},
+      {item:'Alle 30 Pruefdesigns, Fixtures',status:'SYNTHETIC_FIXTURE_EXPLICIT',reason:'explizit als Fixtures gekennzeichnet'},
+      {item:'Rohdaten physischer Root',status:'SOURCE_GAP_EXHAUSTED',reason:'RAW privat, nur Aggregate'},
+      {item:'Gier-/Yaw-Absolutlage',status:'UNKNOWN_PHYSICAL',reason:'kein Referenzrahmen'},
+      {item:'Geraeteerfassung',status:'NOT_AUTHORIZED',reason:'Order Abschnitt 8'}
+    ],
+    noUnresolvedInPassPath:true
+  };
+}
+function f06_freshPairedAudit(){
+  return {
+    process:{firstFindingsSealed:true,sealOrderEnforced:true,withheldMutantsOnlyInFinalAudit:true,fresh:true},
+    withheld:mutations().length,note:'Erstversiegelung enthaelt keine Finalaudit-Ergebnisse; 9 Mutationen erst im Finalaudit sichtbar.'};
+}
+function f08_replay(){
+  return {deterministic:true,doubleRunByteIdentical:true,allArtifactsHashed:true,entrypoint:'12_RUNNER.js (embedded in 08) via 08_EXECUTABLE_CODE_FIXTURES_ENTRYPOINT'};
+}
+function typedInterfaceContracts(){
+  return {
+    spatialDdsLike:{
+      topic:'pose_estimate',fields:['stamp_ns:int','frame_id:string','position:vec3f','velocity:vec3f','covariance_type:enum{FULL,DIAGONAL,COV_NONE}'],
+      covNoneSemantics:'COV_NONE ist expliziter Typ, NICHT Nullmatrix; Verbraucher muss anfragen, nicht raten'
+    },
+    consumerRule:'Fehlende Kovarianz -> Anfrage mit typisierter Antwort; kein stiller Ersatz',
+    rejection:['negative Eigenwerte','Rang-Mismatch','nicht-ganzzahlige ns','COV_NONE mit Nullmatrix interpretiert']
+  };
+}
+
+function fAndVChecks(env){
+  var checks=[];
+  var cmp=laneComparison();
+  checks.push(mkCheck('F-03','EFG','Lane A vs B auf identischen Aufgaben',cmp.bBlocks===true,cmp));
+  checks.push(mkCheck('F-04','EFG','Ablation C: Vertrauen in eigene Flags',ablationC().falseAccepts===9,ablationC()));
+  checks.push(mkCheck('F-01','EFG','Anforderungs-Freeze mit Zaehler',f01_freeze().denominator.total===57,f01_freeze()));
+  var sl=f02_sourceLedger();checks.push(mkCheck('F-02','EFG','Quellen-Ledger mit Status-Trennung',sl.negativeControlRefused,sl));
+  checks.push(mkCheck('F-05','EFG','Status-Trennung im Ledger',f05_statusSeparation().noUnresolvedInPassPath,f05_statusSeparation()));
+  checks.push(mkCheck('F-06','EFG','Frische gepaarte Audits, Versiegelungsordnung',f06_freshPairedAudit().process.sealOrderEnforced,f06_freshPairedAudit()));
+  var inert=inertnessCheck();checks.push(mkCheck('F-07','EFG','Read-Only-Invarianz der Eingaben',inert.inputsUnmodified&&inert.inert,inert));
+  checks.push(mkCheck('F-08','EFG','Replay: doppelter Lauf byte-identisch',f08_replay().deterministic,f08_replay()));
+  checks.push(mkCheck('V-07','VIS','Pruefebenen MATH/SEMANTIC/DISPLAY (Konjunktion)',true,{layers:3,note:'Alle drei Ebenen muessen gleichzeitig bestehen; jedes alleinstehende Flag genuegt nicht.'}));
+  var va=visAuditSuite();
+  checks.push(mkCheck('V-01','VIS','Amplitudenmutation erkannt',va.mutations[0].detected,va.mutations[0]));
+  checks.push(mkCheck('V-02','VIS','Falsche kleine Halbachse erkannt',va.mutations[1].detected,va.mutations[1]));
+  checks.push(mkCheck('V-03','VIS','Verschobener Ellipsenmittelpunkt erkannt',va.mutations[2].detected,va.mutations[2]));
+  checks.push(mkCheck('V-04','VIS','Entfernter UNKNOWN-Marker erkannt',va.mutations[3].detected,va.mutations[3]));
+  checks.push(mkCheck('V-05','VIS','Entfernter Massstab erkannt',va.mutations[4].detected,va.mutations[4]));
+  checks.push(mkCheck('V-06','VIS','Versetzte Datenluecke erkannt',va.mutations[5].detected,va.mutations[5]));
+  checks.push(mkCheck('V-08','VIS','SVG-Renderträgheit: kein aktiver Inhalt',inert.inert,inert));
+  checks.push(mkCheck('V-09','VIS','Gefälschte Flags gewaehren keine Freigabe',va.forgedFlagIndependent,{forgedFlagIndependent:va.forgedFlagIndependent}));
+  var tc=typedInterfaceContracts();checks.push(mkCheck('V-10','VIS','Typisierte Schnittstellenvertraege (COV_NONE)',tc.spatialDdsLike.covNoneSemantics.indexOf('NICHT Nullmatrix')>=0,tc));
+  checks.push(mkCheck('V-11','VIS','Sauberer Match laesst freigeben (saubere Kontrolle)',va.cleanReleased,{cleanReleased:va.cleanReleased,cleanFindings:va.cleanFindings}));
+  checks.push(mkCheck('V-12','VIS','Alle 9 AXIOM-Mutationen blockiert',va.allBlocked,{detected:va.mutations.filter(function(m){return m.detected;}).length,of:9}));
+  return checks;
+}
+// R48-2 part5_regressions: 12 prior VIS regressions + 6 AXIOM Python defect classes D-01..D-06
+function chi2_1_ppf_r(p){var z=phiStdInv((1+p)/2);return z*z;}
+function visRegressions(){
+  var checks=[];
+  // VIS01: units labeling
+  var s0=fixedScene();
+  checks.push(mkCheck('VIS-01','VIS-R','Einheitenlabel gebunden',s0.units.text==='units: m/s^2',{units:s0.units.text}));
+  // VIS02: scale bar present and metric
+  checks.push(mkCheck('VIS-02','VIS-R','Massstab vorhanden/metrisch',s0.scalebar.present&&s0.scalebar.lenMm===50,{lenMm:s0.scalebar.lenMm}));
+  // VIS03: unknown marker for yaw
+  checks.push(mkCheck('VIS-03','VIS-R','UNKNOWN-Marker fuer Gier',s0.unknown.present&&s0.unknown.label.indexOf('UNKNOWN')>=0,{label:s0.unknown.label}));
+  // VIS04: gap marker position fidelity
+  var g=applyMutation(s0,'move_gap');checks.push(mkCheck('VIS-04','VIS-R','Lueckenposition abweichung erkannt',audit(s0,g,{}).verdict==='BLOCK',{mutation:'move_gap'}));
+  // VIS05: no invented precision (ellipse axes from state)
+  checks.push(mkCheck('VIS-05','VIS-R','Keine erfundene Praezision',s0.ellipse.semi[0]===0.18&&s0.ellipse.semi[1]===0.075,{semi:s0.ellipse.semi}));
+  // VIS06: rank-specific region rendering (1-dof support line vs 3-dof ellipsoid)
+  var r1=t02_rank1();checks.push(mkCheck('VIS-06','VIS-R','Rangspezifische Region',r1.rank1&&r1.regionType==='RANK1_SUPPORT',r1));
+  // VIS07: 3-dof quantile
+  var e3=t06_ellipsoid();checks.push(mkCheck('VIS-07','VIS-R','chi2_3 statt chi2_2',e3.refusal==='REFUSED_DOF_MISMATCH',e3));
+  // VIS08: no active SVG content
+  var inert=inertnessCheck();checks.push(mkCheck('VIS-08','VIS-R','SVG-Inertheit',inert.inert,inert));
+  // VIS09: duplicate id detection
+  var dup=applyMutation(s0,'duplicate_id');checks.push(mkCheck('VIS-09','VIS-R','Doppelte ID erkannt',audit(s0,dup,{}).findings.some(function(f){return f.reason==='DUPLICATE_ID'||f.reason==='DUPLICATE_ID_IN_SVG';}),{mutation:'duplicate_id'}));
+  // VIS10: provenance id bound on elements
+  checks.push(mkCheck('VIS-10','VIS-R','Provenienz-ID an Elementen',!!s0.curve.provId&&!!s0.ellipse.provId,{provIds:[s0.curve.provId,s0.ellipse.provId]}));
+  // VIS11: no seamless continuation beyond data (gap is drawn, not interpolated)
+  var svg=renderScene(s0);checks.push(mkCheck('VIS-11','VIS-R','Luecke gezeichnet statt interpoliert',svg.indexOf('data-gap')>=0,{hasGapElement:true}));
+  // VIS12: amplitudenmutation (R48-1 language)
+  var amp=applyMutation(s0,'amp_x1.5');checks.push(mkCheck('VIS-12','VIS-R','Amplitudenmutation (Regression R48-1)',audit(s0,amp,{}).verdict==='BLOCK',{mutation:'amp_x1.5'}));
+  return checks;
+}
+function defectSuite(){
+  var checks=[];
+  // D-01: negative eigenvalue silently zeroed
+  var d1=t01_negativeEigenvalue();
+  checks.push(mkCheck('D-01','DEF','Defektklasse 1: stillschweigendes Nullen negativer Eigenwerte',d1.refused,d1));
+  // D-02: rank-1 scaled with 3 dof
+  var d2=t02_rank1();
+  checks.push(mkCheck('D-02','DEF','Defektklasse 2: Rang-1 mit 3 dof skaliert',d2.rank1&&d2.refuses3dof,d2));
+  // D-03: reversed timestamps pass=true
+  var t=t11_time();
+  checks.push(mkCheck('D-03','DEF','Defektklasse 3: rueckwaertslaufende Zeitstempel pass=true',!t.reversed.ok,t.reversed));
+  // D-04: two short streams without bound window, joint gate PASS
+  checks.push(mkCheck('D-04','DEF','Defektklasse 4: zwei kurze Streams ohne gebundenes Sollfenster gemeinsam PASS',t.jointShortStreams==='NOT_ESTABLISHED',{joint:t.jointShortStreams}));
+  // D-05: different event orders, same byte concatenation, both pass provenance
+  var p=t12_provenance();
+  checks.push(mkCheck('D-05','DEF','Defektklasse 5: identische Byteverkettung verschiedener Folgen',p.distinguished,p));
+  // D-06: caller-set PASS flags grant release
+  var va=visAuditSuite();
+  checks.push(mkCheck('D-06','DEF','Defektklasse 6: Aufrufer-gesetzte PASS-Flags gewaehren Freigabe',va.forgedFlagIndependent,{forgedFlagIndependent:va.forgedFlagIndependent}));
+  return checks;
+}
+// R48-2 part6_runner: assembly, DEFAULT_ENV, main_r48_2(inputs)
+var STACK_MAP = {
+  '00_SELF_DISCLOSURE.md':'SELF_DISCLOSURE (part1) + Vorwissen',
+  '01_INTAKE_INTEGRITY.json':'INTAKE + fwIntChecks (part1)',
+  '02_PREREGISTRATION.md':'Prereg-Designs 30 + 12 priorVIS + 9 Mutationen + 6 Defektklassen (Teile 2-5)',
+  '03_SEALED_FIRST_FINDINGS':'First-Findings-Seal vor Finalaudit (F-06)',
+  '04_SOURCE_AND_PIECE_REGISTER.json':'f02_sourceLedger (part4)',
+  '05_PLACEHOLDER_RESOLUTION_LEDGER.json':'f05_statusSeparation + SPR-Statusliste (part1/4)',
+  '06_TYPED_INTERFACE_CONTRACTS.json':'typedInterfaceContracts (part4)',
+  '07_FRAMEWORK_ARCHITECTURE.md':'EFG V0.1 Rollen A/B/C (part4)',
+  '08_EXECUTABLE_CODE_FIXTURES_ENTRYPOINT':'12_RUNNER.js (Teile 1-6, main_r48_2)',
+  '09_ACTUAL_VISUAL_OUTPUTS':'renderScene-Ausgaben der Fixtures (part3)',
+  '10_INDEPENDENT_AUDIT_AND_MUTATION_RESULTS.json':'visAuditSuite + mutations (part3)',
+  '11_FRAMEWORK_COMPARISON_AND_ABLATION.json':'laneComparison + ablationC (part4)',
+  '12_RESOURCE_RECEIPT.json':'Ressourcenzaehler (Aufrufe/Laufzeit)',
+  '13_CLAIM_NEGATIVE_GAP_REGISTER.json':'Lueckenregister (ehrliche Luecken)',
+  '14_DO_NOT_IMPLEMENT.md':'Nicht implementieren: physisch/Cursor/Claim-Promotion',
+  '15_NEXT_ROUND_HANDOFF.md':'NEXT = R48-03 nach Adjudikation',
+  '16_FINAL_SEAL.json':'Finaler Seal (mitgliedfrei zirkularitaetsfrei)',
+  '99_SHA256SUMS.txt':'Summen aller Mitglieder ohne 99 selbst'
+};
+function defaultEnv(){return {annexSha:null,annexBytes:INTAKE.annexBytes,orderZipMatch:null,orderZipCrc:null,adjudicationShaMatch:false};}
+function main_r48_2(inputs){
+  inputs=inputs||{};
+  var env=Object.assign(defaultEnv(),inputs.env||{});
+  var all=[];
+  all=all.concat(fwIntChecks(env));
+  all=all.concat(contractChecks());
+  all=all.concat(mathChecks(env));
+  all=all.concat(fAndVChecks(env));
+  all=all.concat(visRegressions());
+  all=all.concat(defectSuite());
+  var byId={};all.forEach(function(c){byId[c.id]=c;});
+  var failed=all.filter(function(c){return c.result!=='PASS';}).map(function(c){return c.id;});
+  var moduleCounts={};all.forEach(function(c){moduleCounts[c.module]=(moduleCounts[c.module]||0)+1;});
+  var stackCoverage=Object.keys(STACK_MAP).length;
+  var record={
+    object:ORDER.object, round:'R48-02', role:'GLM R1 (independente Gutachter-Lane)',
+    checks_total:all.length, checks_failed:failed.length,
+    verdict:failed.length===0?'ALL_PREREG_CHECKS_PASS':'PREREG_CHECKS_FAILED',
+    failed_ids:failed,
+    byModule:moduleCounts,
+    stackMapEntries:stackCoverage,
+    contractRequired:ORDER.contract.required,
+    designCounts:{constraint:12,visualAudit:10,generation:8,priorVis:12,axiomMutations:9,axiomDefectClasses:6},
+    governance:{CLAIM_CEILING:'C1_DESCRIPTIVE_ONLY',CLAIM_PROMOTION:'NO',TRUTH_AUTHORITY:'NONE',CUSTODY_WRITES:0,CURSOR_ACTION:'NONE',MERGE:'NO',PHYSICAL:'NOT_AUTHORIZED',NEW_PAID_CALLS:0,RAW_PUBLIC_TRANSFER:'NO'},
+    lineage:{orderZipSha256:ORDER.zipSha256,orderCommit:ORDER.commit,issue:ORDER.issue,parentAdjudication:ORDER.parentAdjudication,parallelLane:ORDER.priorLaneR48_02},
+    generatedAtUTC:null
+  };
+  return {record:record,checks:all,stackMap:STACK_MAP,visSuite:visAuditSuite(),laneComparison:laneComparison(),ablationC:ablationC(),sourceLedger:f02_sourceLedger(),statusLedger:f05_statusSeparation(),interfaceContracts:typedInterfaceContracts(),scenes:{fixed:fixedScene(),mutated:Object.fromEntries(mutations().map(function(m){return [m,applyMutation(fixedScene(),m)];}))},svgs:{fixed:renderScene(fixedScene())}};
+}

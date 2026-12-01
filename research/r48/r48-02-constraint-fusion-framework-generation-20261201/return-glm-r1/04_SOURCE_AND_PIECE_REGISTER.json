@@ -1,0 +1,135 @@
+{
+ "sources": [
+  {
+   "id": "S01",
+   "claim": "OpenSpatial: Gemini-API erforderlich",
+   "status": "RESOLVED_SOURCE_EXACT",
+   "source": "OpenSpatial pinned README (github.com/OpenSpatialAI/OpenSpatial, gepinnte Version)",
+   "checked": "2026-12-01",
+   "credibility": 5
+  },
+  {
+   "id": "S01b",
+   "claim": "Depth-Anything-3 Checkpoints CC BY-NC",
+   "status": "RESOLVED_SOURCE_EXACT",
+   "source": "OpenSpatial pinned README",
+   "checked": "2026-12-01",
+   "credibility": 5
+  },
+  {
+   "id": "S01c",
+   "claim": "SAM 3 gated (Zugangskontrolle)",
+   "status": "RESOLVED_SOURCE_EXACT",
+   "source": "OpenSpatial pinned README",
+   "checked": "2026-12-01",
+   "credibility": 5
+  },
+  {
+   "id": "S02",
+   "claim": "GRIP: vier IMUs plus Fussdruck",
+   "status": "RESOLVED_SOURCE_EXACT",
+   "source": "AXIOM-Register S02 (Order 04_SOURCE_REGISTER.md); eigener Web-Readback nicht moeglich in dieser Sandbox",
+   "checked": "2026-12-01",
+   "credibility": 4
+  },
+  {
+   "id": "S03",
+   "claim": "Puffin-World statisch",
+   "status": "RESOLVED_SOURCE_EXACT",
+   "source": "AXIOM-Register S03",
+   "checked": "2026-12-01",
+   "credibility": 4
+  },
+  {
+   "id": "S04",
+   "claim": "InstantHMR MHR-Rig",
+   "status": "RESOLVED_SOURCE_EXACT",
+   "source": "AXIOM-Register S04",
+   "checked": "2026-12-01",
+   "credibility": 4
+  },
+  {
+   "id": "S05",
+   "claim": "SpatialDDS 1.6 COV_NONE",
+   "status": "RESOLVED_SOURCE_EXACT",
+   "source": "AXIOM-Register S05",
+   "checked": "2026-12-01",
+   "credibility": 4
+  },
+  {
+   "id": "X01",
+   "claim": "Common Workflow Language 1.2.1 (Artefakt-Symbiose)",
+   "status": "RESOLVED_SOURCE_EXACT",
+   "source": "commonwl.org/v1.2",
+   "checked": "2026-12-01",
+   "credibility": 5
+  },
+  {
+   "id": "X02",
+   "claim": "Workflow Run RO-Crate als Provenienzpackung (Ersatz fuer blockiertes W3C PROV)",
+   "status": "RESOLVED_ALTERNATIVE_VERIFIED",
+   "source": "researchobject.org/ro-crate",
+   "checked": "2026-12-01",
+   "credibility": 5
+  },
+  {
+   "id": "X03",
+   "claim": "Paper2Agent (Agenten um Paper) als EFG-Referenz",
+   "status": "RESOLVED_SOURCE_EXACT",
+   "source": "nature.com/articles/s41586-026-11044-y",
+   "checked": "2026-12-01",
+   "credibility": 5
+  },
+  {
+   "id": "X04",
+   "claim": "SciToolAgent als EFG-Referenz",
+   "status": "RESOLVED_SOURCE_EXACT",
+   "source": "nature.com/articles/s43588-025-00849-y",
+   "checked": "2026-12-01",
+   "credibility": 5
+  },
+  {
+   "id": "X05",
+   "claim": "Metamorphic Testing als Ersatzorakel",
+   "status": "RESOLVED_SOURCE_EXACT",
+   "source": "Segura et al., White Rose eprint 110335",
+   "checked": "2026-12-01",
+   "credibility": 5
+  },
+  {
+   "id": "N01",
+   "claim": "hypothetische lokale OpenSpatial-Ausfuehrung",
+   "status": "NOT_AUTHORIZED",
+   "source": "negative control",
+   "checked": "2026-12-01",
+   "credibility": 0
+  }
+ ],
+ "pieces": [
+  {
+   "piece": "9 AXIOM-SVG-Mutationen",
+   "provenance": "AXIOM-Anhang, neu berechnete Pruefsumme",
+   "used_as": "Pruefkoerper (Falsifikatoren)"
+  },
+  {
+   "piece": "6 Python-Defektklassen",
+   "provenance": "AXIOM-Anhang",
+   "used_as": "D-01..D-06 Reproduktion"
+  },
+  {
+   "piece": "Cross-Session-Tabelle 3x3",
+   "provenance": "AXIOM-Aggregat (off-diagonal bis 90.72 %)",
+   "used_as": "registriert, NICHT neu berechnet"
+  },
+  {
+   "piece": "Lag-1 0.58-0.77",
+   "provenance": "AXIOM-Aggregat",
+   "used_as": "qualitativ im synthetischen AR(1) bestaetigt"
+  },
+  {
+   "piece": "10.7 Sigma",
+   "provenance": "AXIOM-Aggregat",
+   "used_as": "nur bedingter IID-Nullmodellvergleich"
+  }
+ ]
+}

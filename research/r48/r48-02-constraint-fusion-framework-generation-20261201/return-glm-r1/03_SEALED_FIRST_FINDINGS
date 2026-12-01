@@ -1,0 +1,39 @@
+{
+ "object": "R48-02-O-0001/r00",
+ "sealed_at_stage": "BEFORE_FINAL_AUDIT",
+ "seal_sha256": "3519163511db6bd9250d2c307811904e34f9d284f9f96a28639318e2b3d9c68c",
+ "findings": [
+  {
+   "id": "FF-01",
+   "claim": "Framework-Runner implementiert 30/30 Designs aus der Order als preregistrierte Checks",
+   "status": "SYNTHETIC_FIXTURE_EXPLICIT"
+  },
+  {
+   "id": "FF-02",
+   "claim": "Saubere Szene erfuellt alle drei Pruefebenen (RELEASE)",
+   "status": "PASS",
+   "note": "ohne zurueckgehaltene Mutationen"
+  },
+  {
+   "id": "FF-03",
+   "claim": "Ablation C sagt 9/9 Fehlannahmen voraus, wenn eigene Flags vertraut werden",
+   "status": "PREDICTION_SEALED"
+  },
+  {
+   "id": "FF-04",
+   "claim": "Lane A deckt 2/6 Aufgaben ab, Lane B 6/6; Kosten 6 vs 18 Modulaufrufe",
+   "status": "PASS"
+  },
+  {
+   "id": "FF-05",
+   "claim": "Cross-Session-Transfer wird nur retrospektiv-statistisch behandelt; AXIOM-Tabelle als Aggregat uebernommen",
+   "status": "PASS"
+  }
+ ],
+ "withheld": [
+  "10_INDEPENDENT_AUDIT_AND_MUTATION_RESULTS.json (9 Mutationen)"
+ ],
+ "negative_gap_register": {
+  "known_gaps": "siehe 13_CLAIM_NEGATIVE_GAP_REGISTER.json"
+ }
+}

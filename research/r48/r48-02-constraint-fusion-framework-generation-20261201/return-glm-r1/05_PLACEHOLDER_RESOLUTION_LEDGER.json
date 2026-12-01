@@ -1,0 +1,61 @@
+{
+ "spr_statuses": [
+  "RESOLVED_SOURCE_EXACT",
+  "RESOLVED_DERIVED_WITH_ORACLE",
+  "RESOLVED_ALTERNATIVE_VERIFIED",
+  "SYNTHETIC_FIXTURE_EXPLICIT",
+  "UNKNOWN_PHYSICAL",
+  "SOURCE_GAP_EXHAUSTED",
+  "NOT_AUTHORIZED",
+  "NOT_RUN_RESOURCE",
+  "NOT_APPLICABLE"
+ ],
+ "ledger": [
+  {
+   "item": "Raster-Renderer-Ergebnisse",
+   "status": "NOT_RUN_RESOURCE",
+   "reason": "kein Browser/Renderer in der Sandbox"
+  },
+  {
+   "item": "Menschliche Lineup-Beurteilung",
+   "status": "NOT_APPLICABLE",
+   "reason": "kein menschlicher Beurteiler in dieser Lane"
+  },
+  {
+   "item": "Alle 30 Pruefdesigns, Fixtures",
+   "status": "SYNTHETIC_FIXTURE_EXPLICIT",
+   "reason": "explizit als Fixtures gekennzeichnet"
+  },
+  {
+   "item": "Rohdaten physischer Root",
+   "status": "SOURCE_GAP_EXHAUSTED",
+   "reason": "RAW privat, nur Aggregate"
+  },
+  {
+   "item": "Gier-/Yaw-Absolutlage",
+   "status": "UNKNOWN_PHYSICAL",
+   "reason": "kein Referenzrahmen verfuegbar"
+  },
+  {
+   "item": "Geraeteerfassung",
+   "status": "NOT_AUTHORIZED",
+   "reason": "Order Abschnitt 8 Systemgrenzen"
+  },
+  {
+   "item": "OpenSpatial-Abhaengigkeiten",
+   "status": "RESOLVED_SOURCE_EXACT",
+   "reason": "pinned README gelesen"
+  },
+  {
+   "item": "Provenienzverpackung",
+   "status": "RESOLVED_ALTERNATIVE_VERIFIED",
+   "reason": "RO-Crate statt blockiertem W3C PROV"
+  },
+  {
+   "item": "historische GYRO-Luecken 9+17",
+   "status": "RESOLVED_SOURCE_EXACT",
+   "reason": "AXIOM-Register, Luecken bleiben erhalten statt interpoliert"
+  }
+ ],
+ "no_unresolved_in_pass_path": true
+}

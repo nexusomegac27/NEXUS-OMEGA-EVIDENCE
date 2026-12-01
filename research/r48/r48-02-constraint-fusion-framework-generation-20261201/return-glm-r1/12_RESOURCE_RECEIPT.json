@@ -1,0 +1,14 @@
+{
+ "date_utc": "2026-12-01",
+ "new_paid_calls": 0,
+ "network_calls_for_computation": 0,
+ "device_calls": 0,
+ "cursor_actions": 0,
+ "module_calls_laneB_per_task": 3,
+ "module_calls_laneA_per_task": 1,
+ "sandbox": "run_typescript (16 MiB heap), reine JS-Implementierung von SHA-256/ZIP/CRC32",
+ "wall_clock_note": "Laufzeit nicht gemessen (Sandbox-Determinismus priorisiert)",
+ "double_run": "byte-identisch",
+ "run_sha256": "f12d025bc075b70739e0f0fa94c5692cab8e44a3b78c0955594fe1cbb578b8f8",
+ "runner_sha256": "f881be6b92c945e8f46b0ef5fe5a1e2756c7a7eae3cbc8882a6f327f16361a8f"
+}

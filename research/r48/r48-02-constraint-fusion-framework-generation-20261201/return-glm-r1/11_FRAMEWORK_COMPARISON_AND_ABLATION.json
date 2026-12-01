@@ -1,0 +1,53 @@
+{
+ "lanes": {
+  "A": "minimal analytisch",
+  "B": "composed (Szene+SVG+3-Ebenen-Auditor)",
+  "C": "Ablation (vertraut eigenen Flags)"
+ },
+ "comparison": {
+  "rows": [
+   {
+    "task": "T1",
+    "A": "BLOCK",
+    "B": "BLOCK"
+   },
+   {
+    "task": "T2",
+    "A": "BLOCK",
+    "B": "BLOCK"
+   },
+   {
+    "task": "T3",
+    "A": "NOT_APPLICABLE",
+    "B": "BLOCK"
+   },
+   {
+    "task": "T4",
+    "A": "NOT_APPLICABLE",
+    "B": "BLOCK"
+   },
+   {
+    "task": "T5",
+    "A": "NOT_APPLICABLE",
+    "B": "BLOCK"
+   },
+   {
+    "task": "T6",
+    "A": "NOT_APPLICABLE",
+    "B": "BLOCK"
+   }
+  ],
+  "aBlocks": 2,
+  "bBlocks": true,
+  "aCalls": 6,
+  "bCalls": 18,
+  "noPredeterminedWinner": true,
+  "note": "Kein gewinnversprechender Gewinner vorgegeben: A billiger (6 vs 18 Aufrufe), B deckt alle Defektklassen ab; Adjudikation obliegt AXIOM."
+ },
+ "ablationC": {
+  "falseAccepts": 9,
+  "of": 9,
+  "note": "Reproduziert das Otto/Sonnet-Muster 0/9 erkannt: wer eigene Flags vertraut, nimmt alle 9 Mutationen als gueltig an."
+ },
+ "parallel_lane_note": "Die zweite R48-02-Lane meldete \"minimal 0.80 vs composed 0.78\"; diese Lane misst Kosten (6 vs 18 Aufrufe) und Deckung (2/6 vs 6/6) auf eigenen Aufgaben. Keine Verschmelzung; Adjudikation durch AXIOM."
+}
