@@ -1,0 +1,71 @@
+{
+  "object": "R47-06_CLAIM_EVIDENCE_CONFLICT_LEDGER",
+  "round": "R47-06",
+  "date": "2026-12-01",
+  "entries": [
+    {
+      "id": "CEC-06-01",
+      "claim": "Korrekturformel T0005 0.25*(v+4*u_b^2) ist die wissenschaftlich korrekte Variante",
+      "evidence": ["R47-5 T0005: naive .102 / original .83825 / corrected .94975 (seed 47051, 4000 reps)", "eigene Replica R47-6: naive .0915 / original .8305 / corrected .9505 (RET-08 anchor)", "SYM06-01 fusionVerify coverage .9495 im Fenster [0.93,0.97]"],
+      "status": "SUPPORTED_DESCRIPTIVE",
+      "note": "Ordnung naive < original < corrected reproduziert; keine Formal-Kreditierung"
+    },
+    {
+      "id": "CEC-06-02",
+      "claim": "Valide Digest+Signatur belegen wissenschaftliche Korrektheit",
+      "evidence": ["SYM06-02: valide Identität, Coverage .858 außerhalb Fenster → REJECT terminal"],
+      "status": "REFUTED",
+      "note": "Identität ≠ Wissenschaft; Gate-Trennung erforderlich"
+    },
+    {
+      "id": "CEC-06-03",
+      "claim": "NIS/NEES-Mean-Tests genügen als Konsistenznachweis",
+      "evidence": ["FUS06-12: NIS≡1 besteht Mean-Test, versagt Verteilungs-/Whiteness-Test", "AXIOM NIS-mean-Counterexample (χ²-Sim mean 1.008148, coverage .946625)"],
+      "status": "REFUTED",
+      "note": "Verteilungs- + Whiteness- + Cross-Run-Coverage-Tests sind Pflicht"
+    },
+    {
+      "id": "CEC-06-04",
+      "claim": "CI heilt unbekannte Abhängigkeit und Bias",
+      "evidence": ["FUS06-07: CI konservativ bei unbekannter ρ (Coverage ≥ nominal über Sweep), ABER falsch deklarierte Konservativität .6898, Bias-Sweep .888→.370"],
+      "status": "PARTIALLY_REFUTED",
+      "note": "CI konservativ nur bei konsistenten Inputs; kein Heiligungs-Claim"
+    },
+    {
+      "id": "CEC-06-05",
+      "claim": "Skill-Nutzen ohne Scope-Bindung übertragbar",
+      "evidence": ["SO06-02/08: SCOPE_MISMATCH außerhalb Scope, kein Nutzen; NS005 bleibt scoped"],
+      "status": "REFUTED",
+      "note": "Transfer erfordert Re-Verification"
+    },
+    {
+      "id": "CEC-06-06",
+      "claim": "Deterministische Fixture-Pilotwerte belegen LLM-Wirksamkeit",
+      "evidence": ["PL: Holdout A0=0, A1=A2=A3=1 an deterministischer Fixture"],
+      "status": "NOT_CLAIMABLE",
+      "note": "NOT_LLM_EFFICACY; Custodian NOT_ESTABLISHED; algorithm correctness only"
+    },
+    {
+      "id": "CEC-06-07",
+      "claim": "Diese Lane ist eine unabhängige Modellfamilien-Verifikation",
+      "evidence": ["00_SELF_DISCLOSURE: GLM/Z.ai-Familie hat R47-1/3/4/5-Rücklieferungen erzeugt; Prior-Exposure der SOPs"],
+      "status": "REFUTED_SELF_DECLARED",
+      "note": "Rollenidentität ≠ Modellfamilienidentität; same-actor tests are not external verification"
+    },
+    {
+      "id": "CEC-06-08",
+      "claim": "Source-exakte PCG64-Replikation der AXIOM-Witness",
+      "evidence": ["kein numpy in Sandbox; mechanistische LCG+Box-Muller-Replica mit vorab verbreiterten D-REP-Toleranzen"],
+      "status": "NOT_RUN_HONEST",
+      "note": "Ordnungen replizieren, Absolutwerte generatorbedingt; same seed ≠ independent replication"
+    },
+    {
+      "id": "CEC-06-09",
+      "claim": "Live Agent-Border funktioniert/ist ausgefallen",
+      "evidence": ["live Surface CACHE_MISS in R47-5; keine Live-Tests in R47-6"],
+      "status": "SOURCE_GAP",
+      "note": "weder Funktions- noch Outage-Claim; mock Fixtures only"
+    }
+  ],
+  "rule": "Jeder Claim trägt actual/producer-reported/design/NOT_RUN-Disposition + Quelle + Test-ID; keine Promotion, keine Truth-Authority"
+}

@@ -1,0 +1,43 @@
+{
+  "object": "R47-06_COVERAGE_AND_RESOURCE_RECEIPT",
+  "round": "R47-06",
+  "date": "2026-12-01",
+  "deep_research_budget": {
+    "queries_max": 12,
+    "primary_objects_max": 20,
+    "retries_max": 2,
+    "used": { "queries": 3, "primary_objects_directly_inspected": 9, "retries": 2 },
+    "verdict": "WITHIN_BUDGET"
+  },
+  "witness_budget": {
+    "witnesses_preregistered": 52,
+    "witnesses_executed": 52,
+    "witnesses_passed": 52,
+    "witnesses_skipped": 0,
+    "sections": { "X00": "6/6", "FUS06": "12/12", "SO06": "8/8", "AB06": "8/8", "SYM06": "4/4", "PL": "6/6", "RET": "8/8" },
+    "acceptance": "ALL_PREREG_CHECKS_PASS"
+  },
+  "execution_environment": {
+    "sandbox": "run_typescript (16 MiB heap, maxProgramOperations 1024, kein Node/npm/numpy, kein Netz im Witness-Code)",
+    "bash": "base64/md5sum vorhanden; kein sha256sum/python/node → eigene SHA-256-Implementierung (Selbsttest: sha256('abc')=ba7816bf…15ad PASS, crc32(123456789)=0xCBF43926 PASS)",
+    "generator": "eigener LCG (32-bit) + Box-Muller; KEIN numpy/PCG64"
+  },
+  "actual_scorer_calls": { "A0": 16, "A1": 16, "A2": 20, "A3": 20, "counted_by": "counted-scorer wrapper, Toleranz 0" },
+  "actual_learning_calls": { "A0": 0, "A1": 0, "A2": 4, "A3": 4 },
+  "label_access": { "A0": 0, "A1": 0, "A2": 4, "A3": 4 },
+  "holdout_receipt": {
+    "pl_digest": "264e5b8b33e6f8bab641bc721b5ff0d88ceed0957c903637b679fdff10166b8b",
+    "so06_digest": "14b07e81749d16684456d353054989675cc3e9a46457f152196fdc749493c798",
+    "frozen_before_execution": true
+  },
+  "incidents": [
+    { "id": "INC-01", "issue": "read_file trunciert ~64 KB / zeilenlimitiert", "mitigation": "Runner aus parts/ in run_typescript konkateniert; order.zip.b64 seitenweise (offset/limit 500, was_truncated/next_offset) geladen" },
+    { "id": "INC-02", "issue": "16 MiB Heap-Limit: Runner+Member+Ausführung in einem Call nicht möglich", "mitigation": "sektionsweise Ausführung (__sections), kompakte Rückgaben" },
+    { "id": "INC-03", "issue": "maxProgramOperations 1024: performance.now() zählt als Operation", "mitigation": "Timing-Sample reduziert 2000/200 → 300/60 bzw. 40er Sample (D-08-Klasse); p50=p95=p99=0 (Timer-Auflösung), kein p95≤1s-Claim" },
+    { "id": "INC-04", "issue": "kein numpy/PCG64", "mitigation": "mechanistische Independent-Replica, D-REP-Toleranzen vorab verbreitert; PCG64 source-exact replay NOT_RUN" }
+  ],
+  "candidate_revisions_used": "≤3 je Task (max 1 je Kandidat nötig)",
+  "forced_consumption": false,
+  "forced_pass": false,
+  "custody_writes": 0
+}

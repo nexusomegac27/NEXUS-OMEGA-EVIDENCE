@@ -1,0 +1,40 @@
+{
+  "object": "R47-06_LABYRINTH_AND_R09_DELTA",
+  "round": "R47-06",
+  "date": "2026-11-30",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "labo_spiral_position": {
+    "closed": ["R47-00", "R47-01", "R47-02", "R47-03", "R47-04", "R47-05"],
+    "this_round": "R47-06 (return produced, awaiting AXIOM_ADJUDICATION_ONLY)",
+    "planned": ["R47-07 WIRE (recommendation only)", "R47-08 SYSTEM (actual integrated mock)", "R47-09 CROSSCHECK then scoped update commission", "R47-10 CLOSEOUT (final consolidated science)"]
+  },
+  "r47_09_ab_delta": {
+    "object": "R47-09-AB-O-0001/r00",
+    "issue": 48,
+    "state_preserved": "PLANNED_OPERATOR_DIRECTIVE_BOUND_NOT_DISPATCHED",
+    "plan_anchor": {
+      "source": "R47-05 member 04_AGENT_BORDER_R09_PLAN.md",
+      "sha256": "54b87aefc13c1132b6b68cb5e1383526f1b15bd4deb2b5840ff1dd9ed93f3e3b",
+      "preserved_byte_exact": true
+    },
+    "delta_from_this_round": [
+      "ADD to R09 mandatory negative suite: all six AB defect classes reproduced and closed in R47-6 (AB06-01..08: AUTHORITY_UNVERIFIED, MANIFEST_EMPTY/INCOMPLETE, NEGATIVE_SIZE/DIGEST_INVALID/PATH_ALIAS_REJECTED, ADOPTION_BLOCKED_REJECTED + subject-bound approvals, immutable bytes + monotone rollback rev3/rev4 + PAYLOAD_BYTES_MISSING, TOCTOU closed AUTHORITY_REVOKED/EXPIRED/STALE_REVISION_DENIED, public-safe projection + inert untrusted data, UNKNOWN typed + idempotent retry + independent readback).",
+      "ADD four SS counterprobes to R09 suite: self-approval block, token-neutrality spoofing, private-marker leakage in public projection, fabricated-success-on-lost-ACK.",
+      "ADD SYM negative suite: valid identity with wrong science must REJECT (SYM06-02), correct science with wrong scope/authority must fail independently (SYM06-03), candidate receipt never implies adoption authority (SYM06-01/04).",
+      "ADD NIS/NEES mean-only suite: distribution + whiteness + cross-run coverage tests mandatory alongside mean tests (FUS06-12).",
+      "ADD EGRR precondition proof requirement for E0 route with typed fallback (SO06-06)."
+    ],
+    "still_open_for_r09": "live/registry parity gap remains SOURCE_GAP; crash/recovery and end-to-end proof under real concurrency remain R47-08 targets; no outage claim, no dispatch, planning only"
+  },
+  "claim_gaps_retained": [
+    "PHYSICAL_Q_R NOT_ESTABLISHED",
+    "PHYSICAL_NIS_NEES NOT_COMPUTED",
+    "CUSTODIAN NOT_ESTABLISHED",
+    "LIVE_AGENT_BORDER SURFACE SOURCE_GAP (no downtime proof)",
+    "PCG64_SOURCE_EXACT_REPLAY NOT_RUN (no numpy in sandbox; mechanistic replica instead, D-REP)",
+    "ACL 2026.findings-emnlp.1427 full paper SOURCE_GAP (index only)",
+    "RSEClaw / HAC-DANIS / arXiv 2609.10750 QUARANTINED"
+  ],
+  "no_round_unlock": true,
+  "next": "AXIOM_ADJUDICATION_ONLY"
+}

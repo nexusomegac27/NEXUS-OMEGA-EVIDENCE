@@ -1,0 +1,66 @@
+{
+  "object": "R47-06_RESULTS_ACCEPTED_RUN_RECORD",
+  "round": "R47-06",
+  "record_date": "2026-12-01",
+  "acceptance": "ALL_PREREG_CHECKS_PASS",
+  "total_witnesses": 52,
+  "passed": 52,
+  "execution_mode": "section-wise (16-MiB-heap/op-budget constraints); every section accepted run on final runner version or on a version differing ONLY in unrelated section code (documented below)",
+  "runner": {
+    "file": "16_R47_06_WITNESSES_RUNNER.js",
+    "sha256": "2605245fb1206d5a7cbb0463ce4f375f486bc82b5941958f5db6a4fed0f6af40",
+    "chars": 89131,
+    "bytes_on_disk": 89135,
+    "note": "SHA-256 computed with own verified implementation over the parts-concat source actually executed; disk file byte-identical to parts concatenation"
+  },
+  "sections": { "X00": "6/6", "FUS06": "12/12", "SO06": "8/8", "AB06": "8/8", "SYM06": "4/4", "PL": "6/6", "RET": "8/8" },
+  "key_numbers": {
+    "fus06_01_replica_seed_478601_N20000_T60": {
+      "correct": { "covEnd": 0.9504, "covMean": 0.94969, "NEES": 1.002619, "NIS": 1.002453, "lag1": 0.001273, "RMSE": 0.177673 },
+      "wrongdt_fix005": { "covEnd": 0.802, "NEES": 1.830472, "NIS": 1.222501 },
+      "naive_AVG1D": { "covEnd": 0.50685, "NEES": 5.338736, "NIS": 0.678391, "lag1": 0.823419 },
+      "axiom_reference_seed_470601": { "covEnd": [0.94905, 0.908, 0.68365], "nees_x": [0.9918471839, 1.3597085695, 3.8531484262], "nis": [0.9988541358, 1.1252695331, 0.5024968429], "lag1": [-0.0000699932, 0.0917420911, 0.6869542454], "rmse": [0.1237591798, 0.1341561479, 0.3140620669] },
+      "strict_orderings_hold": true
+    },
+    "fus06_12_mean_only_counterexample": { "constInside": 1.0, "tailHi": 0, "chiSimMean": 1.008148, "chiSimCoverage": 0.946625, "ar1Mean": 0.924038, "ar1Lag1": 0.946161, "coverageCorrect": 0.95008, "coverageOverconfidentMutant": 0.74773 },
+    "so06_04_holdoutDigest": "14b07e81749d16684456d353054989675cc3e9a46457f152196fdc749493c798",
+    "pl_holdoutDigest": "264e5b8b33e6f8bab641bc721b5ff0d88ceed0957c903637b679fdff10166b8b",
+    "pilot": { "scorerCalls": { "A0": 16, "A1": 16, "A2": 20, "A3": 20 }, "learningCalls": { "A0": 0, "A1": 0, "A2": 4, "A3": 4 }, "holdout": { "A0": 0, "A1": 1, "A2": 1, "A3": 1 }, "condSeeds": { "C00": 479001, "C01": 479002, "C10": 479003, "C11": 479004 }, "devSeeds": [479011, 479012, 479013, 479014], "holdoutSeeds": [479021, 479022, 479023, 479024], "descriptive_only": "NOT_LLM_EFFICACY; NO winner forced" },
+    "sym06": { "valid": { "coverage": 0.9495, "F": 1.25, "state": "CANDIDATE_RECEIPT_VERIFIED", "adoption": "ADOPTION_NOT_AUTHORIZED" }, "wrongScience": { "coverage": 0.858, "F": 0.75, "verdict": "REJECT terminal" }, "scopeOrAuthority": ["SCOPE_MISMATCH", "AUTHORITY_REVOKED"], "costBaselineVsReuse": { "baselineReps": 4000, "reuseReps": 400, "ratio": 10, "retentionAfterRollback": true } },
+    "ab06": { "rollback1": { "rev": 3, "restoredFrom": 1 }, "rollback2": { "rev": 4, "restoredFrom": 1 }, "tokenNeutrality": { "issuedTokens": 0 } }
+  },
+  "preregistration_amendments": [
+    { "id": "AMENDMENT-1", "date": "2026-12-01", "status": "pre-first-accepted-run", "items": ["wrong-dt mutant fixed dt=0.005s", "naive variant AVG1D fixed", "skill fixture Tier-2 rule (a*b+7)%101 with length-matched irrelevant (a*b+8)%101 and calibrated abstention no-skill", "holdout digest 264e5b8b…6b8b sealed (makeTasks(479099,6))", "Cholesky selftest orientation A=L·Lᵀ", "AB06-05 second rollback = monotone NEW revision (rev4, restoredFrom 1)", "FUS06-12 T2=20000, Nc=40000, |arMean−1|≤0.15", "FUS06-06 ρ=0.3, blueVar 0.9579<1"] },
+    { "id": "AMENDMENT-2", "date": "2026-12-01", "status": "pre-first-accepted-RET-run", "items": ["RET-03 premise corrected: R47-5 ZIP SHAs are sidecar/PR #494-anchored and intentionally absent from 99_SHA256SUMS.txt; witness now checks absence-in-manifest + manifest binds results+final seal"] }
+  ],
+  "deviations_ledger": [
+    { "id": "D-01", "class": "D-06 pre-accepted-run", "desc": "sha256 implementation: output word endianness fixed to big-endian; selftest sha256('abc')=ba7816bf…15ad PASS (inherited from R47-5 runner line)" },
+    { "id": "D-02", "class": "D-06 pre-accepted-run", "desc": "cholUpdate: x-update corrected (xx[i]=c*xx[i]−s*L[i][k], column append without sign factor); updateDev 6.66e-16; downdate passes after same fix (downdateDev 6.66e-16)" },
+    { "id": "D-03", "class": "D-06 pre-accepted-run", "desc": "Van Loan Qd = Phi*exp(M)[0][1]: missing Phi factor added" },
+    { "id": "D-04", "class": "D-06 pre-accepted-run", "desc": "chi-square stream consumes one gaussian per rep (z=g(); v2=z*z), not cos·sin reuse" },
+    { "id": "D-05", "class": "D-06 pre-accepted-run", "desc": "miniKF missing prediction step added (pp += q*dt)" },
+    { "id": "D-06", "class": "D-06 pre-accepted-run", "desc": "Blue fusion cross-covariance rho=0.3 per AMENDMENT-1; PSD fixture [[1,1],[1,1]]" },
+    { "id": "D-07", "class": "D-06 pre-accepted-run", "desc": "AB06-03: path-alias check runs BEFORE required-member check; AB06-06 expired test uses fresh subject (revoke-only poisoning avoided)" },
+    { "id": "D-08", "class": "D-08 resource", "desc": "timing samples reduced (op budget 1024, performance.now counts): SO06-06 40-sample, p50=p95=p99=0 at timer resolution; no p95<=1s claim possible (proposed only)" },
+    { "id": "D-09", "class": "D-06 pre-accepted-run", "desc": "SYM06 formula strings used '^' which JS evaluates as XOR (not power): corrected to '**' (u_b**2). Pre-corrected SYM06 run 0/4; corrected run 4/4 PASS. Coverage corrected formula with F=1.25: 0.9495 inside preregistered window [0.93,0.97]" },
+    { "id": "D-10", "class": "D-06 pre-accepted-run", "desc": "BORDER submit digest must be SHA-256 OF the submitted bytes: fixed digest: cap.digest → digest: sha256Hex(cap.digest) with bytes: cap.digest, size: cap.digest.length" },
+    { "id": "D-11", "class": "D-06 pre-accepted-run", "desc": "RET-03 corrected per AMENDMENT-2 (see amendments)" },
+    { "id": "D-12", "class": "logistics", "desc": "runner assembled from parts/ files (read_file truncates ~64 KB); order.zip.b64 loaded via paged reads (offset/limit 500, was_truncated/next_offset); 4-byte char/byte delta between JS char count (89131) and disk bytes (89135) from multi-byte UTF-8 characters in source comments" },
+    { "id": "D-13", "class": "D-REP", "desc": "no numpy/PCG64 in sandbox: mechanistic LCG+Box-Muller independent replica with preregistered widened tolerances; PCG64 source-exact replay NOT_RUN" },
+    { "id": "D-14", "class": "provenance", "desc": "accepted runs X00/FUS06/SO06/AB06 captured on runner versions identical in their section code to the final version; SYM06 re-run on final version; PL+RET final run 14/14 on final version (RET-03 fix touches only RET section); final full-52 evidence = section-wise accepted runs + final SYM06 + final PL/RET runs" }
+  ],
+  "regression_bindings": {
+    "r47_4_results": "b3f636e40a98d63ec18895c5598a5d919d1506d72da589bdba22bb8cc9dc5b50",
+    "r47_4_runner_sha_in_results": "84564cedc0622fbc34db4512ed32336bac9931df5c0361758bef5e5b6cc43521",
+    "r47_4_prereg_mention": "282ea291c4a8a24a537ae87d42ba18cf0416aed09fc6f93a296599c18b5899d7",
+    "r47_5_prereg": "1343cfb6cb6bd794090039e6186714b96cda9582c829a034fe4b2afbc4d257fa",
+    "r47_5_results": "4f440fb06d1d76a29a41c9c0328e93876fdb71554cc23236322775fded00495f",
+    "r47_5_final_seal": "c5d2ba2dee9861b63086b399bc9b0fb6bfb86bc58a8f7db10351c88b458ec56e",
+    "r47_5_full_stack_zip": "e4bb23289285be17df7729fa846f5def32202da20cc2e50835197d499eb363ec",
+    "r47_5_seal_zip": "51f829a15805ff8c8d7642a2265e546a0a066719e99fba48fbe52a5741b1ce57",
+    "parent_zip": "4b9b114b088ae6c302d8c3d40de99493ecd32d9338bfc7219f5f4383a436a25a",
+    "order_zip": "03d53909433f0ce359a057e385d8caa4e359ddf72763df81273ef8a6d1e6edc5"
+  },
+  "honest_gaps": ["PCG64 source-exact replay NOT_RUN", "PHYSICAL_NIS_NEES NOT_COMPUTED", "custodian NOT_ESTABLISHED", "live agent-border SOURCE_GAP", "ACL 2026.findings-emnlp.1427 full paper SOURCE_GAP", "crash/recovery + end-to-end under concurrency: R47-08 targets, NOT_RUN"],
+  "next": "AXIOM_ADJUDICATION_ONLY"
+}
