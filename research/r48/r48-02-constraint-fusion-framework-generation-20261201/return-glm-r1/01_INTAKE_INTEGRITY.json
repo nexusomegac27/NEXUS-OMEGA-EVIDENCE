@@ -1,0 +1,41 @@
+{
+ "object": "R48-02-O-0001/r00",
+ "annex": {
+  "bytes": 32499,
+  "sha256": "f2ecc5ebb2078aad906448cbf7ea66d47ff0ebaed6d881f356f5f3ffb17f0205",
+  "external_anchor": "NOT_PUBLISHED_BY_OPERATOR (Identity first registered here)"
+ },
+ "order_zip": {
+  "bytes": 161423,
+  "sha256": "f3156f4abceb91a2e4762bc01e4250235ed8db1acf252858b4a545067c7136bf",
+  "members": 10,
+  "all_stored": true,
+  "crc_verified": "10/10",
+  "independent": "MATCH"
+ },
+ "order_commit": "1aa5c301996293c773fd42900cd194b8a4ec50ec",
+ "issue": {
+  "number": 57,
+  "url": "https://github.com/nexusomegac27/NEXUS-OMEGA-PRIVATE-SCIENCE-CUSTODY/issues/57",
+  "read": "FULL"
+ },
+ "parent_adjudication": {
+  "id": "R48-01-A-0001/r00",
+  "sha256": "1780bb561fce6c951d0d3f67dea207ac5828a3d9e8402a4f1cee5da651562d0b",
+  "verified": true
+ },
+ "parallel_lane": {
+  "issue": 58,
+  "comment": 7322677432,
+  "zip_bytes": 255549,
+  "zip_sha256": "542feed404cade89c07f1285831c50d8ece54c37d96cd9689a33e469561e1618",
+  "commit": "60a0e0dcdc7d9811fcc14c3ea755e88f77751fd0",
+  "disposition": "SEPARATE_LANE_NO_MERGE_CODE_NOT_INSPECTED"
+ },
+ "physical_root": {
+  "bytes": 5211407,
+  "sha256": "b97a3edf4a619883c6bac0dbd9e129b3ca4eafca7211ca6812b2b899e077eb35",
+  "access": "IDENTITY_ONLY_RAW_PRIVATE_BYTES_NOT_REHASHED"
+ },
+ "custody_writes": 0
+}
