@@ -1,0 +1,41 @@
+{
+ "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+ "negative_results": [
+  {
+   "id": "N-01",
+   "claim": "Kein echter Browser-/Raster-Renderer: SVG-Ausgaben sind Text-Fixtures",
+   "status": "NOT_RUN_RESOURCE"
+  },
+  {
+   "id": "N-02",
+   "claim": "Keine menschliche Lineup-Beurteilung moeglich",
+   "status": "NOT_APPLICABLE"
+  },
+  {
+   "id": "N-03",
+   "claim": "Kein Android/OTA/Geraet; Defektklassen nur als Logik-Reproduktion",
+   "status": "NOT_AUTHORIZED"
+  },
+  {
+   "id": "N-04",
+   "claim": "Keine LLM-Arme im Framework (keine Modell-Inferenz im Loop)",
+   "status": "SYNTHETIC_FIXTURE_EXPLICIT"
+  },
+  {
+   "id": "N-05",
+   "claim": "Cross-Session-Tabelle nicht neu berechnet (Rohdaten privat); synthetische Retrospektiv-Statistik als Rueckhalt",
+   "status": "SOURCE_GAP_EXHAUSTED"
+  },
+  {
+   "id": "N-06",
+   "claim": "GLM-Familien-Caveat: Alle Befunde aus dieser einen Lane, kein Cross-Family-Claim",
+   "status": "NOT_APPLICABLE"
+  },
+  {
+   "id": "N-07",
+   "claim": "MC-Orakel-Toleranz 5 Prozent; exakte Orakel-Exaktheit nur fuer die Testfunktion geprueft",
+   "status": "RESOLVED_DERIVED_WITH_ORACLE"
+  }
+ ],
+ "honest_limits": "10.7-Sigma bleibt bedingter IID-Vergleich; historische 9+17 GYRO-Luecken bleiben erhalten."
+}
