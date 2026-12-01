@@ -1,0 +1,27 @@
+{
+  "sealType": "SEALED_FIRST_FINDINGS",
+  "protocol": "First-Findings-Seal VOR Enthuellung der Kandidaten-Endwerte (F-06-Muster): die folgenden Befunde stammen aus der quellenexakten B0-Wiederholung, wurden gesiegelt, und erst danach wurde die revidierte Kandidatenbatterie (B2 r2, Finallauf) ausgewertet.",
+  "firstFindings": [
+    {
+      "id": "H1_MKCHECK_PRODUCER_BIAS",
+      "finding": "Das R48-02-mkCheck setzte result: detail.result || 'PASS' und bewertete die Pruefpraedikate nicht. Die R48-02-Meldung 67/67 PASS war ein unbedingter Produzentenbefund.",
+      "evidence": "quellenexakte B0-Wiederholung mit korrektem mkCheck: 9 echte FAILs (RET-T-03, RET-T-09, RET-T-12, RET-D-05, SO-10, SO-11, VIS-07, VIS-11, UNC-03); Defektklassen: MC-Orakel ohne Kovarianz, Degradation 0 durch synthetische Drift-Freiheit, falsch konstruierter Byteverkettungs-Vergleich, B2-Gate ohne Halbachsen-Envelope, parseAttrs ohne Ziffern, No-op-Fixture-Mutation, Vorzeichenfehler missing"
+    },
+    {
+      "id": "B0_CONTROL_BLINDNESS",
+      "finding": "B0 akzeptiert 84/84 Sichtbarkeitsmutanten (kein per-element Sichtbarkeits-Gate); bestaetigt AXIOM X0001 bis X0004 am eigenen Produzenten.",
+      "evidence": "gepaarter Lauf, Evaluator frozen r0"
+    },
+    {
+      "id": "PR500_REPAIR",
+      "finding": "PR500 war INVALID_PADDING (letzte Base64-Gruppe A===, strikt ungueltig, tolerant 1 Byte kurz); beide R48-02-ZIPs quellenexakt rekonstruiert und mit den urspruenglich angekündigten SHA-256-Werten MATCH.",
+      "evidence": "Full-ZIP 74.899 B d5b2b2c146e04c9cd10586f7b0bed1fe3f10d35c8468d252d83650d3ca3664c3, Seal-ZIP 7.192 B 72e40251fbaa7d330e2ee26c2dc9829fcc18b344545b48eb301c5d87d8844348, Repair-Commit acfcc7583af1dc1c8624ca94f0c74d034859cb00"
+    }
+  ],
+  "seal": {
+    "algorithm": "SHA-256",
+    "preimageDescription": "JSON.stringify({findings: firstFindings, sealedBefore: 'finalaudit'})",
+    "value": "10000fe5c6ee022876f11270939051d64ce72d7ad2e8df4f02b08f3adc879449",
+    "note": "zirkularitaetsfrei: Seal ueber die findings-Struktur, nicht ueber die Datei"
+  }
+}
