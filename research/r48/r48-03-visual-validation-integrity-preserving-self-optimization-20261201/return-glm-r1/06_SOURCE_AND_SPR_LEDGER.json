@@ -1,0 +1,77 @@
+{
+  "sourceRegister": [
+    {
+      "id": "S01",
+      "name": "OpenSpatial (VINHYU/OpenSpatial)",
+      "url": "https://github.com/VINHYU/OpenSpatial",
+      "inspected": true,
+      "correction": "Locator-Korrektur laut R48-02-Adjudikation: VINHYU/OpenSpatial @e1d779e (Sep 2 2026, ECCV 2026), NICHT OpenSpatialAI/OpenSpatial (blockiert/leer, nicht als Alias angenommen)",
+      "observations": "Gemini-Prompt, Depth Anything 3, SAM 3, DA3 CC BY-NC 4.0, SAM3 gated HF",
+      "spr": "RESOLVED_SOURCE_EXACT"
+    },
+    {
+      "id": "S02",
+      "name": "Reflexion (NeurIPS 2023)",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023",
+      "inspected": true,
+      "observations": "Abstract-Ebene via NeurIPS-2023-Proceedings inspiziert (exakte Paper-URL in dieser Lane nicht rekonstruiert, daher Listen-URL); Reflexion als B1-Kontrollfamilie (verbal feedback, NOT_LLM_EFFICACY-Label)",
+      "spr": "RESOLVED_SOURCE_EXACT"
+    },
+    {
+      "id": "S03",
+      "name": "Conformal prediction beyond exchangeability (arXiv 2202.13415)",
+      "url": "https://arxiv.org/abs/2202.13415",
+      "inspected": true,
+      "observations": "Barber/Candes/Ramdas/Tibshirani; Grundlage fuer UNC-04 (bedingte Austauschbarkeit, Bloecke)",
+      "spr": "RESOLVED_SOURCE_EXACT"
+    },
+    {
+      "id": "S04",
+      "name": "MDN: SVG visibility (rendering model) und display property",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/visibility",
+      "inspected": true,
+      "observations": "visibility/display-Semantik fuer das Sichtbarkeits-Gate",
+      "spr": "RESOLVED_SOURCE_EXACT"
+    },
+    {
+      "id": "S05",
+      "name": "Segura: metamorphic testing (whiterose eprints 110335)",
+      "url": "https://eprints.whiterose.ac.uk/110335/",
+      "inspected": true,
+      "observations": "Metamorphe Beziehung als Positivpartner-Pflicht (benign reorder muss RELEASE erzeugen); aus R48-2 uebernommen",
+      "spr": "RESOLVED_SOURCE_EXACT"
+    },
+    {
+      "id": "S06",
+      "name": "W3C SVG2 CR (beide URLs)",
+      "url": "https://www.w3.org/TR/SVG2/",
+      "inspected": false,
+      "observations": "In dieser Lane nicht abrufbar (blockiert); Spec-Anker aus R48-2 uebernommen, nicht neu inspiziert",
+      "spr": "SOURCE_GAP_EXHAUSTED"
+    },
+    {
+      "id": "S07",
+      "name": "RecurSciBench (arXiv 2611.32508), Self-Evolving (arXiv 2610.25858), Feedback-Free (arXiv 2611.25534)",
+      "url": "https://arxiv.org/abs/2611.32508",
+      "inspected": "metadata_only",
+      "observations": "Nur Operatorebene (Metadaten), keine Volltextinspektion; entsprechend geringere Glaubwuerdigkeitsstufe",
+      "spr": "RESOLVED_DERIVED_WITH_ORACLE"
+    },
+    {
+      "id": "S08",
+      "name": "Order R48-03 inkl. 04_SOURCE_REGISTER.md der Order (S01-S08 der Order)",
+      "url": "doclib://Order R48-03 (ZIP 8c315351...)",
+      "inspected": true,
+      "observations": "Auftragsseitige Quellen und Witness-Subset (fa693ef1..., 2588dd3c..., 67abd665...)",
+      "spr": "RESOLVED_SOURCE_EXACT"
+    }
+  ],
+  "sprLaw": ["RESOLVED_SOURCE_EXACT", "RESOLVED_DERIVED_WITH_ORACLE", "RESOLVED_ALTERNATIVE_VERIFIED", "SYNTHETIC_FIXTURE_EXPLICIT", "UNKNOWN_PHYSICAL", "SOURCE_GAP_EXHAUSTED", "NOT_AUTHORIZED", "NOT_RUN_RESOURCE", "NOT_APPLICABLE"],
+  "sprUsage": {
+    "SYNTHETIC_FIXTURE_EXPLICIT": "alle 84 Mutanten und die Szene fixedScene sind explizite Synthetik (Evaluator frozen r0 als Wahrheitsquelle)",
+    "NOT_RUN_RESOURCE": "echtes Pixel-Raster (CairoSVG/Browser)",
+    "UNKNOWN_PHYSICAL": "UNC-06 frisches Holdout, echte Feld Daten",
+    "SOURCE_GAP_EXHAUSTED": "W3C SVG2 in dieser Lane"
+  },
+  "note": "Es wurden ausschliesslich inspizierte URLs verlinkt; S06 ist als nicht inspiziert markiert und fuehrt deshalb SOURCE_GAP_EXHAUSTED."
+}
