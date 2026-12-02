@@ -1,0 +1,30 @@
+{
+  "object": "R48-06-O-0001/r00",
+  "sealType": "FIRST_FINDINGS_SEAL",
+  "date": "2026-12-02",
+  "lane": "GLM R1",
+  "sealedBefore": "11_INDEPENDENT_AUDIT_AND_MUTATION.md (Finalaudit) und 17_FINAL_SEAL.json",
+  "firstFindings": {
+    "runSha256": "ce8d394fcf589145c7e110bbdf2106eeff62ecf5f95345ac8675973048bb07e7",
+    "checks_total": 81,
+    "checks_failed": 0,
+    "verdict": "ALL_PREREG_CHECKS_PASS",
+    "retention": {
+      "r5": { "checks": 65, "runSha256": "b5e4a641b5104d04330c77bb95d3aba49d3ba19d20d1a492e651b970dca7ae8f", "reproduced": true },
+      "r4": { "checks": 59, "runSha256": "bce83685b9e8ddb3d47b790f3e05657d9b81d4dc563cda8f4bac71dd28eb0316", "reproduced": true },
+      "r3": { "checks": 103, "runSha256": "6020109611008650a022d01367e2e950f552150754aef86d4a69a3b3cab7088a", "reproduced": true }
+    },
+    "headlineFindings": [
+      "X11/X06-Replikation (distribution level, eigenes LCG): seed 480502 -> 3409/212 (naiv/session), seed 480602 -> 3380/208; numpy-Referenz 3365/204 bzw. 3391/187",
+      "Kalibrierung: naive SE an rotem Rauschen 11.8% Fehlalarm (X-Befund 11.3%), Block-Mittel L=5 5.7%",
+      "X08/X09/X10 im Broker V0.3 geschlossen: STALE_REPLAY_DENIED, DENY_UNKNOWN_POLICY, DENY_EMPTY_ARTIFACT",
+      "Vacuity-Klassifikator 6/6 korrekt inkl. FR=0 (ehrliche Negative/Abstentions werden nicht abgelehnt)",
+      "X12 exakt repliziert: allow FA4/FR0, deny FA0/FR4, structural AND FA0/FR0; Bounds n=8/20/48/59/299 exakt",
+      "Kovarianz-Fusion: naiv 12.8%, joint 4.0%, CI 2.8% Fehlalarm (rho=0.8)",
+      "R7-Eligibility NEGATIV: 4 SOURCE_GAPs (B3/C1/C3/E2), kein Raster, kein Custodian"
+    ],
+    "firstRunRepairs": "Erste Ausfuehrung: 18 FAILs (CON-01, FU-04/05/06/07/09/12, AD-06, MB-04/05/06/07/08, EV-02/04, P-02/05/08), alle als Konstruktionsdefekte der Lane klassifiziert und repariert; zweite Ausfuehrung: 4 FAILs (FU-02, FU-09, MB-07, MB-08), repariert; dritte Ausfuehrung: 0 FAILs. Details und Differenzen in 11_INDEPENDENT_AUDIT_AND_MUTATION.md."
+  },
+  "governance": { "CLAIM_CEILING": "C1_DESCRIPTIVE_ONLY", "CLAIM_PROMOTION": "NO", "AUTOMATIC_ADOPTION": "NO" },
+  "note": "Dieser Seal wurde VOR dem Finalaudit berechnet und danach nicht veraendert (append-only Prinzip)."
+}

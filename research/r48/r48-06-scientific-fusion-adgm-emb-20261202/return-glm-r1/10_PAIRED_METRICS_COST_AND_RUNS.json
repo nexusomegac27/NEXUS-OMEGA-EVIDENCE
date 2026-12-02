@@ -1,0 +1,32 @@
+{
+  "object": "R48-06-O-0001/r00",
+  "lane": "GLM R1",
+  "date": "2026-12-02",
+  "run": {
+    "runSha256": "ce8d394fcf589145c7e110bbdf2106eeff62ecf5f95345ac8675973048bb07e7",
+    "checks_total": 81,
+    "checks_failed": 0,
+    "verdict": "ALL_PREREG_CHECKS_PASS",
+    "determinism": "zwei vollstaendige Laeufe mit identischem runSha",
+    "byModule": { "INTAKE": 4, "WITNESS": 1, "RETENTION": 2, "CUSTODY": 1, "SCOPE": 1, "HISTORY": 1, "ADJUDICATION": 1, "GOVERNANCE": 1, "DISCLOSURE": 1, "PHYSICAL": 1, "SMT": 1, "PR": 1, "CONTRACT": 1, "FUSION": 12, "ADGM": 12, "EMB": 12, "EVAL": 10, "IAP": 10, "ORCH": 8 }
+  },
+  "cost": {
+    "modelCalls": 0, "paidCalls": 0, "realCredentials": 0, "webhookActivations": 0, "productionWrites": 0,
+    "compute": "Sandbox-Ausfuehrung des Runners; keine externen kostenpflichtigen Dienste",
+    "runnerBytes": 358129
+  },
+  "pairedMetrics": {
+    "FU-02": { "design": "4000x20x100, b-first-then-eps, tau=1.0, sig=0.25, gepaart ueber Seeds", "seed480502": { "naive": "3409/4000", "session": "212/4000" }, "seed480602": { "naive": "3380/4000", "session": "208/4000" }, "numpyRef": { "naive": "3365/4000", "session": "204/4000" }, "level": "DISTRIBUTION_LEVEL_NOT_EXACT" },
+    "FU-04": { "design": "600 Runs je Variante, gleiche Null", "naive": "11.8% Fehlalarm", "blockL5": "5.7%", "xBefund": "11.3%" },
+    "FU-05": { "design": "gepaart ueber 60 Session-Cluster", "lossAdvantage": 0.5996, "t": -3.557, "p": 3.757e-4, "holm": true, "mcid": 0.05 },
+    "FU-08": { "design": "4000 Runs, rho=0.8, gemeinsame Zufallsbasis", "naive": "12.8%", "jointKnown": "4.0%", "covarianceIntersection": "2.8%" },
+    "FU-12": { "design": "gepaart ueber 30 Cluster, identische Basis/Rauschzuege", "full": -0.7031, "ablation": { "calib": -0.4812, "cluster": -0.8128, "conformal": -0.9284, "gate": -0.8769 }, "pairCalibCluster": -0.3003 },
+    "MB-06": { "design": "gepaart ueber 500 Instanzen", "baseline": 0.952, "plusNoise": 2.142, "plusMissing": 0.998, "both": 2.165 },
+    "MB-07": { "design": "1000 Instanzen, Second-Opinion-Revision", "g_revision": 0.0430, "correctToWrong": 178, "wrongToCorrect": 221, "faRate": 0.178, "frRate": 0.071 },
+    "MB-08": { "design": "800 Instanzen", "brier": 0.2236, "selectiveRisk": 0.272, "overallRisk": 0.355, "abstention": 0.655 },
+    "MB-10": { "design": "Equal-Budget 500 Ops je Variante, eigene RNG je Variante", "scores": { "B0": -0.026, "B1": -0.017, "B2": -0.010, "B3": 0.015, "B4": 0.044 }, "costFactorB4B0": 1.4, "label": "NOT_LLM_EFFICACY" },
+    "EV-06": { "design": "300 Items, unabhaengiger State-Oracle", "pos": 114, "neg": 130, "ambiguous": 56, "agreement": 0.923, "oracleCalls": 300 },
+    "EV-08": { "design": "24 Cluster, 4096 Sign-Flip-Permutationen", "t": 1.861, "p_perm": 0.0788, "interpretation": "kleiner Effekt, kein Overclaim" }
+  },
+  "label": "NOT_LLM_EFFICACY"
+}

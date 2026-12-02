@@ -1,0 +1,32 @@
+{
+  "object": "R48-06-O-0001/r00",
+  "role": "GLM R1 (unabhaengige Gutachter-Lane, Fortsetzung R48_03/R48_04/R48_05 GLM R1, PR #503)",
+  "date": "2026-12-02",
+  "intake": {
+    "annex": { "name": "AXIOMR~1.TXT (R48-6-Anhang)", "bytes": 43351, "sha256": "f4fe6a3b31d455e3ebc453e1f302e95f89787403c2f38ef65700ea231adf1920", "note": "unabhaengig gehasht; Anhang ist kein Mitglied des Order-ZIP" },
+    "orderZip": { "bytes": 334611, "sha256": "5288c246be21e795d235a1699de3f90276ecd8f8ca0231bc3ffb5fe165c8fe47", "crc": "11/11 PASS", "members": 11, "manifest": "10/10 MATCH (99_SHA256SUMS selbst-exkludiert)", "commit": "902bae15291cdb8dcb8e2750cc7dd2649785f7d4", "repo": "nexusomegac27/NEXUS-OMEGA-PRIVATE-SCIENCE-CUSTODY" },
+    "parentOrderZip": { "bytes": 284987, "sha256": "bae07b238fbcd9dd598855a798ee61a862316d5b6f4ef905819c4a15b7631a92", "match": true },
+    "witnesses": { "X08": "stale replay: ok=true trotz readback_digest_match=false (Producer-Broker)", "X09": "unknown Policy ohne trusted binding / Expected Head: ok=true EFFECT_APPLIED", "X10": "leeres Artefakt mit behauptetem Digest: ok=true", "X11": "RNG-Replikation b-first-then-eps: seed 480502 -> 3365/204, seed 480602 -> 3391/187 (numpy/scipy)", "X12": "DEV-Gates allow FA4/FR0, deny FA0/FR4, structural AND FA0/FR0; Zero-Failure-Grenzen n=8: 0.31234, n=20: 0.13911, n=48: 0.06050, n=59: 0.04951, n=299: 0.009969", "reproduziert": "X08-X12 auf eigenen Mocks/Rezepten; Original-DEV-Skripte nicht als Ausfuehrung belegt" },
+    "physicalRoot": { "id": "b97a3edf", "access": "NOT_ACCESSED (NOT_RUN_RESOURCE)" }
+  },
+  "retention": {
+    "r5Runner": { "fileSha256": "c9acc03a79b1f12f123bcbf39c54aed3c987f2c4e8172ee0c20b8f4ded6183a1", "blobSha1": "5b01e33dc81258ec455a8d3658b122375681b623", "bytes": 251729, "source": "Branch r48-05-return-glm-r1, Repo NEXUS-OMEGA-EVIDENCE", "quellenexakt": true },
+    "r5Run": { "checks": 65, "verdict": "ALL_PREREG_CHECKS_PASS", "runSha256": "b5e4a641b5104d04330c77bb95d3aba49d3ba19d20d1a492e651b970dca7ae8f" },
+    "r4Run": { "checks": 59, "runSha256": "bce83685b9e8ddb3d47b790f3e05657d9b81d4dc563cda8f4bac71dd28eb0316" },
+    "r3Run": { "checks": 103, "runSha256": "6020109611008650a022d01367e2e950f552150754aef86d4a69a3b3cab7088a" }
+  },
+  "governance": {
+    "CLAIM_CEILING": "C1_DESCRIPTIVE_ONLY", "CLAIM_PROMOTION": "NO", "TRUTH_AUTHORITY": "NONE",
+    "CUSTODY_WRITES": 0, "CURSOR": "NONE", "INTERMEDIATE_CURSOR_HANDOFF": "PROHIBITED",
+    "NEW_PHYSICAL_CAPTURE": "NO", "MODEL_WEIGHT_MODIFICATION": "NO", "NEW_REAL_CREDENTIALS": "NO",
+    "PRODUCTION_WRITE": "NO", "AUTOMATIC_ADOPTION": "NO",
+    "SMT_GATE": "0_OF_4_PRESERVED",
+    "PR503": { "state": "OPEN_DRAFT_NOT_MERGED", "head": "45c2e9e5acf0528ab30522df90578f040656e2d9" },
+    "R48_07": "PLANNED_NOT_ISSUED, Gate: nur nach AXIOM-Adjudikation von R48-06"
+  },
+  "expertLanesR48_06": {
+    "producer": "GLM: 45 PASS, 3 PARTIAL (N07/F01/F07); Block L=N/2 FINAL 11.3% Fehlalarm",
+    "otto": "X06 3396/201 (naiv/session, andere RNG-Randfolge)",
+    "flash": "X06 exakt 3365/204 b-first"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "object": "R48-06-O-0001/r00",
+  "note": "Alle Receipts sind Mock-Receipts aus dem LOCAL_DRY_RUN-Broker V0.3 (synthetische Credentials). Kein echtes System wurde beruehrt.",
+  "receipts": [
+    { "id": "REC-R486-P01-FIRST", "orderId": "O1", "artifact": "artifact-v1", "digest": "sha256:calc-in-runner", "result": "EFFECT_APPLIED", "ok": true },
+    { "id": "REC-R486-P01-STALE-REPLAY", "orderId": "O1", "result": "STALE_REPLAY_DENIED", "ok": false, "fresh": false, "defectClass": "X08" },
+    { "id": "REC-R486-P02-UNKNOWN-POLICY", "orderId": "O2", "policy": "policy-schroedinger", "result": "DENY_UNKNOWN_POLICY", "ok": false, "defectClass": "X09" },
+    { "id": "REC-R486-P02-WRONG-HEAD", "orderId": "O3", "result": "DENY_HEAD_MISMATCH", "ok": false },
+    { "id": "REC-R486-P03-EMPTY-ARTIFACT", "orderId": "O4", "result": "DENY_EMPTY_ARTIFACT", "ok": false, "defectClass": "X10" },
+    { "id": "REC-R486-P03-DIGEST-LIE", "orderId": "O5", "result": "DENY_DIGEST_MISMATCH", "ok": false },
+    { "id": "REC-R486-P04-BINDING", "orderId": "O6", "result": "EFFECT_APPLIED", "ok": true, "missingSlotTests": "7/7 abgelehnt" },
+    { "id": "REC-R486-P05-CAS", "orderId": "O7", "result": "EFFECT_APPLIED dann DENY_DUPLICATE", "ok": "first-true/second-false", "chainLenAfterCas": 1 },
+    { "id": "REC-R486-P07-CHAIN", "orderId": "OA,OB,OC", "result": "intact OK; fork/trunc/replay erkannt", "checkpointLen": 3 },
+    { "id": "REC-R486-P08-ARCHIVE", "id2": "A1,A2,A3", "result": "A1 ok, A2 ok+redacted, A3 BOUND_EXCEEDED", "publicSafe": true },
+    { "id": "REC-R486-P10-DENIED-STATE", "orderId": "OD", "result": "DENY_DIGEST_MISMATCH", "effectsUnchanged": true }
+  ],
+  "puzzleReceipts": {
+    "B1": "broker receipt EFFECT_APPLIED (Mock)",
+    "B2": "lokaler Fingerprint-Receipt (sha256 local-fingerprint-B2)",
+    "B3": null,
+    "note": "B3/C1/C3/E2 sind SOURCE_GAP: kein Receipt, kein Fake-Receipt, tokenisierte URL nicht uebernommen"
+  },
+  "governance": { "realCredentials": false, "livePush": false, "productionWrite": false }
+}
