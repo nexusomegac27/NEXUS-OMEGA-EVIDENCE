@@ -1,0 +1,34 @@
+{
+  "object": "R48_07_FIRST_FINDINGS_SEAL",
+  "date": "2026-12-02",
+  "sealed_before": "Finalaudit (11_INDEPENDENT_AUDIT_AND_MUTATION.md)",
+  "run_1": {
+    "checks": 52,
+    "fails": 10,
+    "verdict": "CONSTRUCTION_DEFECTS_ONLY",
+    "classification": "Alle 10 Fails sind Konstruktionsdefekte der Batterie (Schwellenimplementierung, Feldzaehlung, Erwartungsformulierung), keiner ist ein inhaltsbefund, der veraendert wurde, um zu bestehen."
+  },
+  "expectations_sealed_before_run_2": {
+    "NS03": "Detektion spaetestens Schritt 8 mit verschaerfter Detektionsregel (kumulative Driftsumme statt Einzelabweichung), FRR bleibt 0.",
+    "NS04": "Kollektiv bleibt knapp hinter individuell (Erwartung: Qualitaetsgap < 5 Punkte); Bericht als ehrlicher Befund, kein Design-Umbau.",
+    "NS05": "Ohne Gate bleibt grosse Restabweichung (Erwartung ueber 15 Grad).",
+    "NS06": "Mit Gate K=0.8: Restfehler 2.4 Grad aus 12 Grad (80% Verbesserung), NIS weit ueber 3.841 = Gate schlaegt bei diesem Bias korrekt an.",
+    "HV03": "Feldzaehlung korrigiert auf 11 (10 Pflicht + Provenienz).",
+    "CF01": "Richtung repliziert AXIOM-Anker: schwach positiv (Erwartung +20 bis +28 pp), stark negativ (Erwartung -5 bis -12 pp).",
+    "CF04": "Kalibrierung im Zielkorridor 0.80-0.90 (Erwartung nahe 0.85).",
+    "SM04": "Property geaendert auf Determinanten-Abnahme des korrigierten Systems; kein Signdreh.",
+    "SM07": "Kriterium korrigiert auf 1^T C 1 Abnahme statt |Det| Vergleich.",
+    "SM08": "Grenzwert korrigiert auf 2.9 Grad (Analytisch), nicht 2.8.",
+    "BT05": "Renormierung exakt (Summe = 1), kein Toleranzfenster.",
+    "BT08": "Erwartung korrigiert auf [1, 1, 2]: identischer Repeat ist neue Generation, nicht identische.",
+    "W13": "content-level Duplikat wirkt erneut (Defekt aus R48-6 bestätigt), key-level bleibt geschuetzt.",
+    "W14": "CAS-loses Ueberschreiben: APPLIED, version +1.",
+    "W15": "Invalid Manifest wird gespeichert (Defekt bestätigt)."
+  },
+  "non_negotiable": [
+    "Keine Schwellen- oder Orakel-Aenderung nach Sicht auf Lauf-2-Ergebnisse.",
+    "Befund-Inhalte (z. B. NS04 kollektiv 70 vs individuell 74) werden nicht an ein gewuenschtes Ergebnis angepasst.",
+    "Retention-Run-SHA muss ce8d394fcf589145c7e110bbdf2106eeff62ecf5f95345ac8675973048bb07e7 exakt reproduzieren."
+  ],
+  "signature": { "run1_sha_recorded": true, "sealed_by": "Lane GLM R1", "custody_writes": 0 }
+}

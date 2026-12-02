@@ -1,0 +1,52 @@
+{
+  "object": "R48_07_GLM_R1_INTAKE_INTEGRITY",
+  "date": "2026-12-02",
+  "annex": {
+    "title": "AXIOM R48-07 North Star, Controlled Dreaming & Collective Learning",
+    "bytes": 35565,
+    "sha256": "c99d0066817f2ee92e7e3c10f5ee7cff4e0dd7df2acbd50cc65d36fdae7b4ef2",
+    "sha256_method": "SHA-256 ueber exakte Dateibytes (bash base64 -> bytegenaues Decode, primitive durch Testvektoren verifiziert: sha256('abc'), sha256(64x00), sha1('abc'), crc32('123456789'))"
+  },
+  "parent_r48_06": {
+    "pr": 504,
+    "pr_state": "OPEN_DRAFT_NOT_MERGED (in dieser Sitzung erneut verifiziert)",
+    "runner_file_sha256": "e154a17406a15cf9d130dfbd32a626e6a34f5cc8327b58335d8a846c09182437",
+    "runner_blob_sha1": "16c9be09be867a703b37e6d6dffb46a14d125f1e",
+    "runner_size_bytes": 358129,
+    "runner_reconstructed_from": "GitHub PR #504 Branch r48-06-return-glm-r1, Datei 08_EXECUTABLE_CODE_AND_ENTRYPOINT.js, bytegenau rekonstruiert (SHA-256 MATCH)",
+    "parent_run_sha": "ce8d394fcf589145c7e110bbdf2106eeff62ecf5f95345ac8675973048bb07e7",
+    "parent_run_reproduced_in_process": true,
+    "parent_checks": 81,
+    "full_stack_zip_sha256": "49a95762f2673ee83e80f8ad0e37862d328f8ce180a8c679cfefe42b2382dbc2",
+    "full_stack_zip_bytes": 412848,
+    "seal_zip_sha256": "dc4e4bb34cfe1d01fbcb04ccaeef84bce0bb11583191c034649b04b300408136"
+  },
+  "axiom_input": {
+    "counterprobes": ["X13_identical_repeat", "X14_overwrite_without_expected_head", "X15_invalid_manifest_entry"],
+    "counterprobe_status": "als Zeugen W13-W15 gegen die quellenexakte R48-6-Guard-Klasse nachvollzogen (siehe 13_MOCK_RECEIPTS.json)",
+    "synthetic_fusion_witness": { "seed": 480701, "tasks": 20000, "weak_delta_pp": 26.21, "strong_delta_pp": -9.7 },
+    "scalar_reanchor_witness": { "K": 0.8, "err_before_deg": 12, "err_after_deg": 2.4, "improvement": "80%", "nis": 28.8 }
+  },
+  "discrepancies": {
+    "glm_r1_parent_report_discrepancy": {
+      "status": "OPEN",
+      "detail": "R48-6-Return nennt Parent-R5-Hash bae07b23...; AXIOM-Rehash des eingebetteten kanonischen R5-Auftrags: ba6e376a59aa915a4fbe7cd6565fd9bacc2e84a220a813c8fa563999bf7d94b9. Kein Manipulationsnachweis; als konkreter Repair-Punkt erhalten und in R48-7 nicht veraendert."
+    }
+  },
+  "source_inspection_this_session": {
+    "inspected_ok": [
+      "https://arxiv.org/abs/2601.06115 (Dreaming Is Not a Bug, 2026-01-03)",
+      "https://proceedings.mlr.press/v306/hao26e.html (Reframing Hallucination, PMLR 306)",
+      "https://arxiv.org/abs/2610.17869 (ECMR, 2026-10-13)",
+      "https://aclanthology.org/2026.emnlp-main.2642/ (AgentAuditor)",
+      "https://arxiv.org/abs/2611.04805 (Dependence-Aware Belief Propagation, 2026-11-03)",
+      "https://pypi.org/project/wsidrift/"
+    ],
+    "blocked_or_partial": [
+      "https://www.nature.com/articles/s41467-026-78228-y (Client-Challenge-Wand, PARTIAL)",
+      "https://openreview.net/forum?id=81PJ2KPnmK (Browser-Verifikation, PARTIAL: Titel sichtbar)",
+      "https://developer.android.com/ (automatisierter Zugriff blockiert, PENDING_INDEPENDENT_CHECK)"
+    ]
+  },
+  "governance": { "CUSTODY_WRITES": 0, "PHYSICAL_ROOT_ACCESS": "NOT_ACCESSED", "PR504": "OPEN_DRAFT_NOT_MERGED" }
+}
