@@ -1,0 +1,34 @@
+{
+  "object": "R48-09-O-0001/r00",
+  "role": "EXTERNAL_REVIEWER_LANE_GLM_R1",
+  "date": "2026-12-02",
+  "intake": {
+    "order_attachment": { "file": "AXIOM R48-09 order attachment (TXT)", "bytes": 45923, "sha256_note": "lokal berechnet; siehe run receipts" },
+    "canonical_order_zip": {
+      "source": "GitHub Issue #70, NEXUS-OMEGA-PRIVATE-SCIENCE-CUSTODY, commit 2f6e5be14b231be9a78e076239cce47649e1d37e",
+      "zip_bytes": 76151,
+      "zip_sha256": "c106189480329b56f6afa8251ebffded14a4ad89d3ac2542717c8f7c478d94f8",
+      "sha_match": true,
+      "top_level_entries_parsed": 10,
+      "crc_top_level": "10_OF_10_PASS",
+      "manifest": "9_OF_9_MATCH (8 Order-Dateien SHA-exakt gegen 99_SHA256SUMS.txt; PARENT-ZIP bytegenau)",
+      "parent_rehash": { "bytes": 30695, "sha256": "64574f8b805ec3a6da46e47a8777ecf5ce2261a2a74443c755643772a6923ffd", "match": true }
+    }
+  },
+  "order_file_hashes_verified": {
+    "00_ORDER.md": "4fea657d52ae2fac566d7708532857cc920034040292692e75bb3bd3791a3ead",
+    "01_R48_08_ADJUDICATION.md": "ac7d50361406d9dc0084aa9768d921563c1b738d78e1db31578f7773e99be1b5",
+    "02_NEXUS_SOURCE_REGISTER.md": "3b6c3409b03097bc0d09bb5c1f4c272a518026afe9fb44cabefb168c5aede50b",
+    "03_TEST_MATRIX.json": "b9817700036f5455baca9a97addb49e757079619c09b66dc12f2de87214b0451",
+    "04_AXIOM_WITNESS.md": "455321aa07359f8503982634913f21e7553e7e0fe8a17a56634127b003449aee",
+    "05_DEV_WITNESS.py": "c4f1b43180f29242ad389f6ac2d4c5c78e74fab32381fba044fe6fa405d36ec2",
+    "06_PROVISIONAL_CANDIDATE_LEDGER.md": "bce85b91a0dea2927df463fdc2eb8092a113451d27c3c0421d60b9ea232a8c13",
+    "07_FINAL_RETURN_AND_PARITY_CONTRACT.json": "887b992b40a02036078034343dd3d5eb49a0fca4668b6f56f7db1db400951373"
+  },
+  "unavailable_sources_declared": {
+    "glm_r0_inner_zip": { "bytes": 66920, "sha256": "f09e28f4b9a731315d323fa276af03ba6b22850d7a90a30b3fc07f20615d1d80", "status": "NOT_AVAILABLE_IN_SANDBOX", "search": "custody + evidence repos, code search: keine Treffer" },
+    "glm_r0_class_file": { "sha256": "b86ad71c5b893b217aaa22cf95a7d4f63d01e3c37b13fe77eb01fa6038e02551", "status": "NOT_AVAILABLE_IN_SANDBOX" },
+    "toctou_stack": { "bytes": 61519, "sha256": "3b2e709a997d773207def1d6651381776be21ffeeb79975cc603da927c2376de", "status": "NOT_AVAILABLE_IN_SANDBOX" }
+  },
+  "first_seal": { "directive": "INDEPENDENT_FIRST_JUDGMENT_V1", "sha256": "f042b748097f16ea9a5b1823ea3dde817ea471857aa533b35eaa19e3da0ee35e", "sealed_before_new_checks": true }
+}

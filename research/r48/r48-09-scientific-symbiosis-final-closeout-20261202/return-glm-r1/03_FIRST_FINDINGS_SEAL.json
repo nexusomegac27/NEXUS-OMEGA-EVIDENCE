@@ -1,0 +1,26 @@
+{
+  "object": "R48-09-IJ-GLM-R1/r00",
+  "type": "FIRST_FINDINGS_SEAL",
+  "directive": "INDEPENDENT_FIRST_JUDGMENT_V1",
+  "role": "EXTERNAL_REVIEWER_LANE_GLM_R1",
+  "date": "2026-12-02",
+  "first_judgment_sha256": "f042b748097f16ea9a5b1823ea3dde817ea471857aa533b35eaa19e3da0ee35e",
+  "sealed_before_final_audit": true,
+  "note": "Erstgutachten wurde vor Ausfuehrung der 52 NEW-Checks versiegelt und als Konstante FIRST_JUDGMENT_TEXT in den Runner eingebettet. Der Runner verifiziert die Seal-Integritaet in IJ02 und CL03.",
+  "independent_predictions": [
+    "P-X18: Content-Dedup verwirft legitimes zweites Ereignis (erwartet, rekonstruiertes Modell)",
+    "P-X19: REPLAY raeumt Outbox trotz veraenderter Empfaengerbytes (erwartet, rekonstruiertes Modell)",
+    "P-X20: lokale durable Emulation zeigt Commit/Reopen/Rollback; echtes SQLite NOT_RUN_RESOURCE",
+    "P-X21: Deckung 0.8449468426293338 bei rho=0.9 reproduziert exakt (Analytik)",
+    "P-AE02: 63/64 zusammengesetzt, 1/64 (v63) volle Familie im deklarierten Modell",
+    "P-SY: einfacheres S3-Verfahren schlaegt S5 mindestens in einem ressourcenbereinigten Fall",
+    "P-PB: NIS bleibt ungeeignet als Referenzauthentifikator",
+    "P-CL: Abschluss ohne Geraeteevidenz nur C1_DESCRIPTIVE_ONLY"
+  ],
+  "dissent_positions": [
+    "Korrelation ist messbar und kompensierbar; pauschale Abwertung korrelierter Gruppen wird abgelehnt, nicht die Gruppen selbst.",
+    "Atomic Authority v63 behalt im deklarierten Simulationsmodell Forschungswert; nur die produktive Interpretation wird gesperrt."
+  ],
+  "exposure_declaration_count": 6,
+  "governance": { "claim_ceiling": "C1_DESCRIPTIVE_ONLY", "truth_authority": "NONE", "automatic_adoption": "NO", "cursor_action": "NONE" }
+}
