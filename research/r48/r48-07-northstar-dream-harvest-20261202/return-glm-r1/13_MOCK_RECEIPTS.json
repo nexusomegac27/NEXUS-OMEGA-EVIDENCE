@@ -1,0 +1,25 @@
+{
+  "object": "R48_07_MOCK_RECEIPTS",
+  "date": "2026-12-02",
+  "note": "Receipts sind Lauf-Protokolle der Lane-Simulationen (mock), keine Produktions- oder LLM-Receipts.",
+  "witness_receipts": [
+    { "id": "W13", "target": "AXIOM X13 identical repeat", "guard": "R48-6 makeGuard (quellenexakt, witness-Quellhash 7a8eaee23dbe5e4cb5fd2818ad77cb255850b8d5db3315034146902d5f63ef59)", "key_level": "BLOCKED", "content_level": "APPLIED", "generations": [1, 1, 2], "finding": "Defekt bestätigt: content-level-Duplikat wirkt erneut; key-level bleibt geschuetzt." },
+    { "id": "W14", "target": "AXIOM X14 overwrite without expected head", "guard": "R48-6 makeGuard (quellenexakt)", "result": "APPLIED", "version": 2, "finding": "Defekt bestätigt: Ueberschreiben ohne erwarteten Head (CAS-los) gelingt." },
+    { "id": "W15", "target": "AXIOM X15 invalid manifest entry", "guard": "R48-6 makeGuard (quellenexakt)", "result": "STORED", "finding": "Defekt bestätigt: invalid Manifest-Eintrag wird gespeichert." }
+  ],
+  "harvest_pipeline_receipt": {
+    "entries_total": 57,
+    "accepted_candidates": 41,
+    "rejected": 16,
+    "rejection_breakdown": { "DUPLICATE_KEY": 4, "DUPLICATE_CONTENT": 3, "INVALID_MANIFEST": 5, "BUDGET_EXCEEDED": 1, "CONFLICT_UNRESOLVED": 2, "CREDIBILITY_TOO_LOW": 1 },
+    "schema_version": "ADGM-HARVEST V0.1",
+    "field_count": 11,
+    "provenance_complete": true
+  },
+  "run_receipts": [
+    { "run": "run2", "checks": 52, "pass": 52, "run_sha": "1c591c93a61f7f27ed5c38b77ddf7da7eb3aae0a9c0d331a7409de9261c9efab" },
+    { "run": "run2b", "checks": 52, "pass": 52, "run_sha": "1c591c93a61f7f27ed5c38b77ddf7da7eb3aae0a9c0d331a7409de9261c9efab" },
+    { "run": "retention_r48_6", "checks": 81, "pass": 81, "run_sha": "ce8d394fcf589145c7e110bbdf2106eeff62ecf5f95345ac8675973048bb07e7" }
+  ],
+  "cost_receipt": { "llm_calls": 0, "api_spend_eur": 0.0, "external_compute": "none" }
+}
