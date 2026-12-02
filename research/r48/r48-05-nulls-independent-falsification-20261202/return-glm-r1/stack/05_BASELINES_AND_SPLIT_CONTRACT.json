@@ -1,0 +1,30 @@
+{
+  "object": "R48-05-O-0001/r00",
+  "lane": "GLM R1",
+  "date": "2026-12-02",
+  "splitContract": {
+    "unit": "Session (nicht Zeile, nicht Frame)",
+    "splits": [
+      { "name": "DEV", "sessions": "gerade Indizes", "use": "Exploration/Entwicklung" },
+      { "name": "SELECT", "sessions": "ungerade Indizes", "use": "Kandidatenselektion" },
+      { "name": "FINAL", "sessions": "separat gehaltene Sessions, Zutritt erst nach Kandidaten-Freeze", "use": "einmalige Endauswertung" }
+    ],
+    "disjointness": "konstruktiv erzwungen und geprueft (N04: dev/fin disjunkt, Summe = Grundmenge)",
+    "freezeRule": "FINAL wird erst nach Kandidaten-Freeze beruehrt (N14/N15)"
+  },
+  "baselines": [
+    { "id": "BL-01", "name": "Persistenz (Random-Walk-Proxy fuer AR(1) auf Differenzen)", "status": "FROZEN", "usedIn": "N05" },
+    { "id": "BL-02", "name": "Memoryless/Conditional-State (NM-01)", "status": "FROZEN", "usedIn": "N05, N06" },
+    { "id": "BL-03", "name": "Lineare Zeitabhaengigkeit AR/Persistenz (NM-02)", "status": "FROZEN", "usedIn": "N05" },
+    { "id": "BL-04", "name": "Block-/Phasen-Surrogate (NM-03)", "status": "FROZEN", "usedIn": "N07" },
+    { "id": "BL-05", "name": "Metrologisches Stoermodell (NM-04)", "status": "FROZEN", "usedIn": "N10" },
+    { "id": "BL-06", "name": "Gemeinsame Fehlerursachen (NM-05)", "status": "FROZEN", "usedIn": "N10, N11" }
+  ],
+  "margins": { "delta0": "0.1 sigma der Session-Verluste", "alpha": 0.05, "multiplicity": "Holm-Korrektur ueber die praeregistrierte Nullfamilie", "mcRule": "p = (b+1)/(B+1), niemals 0" },
+  "holdout": {
+    "status": "NOT_ESTABLISHED_INDEPENDENT_CUSTODY",
+    "claimedHoldoutScore": null,
+    "reason": "Kein unabhaengiger Custodian verfuegbar (Evaluator-Autorschaft = Kandidat-Autorschaft in dieser Lane); FINAL-Split ist intern, nicht extern verwahrt"
+  },
+  "revisionsPolicy": { "maxPerTask": 3, "used": 1, "note": "Revisionszyklus 1: Erstrun ergab 8 FAIL (N01, N04, N05, N06, N10, N12, U08, F06); Ursachendiagnose ergab durchweg Konstruktionsdefekte der Pruefpraedikate (N01: Schluesselzaehler 10 statt 9; N04: z- statt t-Quantil bei 24 Bloecken; N05: Lag-2-Zugriff bei k=1 erzeugte NaN; N06: unfairer Mid-Session-Reset; N10: y enthielt echten hist-Effekt 0.1*hist, Proxy zu schwach; N12: ungepaarter Effekt zu klein fuer Power>0.8; U08: Drift 0.5 zu schwach fuer Unterdeckung; F06: Ziel-Substitution war no-op a*0+v). Reparaturen erfolgten NACH Sicht der FAILs, aber VOR Sicht der Finalwerte der reparierten Praedikate; alle Aenderungen sind in 11_INDEPENDENT_AUDIT_AND_MUTATION.json append-only dokumentiert. Evaluator (R48-4-Runner) unveraendert." }
+}

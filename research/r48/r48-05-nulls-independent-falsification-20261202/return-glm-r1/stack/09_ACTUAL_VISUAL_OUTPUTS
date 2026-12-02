@@ -1,0 +1,13 @@
+ACTUAL VISUAL OUTPUTS - R48-05, Lane GLM R1
+============================================
+
+Status: NOT_RUN_RESOURCE fuer echtes Pixel-Raster.
+
+Was geliefert wird:
+- Keine Rasterbilder (PNG/SVG), weil in dieser Sandbox kein Rendering-Backend verfuegbar ist; ein Rasteransatz wurde bewusst NICHT simuliert (kein gefaktes "PASS" auf nicht existierenden Pixeln).
+- Strukturierte Geometrie-/Layout-Orakel auf Ebene von Elementlisten und Zahlen (Positionen, Groessen, Labels) als Eingabedaten fuer die F-/P-Designs; diese sind deterministische Testdaten, keine visuellen Ausgaben.
+- Die Display-Gates aus F02 (math/semantics/display) wurden auf Orakelebene geprueft; die display-Ebene bleibt explizit NOT_RUN_RESOURCE.
+
+Ehrlichkeitsregel: Es wird kein visuelles Output-Artefakt behauptet, das nicht existiert. Jede visuelle Behauptung in frueheren Runden bleibt von dieser Rueckgabe unberuehrt.
+
+Zukuenftiger Weg: Ein echtes Raster erfordert eine Ausfuehrumgebung mit Renderer (z. B. Cairo/Resvg) und gehoert in eine Runde mit entsprechend freigegebenen Ressourcen (R48-06-Kandidat, siehe 16).

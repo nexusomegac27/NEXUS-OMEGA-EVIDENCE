@@ -1,0 +1,58 @@
+{
+  "object": "R48-05-O-0001/r00",
+  "lane": "GLM R1",
+  "date": "2026-12-02",
+  "metrologyWitnesses": [
+    {
+      "id": "U01/X07", "claim": "float32-Zeitkollaps bei 6e10 ns",
+      "values": [60000000000, 60000000001, 60000000002],
+      "uniqueFloat32": 1, "ulpNs": 4096,
+      "result": "PASS: Kollaps reproduziert; Praeregistrierte Konsequenz durchgesetzt (keine float32-Sub-Mikrosekunden-Aussagen)"
+    },
+    {
+      "id": "U02", "claim": "Genauigkeit vs Aufoesung",
+      "result": "PASS: Hoehere Aufoesung ist nicht hoehere Genauigkeit; Trennung in Berichtsformat erzwungen"
+    },
+    {
+      "id": "U03", "claim": "Verzoegerungsidentifizierbarkeit",
+      "result": "PASS: ohne Anregung unidentifizierbar (Rang 1/1), mit Anregung identifizierbar (Rang 2); delayBiasAmbiguousWithoutExcitation"
+    },
+    {
+      "id": "U04", "claim": "Quantisierungs-ULP-Budget",
+      "result": "PASS: ULP-Budget explizit gefuehrt, keine stillen Rundungsgewinne"
+    },
+    {
+      "id": "U05", "claim": "Filter-Witness NIS/Whiteness",
+      "result": "PASS: Modellauswahl ueber NIS-Kalibrierung und Whiteness, nicht over Fit-Groesse"
+    },
+    {
+      "id": "U06", "claim": "Konformal-Kalibrierung auf Session-Ebene",
+      "result": "PASS: Konformalquantil (n+1)(1-alpha)-Regel, Session-Einheit"
+    },
+    {
+      "id": "U07", "claim": "Intervallgroesse ist keine Kalibrierung",
+      "result": "PASS: Breitere Intervalle ohne Kalibrierungsbeleg werden nicht als Verbesserung gebucht"
+    },
+    {
+      "id": "U08", "claim": "Block-Conformal unter Verteilungsdrift",
+      "result": "PASS: IID-Kalibrierung untercovert unter Drift 1.0 sigma; Block-fresh + konservative Zugabe naeher an nominal; Annahme typisiert (SPR-01), Groessenkosten dokumentiert",
+      "iidCoverageUnderDrift": "< 0.90 (Unterdeckung belegt)",
+      "blockCoverageUnderDrift": "> iidCoverage"
+    },
+    {
+      "id": "U09", "claim": "Sensorische Zeitdomaenen",
+      "result": "PASS: Domaenen (elapsedRealtimeNanos vs UTC) getrennt gefuehrt; Koinzidenz ist nicht Synchronisation"
+    },
+    {
+      "id": "U10", "claim": "Berichtsformat mit konservativen Grenzen",
+      "result": "PASS: Berichte fuehren Unter-/Obergrenzen statt Punktangaben ohne Unschaerfe"
+    }
+  ],
+  "filterWitnesses": [
+    { "id": "N06", "claim": "Filterzustands-Carry-over ueber Session-Grenzen liefert unter der Null keinen Zusatzgewinn", "test": "einseitig: md + ci >= 0 (Carry-over nicht signifikant besser als Reset bei Session-Start)", "result": "PASS" }
+  ],
+  "caveats": [
+    "Alle Metrologie-Zahlen stammen aus deterministischen Mock-Experimenten im Runner, nicht aus physischen Messungen.",
+    "Physischer Root NOT_ACCESSED (NOT_RUN_RESOURCE); kein echtes Geraet, kein echter Sensor."
+  ]
+}
