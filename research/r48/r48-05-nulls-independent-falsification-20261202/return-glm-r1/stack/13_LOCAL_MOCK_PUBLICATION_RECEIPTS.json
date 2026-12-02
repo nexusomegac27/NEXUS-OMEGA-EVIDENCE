@@ -1,0 +1,118 @@
+{
+  "object": "R48-05-O-0001/r00",
+  "date": "2026-12-02",
+  "mode": "LOCAL_DRY_RUN_MOCK_SYNTHETIC_CREDENTIALS_ONLY",
+  "broker": "iapMakeBrokerV02 (im Runner)",
+  "publicationChecks": [
+    {
+      "id": "P01",
+      "module": "PUB",
+      "claim": "X01-Repro: principal binding am Effektpunkt -> DENY, kein State-Change",
+      "result": "PASS",
+      "detail": {
+        "code": "DENIED_INSUFFICIENT_PERMS"
+      }
+    },
+    {
+      "id": "P02",
+      "module": "PUB",
+      "claim": "Binding-Bundle: destination/action/order/digest/revision/policy",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "id": "P03",
+      "module": "PUB",
+      "claim": "Revocation zwischen Validierung und Effekt -> DENIED, Effekt-Invarianz",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "id": "P04",
+      "module": "PUB",
+      "claim": "X02-Repro: Digest-Readback statt existence-only",
+      "result": "PASS",
+      "detail": {
+        "second": "IDEMPOTENT_STALE_DIGEST_MISMATCH"
+      }
+    },
+    {
+      "id": "P05",
+      "module": "PUB",
+      "claim": "X03-Klasse: REPLAY_IDEMPOTENT_NO_NEW_EFFECT vs CONFLICT",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "id": "P06",
+      "module": "PUB",
+      "claim": "CAS/lost-ACK: Readback vor Retry, kein Doppel-Effekt",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "id": "P07",
+      "module": "PUB",
+      "claim": "Rollback: monotone Generation, stale Replay abgelehnt",
+      "result": "PASS",
+      "detail": {
+        "gens": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "P08",
+      "module": "PUB",
+      "claim": "X04-Klasse: Aggregat-Limit + Pfad-/Duplikat-Klassen",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "id": "P09",
+      "module": "PUB",
+      "claim": "Strikte Base64: PR500-Negative / PR501-Positive",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "id": "P10",
+      "module": "PUB",
+      "claim": "Projektion via Allowlist, draft != privacy",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "id": "P11",
+      "module": "PUB",
+      "claim": "X05-Repro: untrusted workflow/pull_request_target -> REFUSED trotz Linter-PASS",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "id": "P12",
+      "module": "PUB",
+      "claim": "Webhook HMAC raw bytes + Allowlist + Dedup + Expiry + kein Auto-Start",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "id": "P13",
+      "module": "PUB",
+      "claim": "Capability-Inventar: kein nativer Raster, kein Credential, Token-neutral nur Mock",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "id": "P14",
+      "module": "PUB",
+      "claim": "Rollen: Autor/Uploader/Principal/Attestation/Transport/Science getrennt",
+      "result": "PASS",
+      "detail": null
+    }
+  ],
+  "receiptsNote": "Receipts sind Mock-Objekte im Runner-Zustand; keine externen Effekte",
+  "syntheticConstants": "alle Token-Signaturen/Audiences sind rein synthetisch (SYNTHETIC_SIG, nexus.synthetic.*)"
+}

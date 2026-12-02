@@ -1,0 +1,34 @@
+{
+  "object": "R48-05-O-0001/r00",
+  "lane": "GLM R1",
+  "date": "2026-12-02",
+  "retention": {
+    "r4": { "runnerSha256": "5f4bb8b29f89064ac2ecff6e9e512c70dab86b911de2a0ef2dd45783821cf68f", "runnerBlobSha1": "b4ae24e82d32ac348357011e1e4de32c83f9ae37", "source": "Branch r48-04-return-glm-r1, Repo NEXUS-OMEGA-EVIDENCE", "checks": 59, "verdict": "ALL_PREREG_CHECKS_PASS", "runSha256": "bce83685b9e8ddb3d47b790f3e05657d9b81d4dc563cda8f4bac71dd28eb0316", "reproduced": true, "evaluator": "FROZEN_SOURCE_EXACT" },
+    "r3": { "checks": 103, "verdict": "ALL_PREREG_CHECKS_PASS", "runSha256": "6020109611008650a022d01367e2e950f552150754aef86d4a69a3b3cab7088a", "reproduced": true, "evaluator": "FROZEN_SOURCE_EXACT (in R48-4-Runner eingebettet)" },
+    "appendOnlyCorrections": [
+      { "id": "C1", "source": "R48-04 ADJUDICATION", "text": "Remote-ZIP nicht unabhaengig gehasht; kein unabhaengiger Holdout", "resolution": "R48-5: unabhaengige lokale Hashes + Holdout-Custody-Luecke typisiert (F07)", "mode": "APPEND_ONLY" },
+      { "id": "C2", "source": "R48-05 Erstrun", "text": "8 FAIL durch Konstruktionsdefekte eigener Pruefpraedikate", "resolution": "Reparatur vor Finalwertsicht; Details in 05/11", "mode": "APPEND_ONLY" }
+    ],
+    "noRewrite": "Historie (R48-2/3/4-Ergebnisse) wurde nicht umgeschrieben, nicht neu gewichtet, nicht neu kalibriert"
+  },
+  "rollback": {
+    "mechanism": "monotone Generation im Broker-Mock; Rollback erhoehlt Generation, stale Replays werden abgelehnt",
+    "testedIn": "P07",
+    "result": "PASS (monotone Generation, stale Replay abgelehnt)"
+  },
+  "resources": {
+    "paidCalls": 0,
+    "modelCalls": 0,
+    "newPaidCalls": 0,
+    "custodyWrites": 0,
+    "realCredentials": false,
+    "productionWrite": false,
+    "physicalRootAccess": "NOT_ACCESSED (NOT_RUN_RESOURCE)",
+    "raster": "NOT_RUN_RESOURCE",
+    "label": "NOT_LLM_EFFICACY"
+  },
+  "runSeal": {
+    "runSha256": "b5e4a641b5104d04330c77bb95d3aba49d3ba19d20d1a492e651b970dca7ae8f",
+    "construction": "sha256(JSON.stringify({record ohne runSha, checks})); zirkularitaetsfrei, Runner-Datei-Hash separat in 08"
+  }
+}
