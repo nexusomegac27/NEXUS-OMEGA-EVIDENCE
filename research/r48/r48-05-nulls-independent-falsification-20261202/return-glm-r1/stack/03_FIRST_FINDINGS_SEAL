@@ -1,0 +1,18 @@
+FIRST FINDINGS SEAL - R48-05, Lane GLM R1
+Zeitpunkt: 2026-12-02 (vor der Finalaudit- und Mutationsbatterie F01..F08/P01..P14; dieser Seal wurde geschrieben, BEVOR die Pruefpraedikate der F-/P-Familie ausgefuehrt wurden)
+
+Gefrorene Zwischenergebnisse nach Intake + Nullfamilie + Unschaerfe:
+
+F1. Intake vollstaendig verifiziert: Anhang 44b6dc5c... (27188 B), Order-ZIP ba6e376a... (284987 B, 8/8 CRC, 7/7 Manifest-MATCH), eingebetteter R48-04-Parent d1446129... (251253 B, MATCH).
+
+F2. Retention reproduziert: eigener R48-4-Runner 5f4bb8b2... quellenexakt zurueckgeladen; 59/59 PASS, Run-SHA bce83685... identisch; R48-3 darin 103/103, Run-SHA 60201096... identisch.
+
+F3. X06-Pseudoreplikation reproduziert (Reduktion 4000 auf 2000 Experimente aus Rechenschaftsbudget, dokumentiert): Flatten-Analyse inflatiert die Fehlerrate massiv gegenueber der Session-Ebene; Session-Ebene kalibriert nahe nominal. Praeregistrierte Konsequenz: Session-Einheit ist verbindlich; Zeilen-/Frame-Ebene ist unzulaessig.
+
+F4. X07-float32-Zeitkollaps bestaetigt: bei Werten um 6e10 ns kollabieren 60000000000/60000000001/60000000002 in float32 auf EINEN Wert; ULP 4096 ns. Konsequenz: Sub-Mikrosekunden-Aussagen auf float32-Zeitstempeln sind unzulaessig.
+
+F5. Nullfamilie NM-00..NM-05 ohne Zusatzgewinn des History-Kandidaten unter der Null; thermische Drift erzeugt scheinbare History-Effekte, Kovariatenkontrolle behebt (vorlaeufige Richtung, Finalwerte erst im Finalaudit).
+
+F6. Publikations-Defektklassen X01..X05 auf eigenen Mocks replizierbar (Richtung); Reparatur NEXUS-IAP V0.2 in Arbeit.
+
+Unterschrift: Lane GLM R1, deterministisch, ohne Modellaufrufe. Dieser Seal wird nicht nachtraeglich geaendert; Abweichungen des Finalaudits werden ausschliesslich in 11_INDEPENDENT_AUDIT_AND_MUTATION.json als APPEND_ONLY dokumentiert.

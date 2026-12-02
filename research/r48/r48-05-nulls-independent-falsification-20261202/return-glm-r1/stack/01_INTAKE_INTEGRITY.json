@@ -1,0 +1,63 @@
+{
+  "annexSha256": "44b6dc5cdf42483dd90ba312c7d9716a3c9d5354bb2f65420167cb6e1f4771ba",
+  "annexBytes": 27188,
+  "orderZip": {
+    "sha256": "ba6e376a59aa915a4fbe7cd6565fd9bacc2e84a220a813c8fa563999bf7d94b9",
+    "bytes": 284987,
+    "match": true,
+    "crc": "8",
+    "members": 8,
+    "manifest": "7/7_MATCH (99_SHA256SUMS selbst-exkludiert)"
+  },
+  "parent": {
+    "sha256": "d144612955eea620f16294970f6fa28131e74ae09b9bdf0375e8483a15ab2cc1",
+    "bytes": 251253,
+    "match": true,
+    "issue": 61,
+    "commit": "99ab262822edff0945514c0382b5a971cdfba9ac"
+  },
+  "witnesses": "X01..X07 reproduziert auf eigenen Mocks (Original-Skripte nicht mitgeliefert, nur SHA-Identitaeten)",
+  "witnessesReproduced": true,
+  "physicalRoot": "b97a3edf4a619883c6bac0dbd9e129b3ca4eafca7211ca6812b2b899e077eb35",
+  "physicalRootAccess": "NOT_ACCESSED (NOT_RUN_RESOURCE)",
+  "runner": {
+    "sha256": "5f4bb8b29f89064ac2ecff6e9e512c70dab86b911de2a0ef2dd45783821cf68f",
+    "blobSha1": "b4ae24e82d32ac348357011e1e4de32c83f9ae37",
+    "bytes": 161044
+  },
+  "retention": {
+    "r4": {
+      "checks": 59,
+      "verdict": "ALL_PREREG_CHECKS_PASS",
+      "runSha256": "bce83685b9e8ddb3d47b790f3e05657d9b81d4dc563cda8f4bac71dd28eb0316",
+      "reproduced": true
+    },
+    "r3": {
+      "checks": 103,
+      "verdict": "ALL_PREREG_CHECKS_PASS",
+      "runSha256": "6020109611008650a022d01367e2e950f552150754aef86d4a69a3b3cab7088a",
+      "reproduced": true
+    }
+  },
+  "designs": {
+    "new": 48,
+    "nulls": 16,
+    "uncertainty": 10,
+    "falsification": 8,
+    "publication": 14,
+    "prior": "42 R48-04 + 36 R48-03 + 30 R48-02 + 12 VIS + relevante R46/R47-Regressionen, keine Doppelzaehlung"
+  },
+  "pr502": {
+    "state": "OPEN_DRAFT_NOT_MERGED",
+    "head": "d7ae9e8063ad2c9e68c36f8da307b2c94876b810",
+    "independentFullReplayByAXIOM": "NOT_RUN"
+  },
+  "smtGate": "0_OF_4_PRESERVED",
+  "priorLanes": [
+    "AutoClaw 289912 B 45/45 (hardcoded PASS-Praedikate)",
+    "Otto 524228 B 123/123 (Autor=Evaluator-Kopplung)",
+    "GLM/Z.ai 225928 B 43/43 (keine unabhaengige Abschlusspruefung)",
+    "GLM-5.3-Flash 95536 B 53/53 (neue Effektpfad-Defekte X01/X02)",
+    "GLM/GROK-Rolle 149640 B 47/47 (Idempotenz/Quellenpruefung unvollstaendig)"
+  ]
+}

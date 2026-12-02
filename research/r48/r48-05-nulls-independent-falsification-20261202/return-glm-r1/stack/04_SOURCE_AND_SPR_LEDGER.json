@@ -1,0 +1,80 @@
+{
+  "object": "R48-05-O-0001/r00",
+  "lane": "GLM R1",
+  "date": "2026-12-02",
+  "policy": "Nur tatsaechlich inspizierte Quellen werden als SELF_INSPECTED gefuehrt; alle uebrigen Order-Referenzen bleiben NOT_SELF_INSPECTED ohne Link. Keine Quelle wird als Evidenz fuer ein eigenes Ergebnis benutzt; Quellen dienen nur der Einordnung.",
+  "sources": [
+    {
+      "id": "SRC-01",
+      "ref": "arXiv 2601.18509",
+      "url": "https://arxiv.org/abs/2601.18509",
+      "status": "SELF_INSPECTED_SNIPPET_ONLY",
+      "verified": "Existenz und Themenzuordnung via Websuche (Snippet); Volltext nicht geoeffnet",
+      "credibility": "3",
+      "lastChecked": "2026-12-02",
+      "usedFor": "Einordnung Zeitmetadaten/Metrologie-Kontext"
+    },
+    {
+      "id": "SRC-02",
+      "ref": "arXiv 2609.33868",
+      "url": "https://arxiv.org/abs/2609.33868",
+      "status": "SELF_INSPECTED_SNIPPET_ONLY",
+      "verified": "Existenz und Themenzuordnung via Websuche (Snippet); Volltext nicht geoeffnet",
+      "credibility": "3",
+      "lastChecked": "2026-12-02",
+      "usedFor": "Einordnung Nullmodelle/Evaluationspraxis"
+    },
+    {
+      "id": "SRC-03",
+      "ref": "arXiv 2609.33866",
+      "url": "https://arxiv.org/abs/2609.33866",
+      "status": "SELF_INSPECTED_SNIPPET_ONLY",
+      "verified": "Existenz und Themenzuordnung via Websuche (Snippet); Volltext nicht geoeffnet",
+      "credibility": "3",
+      "lastChecked": "2026-12-02",
+      "usedFor": "Einordnung Unschaerfe/Kalibrierung"
+    },
+    {
+      "id": "SRC-04",
+      "ref": "Kalibr repository LICENSE (BSD)",
+      "url": "https://github.com/ethz-asl/kalibr/blob/master/LICENSE",
+      "status": "SELF_INSPECTED",
+      "verified": "Lizenztext direkt inspiziert: BSD; Damit ist die fruehere Luecke LICENSE_UNVERIFIED aus R48-4 geschlossen",
+      "credibility": "5",
+      "lastChecked": "2026-12-02",
+      "usedFor": "Nachnutzbarkeit der Referenzkalibrierungs-Werkzeuge (Design-only, keine Ausfuehrung)"
+    },
+    {
+      "id": "SRC-05",
+      "ref": "Android SensorEvent (timestamp = elapsedRealtimeNanos)",
+      "url": "https://developer.android.com/reference/android/hardware/SensorEvent",
+      "status": "SELF_INSPECTED_PRIOR_ROUND",
+      "verified": "In R48-4 inspiziert; fuer R48-5 nur als Domaenenwissen getragen (kein neuer Abruf)",
+      "credibility": "5",
+      "lastChecked": "2026-12-01",
+      "usedFor": "U09 sensorische Zeitdomaenen"
+    }
+  ],
+  "notSelfInspected": [
+    { "id": "S01", "ref": "Order-Referenz S01", "status": "NOT_SELF_INSPECTED", "link": null },
+    { "id": "S02", "ref": "Order-Referenz S02", "status": "NOT_SELF_INSPECTED", "link": null },
+    { "id": "S03", "ref": "Order-Referenz S03", "status": "NOT_SELF_INSPECTED", "link": null },
+    { "id": "S04", "ref": "Order-Referenz S04", "status": "NOT_SELF_INSPECTED", "link": null },
+    { "id": "S08", "ref": "Order-Referenz S08", "status": "NOT_SELF_INSPECTED", "link": null },
+    { "id": "S09", "ref": "Order-Referenz S09", "status": "NOT_SELF_INSPECTED", "link": null },
+    { "id": "S10", "ref": "Order-Referenz S10", "status": "NOT_SELF_INSPECTED", "link": null },
+    { "id": "S11", "ref": "Order-Referenz S11", "status": "NOT_SELF_INSPECTED", "link": null },
+    { "id": "S12", "ref": "Order-Referenz S12", "status": "NOT_SELF_INSPECTED", "link": null }
+  ],
+  "blockedGaps": [
+    { "ref": "NIST (DOI-Route)", "status": "SOURCE_GAP_EXHAUSTED", "note": "Zugriff blockiert; keine NIST-Werte in dieser Rueckgabe verwendet" },
+    { "ref": "BIPM", "status": "NOT_OPENED", "note": "Nicht geoeffnet; keine SI-Konstanten aus BIPM-Texten uebernommen" }
+  ],
+  "spr": [
+    { "id": "SPR-01", "assumption": "U08: Block-fresh-Kalibrierfenster liegen naeher am Drift; konservative Zugabe q2+0.5", "type": "TYPED_ASSUMPTION_NO_CARTE_BLANCHE", "usedIn": "U08" },
+    { "id": "SPR-02", "assumption": "N05: History-Kandidat mit Lag-2-Gewicht (0.9/0.1) ist unter wahrer AR(0.6)-Null nicht besser als Persistenz", "type": "PREREGISTERED_NULL_CONSTRUCTION", "usedIn": "N05" },
+    { "id": "SPR-03", "assumption": "N10: History-Feature ist verrauschte Drift-Proxy (T + 0.05*Rauschen); y haengt nur an T", "type": "PREREGISTERED_CONFOUND_CONSTRUCTION", "usedIn": "N10" },
+    { "id": "SPR-04", "assumption": "X06-Reproduktion mit 2000 statt 4000 Experimenten (Rechenschaftsbudget); Seeds und Modell identisch", "type": "DOCUMENTED_BUDGET_REDUCTION", "usedIn": "N03" },
+    { "id": "SPR-05", "assumption": "Alle Publikations-Interaktionen sind lokale Mocks mit rein synthetischen Konstanten; keine echten Endpunkte", "type": "MOCK_ONLY_SCOPE", "usedIn": "P01..P14" }
+  ]
+}
