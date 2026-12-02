@@ -1,0 +1,50 @@
+{
+  "object": "R48-06-O-0001/r00",
+  "sealType": "FINAL_SEAL",
+  "date": "2026-12-02",
+  "lane": "GLM R1",
+  "algorithm": "zirkularitaetsfrei: Membership-SHA-256 ueber die 18 Dateien 00..16 und 99; 17_FINAL_SEAL.json ist selbst-exkludiert",
+  "firstFindingsSealRef": "03_FIRST_FINDINGS_SEAL.json (VOR Finalaudit berechnet, danach unveraendert)",
+  "run": {
+    "runSha256": "ce8d394fcf589145c7e110bbdf2106eeff62ecf5f95345ac8675973048bb07e7",
+    "checks_total": 81,
+    "checks_failed": 0,
+    "verdict": "ALL_PREREG_CHECKS_PASS",
+    "deterministicReplay": true
+  },
+  "retention": {
+    "r5": "b5e4a641b5104d04330c77bb95d3aba49d3ba19d20d1a492e651b970dca7ae8f",
+    "r4": "bce83685b9e8ddb3d47b790f3e05657d9b81d4dc563cda8f4bac71dd28eb0316",
+    "r3": "6020109611008650a022d01367e2e950f552150754aef86d4a69a3b3cab7088a"
+  },
+  "membershipSha256": {
+    "00_SELF_DISCLOSURE.md": "2bce2323e407320fbf601aa8e83cf04865d12066e84ec6d4dbe1eef77fd98e6d",
+    "01_INTAKE_INTEGRITY.json": "1a90a5cc95f9ddf34eafbf9c9794b5dbd61971f08d7629be898258e336a817ee",
+    "02_PREREGISTRATION.md": "347ccc3abed39753caafc071a429af0b4adc84df7da20cae847fa140c0b03b92",
+    "03_FIRST_FINDINGS_SEAL.json": "fef3d5eb95cefe8af987fbd8e4ef16fa86d8901e98275b66191549245938417b",
+    "04_SOURCE_SPR_AND_PUZZLE_LEDGER.md": "fd3f2e0ff213e9f7d8ecc1188e1e5a9dfc812e6261c75e111359fd06cc957f5a",
+    "05_FUSION_BASELINE_AND_ABLATION.md": "16dc38e6f79826598e4fe92aea90f7c57a037cc454629884b252505ccf0da461",
+    "06_ADGM_SCHEMA_AND_EXAMPLES.md": "72264fa8283ff358843d2a5fe786235702d81a6faa082727d04ee40b0ee6cc91",
+    "07_EMB_TASKS_AND_ORACLES.md": "01cae79331c1eeda92172ee7f3b22b65c033edf748a02732b6df1efcde44d720",
+    "08_EXECUTABLE_CODE_AND_ENTRYPOINT.js": "e154a17406a15cf9d130dfbd32a626e6a34f5cc8327b58335d8a846c09182437",
+    "09_ACTUAL_VISUAL_OUTPUTS.md": "1930cd11b450e175d68a0b0f8c7500239356692405da1b263caefa1a2a0fccbe",
+    "10_PAIRED_METRICS_COST_AND_RUNS.json": "59ab30f1a56e6cd8fc19b99106dd929c130bff4f98ddc619a836a38b91f30c3c",
+    "11_INDEPENDENT_AUDIT_AND_MUTATION.md": "8beca242d09792e6b635a2697451aab0c02d5e8606ac9a796d109f7bfcd4ef9a",
+    "12_IAP_EFFECT_CONTRACT.md": "ab0069870ec4860a7f79f710b949eb2312b90ac9c130cb25bf81919c2bc51733",
+    "13_MOCK_RECEIPTS.json": "9394cac430e67b3f989acefc294335c3c6ce1253107ee1db142d9af0461b0b21",
+    "14_RETENTION_ROLLBACK_RESOURCES.md": "3d79fdec7403d145fc776bb0ef97956748159b7863f2ca1cb48d61c3cd88a3c4",
+    "15_CLAIM_NEGATIVE_GAP_REGISTER.md": "09426d4ba8468c4be683948213062318d2741603ad88af1b5155a5397ae2899f",
+    "16_R48_07_HANDOFF.md": "98e3fc8cbda8eaf4b7fd63ec6af75104aa915e8484fbed2ccbb42957bd5e081b",
+    "99_SHA256SUMS.txt": "7d7264645f48db45907d7e296d348d36fead0b6a45bc9920e81ef8dc1a2dfe52"
+  },
+  "governance": {
+    "CLAIM_CEILING": "C1_DESCRIPTIVE_ONLY",
+    "CLAIM_PROMOTION": "NO",
+    "TRUTH_AUTHORITY": "NONE",
+    "CUSTODY_WRITES": 0,
+    "CURSOR": "NONE",
+    "AUTOMATIC_ADOPTION": "NO",
+    "R48_07": "PLANNED_NOT_ISSUED (Gate: AXIOM-Adjudikation R48-06)"
+  },
+  "note": "Dieser Seal wurde NACH 99 erstellt und haelt keine Hashes ueber sich selbst. 17 vor 99 in der Verarbeitung, im ZIP beide enthalten."
+}
