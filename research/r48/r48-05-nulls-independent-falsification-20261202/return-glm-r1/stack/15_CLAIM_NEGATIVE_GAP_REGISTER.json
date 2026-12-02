@@ -1,0 +1,29 @@
+{
+  "object": "R48-05-O-0001/r00",
+  "lane": "GLM R1",
+  "date": "2026-12-02",
+  "claimCeiling": "C1_DESCRIPTIVE_ONLY",
+  "typedGaps": [
+    { "id": "GAP-01", "claim": "Keine behandelte/echte wissenschaftliche Behauptung jenseits von C1", "status": "BY_DESIGN" },
+    { "id": "GAP-02", "claim": "Unabhaengiger Holdout-Custodian", "status": "NOT_ESTABLISHED_INDEPENDENT_CUSTODY", "note": "Evaluator-Autorschaft = Kandidat-Autorschaft; kein externer Verwahrer verfuegbar" },
+    { "id": "GAP-03", "claim": "Unabhaengiger Full-Replay von PR #502 durch AXIOM", "status": "NOT_RUN", "note": "typisiert registriert; keine Annahme ueber Ausgang" },
+    { "id": "GAP-04", "claim": "Echtes Pixel-Raster", "status": "NOT_RUN_RESOURCE", "note": "kein Renderer verfuegbar; kein simuliertes PASS" },
+    { "id": "GAP-05", "claim": "Original-Witness-Skripte X01..X05", "status": "NOT_PROVIDED", "note": "nur SHA-Identitaeten in Order; Reproduktion auf eigenen Mocks, nicht auf Originalen" },
+    { "id": "GAP-06", "claim": "NIST-Referenzwerte", "status": "SOURCE_GAP_EXHAUSTED", "note": "Zugriff blockiert; keine NIST-Werte verwendet" },
+    { "id": "GAP-07", "claim": "BIPM-Referenztexte", "status": "NOT_OPENED" },
+    { "id": "GAP-08", "claim": "SMT strict Gate", "status": "0_OF_4_PRESERVED", "note": "keine Umklassifikation; Gate bleibt" },
+    { "id": "GAP-09", "claim": "Physischer Root", "status": "NOT_ACCESSED", "note": "b97a3edf... nur als historische Identitaet gefuehrt" },
+    { "id": "GAP-10", "claim": "X06-Reproduktion mit vollem Experimentumfang", "status": "REDUCED_2000_OF_4000", "note": "Rechenschaftsbudget; Richtung/Groessenordnung reproduziert, exakte Orderzahl 3365/0.84125 nicht byte-identisch erwartet" },
+    { "id": "GAP-11", "claim": "Live-Publikation/echte Endpunkte", "status": "MOCK_ONLY", "note": "alle P-Designs auf lokalem Mock-Broker; keine echten Effekte" }
+  ],
+  "negativeResults": [
+    { "id": "NEG-01", "finding": "History-Kandidat (Lag-2) bringt unter wahrer AR(1)-Null keinen signifikanten Zusatzgewinn gegenueber Persistenz (N05)", "interpretation": "Null, deskriptiv" },
+    { "id": "NEG-02", "finding": "Filterzustands-Carry-over ueber Session-Grenzen ist unter der Null kein Gewinn (N06)", "interpretation": "Null, deskriptiv" },
+    { "id": "NEG-03", "finding": "IID-Kalibrierung untercovert unter Verteilungsdrift (U08: 0.843 realisiert vs 0.95 nominal)", "interpretation": "Unterdeckung belegt; Block-fresh-Naeherung ist typisierte Annahme, keine Loesung" }
+  ],
+  "nonClaims": [
+    "Keine Aussage ueber LLM-Effektivitaet (NOT_LLM_EFFICACY).",
+    "Keine Kausal-, Bewusstseins- oder Universalitaets-Inferenz aus Nullabwehnungen (N16).",
+    "Kein Wahrheitsanspruch (TRUTH_AUTHORITY = NONE); alle Befunde sind zur AXIOM-Adjudikation eingereicht."
+  ]
+}
