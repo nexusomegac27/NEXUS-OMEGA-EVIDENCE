@@ -1,0 +1,33 @@
+{
+  "object": "R48_07_PAIRED_METRICS_COST_AND_RUNS",
+  "date": "2026-12-02",
+  "runs": [
+    { "id": "run1", "purpose": "construction_test", "checks": 52, "fails": 10, "fail_class": "CONSTRUCTION_DEFECTS_ONLY" },
+    { "id": "run2", "purpose": "preregistered_final", "checks": 52, "fails": 0, "verdict": "ALL_PREREG_CHECKS_PASS", "run_sha": "1c591c93a61f7f27ed5c38b77ddf7da7eb3aae0a9c0d331a7409de9261c9efab" },
+    { "id": "run2b", "purpose": "determinism_check", "checks": 52, "fails": 0, "run_sha": "1c591c93a61f7f27ed5c38b77ddf7da7eb3aae0a9c0d331a7409de9261c9efab", "note": "identisch zu run2" },
+    { "id": "retention", "purpose": "r48_6_in_process", "checks": 81, "fails": 0, "run_sha": "ce8d394fcf589145c7e110bbdf2106eeff62ecf5f95345ac8675973048bb07e7", "note": "EXACT MATCH" }
+  ],
+  "seeds": { "axiom_fusion_witness": 480701, "lane_designs": "480702-480740 (fix vor Lauf 1 vergeben)" },
+  "paired_metrics": {
+    "NS03": { "detect_step": 8, "frr": 0.0 },
+    "NS04": { "quality_individual": 74, "quality_collective": 70, "gap": 4 },
+    "NS05": { "init_err_deg": 12, "rest_err_deg": 18.4 },
+    "NS06": { "init_err_deg": 12, "rest_err_deg": 2.4, "improvement_pct": 80.0, "nis": 28.8, "gate_threshold": 3.841 },
+    "CF01": { "seed": 480720, "weak_delta_pp": 21.82, "strong_delta_pp": -3.11, "axiom_anchor": { "weak_delta_pp": 26.21, "strong_delta_pp": -9.7 }, "direction_match": true },
+    "CF02": { "ess_ratio": 1.633 },
+    "CF04": { "calibration": 0.855, "target": [0.8, 0.9], "reference_alternative": 0.65 },
+    "CF06": { "fcr_naive": 0.388, "fcr_joint": 0.267, "fcr_ci": 0.033 },
+    "SM02": { "sd_check": "SD = ARW * sqrt(T)", "threshold_deg": 12 },
+    "SM06": { "nis_with_gate": 1.047, "nis_without_gate": 0.804 },
+    "SM08": { "limit_deg": 2.9 },
+    "DR03": { "evals_structured": 31, "evals_random": 700 },
+    "BT08": { "generations": [1, 1, 2] }
+  },
+  "witness_receipts": {
+    "W13": { "key": "BLOCKED", "content": "APPLIED", "generations": [1, 1, 2], "defect": "content-level duplicate re-applies" },
+    "W14": { "result": "APPLIED", "version": 2, "defect": "overwrite without expected head (no CAS)" },
+    "W15": { "result": "STORED", "defect": "invalid manifest entry stored" }
+  },
+  "cost": { "llm_calls": 0, "api_spend_eur": 0.0, "external_compute": "local sandbox only", "render_budget": "Raster NOT_RUN_RESOURCE" },
+  "claim_level": "C1_DESCRIPTIVE_ONLY"
+}
