@@ -1,0 +1,24 @@
+{
+  "object": "R48-08-O-0001/r00",
+  "date": "2026-12-02",
+  "runs": [
+    { "phase": "RET", "run": 1, "checks": 133, "failed": 0, "verdict": "RETENTION_ALL_PASS", "runSha": "1c591c93a61f7f27ed5c38b77ddf7da7eb3aae0a9c0d331a7409de9261c9efab", "note": "R48-7-Runner in-process: 52 Checks + 81 R48-6-Checks; R48-6-Run-SHA ce8d394f... reproduziert" },
+    { "phase": "NEW", "run": 1, "checks": 66, "failed": 9, "verdict": "PREREG_CHECKS_FAILED", "note": "Konstruktionstest: 7 Konstruktionsdefekte (MP06, SY03, SY05, SM07, CL01, W16-FP, plus AD08-Platzhalter) + 2 erwartete Platzhalter (IN02, IP04); Details in 03 und 11" },
+    { "phase": "NEW", "run": 2, "checks": 66, "failed": 3, "verdict": "PREREG_CHECKS_FAILED", "note": "Lauf 1b nach Reparaturen: nur noch IN02/AD08/IP04 (Seal-/Receipt-Platzhalter)" },
+    { "phase": "NEW", "run": 3, "checks": 66, "failed": 0, "verdict": "ALL_PREREG_CHECKS_PASS", "runSha": "b3f468d74a14cc0b081ca8ac19f0c071a53c76e85ff1d2f923fcd9da94510b1a", "note": "Finalaudit; Seal (03) und Retention-Receipt vorher eingebettet" },
+    { "phase": "NEW", "run": 4, "checks": 66, "failed": 0, "verdict": "ALL_PREREG_CHECKS_PASS", "runSha": "b3f468d74a14cc0b081ca8ac19f0c071a53c76e85ff1d2f923fcd9da94510b1a", "note": "Zweitlauf: byteidentisches Ergebnis, Determinismus bestaetigt" }
+  ],
+  "combinedRunSha": "6df6a918a2ed6f50bb2e32054c9fc38e564cc8cff3aa8a47fb8527056d13ac0e",
+  "combinedRule": "sha256(shaRET || shaNEW)",
+  "seeds": { "480801": "Golden-Fixtures (MP02, BT07)", "480802": "NIS-Sequenz (SM07)", "480803": "BT06 Null-Modell", "480804": "AD06 Sampling" },
+  "cost": { "paidCalls": 0, "modelCalls": 0, "label": "NOT_LLM_EFFICACY", "compute": "sandbox-only, deterministisch" },
+  "pairedMetrics": {
+    "x16": { "gate": 3.841459, "blindzone": "z=16 ACCEPT (NIS 3.2) vs z=0 REJECT (NIS 28.8)", "interval": [7.6174, 16.3826] },
+    "fusion": { "naiveVar": 2, "conservativeVar": 4, "fcrProxy": { "naive": 0.31, "conservative": 0.18 } },
+    "esnrH": { "esnr": [94.99, 0.75], "hScores": [-0.25, 0.733] },
+    "collective": { "individual": 0.5, "collective": 0.711, "automaticAdoption": "NO" },
+    "bCost": { "cap": 2.0, "bestFeasible": "B3", "overCap": "B4 (2.3)" },
+    "selectionBias": { "sampleAcceptRate": 0.818, "populationAcceptRate": 0.333, "frrWeighted": 0.2951, "frrNaive": 0.1889 }
+  },
+  "governance": { "CUSTODY_WRITES": 0, "CURSOR": "NONE", "PHYSICAL": "NOT_AUTHORIZED (DESIGN_ONLY)", "PHYSICAL_ROOT_b97a3edf": "NOT_ACCESSED" }
+}

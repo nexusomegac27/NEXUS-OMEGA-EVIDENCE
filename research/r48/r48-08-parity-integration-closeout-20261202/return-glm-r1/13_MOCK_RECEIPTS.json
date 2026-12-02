@@ -1,0 +1,59 @@
+{
+  "object": "R48-08-O-0001/r00",
+  "note": "Mock-Receipts: reale Runner-Observationen der Witness-Checks; in-memory, synthetisch, keine Durability- oder Geraeteclaims",
+  "witness_receipts": {
+    "W13_X13_content_replay": {
+      "keyLevelProtected": true,
+      "contentLevelDefect": true,
+      "generations": [1, 1, 2],
+      "interpretation": "Guard schuetzt auf key-level; inhaltsbezogenes Duplikat unter neuem idem_key wirkt erneut (Defekt bestaetigt, quellenexakte Guard-Klasse 7a8eaee2...)"
+    },
+    "W14_X14_cas_less_overwrite": {
+      "firstVersion": 1,
+      "secondApplied": true,
+      "secondVersion": 2,
+      "expectedBaseVersionIgnored": true,
+      "interpretation": "CAS-loses Ueberschreiben wird angewendet (Defekt bestaetigt)"
+    },
+    "W15_X15_invalid_manifest": {
+      "manifestValid": false,
+      "storedAnyway": true,
+      "interpretation": "Ungueltiges Manifest wird ohne Validierung gespeichert (Validierungsluecke bestaetigt)"
+    },
+    "W16_X16_scalar_model": {
+      "points": [
+        { "z": 0, "x": 2.4, "nis": 28.8, "accepted": false },
+        { "z": 12, "x": 12, "nis": 0, "accepted": true },
+        { "z": 16, "x": 15.2, "nis": 3.2, "accepted": true },
+        { "z": 20, "x": 18.4, "nis": 12.8, "accepted": false }
+      ],
+      "interval": [7.6174, 16.3826],
+      "falsifiedClaim": "NIS gate as reference authentication"
+    },
+    "W17_X17_receiver": {
+      "steps": [
+        { "k": "s/2", "code": "APPLIED", "effects": 1 },
+        { "k": "s/1", "code": "APPLIED", "effects": 2 },
+        { "k": "s/1", "code": "REPLAY", "effects": 2 },
+        { "k": "s/1", "code": "CONFLICT", "effects": 2 }
+      ],
+      "digestMatch": true,
+      "freshReceiverEffects": 0,
+      "durabilityClaim": "NONE (in-memory only)"
+    }
+  },
+  "retention_receipt": {
+    "phase": "RET",
+    "checks": 52,
+    "retained_r6_checks": 81,
+    "runSha": "1c591c93a61f7f27ed5c38b77ddf7da7eb3aae0a9c0d331a7409de9261c9efab",
+    "retained_r6_runSha": "ce8d394fcf589145c7e110bbdf2106eeff62ecf5f95345ac8675973048bb07e7",
+    "verdict": "RETENTION_ALL_PASS"
+  },
+  "harvest_pipeline_mock": {
+    "selectionBiasObserved": { "sampleAcceptRate": 0.818, "populationAcceptRate": 0.333 },
+    "delayedLabels": "markiert, nicht verschwiegen",
+    "hlrFrrSeparation": { "frrWeighted": 0.2951, "frrNaive": 0.1889 }
+  },
+  "parity_example_receipts": "siehe Stack-Datei 06 (8 Beispiele, alle valide, kein PHYSICAL_DEVICE_PASS)"
+}
