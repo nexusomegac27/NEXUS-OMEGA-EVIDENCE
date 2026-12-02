@@ -1,0 +1,37 @@
+{
+  "object": "R48-08-O-0001/r00",
+  "date": "2026-12-02",
+  "annex": {
+    "file": "AXIOMR~1.TXT (R48-08 Brief)",
+    "bytes": 33689,
+    "sha256": "4ad11051ef86523147d29c51914a383ac97e959202f0c1c7b35f7c44ba023ad7",
+    "note": "Intake-Hash ueber bytegenauen Upload-Inhalt; identisch zum im Brief genannten Anhang"
+  },
+  "order": {
+    "source": "GitHub Issue #68, nexusomegac27/NEXUS-OMEGA-PRIVATE-SCIENCE-CUSTODY, commit 1c3673c91459afe94c579a409bf9c32a53da7fad",
+    "zip_sha256": "64574f8b805ec3a6da46e47a8777ecf5ce2261a2a74443c755643772a6923ffd",
+    "zip_bytes": 30695,
+    "crc_checks": "7_OF_7_PASS",
+    "entries": ["00_ORDER.md", "01_ADJUDICATION.md", "02_SOURCE_REGISTER.md", "03_TEST_MATRIX.json", "04_DEV_WITNESS.py", "05_PARITY_RETURN_CONTRACT.json", "99_SHA256SUMS.txt"],
+    "blob_sha1_order_zip": "77974f8a3a16de42b942f66eb2f023c80b20ecdc"
+  },
+  "r48_7_carryover": {
+    "adjudication": "CLOSED_WITH_MATERIAL_CAVEATS_C1",
+    "pr505": "OPEN_DRAFT_NOT_MERGED, head 42d93c84df6f856c01e691e38af194af469545d1",
+    "runner_sha256": "02a3096cf037d6aaf1f2cd9adb3eef57a39312de37f2231488357f0b8f5f19e8",
+    "run_sha": "1c591c93a61f7f27ed5c38b77ddf7da7eb3aae0a9c0d331a7409de9261c9efab",
+    "caveat": "52/52 nach 10 Reparaturen ist Entwicklungsbefund, keine unabhaengige Finalvalidierung"
+  },
+  "parent_discrepancy": {
+    "status": "OPEN",
+    "detail": "R5-Parent-Hash: kanonisch ba6e376a59aa915a4fbe7cd6565fd9bacc2e84a220a813c8fa563999bf7d94b9 vs. gemeldet bae07b23...; append-only Korrektur dokumentiert, kein Manipulationsverdacht; bleibt offen bis AXIOM-Adjudikation"
+  },
+  "exposure_ledger": {
+    "producerRoles": "PRODUCER_AND_EXTERNAL_REVIEWER_IN_ONE_LANE",
+    "model": "GLM 5.3 Flash on Mistral AI infrastructure (Vibe Work)",
+    "sharedInfra": "same lane as R48-6/R48-7 returns; no independent model for cross-check",
+    "connectors": ["github_app", "file_system"],
+    "webSearchUsedForCoreResults": false
+  },
+  "directives": ["INDEPENDENT_FIRST_JUDGMENT_V1", "SMARTPHONE_PARITY_REQUIRED_V1"]
+}
