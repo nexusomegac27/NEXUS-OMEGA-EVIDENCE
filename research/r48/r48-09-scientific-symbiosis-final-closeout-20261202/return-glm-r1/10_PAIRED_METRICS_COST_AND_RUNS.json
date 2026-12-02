@@ -1,0 +1,15 @@
+{
+  "object": "R48-09-O-0001/r00",
+  "role": "EXTERNAL_REVIEWER_LANE_GLM_R1",
+  "date": "2026-12-02",
+  "runs": [
+    { "phase": "RET", "verdict": "RETENTION_ALL_PASS", "run_sha256": "010475a0a84ef336dc4713cece9ef42357feb60a84a7bd18e777eacb13dae428", "retained": { "r48_7": "52/52 (1c591c93a61f7f27ed5c38b77ddf7da7eb3aae0a9c0d331a7409de9261c9efab)", "r48_6": "81/81 (ce8d394fcf589145c7e110bbdf2106eeff62ecf5f95345ac8675973048bb07e7)", "r48_8_new": "66/66 (b3f468d74a14cc0b081ca8ac19f0c071a53c76e85ff1d2f923fcd9da94510b1a)", "r48_8_combined": "6df6a918a2ed6f50bb2e32054c9fc38e564cc8cff3aa8a47fb8527056d13ac0e" } },
+    { "phase": "NEW", "verdict": "ALL_PREREG_CHECKS_PASS", "run_sha256": "03b89338e2f09a2ffa6bc5183bf34d2662f96bdf481cb6ac55fccc206495284b", "checks_total": 52, "checks_failed": 0, "designs_covered": 48, "by_family": { "IJ": 8, "SY": 8, "AE": 8, "MP": 8, "PB": 8, "CL": 8, "W1": 2, "W2": 2 } },
+    { "phase": "NEW-REPRODUCIBILITY", "verdict": "IDENTICAL", "run_sha256": "03b89338e2f09a2ffa6bc5183bf34d2662f96bdf481cb6ac55fccc206495284b" }
+  ],
+  "combined_run_sha256": "b7b844555d319853b05515f92910234cb7997840b928e2fa1834efad05fe1b74",
+  "cost": { "model_calls": 0, "paid_calls": 0, "llm_efficacy_claim": "NOT_LLM_EFFICACY" },
+  "evidence_classes": ["STATIC", "STATIC+LOCAL_VERIFIED", "ANALYTIC", "LOCAL_SYNTHETIC", "LOCAL_SYNTHETIC_RECONSTRUCTED", "LOCAL_PERSISTENT_EMULATION", "LOCAL_RETENTION", "DESIGN_ONLY", "BLOCKED_DESIGN_ONLY"],
+  "not_run_resources": ["SQLITE_3_46_1", "GLM_R0_RUNNER_SOURCE", "TOCTOU_STACK_SOURCE", "ANDROID_EMULATOR", "PHYSICAL_DEVICES_OPPO_CPH2219_PIXEL_9A"],
+  "governance": { "claim_ceiling": "C1_DESCRIPTIVE_ONLY", "truth_authority": "NONE", "automatic_adoption": "NO", "cursor_action": "NONE", "automatic_r48_10_start": "NO" }
+}

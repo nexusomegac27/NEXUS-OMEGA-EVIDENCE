@@ -1,0 +1,60 @@
+{
+  "seal_type": "FINAL_SEAL",
+  "round": "R48-09",
+  "object": "R48-09-O-0001/r00",
+  "lane": "GLM_R1",
+  "operator": "AXIOM",
+  "created_utc": "2026-12-02T00:00:00Z",
+  "model_declaration": "GLM 5.3 Flash on Mistral AI infrastructure (Vibe Work)",
+  "membership": [
+    "00_SELF_DISCLOSURE.md",
+    "01_INTAKE_INTEGRITY.json",
+    "02_PREREGISTRATION.md",
+    "03_FIRST_FINDINGS_SEAL.json",
+    "04_SOURCE_SPR_AND_PUZZLE_LEDGER.md",
+    "05_INTEGRATION_MATRIX.md",
+    "06_PARITY_CONTRACT_AND_GOLDEN_VECTORS.md",
+    "07_EMB_TASKS_AND_ORACLES.md",
+    "08_EXECUTABLE_CODE_AND_ENTRYPOINT.js",
+    "09_ACTUAL_VISUAL_OUTPUTS.md",
+    "10_PAIRED_METRICS_COST_AND_RUNS.json",
+    "11_INDEPENDENT_AUDIT_AND_MUTATION.md",
+    "12_PLATFORM_PARITY_RELEASE_CONTRACT.md",
+    "13_MOCK_RECEIPTS.json",
+    "14_RETENTION_ROLLBACK_RESOURCES.md",
+    "15_CLAIM_NEGATIVE_GAP_REGISTER.md",
+    "16_CURSOR_HANDOFF.md",
+    "99_SHA256SUMS.txt"
+  ],
+  "membership_count": 18,
+  "self_excluded": true,
+  "first_judgment_seal_sha256": "f042b748097f16ea9a5b1823ea3dde817ea471857aa533b35eaa19e3da0ee35e",
+  "retention_run_sha256": "010475a0a84ef336dc4713cece9ef42357feb60a84a7bd18e777eacb13dae428",
+  "new_run_sha256": "03b89338e2f09a2ffa6bc5183bf34d2662f96bdf481cb6ac55fccc206495284b",
+  "combined_run_sha256": "b7b844555d319853b05515f92910234cb7997840b928e2fa1834efad05fe1b74",
+  "verdicts": {
+    "retention": "RETENTION_ALL_PASS (R48-6 81/81, R48-7 52/52, R48-8 66/66)",
+    "new_checks": "ALL_PREREG_CHECKS_PASS (52/52: 48 Designs + W18-W21)",
+    "determinism": "Zweitlauf NEW byte-identisch (identischer Run-SHA)"
+  },
+  "governance": {
+    "CLAIM_CEILING": "C1_DESCRIPTIVE_ONLY",
+    "TRUTH_AUTHORITY": "NONE",
+    "AUTOMATIC_ADOPTION": "NO",
+    "CURSOR_ACTION": "NONE",
+    "AUTOMATIC_R48_10_START": "NO",
+    "CUSTODY_WRITES": 0,
+    "SMT": "0_OF_4",
+    "PR_STATUS": "DRAFT_NOT_MERGED"
+  },
+  "open_gaps": [
+    "GLM-R0-Quellrunner NOT_AVAILABLE (X18/X19 an rekonstruierten Modellen reproduziert)",
+    "TOCTOU-Quellstack NOT_AVAILABLE",
+    "SQLite-Pfad LOCAL_PERSISTENT_EMULATION, NOT_RUN_RESOURCE",
+    "Kein Holdout-Custodian (Produzent = Gutachter)",
+    "Physische Kamera-Kette DESIGN_ONLY / NOT_RUN_RESOURCE",
+    "SMARTPHONE_PARITY: Deskriptiv, NOT_LLM_EFFICACY",
+    "SMT 0/4 unabhaengig verifiziert"
+  ],
+  "self_sha256_note": "Diese Datei (17_FINAL_SEAL.json) ist selbst-exkludiert; ihr eigener SHA-256 wird nach dem Schreiben extern berechnet und im Return-Protokoll dokumentiert."
+}

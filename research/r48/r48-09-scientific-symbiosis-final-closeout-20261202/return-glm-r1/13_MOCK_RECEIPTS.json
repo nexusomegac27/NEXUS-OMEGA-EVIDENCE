@@ -1,0 +1,18 @@
+{
+  "object": "R48-09-O-0001/r00",
+  "type": "MOCK_RECEIPTS",
+  "note": "Alle Receipts sind Mock-/Modellevidenz im Sandbox-Umfeld. Kein Receipt ist ein Produktions-, Geraete- oder Netzwerkreceipt.",
+  "receipts": [
+    { "id": "MOCK-X18-REC", "class": "LOCAL_SYNTHETIC_RECONSTRUCTED", "result": "APPLIED, CONTENT_DUPLICATE_NO_EFFECT, effects=1, rows=1", "source_exact": false },
+    { "id": "MOCK-X19-REC", "class": "LOCAL_SYNTHETIC_RECONSTRUCTED", "result": "[(1,'REPLAY')], outbox=0, readback='changed'", "source_exact": false },
+    { "id": "MOCK-X20-REC", "class": "LOCAL_PERSISTENT_EMULATION", "result": "commit+reopen erhalten; rollback verwirft s/2", "sqlite_actual": "NOT_RUN_RESOURCE" },
+    { "id": "MOCK-X21-REC", "class": "ANALYTIC", "result": "coverage=0.8449468426293338, delta<1e-9", "source": "eigene erf-Reihe" },
+    { "id": "MOCK-AE02-REC", "class": "LOCAL_SYNTHETIC_RECONSTRUCTED", "result": "compound 63/64, family 1/64 (v63)", "source_exact": false },
+    { "id": "MOCK-AE04-REC", "class": "LOCAL_SYNTHETIC", "result": "t=95 vs deadline 50 (miss); budget 100 (done); terminated=true" },
+    { "id": "MOCK-AE06-REC", "class": "LOCAL_SYNTHETIC", "result": "CAS_REJECTED bei alter Version; REVOKED_NO_EFFECT; DEDUP bei Retry" },
+    { "id": "MOCK-MP07-REC", "class": "LOCAL_SYNTHETIC", "result": "REPLAY_MATCH bei 1e-9; VERSION_MISMATCH_REJECTED" },
+    { "id": "MOCK-RET-REC", "class": "LOCAL_RETENTION", "result": "R48-8-Kette reproduziert: RET 52+81, NEW 66/66, kombiniert 6df6a918" },
+    { "id": "MOCK-FIRSTSEAL-REC", "class": "STATIC", "result": "f042b748097f16ea9a5b1823ea3dde817ea471857aa533b35eaa19e3da0ee35e vor allen NEW-Checks" }
+  ],
+  "forbidden_claims": ["PHYSICAL_DEVICE_PASS", "EMULATOR_PASS", "EXACTLY_ONCE", "PRODUCTION_SECURITY_PROOF", "LLM_EFFICACY"]
+}
