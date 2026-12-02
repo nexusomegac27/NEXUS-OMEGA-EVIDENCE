@@ -1,0 +1,39 @@
+{
+  "object": "R48-08-O-0001/r00",
+  "directive": "INDEPENDENT_FIRST_JUDGMENT_V1",
+  "sealedAt": "2026-12-02",
+  "sealedBeforeFinalAudit": true,
+  "seal_sha256_canonical_json": "fe27f1a56b94c70397e217b267e1307299cc762e3a47ca44fe0ea8b56da401e0",
+  "canonical_form": "JSON.stringify des untenstehenden first_seal_objekts (Feldreihenfolge wie eingebettet)",
+  "first_seal_object": {
+    "object": "R48-08-O-0001/r00",
+    "directive": "INDEPENDENT_FIRST_JUDGMENT_V1",
+    "sealedAt": "2026-12-02",
+    "sealedBeforeFinalAudit": true,
+    "run1Findings": [
+      "MP06: null-Profil wurde nicht als false erkannt (Fehlender-Abweisung defekt) -> repariert (explizite Boolesche Auswertung)",
+      "SY03: Effekte-Erwartung bezog sich auf vollen X17-Fluss statt isoliertes Szenario -> Klartext-Neuformulierung: Effects-Zaehler bleibt unveraendert",
+      "SY05: Gap-Erkennung meldete missingUpTo:0 beim ersten Event (Off-by-one bei hi=-1) -> repariert (hi>=0 Guard)",
+      "SM07: NEES-Verstellbeispiel 15.5 lag unter der Gate-Schwelle (3.063 < 3.841) -> Beispiel auf 16.5 geaendert (5.063 > 3.841)",
+      "CL01: Doppelzaehlungsregel falsch formuliert (65+81+52 statt 52+81) -> Regel korrigiert: R48-5 in R48-6 enthalten",
+      "W16: exakte FP-Gleichheit (2.4 als 2.3999999999999986) scheiterte -> numerische Toleranz 1e-9 eingefuehrt (dokumentiert, wie Order-Dev-Print rundet)",
+      "AD08: marginsSealed haengt am noch nicht eingebetteten First-Seal (Platzhalter) -> nach Seal-Einbettung PASS"
+    ],
+    "run1Status": { "run1a": "66 checks, 9 fails (7 Konstruktionsdefekte + 2 Platzhalter)", "run1b": "66 checks, 3 fails (IN02/AD08/IP04, alle Seal-/Receipt-Platzhalter)" },
+    "preregisteredMargins": {
+      "x16Gate": 3.841459,
+      "blindzoneExpectation": "z=16 (falsche Referenz) akzeptiert bei NIS 3.2; z=0 (wahre Referenz) verworfen bei NIS 28.8",
+      "fusionToleranceAbs": 1e-9,
+      "bCostCap": 2.0,
+      "whitenessLag1Max": 0.35,
+      "collectiveMargin": "kollektive gewichtete Quote > individuelle Quote im Heterogenitaetsszenario"
+    },
+    "expectedFinalOutcome": "ALL_PREREG_CHECKS_PASS (66 Checks: 64 Designs + W16 + W17) nach Seal-/Receipt-Einbettung",
+    "containsRun2Results": false
+  },
+  "verification": {
+    "no_run2_results_in_seal": true,
+    "seal_embedded_in_final_runner": true,
+    "final_run_dependent_fields": ["IN02", "AD08", "IP04"] 
+  }
+}
