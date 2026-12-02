@@ -1,0 +1,48 @@
+{
+  "object": "R48-05-O-0001/r00",
+  "date": "2026-12-02",
+  "paired": {
+    "arms": [
+      "B0",
+      "B1",
+      "B2",
+      "B3"
+    ],
+    "caps": {
+      "cpuMs": 20000,
+      "memMB": 16,
+      "maxChecks": 100
+    },
+    "note": "gepaarte gleiche Caps (F08), kritische Gates nicht durch Volumen kompensierbar"
+  },
+  "costs": {
+    "paidCalls": 0,
+    "modelCalls": 0,
+    "newPaidCalls": 0,
+    "label": "NOT_LLM_EFFICACY",
+    "note": "Alle Ergebnisse stammen aus deterministischem JS-Runner; keine LLM-Inferenz im Bewertungspfad"
+  },
+  "metrics": {
+    "checks_total": 65,
+    "checks_failed": 0,
+    "verdict": "ALL_PREREG_CHECKS_PASS",
+    "byModule": {
+      "FW": 8,
+      "INT": 8,
+      "CON": 1,
+      "NF": 16,
+      "UNC": 10,
+      "FALS": 8,
+      "PUB": 14
+    },
+    "runSha256": "b5e4a641b5104d04330c77bb95d3aba49d3ba19d20d1a492e651b970dca7ae8f"
+  },
+  "perDesignCounts": {
+    "nulls": 16,
+    "uncertainty": 10,
+    "falsification": 8,
+    "publication": 14,
+    "new": 48,
+    "prior": "42 R48-04 + 36 R48-03 + 30 R48-02 + 12 VIS + relevante R46/R47-Regressionen, keine Doppelzaehlung"
+  }
+}

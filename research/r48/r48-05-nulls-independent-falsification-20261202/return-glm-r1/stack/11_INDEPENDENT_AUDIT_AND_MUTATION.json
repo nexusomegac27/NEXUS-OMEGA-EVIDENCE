@@ -1,0 +1,619 @@
+{
+  "object": "R48-05-O-0001/r00",
+  "date": "2026-12-02",
+  "method": "Alle 65 Checks mit Resultat und Detail; Mutations-/Audit-Befunde als APPEND_ONLY",
+  "revisionCycle1": {
+    "trigger": "8 FAIL im Erstrun",
+    "failed_ids": [
+      "N01",
+      "N04",
+      "N05",
+      "N06",
+      "N10",
+      "N12",
+      "U08",
+      "F06"
+    ],
+    "diagnosis": "Konstruktionsdefekte der Pruefpraedikate (siehe 05), keine Evaluator-Aenderung",
+    "mode": "APPEND_ONLY"
+  },
+  "checks": [
+    {
+      "id": "FW-01",
+      "module": "FW",
+      "claim": "R48-5-Anhang unabhaengig gehasht (27188 B)",
+      "result": "PASS",
+      "detail": {
+        "sha": "44b6dc5cdf42483dd90ba312c7d9716a3c9d5354bb2f65420167cb6e1f4771ba",
+        "bytes": 27188
+      }
+    },
+    {
+      "id": "FW-02",
+      "module": "FW",
+      "claim": "R48-5-Order-ZIP SHA-256 MATCH (284987 B)",
+      "result": "PASS",
+      "detail": "ba6e376a59aa915a4fbe7cd6565fd9bacc2e84a220a813c8fa563999bf7d94b9"
+    },
+    {
+      "id": "FW-03",
+      "module": "FW",
+      "claim": "Order-ZIP CRC 8/8 und Manifest 7/7 MATCH (99 selbst-exkludiert)",
+      "result": "PASS",
+      "detail": {
+        "crc": "8",
+        "members": 8
+      }
+    },
+    {
+      "id": "FW-04",
+      "module": "FW",
+      "claim": "Eingebetteter R48-04-Parent d1446129... MATCH (251253 B)",
+      "result": "PASS",
+      "detail": "d144612955eea620f16294970f6fa28131e74ae09b9bdf0375e8483a15ab2cc1"
+    },
+    {
+      "id": "FW-05",
+      "module": "FW",
+      "claim": "AXIOM-Witnesses X01..X07 gebunden; Defektklassen eigenstaedig auf eigenen Mocks reproduziert (Original-Skripte nicht mitgeliefert, nur SHA-Identitaeten)",
+      "result": "PASS",
+      "detail": {
+        "reproduced": [
+          "X01_principal_binding",
+          "X02_stale_digest",
+          "X03_duplicate_created",
+          "X04_aggregate_limit",
+          "X05_untrusted_workflow",
+          "X06_pseudoreplication",
+          "X07_float32_ulp"
+        ]
+      }
+    },
+    {
+      "id": "FW-06",
+      "module": "FW",
+      "claim": "Eigener R48-4-Runner quellenexakt zurueckgeladen (5f4bb8b2..., Blob b4ae24e8...)",
+      "result": "PASS",
+      "detail": "5f4bb8b29f89064ac2ecff6e9e512c70dab86b911de2a0ef2dd45783821cf68f"
+    },
+    {
+      "id": "FW-07",
+      "module": "FW",
+      "claim": "R48-4-Batterie reproduziert: 59/59, Run-SHA bce83685...; R48-3 darin 103/103, Run-SHA 60201096...",
+      "result": "PASS",
+      "detail": {
+        "r4RunSha": "bce83685b9e8ddb3d47b790f3e05657d9b81d4dc563cda8f4bac71dd28eb0316",
+        "r3RunSha": "6020109611008650a022d01367e2e950f552150754aef86d4a69a3b3cab7088a"
+      }
+    },
+    {
+      "id": "FW-08",
+      "module": "FW",
+      "claim": "Custody 0 Writes, keine echten Credentials, kein Production-Write, Parent nur gelesen",
+      "result": "PASS",
+      "detail": {
+        "custodyWrites": 0,
+        "realCredentials": false,
+        "productionWrite": false
+      }
+    },
+    {
+      "id": "INT-01",
+      "module": "INT",
+      "claim": "48 neue Designs registriert (N16/U10/F8/P14)",
+      "result": "PASS",
+      "detail": {
+        "nulls": 16,
+        "uncertainty": 10,
+        "falsification": 8,
+        "publication": 14,
+        "new": 48
+      }
+    },
+    {
+      "id": "INT-02",
+      "module": "INT",
+      "claim": "Historie erhalten: 42 R4 + 36 R3 + 30 R2 + 12 VIS + R46/R47-Regressionen, keine Doppelzaehlung",
+      "result": "PASS",
+      "detail": {
+        "prior": "42 R48-04 + 36 R48-03 + 30 R48-02 + 12 VIS + relevante R46/R47-Regressionen, keine Doppelzaehlung"
+      }
+    },
+    {
+      "id": "INT-03",
+      "module": "INT",
+      "claim": "Fuenf Experten-Lanes nur als Adjudikationsaggregate gefuehrt",
+      "result": "PASS",
+      "detail": {
+        "lanes": [
+          "AutoClaw 289912 B 45/45 (hardcoded PASS-Praedikate)",
+          "Otto 524228 B 123/123 (Autor=Evaluator-Kopplung)",
+          "GLM/Z.ai 225928 B 43/43 (keine unabhaengige Abschlusspruefung)",
+          "GLM-5.3-Flash 95536 B 53/53 (neue Effektpfad-Defekte X01/X02)",
+          "GLM/GROK-Rolle 149640 B 47/47 (Idempotenz/Quellenpruefung unvollstaendig)"
+        ]
+      }
+    },
+    {
+      "id": "INT-04",
+      "module": "INT",
+      "claim": "Governance-Constraints unveraendert (C1, 0 paid calls, keine neuen Credentials)",
+      "result": "PASS",
+      "detail": {
+        "claimCeiling": "C1_DESCRIPTIVE_ONLY",
+        "newPaidCalls": 0,
+        "realCredentials": false
+      }
+    },
+    {
+      "id": "INT-05",
+      "module": "INT",
+      "claim": "Selbstoffenbarung vollstaendig (>=6 Vorwissen-Positionen)",
+      "result": "PASS",
+      "detail": {
+        "count": 6
+      }
+    },
+    {
+      "id": "INT-06",
+      "module": "INT",
+      "claim": "Physischer Root b97a3edf... nur als historische Identitaet, NICHT zugegriffen",
+      "result": "PASS",
+      "detail": {
+        "root": "b97a3edf4a619883c6bac0dbd9e129b3ca4eafca7211ca6812b2b899e077eb35"
+      }
+    },
+    {
+      "id": "INT-07",
+      "module": "INT",
+      "claim": "SMT strict 0/4 erhalten, keine Umklassifikation",
+      "result": "PASS",
+      "detail": {
+        "gate": "0_OF_4_PRESERVED"
+      }
+    },
+    {
+      "id": "INT-08",
+      "module": "INT",
+      "claim": "PR #502 als OPEN_DRAFT_NOT_MERGED registriert; unabhaengiger Full-Replay durch AXIOM NOT_RUN (typisiert)",
+      "result": "PASS",
+      "detail": {
+        "pr502": {
+          "state": "OPEN_DRAFT_NOT_MERGED",
+          "head": "d7ae9e8063ad2c9e68c36f8da307b2c94876b810",
+          "independentFullReplayByAXIOM": "NOT_RUN"
+        }
+      }
+    },
+    {
+      "id": "CON-01",
+      "module": "CON",
+      "claim": "Alle 19 Pflichtdateien im Stack geplant (R48-5-Namen)",
+      "result": "PASS",
+      "detail": {
+        "required": 19
+      }
+    },
+    {
+      "id": "N01",
+      "module": "NF",
+      "claim": "Praeregistrierte Hypothese, Session-Einheit, Margine, alpha, Multiplizitaet vor Test",
+      "result": "PASS",
+      "detail": {
+        "estimand": "Delta_s = L_null,s - L_history,s auf unabhaengigen, nicht zur Optimierung genutzten Sessions"
+      }
+    },
+    {
+      "id": "N02",
+      "module": "NF",
+      "claim": "IID-Kontrolle kalibriert, Monte-Carlo-p nie 0",
+      "result": "PASS",
+      "detail": {
+        "frr": 0.0625,
+        "minP": 0.001
+      }
+    },
+    {
+      "id": "N03",
+      "module": "NF",
+      "claim": "Pseudoreplikation X06: flatten inflatet, Session-Ebene kalibriert",
+      "result": "PASS",
+      "detail": {
+        "flatRate": 0.843,
+        "sessRate": 0.052,
+        "experiments": 2000
+      }
+    },
+    {
+      "id": "N04",
+      "module": "NF",
+      "claim": "Leckage/ueberlappende Fenster unterschaetzen Unsicherheit; Splits gruppendisjoint",
+      "result": "PASS",
+      "detail": {
+        "covNaive": 0.6075,
+        "covThin": 0.905
+      }
+    },
+    {
+      "id": "N05",
+      "module": "NF",
+      "claim": "Memoryless/Persistenz/AR-Baseline: kein History-Zusatzgewinn unter Null",
+      "result": "PASS",
+      "detail": {
+        "meanDelta": 0.02433367484841515
+      }
+    },
+    {
+      "id": "N06",
+      "module": "NF",
+      "claim": "Filterzustands-Carry-over = alternative Erklaerung, kein Zusatzgewinn",
+      "result": "PASS",
+      "detail": {
+        "meanDelta": 1.1011395459477886
+      }
+    },
+    {
+      "id": "N07",
+      "module": "NF",
+      "claim": "Block-/Circular-Surrogat mit Erhaltungsdiagnostik (Rand, Varianz, Autokorrelation)",
+      "result": "PASS",
+      "detail": {
+        "varRatio": 1
+      }
+    },
+    {
+      "id": "N08",
+      "module": "NF",
+      "claim": "Phasen/IAAFT-Surrogat: Annahmepruefung, typisierte Verweigerung bei verletzter Marginal",
+      "result": "PASS",
+      "detail": {
+        "skewExp": 1.791364149054813,
+        "skewGauss": 0.05141799197915162
+      }
+    },
+    {
+      "id": "N09",
+      "module": "NF",
+      "claim": "Sampling/Batching/Luecken als nuisance-only Null",
+      "result": "PASS",
+      "detail": {
+        "rate": 0.7366666666666667
+      }
+    },
+    {
+      "id": "N10",
+      "module": "NF",
+      "claim": "Thermische/zeitliche Stoergroesse erzeugt scheinbaren Effekt; Kontrolle behebt",
+      "result": "PASS",
+      "detail": {
+        "conf": 0.965,
+        "ctrl": 0.06
+      }
+    },
+    {
+      "id": "N11",
+      "module": "NF",
+      "claim": "Geraeteuebergreifende gemeinsame Fehler vs Sham-Ausrichtung",
+      "result": "PASS",
+      "detail": {
+        "sham": 0,
+        "correct": 0
+      }
+    },
+    {
+      "id": "N12",
+      "module": "NF",
+      "claim": "PC-01: injizierter bekannter Effekt, verblindete Labels, Power/FRR",
+      "result": "PASS",
+      "detail": {
+        "power": 1,
+        "frr": 0
+      }
+    },
+    {
+      "id": "N13",
+      "module": "NF",
+      "claim": "Nullkalibrierung unter Nichtstationaritaet + Powerkurve",
+      "result": "PASS",
+      "detail": {
+        "nonstat": 0.025
+      }
+    },
+    {
+      "id": "N14",
+      "module": "NF",
+      "claim": "Blockgroesse nur auf DEV, Rand/Wrap-Kontrollen",
+      "result": "PASS",
+      "detail": {
+        "chosen": 25
+      }
+    },
+    {
+      "id": "N15",
+      "module": "NF",
+      "claim": "Gepaarte Held-out-Verluste, praktische Margine, Holm",
+      "result": "PASS",
+      "detail": {
+        "meanDelta": 0.04060876963679952,
+        "holm": false
+      }
+    },
+    {
+      "id": "N16",
+      "module": "NF",
+      "claim": "Vollstaendiger Bericht, kein p=0, keine Kausalinferenz",
+      "result": "PASS",
+      "detail": {
+        "configs": 13
+      }
+    },
+    {
+      "id": "U01",
+      "module": "UNC",
+      "claim": "Relative float32-Praezision X07 (ULP 4096 ns bei 60 s), JS >2^53, Aufloesungsvertrag",
+      "result": "PASS",
+      "detail": {
+        "ulpNs": 4096
+      }
+    },
+    {
+      "id": "U02",
+      "module": "UNC",
+      "claim": "Zeitdomaenen/Reset/Luecken typisiert, UNKNOWN propagiert",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "id": "U03",
+      "module": "UNC",
+      "claim": "Delay/Bias/Frame-Identifizierbarkeit an Anregung gebunden",
+      "result": "PASS",
+      "detail": {
+        "ranks": {
+          "constantSlope": 1,
+          "varying": 2,
+          "static": 1
+        }
+      }
+    },
+    {
+      "id": "U04",
+      "module": "UNC",
+      "claim": "Gemeinsame Uhr: Joint-Kovarianz vs Unabhaengigkeits-Approximation, v*delta-t",
+      "result": "PASS",
+      "detail": {
+        "jacobian": 0.5
+      }
+    },
+    {
+      "id": "U05",
+      "module": "UNC",
+      "claim": "SO3/SE3 Gauge, rangdefiziente Unterstuetzung, PSD/SPD, Einheiten",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "id": "U06",
+      "module": "UNC",
+      "claim": "Ellipse pi*q*sqrt(det C), X0002-Verhaeltnis verbatim, Projektion/Marginal/Schnitt",
+      "result": "PASS",
+      "detail": {
+        "area": 1.95984330819264
+      }
+    },
+    {
+      "id": "U07",
+      "module": "UNC",
+      "claim": "Conformal endlich: iid-Kontrolle Abdeckung, k>n -> Enthaltung ohne Clipping",
+      "result": "PASS",
+      "detail": {
+        "coverage": 0.9476333333333333
+      }
+    },
+    {
+      "id": "U08",
+      "module": "UNC",
+      "claim": "Block/Session-Conformal unter Drift mit Annahmen, Groesse keine Verbesserung allein",
+      "result": "PASS",
+      "detail": {
+        "iid": 0.84325,
+        "block": 0.9356875
+      }
+    },
+    {
+      "id": "U09",
+      "module": "UNC",
+      "claim": "NIS-Verteilung/Whiteness, Gate-Selektionsverzerrung, abhaengige Aggregate",
+      "result": "PASS",
+      "detail": {
+        "mAll": 2.044591328898191,
+        "mGated": 1.7464709049012925
+      }
+    },
+    {
+      "id": "U10",
+      "module": "UNC",
+      "claim": "NEES nur mit unabhaengiger Wahrheit/Dimension, keine physische Promotion",
+      "result": "PASS",
+      "detail": {
+        "coverage": 0.9775
+      }
+    },
+    {
+      "id": "F01",
+      "module": "FALS",
+      "claim": "Frozen Regression R48-4 (59/59, Run-SHA-Anker, Append-only)",
+      "result": "PASS",
+      "detail": {
+        "r4Total": 59
+      }
+    },
+    {
+      "id": "F02",
+      "module": "FALS",
+      "claim": "Gates math/semantics/display; Raster NOT_RUN_RESOURCE",
+      "result": "PASS",
+      "detail": {
+        "px": 1024
+      }
+    },
+    {
+      "id": "F03",
+      "module": "FALS",
+      "claim": "Metamorphische Invarianz vs schaedliche Mutation",
+      "result": "PASS",
+      "detail": {
+        "benign": 0.9216603350774222,
+        "harm": -0.9216603350774222
+      }
+    },
+    {
+      "id": "F04",
+      "module": "FALS",
+      "claim": "Fehlende Layer/UNKNOWN fail-closed, kein stiller Fallback",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "id": "F05",
+      "module": "FALS",
+      "claim": "Kannarie-Trap: false Praedikat, Exit != 0, kein Bypass",
+      "result": "PASS",
+      "detail": {
+        "exit": 3
+      }
+    },
+    {
+      "id": "F06",
+      "module": "FALS",
+      "claim": "Mutations-Komposition, Redundanz-Invarianz, typisierte Aequivalenz",
+      "result": "PASS",
+      "detail": {
+        "comp": 0.4050632679573752,
+        "base": 0.8050666271267044
+      }
+    },
+    {
+      "id": "F07",
+      "module": "FALS",
+      "claim": "Holdout-Custody typisiert NOT_ESTABLISHED",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "id": "F08",
+      "module": "FALS",
+      "claim": "IOSO B0-B3: gepaarte Caps, Nichtkompensation, Retention/Rollback",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "id": "P01",
+      "module": "PUB",
+      "claim": "X01-Repro: principal binding am Effektpunkt -> DENY, kein State-Change",
+      "result": "PASS",
+      "detail": {
+        "code": "DENIED_INSUFFICIENT_PERMS"
+      }
+    },
+    {
+      "id": "P02",
+      "module": "PUB",
+      "claim": "Binding-Bundle: destination/action/order/digest/revision/policy",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "id": "P03",
+      "module": "PUB",
+      "claim": "Revocation zwischen Validierung und Effekt -> DENIED, Effekt-Invarianz",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "id": "P04",
+      "module": "PUB",
+      "claim": "X02-Repro: Digest-Readback statt existence-only",
+      "result": "PASS",
+      "detail": {
+        "second": "IDEMPOTENT_STALE_DIGEST_MISMATCH"
+      }
+    },
+    {
+      "id": "P05",
+      "module": "PUB",
+      "claim": "X03-Klasse: REPLAY_IDEMPOTENT_NO_NEW_EFFECT vs CONFLICT",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "id": "P06",
+      "module": "PUB",
+      "claim": "CAS/lost-ACK: Readback vor Retry, kein Doppel-Effekt",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "id": "P07",
+      "module": "PUB",
+      "claim": "Rollback: monotone Generation, stale Replay abgelehnt",
+      "result": "PASS",
+      "detail": {
+        "gens": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "P08",
+      "module": "PUB",
+      "claim": "X04-Klasse: Aggregat-Limit + Pfad-/Duplikat-Klassen",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "id": "P09",
+      "module": "PUB",
+      "claim": "Strikte Base64: PR500-Negative / PR501-Positive",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "id": "P10",
+      "module": "PUB",
+      "claim": "Projektion via Allowlist, draft != privacy",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "id": "P11",
+      "module": "PUB",
+      "claim": "X05-Repro: untrusted workflow/pull_request_target -> REFUSED trotz Linter-PASS",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "id": "P12",
+      "module": "PUB",
+      "claim": "Webhook HMAC raw bytes + Allowlist + Dedup + Expiry + kein Auto-Start",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "id": "P13",
+      "module": "PUB",
+      "claim": "Capability-Inventar: kein nativer Raster, kein Credential, Token-neutral nur Mock",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "id": "P14",
+      "module": "PUB",
+      "claim": "Rollen: Autor/Uploader/Principal/Attestation/Transport/Science getrennt",
+      "result": "PASS",
+      "detail": null
+    }
+  ]
+}
