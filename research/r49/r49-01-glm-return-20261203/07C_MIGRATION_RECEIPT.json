@@ -1,0 +1,71 @@
+{
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "exit_code": 0,
+  "lane": "DEV_SYNTHETIC_CLONE_LOCAL",
+  "object": "R49-01-O-0001/r00",
+  "python": "3.12.16",
+  "results": {
+    "RC01_APK_rollback_feasibility": {
+      "blocker": "NO_ADB_NO_APK_NO_DEVICE_ACTION_ORDERED",
+      "status": "NOT_RUN_PHYSICAL",
+      "typed_basis": "AOSP adb.1.md: -r replace is not downgrade proof; signing compatibility and DB recovery unverified here"
+    },
+    "RC02_forward_migration": {
+      "after": {
+        "count": 120
+      },
+      "before": {
+        "count": 120
+      },
+      "completed": true,
+      "count_preserved": true,
+      "hashes_preserved": true,
+      "ids_preserved": true,
+      "steps": [
+        "create_tables",
+        "copy_events",
+        "drop_old",
+        "verify"
+      ]
+    },
+    "RC03_old_schema_read": {
+      "expected": 120,
+      "old_schema_readable": true,
+      "rows_read": 120
+    },
+    "RC04_outbox_preserved": {
+      "after_pending": 7,
+      "before_pending": 7,
+      "ids_preserved": true,
+      "pass": true
+    },
+    "RC05_interrupted_migration_restoration": {
+      "count_restored_equal": true,
+      "hashes_restored_equal": true,
+      "ids_restored_equal": true,
+      "interrupted_at_step": "copy_events",
+      "outbox_restored_equal": true,
+      "restoration_mode": "non_destructive_new_clone",
+      "state_after_interrupt": "v1_source_table_intact_outbox_pending=7",
+      "steps_completed": [
+        "create_tables"
+      ]
+    },
+    "RC06_storage_pressure_explicit_failure": {
+      "error_typed": "R49_01_explicit_storage_cap_64",
+      "explicit_failure_raised": true,
+      "policy": "fail_explicitly_and_retain_state_no_silent_truncation"
+    },
+    "RC07_checkpoint_delta_equivalence": {
+      "counterexample_check": "history-only checkpoint WITHOUT outbox would fail RC04; journal covers outbox table explicitly",
+      "evidence": "migration_journal stepwise vs snapshot equivalence: journal + verify step asserted exact row count pre-commit",
+      "status": "PARTIAL_SYNTHETIC"
+    },
+    "RC08_no_physical_claim": {
+      "statement": "All rows above are disposable synthetic clone lane; no physical device, emulator-as-device, or APK build claim is made or derivable from this receipt.",
+      "status": "ENFORCED_BY_DESIGN"
+    }
+  },
+  "runner": "R49_01_MIGRATION_ROLLBACK_RUNNER.py",
+  "runtime_seconds": 0.0067
+}

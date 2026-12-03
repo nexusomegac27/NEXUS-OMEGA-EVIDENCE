@@ -1,0 +1,36 @@
+{
+  "commands": [
+    {
+      "cmd": "python3 scripts/r49_01_ncag_gate_runner.py",
+      "exit": 0
+    },
+    {
+      "cmd": "python3 scripts/r49_01_stability_oracle_runner.py",
+      "exit": 0
+    },
+    {
+      "cmd": "python3 scripts/r49_01_migration_rollback_runner.py",
+      "exit": 0
+    }
+  ],
+  "environment": {
+    "device": "none",
+    "network": "none for runners",
+    "python": "3.12.16",
+    "seeds_fixed": true
+  },
+  "first_failure_preservation": [
+    {
+      "disposition": "implementation defect censored; runner fixed (abs() added); re-run; the buggy run grants NO PASS anywhere",
+      "first_run": "residual_within_tolerance=false on F5_race_sequence (plain and readback controllers) because state_ok() lacked abs() \u2014 negative excursions counted as in-band",
+      "receipt_of_buggy_run": "overwritten by re-run at same path (typed here as record; raw buggy receipt not retained)",
+      "runner": "R49_01_STABILITY_ORACLE_RUNNER.py"
+    }
+  ],
+  "object": "R49-01-O-0001/r00",
+  "raw_receipts": [
+    "07A_NCAG_GATE_RECEIPT.json",
+    "07B_STABILITY_RECEIPT.json",
+    "07C_MIGRATION_RECEIPT.json"
+  ]
+}

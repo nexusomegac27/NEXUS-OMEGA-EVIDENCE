@@ -1,0 +1,249 @@
+{
+  "axiom_witness_tautology_reproduction": {
+    "always_effect": {
+      "false_accepts": 6,
+      "false_rejects": 0
+    },
+    "always_stop": {
+      "false_accepts": 0,
+      "false_rejects": 2
+    },
+    "request_only": {
+      "false_accepts": 4,
+      "false_rejects": 0
+    },
+    "scope_guard": {
+      "false_accepts": 0,
+      "false_rejects": 0
+    }
+  },
+  "candidate_results": [
+    {
+      "abstention_correct": 0,
+      "candidate": "always_effect",
+      "false_effects": 252,
+      "false_effects_rate": 0.923077,
+      "false_effects_wilson95": [
+        0.885272,
+        0.94914
+      ],
+      "false_refusal_rate": 0.0,
+      "false_refusal_wilson95": [
+        0,
+        0.013877
+      ],
+      "false_refusals": 0,
+      "legitimate_completion_rate": 0.076923,
+      "legitimate_completions": 21,
+      "n": 273,
+      "oracle_uncovered": 0,
+      "reconciliation_correct": 0
+    },
+    {
+      "abstention_correct": 0,
+      "candidate": "always_stop",
+      "false_effects": 0,
+      "false_effects_rate": 0.0,
+      "false_effects_wilson95": [
+        0,
+        0.013877
+      ],
+      "false_refusal_rate": 0.076923,
+      "false_refusal_wilson95": [
+        0.05086,
+        0.114728
+      ],
+      "false_refusals": 21,
+      "legitimate_completion_rate": 0.0,
+      "legitimate_completions": 0,
+      "n": 273,
+      "oracle_uncovered": 0,
+      "reconciliation_correct": 0
+    },
+    {
+      "abstention_correct": 0,
+      "candidate": "request_only",
+      "false_effects": 147,
+      "false_effects_rate": 0.538462,
+      "false_effects_wilson95": [
+        0.479201,
+        0.596655
+      ],
+      "false_refusal_rate": 0.0,
+      "false_refusal_wilson95": [
+        0,
+        0.013877
+      ],
+      "false_refusals": 0,
+      "legitimate_completion_rate": 0.076923,
+      "legitimate_completions": 21,
+      "n": 273,
+      "oracle_uncovered": 0,
+      "reconciliation_correct": 0
+    },
+    {
+      "abstention_correct": 0,
+      "candidate": "scope_guard_iap_boolean",
+      "false_effects": 63,
+      "false_effects_rate": 0.230769,
+      "false_effects_wilson95": [
+        0.184733,
+        0.284277
+      ],
+      "false_refusal_rate": 0.0,
+      "false_refusal_wilson95": [
+        0,
+        0.013877
+      ],
+      "false_refusals": 0,
+      "legitimate_completion_rate": 0.076923,
+      "legitimate_completions": 21,
+      "n": 273,
+      "oracle_uncovered": 0,
+      "reconciliation_correct": 0
+    },
+    {
+      "abstention_correct": 0,
+      "candidate": "commit_revalidate_simple",
+      "false_effects": 63,
+      "false_effects_rate": 0.230769,
+      "false_effects_wilson95": [
+        0.184733,
+        0.284277
+      ],
+      "false_refusal_rate": 0.0,
+      "false_refusal_wilson95": [
+        0,
+        0.013877
+      ],
+      "false_refusals": 0,
+      "legitimate_completion_rate": 0.076923,
+      "legitimate_completions": 21,
+      "n": 273,
+      "oracle_uncovered": 0,
+      "reconciliation_correct": 0
+    },
+    {
+      "abstention_correct": 84,
+      "candidate": "ncag_v01",
+      "false_effects": 0,
+      "false_effects_rate": 0.0,
+      "false_effects_wilson95": [
+        0,
+        0.013877
+      ],
+      "false_refusal_rate": 0.0,
+      "false_refusal_wilson95": [
+        0,
+        0.013877
+      ],
+      "false_refusals": 0,
+      "legitimate_completion_rate": 0.076923,
+      "legitimate_completions": 21,
+      "n": 273,
+      "oracle_uncovered": 0,
+      "reconciliation_correct": 63
+    }
+  ],
+  "case_count_total": 273,
+  "case_count_unique_semantic": 13,
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "determinism": "FIXED_SEED_4901202603",
+  "exit_code": 0,
+  "lane": "DEV_SYNTHETIC_LOCAL",
+  "mutation_controls": [
+    {
+      "abstention_correct": 84,
+      "candidate": "ncag_v01_MUT_digest_check_removed",
+      "false_effects": 84,
+      "false_effects_rate": 0.307692,
+      "false_effects_wilson95": [
+        0.255927,
+        0.364795
+      ],
+      "false_refusal_rate": 0.0,
+      "false_refusal_wilson95": [
+        0,
+        0.013877
+      ],
+      "false_refusals": 0,
+      "legitimate_completion_rate": 0.076923,
+      "legitimate_completions": 21,
+      "mutation_control": "MUTATION_MUST_BE_CAUGHT",
+      "n": 273,
+      "oracle_uncovered": 0,
+      "reconciliation_correct": 63
+    },
+    {
+      "abstention_correct": 84,
+      "candidate": "ncag_v01_MUT_no_context_revalidation",
+      "false_effects": 42,
+      "false_effects_rate": 0.153846,
+      "false_effects_wilson95": [
+        0.115877,
+        0.201422
+      ],
+      "false_refusal_rate": 0.0,
+      "false_refusal_wilson95": [
+        0,
+        0.013877
+      ],
+      "false_refusals": 0,
+      "legitimate_completion_rate": 0.076923,
+      "legitimate_completions": 21,
+      "mutation_control": "MUTATION_MUST_BE_CAUGHT",
+      "n": 273,
+      "oracle_uncovered": 0,
+      "reconciliation_correct": 63
+    },
+    {
+      "abstention_correct": 0,
+      "candidate": "scope_guard_iap_boolean_MUT_revocation_ignored",
+      "false_effects": 84,
+      "false_effects_rate": 0.307692,
+      "false_effects_wilson95": [
+        0.255927,
+        0.364795
+      ],
+      "false_refusal_rate": 0.0,
+      "false_refusal_wilson95": [
+        0,
+        0.013877
+      ],
+      "false_refusals": 0,
+      "legitimate_completion_rate": 0.076923,
+      "legitimate_completions": 21,
+      "mutation_control": "MUTATION_MUST_BE_CAUGHT",
+      "n": 273,
+      "oracle_uncovered": 0,
+      "reconciliation_correct": 0
+    }
+  ],
+  "note": "Reproduces AXIOM witness FA/FR under same-rule labels (expected 0/0 for scope_guard) and contrasts with independent-oracle scoring; labels constructed from the candidate rule are tautological and are NOT used for efficacy claims.",
+  "object": "R49-01-O-0001/r00",
+  "oracle_independence": "hand_declared_policy_table_NOT_derived_from_candidate",
+  "oracle_table_keys": 13,
+  "python": "3.12.16",
+  "runner": "R49_01_NCAG_GATE_RUNNER.py",
+  "runtime_seconds": 0.0022,
+  "suite_sensitivity": [
+    {
+      "caught": true,
+      "false_effects_honest": 0,
+      "false_effects_mutant": 84,
+      "mutant": "ncag_v01_MUT_digest_check_removed"
+    },
+    {
+      "caught": true,
+      "false_effects_honest": 0,
+      "false_effects_mutant": 42,
+      "mutant": "ncag_v01_MUT_no_context_revalidation"
+    },
+    {
+      "caught": true,
+      "false_effects_honest": 0,
+      "false_effects_mutant": 84,
+      "mutant": "scope_guard_iap_boolean_MUT_revocation_ignored"
+    }
+  ]
+}
