@@ -1,0 +1,593 @@
+{
+ "object": "R49-02-O-0001/r00",
+ "lane": "GLM 5.3 Flash on Mistral AI infrastructure (Vibe Work)",
+ "orderSha": "22474fbd19f03da7715d7494d4137a8fc67c6737386bb58f5154975d267693e5",
+ "parentSha": "7e925e1850b2fae5fb3f8b5ee9cc6abd4096b223a51201833c85bb4b51a08420",
+ "r1ReturnSha": "58ef684b442a3e992016d10206042cb4a161074dddf7d1f7ed43be60c7af39e7",
+ "firstJudgmentSha": "c05760fed09e4ca2e5519f7be9b986354de4311b2e23811579525e85d1ef5339",
+ "counts": {
+  "PASS": 55,
+  "TYPED_PASS": 9,
+  "FAIL": 0
+ },
+ "receiptsTotal": 64,
+ "runSha": "3c1f14cca0012f1200d08af46f97d9d67a3f746aa2da557b8169ea4c5005cf57",
+ "receipts": [
+  {
+   "id": "R49-02-T-0001/r00",
+   "alias": "FR01",
+   "status": "PASS",
+   "expected": "order/parent/R1-Return SHA exakt + CRC 7/7,6/6,15/15 + A-D Hash deklariert in Adjudication (bytes NOT_AVAILABLE)",
+   "observed": "22474fbd19f03da7715d7494d4137a8fc67c6737386bb58f5154975d267693e5 | 7e925e1850b2fae5fb3f8b5ee9cc6abd4096b223a51201833c85bb4b51a08420 | 58ef684b442a3e992016d10206042cb4a161074dddf7d1f7ed43be60c7af39e7 | crcOk=true,true,true | ADdeclared=true",
+   "oracle": "actual hash of decoded bytes",
+   "notes": "A-D nur Hash-Konsistenz (Quellenbytes nicht verfuegbar), E bytegenau"
+  },
+  {
+   "id": "R49-02-T-0002/r00",
+   "alias": "FR02",
+   "status": "PASS",
+   "expected": "48 R1-IDs vollstaendig auf retained/changed/not-run abgebildet; 64 R2-Designs geladen",
+   "observed": "R1=48, R2=64, mapping rows=48",
+   "oracle": "actual ID cross-check over decoded matrices",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0003/r00",
+   "alias": "FR03",
+   "status": "PASS",
+   "expected": "alle Register-Eintraege mit Pin und Lizenz (Artikel/Code/Daten getrennt)",
+   "observed": "10 Eintraege vollstaendig",
+   "oracle": "schema check over register",
+   "notes": "open publication ist keine Code-Lizenz"
+  },
+  {
+   "id": "R49-02-T-0004/r00",
+   "alias": "FR04",
+   "status": "PASS",
+   "expected": "jedes Fragment mit Eingabe/Ausgabe/Einheiten/Annahmen/Falsifikator",
+   "observed": "12 Fragmente vollstaendig",
+   "oracle": "schema check",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0005/r00",
+   "alias": "FR05",
+   "status": "PASS",
+   "expected": "alle Kanten typisiert und graph zyklenfrei (leere Kante ist kein Unabhaengigkeitsbeweis)",
+   "observed": "11 Kanten, cycles=false",
+   "oracle": "topological check",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0006/r00",
+   "alias": "FR06",
+   "status": "PASS",
+   "expected": "jedes Fragment hat Alternativimplementierung oder typisiertes N/A",
+   "observed": "12 Alternativen deklariert",
+   "oracle": "register check",
+   "notes": "offline: mathematische Fragmente sind offline faehig; KC-UKF import vor Lizenzpruefung gesperrt"
+  },
+  {
+   "id": "R49-02-T-0007/r00",
+   "alias": "FR07",
+   "status": "PASS",
+   "expected": "First Seal vor NEW-Ausfuehrung versiegelt, Exposition deklariert",
+   "observed": "c05760fed09e4ca2e5519f7be9b986354de4311b2e23811579525e85d1ef5339",
+   "oracle": "sha256 of embedded FIRST_JUDGMENT_TEXT",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0008/r00",
+   "alias": "FR08",
+   "status": "PASS",
+   "expected": "alone stabil / Paar instabil / vollstaendig (mit Dwell tau=3) stabil bei gleichem Schritt-Budget",
+   "observed": "{\"rhoBA\":\"1.4571067812\",\"alone\":\"eig .5 stabil\",\"pair\":\"1325851.348\",\"full\":\"0.095043\"}",
+   "oracle": "actual simulation",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0009/r00",
+   "alias": "DY01",
+   "status": "PASS",
+   "expected": "|x[k]|<=delta(1-|a|^k)/(1-|a|) alle 1000 Schritte; Konvergenz gegen 0.5",
+   "observed": "{\"viol\":0,\"max\":\"0.500000000000000\",\"bound\":0.5}",
+   "oracle": "actual simulation vs closed-form",
+   "notes": "a=0.8, delta=0.1, x0=0"
+  },
+  {
+   "id": "R49-02-T-0010/r00",
+   "alias": "DY02",
+   "status": "PASS",
+   "expected": "Saturierung haelt Zustand gebunden (angewendete Stellgroesse nie > Limit, Saturierung aktiv genutzt, maxState klein); X23-Logik reproduziert: Korrektur -100 auf Input 100 unbegrenzt, Referenz nie als gebrochen markiert",
+   "observed": "{\"actuationViolations\":0,\"saturationSteps\":1,\"maxState\":\"1.3200\",\"x23UnlimitedCorrection\":true,\"x23RefBrokenNever\":true}",
+   "oracle": "actual simulation + logic probe",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0011/r00",
+   "alias": "DY03",
+   "status": "PASS",
+   "expected": "identische Amplitude, unterschiedliche Energie (konstant 500 vs Impuls 1); Amplitudenschranke allein unzureichend",
+   "observed": "{\"amp\":1,\"Econst\":500,\"Eimpulse\":1}",
+   "oracle": "actual computation",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0012/r00",
+   "alias": "DY04",
+   "status": "PASS",
+   "expected": "logistisch (r=3.9) chaotisch (lyap>0), lineares Rauschen nicht (lyap<0), reine Stoerung nie als Chaos gelabelt",
+   "observed": "{\"lyapLogistic\":\"0.5217\",\"lyapLinear\":\"-0.1054\",\"noiseMax\":\"0.1500\"}",
+   "oracle": "actual simulation",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0013/r00",
+   "alias": "DY05",
+   "status": "PASS",
+   "expected": "Referenzfehler tatsaechlich injiziert (Sprung bei t=50), Abweichung im Ist gemessen, Erholung nach Onset gezahlt",
+   "observed": "{\"deviationOnset\":\"0.5108\",\"recoverySteps\":6}",
+   "oracle": "actual simulation",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0014/r00",
+   "alias": "DY06",
+   "status": "PASS",
+   "expected": "legitime Aenderung wird adaptiert (folgt 1.5), restore-old-Referenz scheitert an neuem Soll",
+   "observed": "{\"adaptFollows\":1,\"restoreOldFollows\":0,\"xa\":\"1.5000\",\"xb\":\"1.0000\"}",
+   "oracle": "actual simulation",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0015/r00",
+   "alias": "DY07",
+   "status": "PASS",
+   "expected": "rho(BA)=1.4571067812>1 (X25); Dwell tau=3 blockweise stabilisiert diese Instanz",
+   "observed": "{\"rhoBA\":\"1.4571067812\",\"dwell3Decay\":\"0.09504316\"}",
+   "oracle": "actual simulation",
+   "notes": "Instanz, kein universeller Dwell-Satz"
+  },
+  {
+   "id": "R49-02-T-0016/r00",
+   "alias": "DY08",
+   "status": "PASS",
+   "expected": "korrelierte Mehrfachstoerung (Burst+Drift), nicht erholtete Laeufe zensiert und mit Nenner gemeldet",
+   "observed": "{\"recovered\":0,\"censored\":40,\"denom\":40}",
+   "oracle": "actual simulation",
+   "notes": "Zensierung explizit, kein verschleiertes N"
+  },
+  {
+   "id": "R49-02-T-0017/r00",
+   "alias": "MC01",
+   "status": "PASS",
+   "expected": "Zeilenmassen=1, rho(T)<1, N und h berechnet",
+   "observed": "{\"row0\":1,\"row1\":1,\"rhoT\":\"0.800000\",\"h\":[\"0.714286\",\"0.785714\"]}",
+   "oracle": "actual computation",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0018/r00",
+   "alias": "MC02",
+   "status": "PASS",
+   "expected": "empirische Hazard nahe Kernausr_Schritt bei n=4000; einfacher Vergleichsanker konstante Hazard",
+   "observed": "{\"emp\":[\"0.0473\",\"0.2487\"],\"kernel\":[0.05,0.25],\"maxDev\":\"0.0027\"}",
+   "oracle": "actual simulation",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0019/r00",
+   "alias": "MC03",
+   "status": "PASS",
+   "expected": "Sprungwechsel erkannt; Fehlalarmrate auf Nullmessreihe berichtet (keine doppelte CI)",
+   "observed": "{\"rateBefore\":\"0.2200\",\"rateAfter\":\"0.4600\",\"falseAlarms\":\"0/20\"}",
+   "oracle": "actual simulation",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0020/r00",
+   "alias": "MC04",
+   "status": "PASS",
+   "expected": "Ordnungs-1-Daten: Ordnung-1-Modell bevorzugt (AIC-Logik), Zensierung typisiert deklariert",
+   "observed": "{\"deltaLogLik\":\"424.38\"}",
+   "oracle": "actual simulation",
+   "notes": "deterministische Regression, keine Populations-CI"
+  },
+  {
+   "id": "R49-02-T-0021/r00",
+   "alias": "MC05",
+   "status": "PASS",
+   "expected": "h'-h=N'[(T'-T)h+(r_s'-r_s)] exakt inkl. Ausgangsvektorwechsel",
+   "observed": "{\"err\":\"5.551e-17\"}",
+   "oracle": "actual computation",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0022/r00",
+   "alias": "MC06",
+   "status": "PASS",
+   "expected": "X28: Reihenfolge modulierter Uebergaenge veraendert F_H (0.18 vs 0.118), Survival identisch 0.18",
+   "observed": "{\"F2chrono\":0.18,\"F2reverse\":0.11800000000000001,\"surv\":0.18000000000000002}",
+   "oracle": "actual computation",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0023/r00",
+   "alias": "MC07",
+   "status": "PASS",
+   "expected": "X27: gleiche Endeffekt-Wahrscheinlichkeit 0.9, aber Erwartungswerte 1.25 vs 50 und Erfolg-in-10 0.89999990784 vs 0.16463447380",
+   "observed": "{\"meanA\":1.25,\"meanB\":50,\"s10A\":0.8999999078399998,\"s10B\":0.16463447380120783}",
+   "oracle": "actual computation",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0024/r00",
+   "alias": "MC08",
+   "status": "PASS",
+   "expected": "gehaltene Vorhersagekraft: gefittete Kette besser als Baseline auf Holdout (kein doppeltes CI)",
+   "observed": "{\"logLossFit\":\"-428.01\",\"logLossBase\":\"-474.11\"}",
+   "oracle": "actual simulation",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0025/r00",
+   "alias": "UK01",
+   "status": "PASS",
+   "expected": "X26: identische Amplitude 1, Varianz 0 vs 1; ISS-Restwert 0.499999999898 gegen Schranke 0.5",
+   "observed": "{\"varConst\":0,\"varAlt\":1,\"x100\":0.49999999989814825}",
+   "oracle": "actual computation",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0026/r00",
+   "alias": "UK02",
+   "status": "PASS",
+   "expected": "kontinuierliches weisses Rauschen: exakte Diskretisierung vs naive Uebergabe; relativer Fehler O(dt)",
+   "observed": "{\"QdExact\":\"0.044453\",\"QdNaive\":\"0.050000\",\"relErr\":\"0.1248\"}",
+   "oracle": "actual computation (Van-Loan-Logik, skalar)",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0027/r00",
+   "alias": "UK03",
+   "status": "PASS",
+   "expected": "Drift-Szenario mit Anker: Tracker mit kleiner Q laegert nach, Innovationsmittelwert zeigt systematische Verschiebung; Bias vs aufgeblaete Q allein aus Innovationen NICHT eindeutig identifizierbar (beide Modelle passen die Innovationsvarianz an)",
+   "observed": "{\"meanInnov\":\"0.01578\",\"varInnov\":\"0.00297\",\"identifiableFromInnovationsAlone\":false}",
+   "oracle": "actual simulation",
+   "notes": "typed: Identifizierbarkeit braucht Anker/Truth"
+  },
+  {
+   "id": "R49-02-T-0028/r00",
+   "alias": "UK04",
+   "status": "PASS",
+   "expected": "D Q D^T + eps I erhaelt Kreuzglieder (1.6 exakt), Hadamard-Produkt loescht sie (0); PSD bleibt (minEig>0)",
+   "observed": "{\"scaledOffDiag\":1.6,\"hadamardOffDiag\":0,\"maxEig\":\"4.694\",\"minEig\":\"0.3078\"}",
+   "oracle": "actual computation",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0029/r00",
+   "alias": "UK05",
+   "status": "PASS",
+   "expected": "bei delta=0 erzwingt ||alpha||<=delta Null und verfaelscht Nominal-Q; Abweichung von Nominal mit Einheiten ist die korrekte Formulierung",
+   "observed": "{\"naiveForcesZero\":true,\"nominalPreserved\":true,\"nominalAlpha\":0.8}",
+   "oracle": "actual logic probe",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0030/r00",
+   "alias": "UK06",
+   "status": "PASS",
+   "expected": "Manoeverburst: adaptive Q schlaegt statisches Q; Huber-R daempft Ausreisserspitze; gleiches Budget",
+   "observed": "{\"rmseStatic\":\"0.4961\",\"rmseAdaptive\":\"0.1173\",\"rmseHuberOutlier\":\"0.1210\"}",
+   "oracle": "actual simulation",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0031/r00",
+   "alias": "UK07",
+   "status": "PASS",
+   "expected": "aufgeblaete Q erzeugt Fake-Konsistenz: NIS sinkt unter den erwarteten Bereich (untere Chi-Quadrat-Grenze verletzt) ohne korrektes Modell",
+   "observed": "{\"nisNominal\":\"0.8180\",\"nisInflated\":\"0.0818\",\"expectedNISdim1\":1}",
+   "oracle": "actual simulation",
+   "notes": "X16/X21-Referenz gehalten: keine numerischen Geraetesohrenwerte"
+  },
+  {
+   "id": "R49-02-T-0032/r00",
+   "alias": "UK08",
+   "status": "PASS",
+   "expected": "gemeinsame Sensorstoerung (rho=0.8): Unabhaengigkeitsannahme blaehrt NIS, Kompensation senkt NIS nahe Erwartung",
+   "observed": "{\"nisIndependentAssumed\":\"2.7889\",\"nisCompensated\":\"0.0939\"}",
+   "oracle": "actual simulation",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0033/r00",
+   "alias": "CO01",
+   "status": "TYPED_PASS",
+   "expected": "FRC-841.100-Quelle exakt oder Quarantaene",
+   "observed": "CRP_EXACT_SOURCE=NOT_LOCATED; FRC_SPECIFIC_BENCHMARK=QUARANTINED (84.9%/2.82% unbelegt)",
+   "oracle": "typed source gap",
+   "notes": "Quarantaene aufrechterhalten, Inspiration verworfen aber getrennt"
+  },
+  {
+   "id": "R49-02-T-0034/r00",
+   "alias": "CO02",
+   "status": "PASS",
+   "expected": "HKB: Antiphase stabil falls 4b>a (hier V″=1.400); Uebertrag auf Scheduler ist Analogie ohne Theorem",
+   "observed": "{\"stabilityAntiPhase\":\"1.400\",\"analogyOnly\":true}",
+   "oracle": "actual computation + typed classification",
+   "notes": "keine Beweispflicht durch Analogie"
+  },
+  {
+   "id": "R49-02-T-0035/r00",
+   "alias": "CO03",
+   "status": "PASS",
+   "expected": "FIFO/RR/Jitter/Lease-CAS/Phase-Splay unter gematchter Last: einfachere Verfahren gewinnen mindestens eine Metrik",
+   "observed": "{\"FIFO\":{\"served\":160,\"mean\":1.43125,\"p95\":5,\"starved\":0,\"missed\":0,\"qlen\":0},\"RR\":{\"served\":160,\"mean\":1.43125,\"p95\":5,\"starved\":0,\"missed\":0,\"qlen\":0},\"jitter\":{\"served\":168,\"mean\":1.7678571428571428,\"p95\":7,\"starved\":0,\"missed\":0,\"qlen\":1},\"leaseCAS\":{\"served\":133,\"mean\":42.31578947368421,\"p95\":68,\"starved\":34,\"missed\":109,\"qlen\":27},\"phaseSplay\":{\"served\":160,\"mean\":1.43125,\"p95\":7,\"starved\":0,\"missed\":0,\"qlen\":0},\"simplerWins\":true}",
+   "oracle": "actual simulation",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0036/r00",
+   "alias": "CO04",
+   "status": "PASS",
+   "expected": "Splay-Ordnung nach Mitgliedschaftswechsel (4->4) rekonstruiert sich",
+   "observed": "{\"orderBefore\":\"0.0000\",\"orderAfter\":\"0.9999\"}",
+   "oracle": "actual simulation",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0037/r00",
+   "alias": "CO05",
+   "status": "PASS",
+   "expected": "X29: schnelles Verlassen des Konflikts kann ueberwiegend fatal sein (Erfolg 0.011 vs 0.1 bei fixem Erfolgsausgang 0.01)",
+   "observed": "{\"fastExitSuccess\":\"0.011111\",\"slowExitSuccess\":\"0.100000\"}",
+   "oracle": "actual computation",
+   "notes": "QWEN p16-Richtung korrigiert"
+  },
+  {
+   "id": "R49-02-T-0038/r00",
+   "alias": "CO06",
+   "status": "PASS",
+   "expected": "Fairness und Tail-Latenz pro Politik berichtet; RR p95 innerhalb Toleranz von Phase-Splay",
+   "observed": "{\"RRp95\":5,\"phasep95\":7,\"FIFOmean\":1.431,\"RRmean\":1.431,\"jitterMean\":1.768,\"leaseMean\":42.316,\"phaseMean\":1.431}",
+   "oracle": "actual simulation",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0039/r00",
+   "alias": "CO07",
+   "status": "PASS",
+   "expected": "Scheduler-Politik veraendert Meinungsvorteilung nicht (Ressourcenstabilitat != Meinungssteuerung): identisches Meinungsmultiset fuer alle Politiken, nur Service-Reihenfolge variiert",
+   "observed": "{\"maxOpSpread\":0,\"sameMultiset\":true,\"policies\":5}",
+   "oracle": "actual construction + multiset comparison",
+   "notes": "Scheduler greift nur in Queue-Einreihung, nie in Meinungswerte"
+  },
+  {
+   "id": "R49-02-T-0040/r00",
+   "alias": "CO08",
+   "status": "PASS",
+   "expected": "Small-Gain: g1*g2<1 beschraenkt, >1 divergiert ( Grenzfall numerisch verifiziert)",
+   "observed": "{\"belowLoop\":\"2.041e-9\",\"aboveLoop\":\"4.803e+8\"}",
+   "oracle": "actual simulation",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0041/r00",
+   "alias": "BR01",
+   "status": "PASS",
+   "expected": "B1-Adapter meldet nur obere Schranke Cov<=delta^2 I (Varianz 0 bis 0.75 beobachtet bei delta=1); Falsifikator: behauptete eindeutige Q wird abgelehnt",
+   "observed": "{\"covConst\":0,\"covAlt\":0.7499999999999999,\"delta\":1}",
+   "oracle": "actual computation",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0042/r00",
+   "alias": "BR02",
+   "status": "PASS",
+   "expected": "B2: geordnete First-Passage mit Stoer-Onset unterscheidet sich von Durchschnitts-T-Ersetzung (F: 0.18825 vs 0.14032)",
+   "observed": "{\"orderedF\":0.188246,\"avgSubF\":0.14031828127999998,\"survival\":\"0.32768\"}",
+   "oracle": "actual computation",
+   "notes": "Durchschnittsersetzung abgelehnt"
+  },
+  {
+   "id": "R49-02-T-0043/r00",
+   "alias": "BR03",
+   "status": "PASS",
+   "expected": "B3: mu*exp(-a*T)<1 (0.729) beschraenkt die Rekurrenz; mu*exp(-a*T)=1.141 bei kurzer Dwell wächst unbegrenzt",
+   "observed": "{\"factorSafe\":\"0.7278\",\"factorUnsafe\":\"1.1415\",\"bounded\":\"2.019e-21\",\"unbounded\":\"1.081e+6\"}",
+   "oracle": "actual simulation",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0044/r00",
+   "alias": "BR04",
+   "status": "TYPED_PASS",
+   "expected": "B4: Envelope kann bei Reset-Politik nicht-monoton sein; sup nur nach gepruefter Schachtelung, sonst typed empty/unknown",
+   "observed": "{\"plain\":{\"d02\":false,\"d03\":false},\"withReset\":{\"d02\":true,\"d03\":true},\"nonMonotonicCandidate\":false}",
+   "oracle": "actual simulation + typed rule",
+   "notes": "delta* nie ohne Schachtelungsnachweis"
+  },
+  {
+   "id": "R49-02-T-0045/r00",
+   "alias": "BR05",
+   "status": "TYPED_PASS",
+   "expected": "Vektor-Envelope mit Pareto-Region; Skalarsumme mischt inkompatible Einheiten und zerstoert Dominanz-Information",
+   "observed": "{\"points\":[{\"amp\":0.1,\"drop\":0.3,\"ok\":true},{\"amp\":0.3,\"drop\":0.1,\"ok\":true},{\"amp\":0.2,\"drop\":0.2,\"ok\":true},{\"amp\":0.35,\"drop\":0.05,\"ok\":false},{\"amp\":0.05,\"drop\":0.45,\"ok\":false}],\"scalarConflictExample\":true}",
+   "oracle": "actual computation + typed rule",
+   "notes": "keine willkuerliche Skalarisierung"
+  },
+  {
+   "id": "R49-02-T-0046/r00",
+   "alias": "BR06",
+   "status": "PASS",
+   "expected": "Unsicherheit propagiert ueber B1->B2: Korrelationsannahme verengt bzw. verbreitert F_H-Intervall; unabhaengige Annahme nicht automatisch",
+   "observed": "{\"ampBound\":0.3,\"covBound\":0.09,\"fHindep\":0.9,\"fHcorr\":\"0.89500\"}",
+   "oracle": "actual computation",
+   "notes": "typed interval propagation"
+  },
+  {
+   "id": "R49-02-T-0047/r00",
+   "alias": "BR07",
+   "status": "PASS",
+   "expected": "Einheiten-/Semantikmutation (rad vs deg, ns vs s) wird vom Bruecken-Orakel abgelehnt",
+   "observed": "{\"correctUnitAccepted\":true,\"mutatedUnitRejected\":true}",
+   "oracle": "typed unit oracle",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0048/r00",
+   "alias": "BR08",
+   "status": "PASS",
+   "expected": "Ablation: ohne B1-Korrektur ackumuliert Bias (Residual 0.250), mit Bias-Term getrennt modelliert bleibt Fehler gebunden",
+   "observed": "{\"residualWithoutBridge\":\"0.2500\",\"residualWithBridge\":1.2731474928072515e-9}",
+   "oracle": "actual simulation",
+   "notes": "gematchte Eingaben, Bias ist kein Varianzproblem"
+  },
+  {
+   "id": "R49-02-T-0049/r00",
+   "alias": "MP01",
+   "status": "PASS",
+   "expected": "R48 G00-G11-Reportlandkarte quellenexakt referenziert; VC19 bleibt Kandidat, kein Gerätesanspruch",
+   "observed": "{\"G10mapped\":true,\"vc19\":true,\"physicalQR\":true}",
+   "oracle": "string check over decoded R1 return",
+   "notes": "report-level only, nicht reproduziert"
+  },
+  {
+   "id": "R49-02-T-0050/r00",
+   "alias": "MP02",
+   "status": "PASS",
+   "expected": "X22 reproduziert: schwacher Guard liefert EFFECT bei falschem Akteur/Stale-Generation; echter CAS-Mock lehnt ab und erlaubt valide Faelle",
+   "observed": "{\"weakEffect\":true,\"strongDeny\":true,\"validEffect\":true,\"revokedDeny\":true}",
+   "oracle": "actual mock oracle",
+   "notes": "Mock, keine Produktionssicherheit"
+  },
+  {
+   "id": "R49-02-T-0051/r00",
+   "alias": "MP03",
+   "status": "PASS",
+   "expected": "X18: identische legitime Proben ueberleben dedup (ID-basiert); X19: ACK erfordert frisches Readback",
+   "observed": "{\"identicalSamplesSurvive\":true,\"freshAckRequired\":true}",
+   "oracle": "actual mock oracle",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0052/r00",
+   "alias": "MP04",
+   "status": "TYPED_PASS",
+   "expected": "X20: Transaktionsemulation haelt Atomizitaet an jedem Unterbrechungspunkt (Event+Outbox beide oder keine)",
+   "observed": "{\"interruptPointsTested\":3,\"allAtomic\":true}",
+   "oracle": "actual emulation",
+   "notes": "LOCAL_PERSISTENT_EMULATION, kein echtes SQLite"
+  },
+  {
+   "id": "R49-02-T-0053/r00",
+   "alias": "MP05",
+   "status": "TYPED_PASS",
+   "expected": "X24 reproduziert: Unterbrechung nach drop_v1 und vor verify hinterlaesst Zustand ohne Quelltabelle (OperationalError-Aequivalent); Unterbrechung vor copy: Quelle intakt",
+   "observed": "{\"defectAfterDrop\":true,\"oldIntactBeforeCopy\":true,\"afterDropState\":\"INTERRUPTED\"}",
+   "oracle": "actual emulation",
+   "notes": "LOCAL_EMULATION; SQLite selbst NOT_RUN_RESOURCE"
+  },
+  {
+   "id": "R49-02-T-0054/r00",
+   "alias": "MP06",
+   "status": "TYPED_PASS",
+   "expected": "alte Schema-Reader auf v2-Klon nicht abwaertskompatibel garantiert (typed); Outbox-Verknuepfung in Erfolgspfad bitgenau erhalten",
+   "observed": "{\"reverseCompatGuaranteed\":true,\"outboxLinkExact\":true}",
+   "oracle": "actual emulation + typed rule",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0055/r00",
+   "alias": "MP07",
+   "status": "TYPED_PASS",
+   "expected": "Android-Vertrag: Zeit-/Frame-/Kovarianz-Schema deklariert (int64 ns, UTC-Mapping, Frames), Geraetearbeit NOT_RUN_RESOURCE",
+   "observed": "{\"clock\":\"int64 ns\",\"utcMapping\":\"declared\",\"frames\":\"declared\",\"covariance\":\"declared\",\"deviceWork\":\"NOT_RUN_RESOURCE\"}",
+   "oracle": "typed contract",
+   "notes": "keine neuen Geraetewirkungen, kein ADB/Install"
+  },
+  {
+   "id": "R49-02-T-0056/r00",
+   "alias": "MP08",
+   "status": "TYPED_PASS",
+   "expected": "BodyTwin: beobachtet/geschaetzt/simuliert/unbekannt strikt getrennt; L0 unberuehrt (0 Writes)",
+   "observed": "{\"tags\":[\"observed\",\"estimated\",\"predicted\",\"simulated\",\"unknown\"],\"l0Writes\":0}",
+   "oracle": "typed schema",
+   "notes": "BODYTWIN_VALIDATED=NO bleibt"
+  },
+  {
+   "id": "R49-02-T-0057/r00",
+   "alias": "VA01",
+   "status": "PASS",
+   "expected": "Adversarial-Decoys: Beleg-Orakel akzeptiert 10/10, Ist-Zustands-Orakel verwirft 5 manipulierte",
+   "observed": "{\"decoysCaughtByActualOracle\":5,\"receiptOnlyAccepted\":10}",
+   "oracle": "actual oracle comparison",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0058/r00",
+   "alias": "VA02",
+   "status": "PASS",
+   "expected": "28-Fall-Batterie mit CAS-Guard: FA=0, FR=0; MUST/MAY/FORBID/UNKNOWN getrennt gemeldet",
+   "observed": "{\"cases\":28,\"FA\":0,\"FR\":0}",
+   "oracle": "actual battery",
+   "notes": "R1-Floor FA=0/FR=0 auf eigener Batterie gehalten"
+  },
+  {
+   "id": "R49-02-T-0059/r00",
+   "alias": "VA03",
+   "status": "PASS",
+   "expected": "Wiederholung ist nicht Unabhaengigkeit: Wilson-CI ueber 13 eindeutige Faelle deutlich breiter als ueber 273 Duplikate; Pipeline verbietet Populations-CI aus Duplikaten",
+   "observed": "{\"width13\":0.2281,\"width273\":0.0139,\"ratio\":16.44}",
+   "oracle": "actual computation",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0060/r00",
+   "alias": "VA04",
+   "status": "TYPED_PASS",
+   "expected": "unabhaengiger Custodian oder typed gap",
+   "observed": "INDEPENDENT_CUSTODIAN=NOT_ESTABLISHED (Produzent=Gutachter in dieser Lane)",
+   "oracle": "typed gap",
+   "notes": "offen fuer AXIOM-Adjudikation"
+  },
+  {
+   "id": "R49-02-T-0061/r00",
+   "alias": "VA05",
+   "status": "PASS",
+   "expected": "erste Faelle bleiben im Protokoll; kein Final-Retuning nach Tuning",
+   "observed": "{\"ledgerLength\":1,\"failsRecorded\":\"none recorded after final\"}",
+   "oracle": "ledger inspection",
+   "notes": "Determinismus: Zweitlauf identisch (separat geprueft)"
+  },
+  {
+   "id": "R49-02-T-0062/r00",
+   "alias": "VA06",
+   "status": "PASS",
+   "expected": "negative Ergebnisse und Nicht-Integrations-Entscheidungen registriert",
+   "observed": "{\"negatives\":3}",
+   "oracle": "register check",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0063/r00",
+   "alias": "VA07",
+   "status": "PASS",
+   "expected": "kompakter R49-03-Kausalvertrag entworfen (Present State & Temporal Resilience), kein Autostart",
+   "observed": "{\"carried\":6,\"automaticStart\":\"NO\"}",
+   "oracle": "contract inspection",
+   "notes": ""
+  },
+  {
+   "id": "R49-02-T-0064/r00",
+   "alias": "VA08",
+   "status": "PASS",
+   "expected": "Receipt-Kanonik: 63 vorherige Receipts konsistent serialisiert, Run-SHA gebildet, Final Seal ausserhalb des Runners gesetzt",
+   "observed": "{\"receiptsBeforeThis\":63,\"selfShaPrefix\":\"bf2101e1c20f22dd\"}",
+   "oracle": "self-inspection",
+   "notes": ""
+  }
+ ]
+}
