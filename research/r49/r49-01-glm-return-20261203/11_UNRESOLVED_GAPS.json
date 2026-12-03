@@ -1,0 +1,62 @@
+{
+  "gaps": [
+    {
+      "detail": "Two transcription attempts of the 39,060-char b64 through the expert's context produced non-canonical bytes (first attempt truncated; junction instability across repeated reads). Strict decode + SHA-256 against sidecar 7e925e18\u20268420 could NOT be established locally; NO MATCH claimed. Operator-side REMOTE_REHASH=MATCH (Issue #74) remains authoritative; expert relied on per-file MCP reads bound to git blob SHAs (01/03/04/99 verbatim; 00 section-wise; 02 structured).",
+      "id": "GAP-1",
+      "next": "byte-channel transport (e.g., chunked push/readback with blob-SHA comparison) for future orders",
+      "owner": "expert-lane limitation / operator rehash authoritative",
+      "status": "SOURCE_GAP_TYPED",
+      "title": "Canonical order ZIP.b64 byte-exact local verification"
+    },
+    {
+      "detail": "no fresh evidence this round",
+      "id": "GAP-2",
+      "owner": "operator",
+      "status": "OPEN",
+      "title": "PR507 transport discrepancy"
+    },
+    {
+      "detail": "installed-version identity does not replace transport criterion",
+      "id": "GAP-3",
+      "owner": "R48 order",
+      "status": "OPEN",
+      "title": "G10 transport criterion reconciliation"
+    },
+    {
+      "detail": "not replaced by R49",
+      "id": "GAP-4",
+      "owner": "R48/R49 joint",
+      "status": "OPEN",
+      "title": "VC19 stability validation"
+    },
+    {
+      "detail": "RC01 typed; synthetic clone evidence only",
+      "id": "GAP-5",
+      "owner": "R48 order",
+      "status": "NOT_RUN_PHYSICAL",
+      "title": "Physical migration/rollback golden"
+    },
+    {
+      "detail": "both controllers restore to old band; adoption absent",
+      "id": "GAP-6",
+      "owner": "R49-02",
+      "status": "OPEN",
+      "title": "Adaptation mechanism demonstration (F3 adoption)"
+    },
+    {
+      "detail": "requires human/LLM experiment authorization \u2014 NOT granted here",
+      "id": "GAP-7",
+      "owner": "R49-02+",
+      "status": "OPEN",
+      "title": "Latency/user-burden measurement of NCAG lanes"
+    },
+    {
+      "detail": "independent-oracle factors overlap candidate factors; broader adversarial case families needed",
+      "id": "GAP-8",
+      "owner": "R49-02",
+      "status": "OPEN",
+      "title": "NCAG factor-correlation limitation"
+    }
+  ],
+  "object": "R49-01-O-0001/r00"
+}

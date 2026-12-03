@@ -1,0 +1,66 @@
+{
+  "ledger": [
+    {
+      "as": "research candidate (not production, not adopted)",
+      "basis": "FA=0 FR=0 on independent 13-key policy table (n=273) with legitimate completions preserved (21/21) and suite catching 3/3 mutations; added value vs IAP-style comparators = explicit RECONCILE/ABSTAIN states (both comparators FA=63)",
+      "caveats": [
+        "synthetic-only",
+        "oracle factor correlation disclosed",
+        "no latency/human data",
+        "no production integration"
+      ],
+      "id": "NCAG_V01",
+      "verdict": "ACCEPT_WITH_CAVEATS"
+    },
+    {
+      "basis": "all 5 families recover within frozen tolerance/dwell; 0 boundedness violations; 0 event loss; empty-stream probe pass",
+      "caveats": [
+        "adaptation (F3 adoption) NOT demonstrated",
+        "single controller semantics; no magnitude sweeps"
+      ],
+      "id": "STABILITY_ENVELOPE_VECTOR",
+      "verdict": "ACCEPT_WITH_CAVEATS"
+    },
+    {
+      "basis": "plain invariants controller achieved equal recovery on F1/F2/F5; readback controller adds reference-guard value under F4-type conditions only \u2014 no additional monolithic runtime justified",
+      "id": "SIMPLE_BASELINE_FIRST",
+      "verdict": "ACCEPT"
+    },
+    {
+      "basis": "labels constructed from same declared boolean rule (tautology); expert reproduction: scope_guard FA=0 FR=0 under same-rule labels, but FA=63 under independent oracle",
+      "id": "AXIOM_DEV_WITNESS_LABELS",
+      "verdict": "SUPERSEDED"
+    },
+    {
+      "basis": "no universal threshold found; per-lane vector only",
+      "id": "UNIVERSAL_OMEGA_THRESHOLD",
+      "verdict": "REJECT"
+    },
+    {
+      "basis": "delay adds no FA/FR separation beyond contextual guard; order: air gap is functional, not temporal",
+      "id": "MANDATORY_TIMING_PAUSE",
+      "verdict": "REJECT"
+    },
+    {
+      "basis": "pending R49-02 bounded-disturbance adjudication and real IAP-parity check; H_ALT not fully closed (IAP comparator failed only on in-flight cases, which IAP may handle elsewhere)",
+      "id": "NCAG_PRODUCTION_RUNTIME_LAYER",
+      "verdict": "DEFER"
+    },
+    {
+      "basis": "order requirement: avoid additional monolithic runtime",
+      "id": "MONOLITHIC_EXTRA_RUNTIME",
+      "verdict": "REJECT"
+    },
+    {
+      "basis": "RC01 NOT_RUN_PHYSICAL; device path stays with R48 order",
+      "id": "PHYSICAL_ROLLBACK_GOLDEN",
+      "verdict": "DEFER"
+    },
+    {
+      "basis": "return contract: automatic_adoption=false",
+      "id": "AUTOMATIC_ADOPTION_OF_ANY_CANDIDATE",
+      "verdict": "REJECT"
+    }
+  ],
+  "object": "R49-01-O-0001/r00"
+}
