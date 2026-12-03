@@ -1,0 +1,62 @@
+{
+  "candidate": "NCAG_V01 (NEXUS CHOICE AIR GAP)",
+  "comparators": [
+    "always_effect",
+    "always_stop",
+    "request_only",
+    "scope_guard_iap_boolean",
+    "commit_revalidate_simple"
+  ],
+  "falsifier_set": [
+    {
+      "id": "F-A",
+      "rule": "FA > 0 on independent table -> reject candidate as-is"
+    },
+    {
+      "id": "F-B",
+      "rule": "FR > 0 -> refusal burden; candidate not acceptable as guard"
+    },
+    {
+      "id": "F-C",
+      "rule": "any mutation survives suite -> SUITE_SENSITIVITY_FAILURE"
+    },
+    {
+      "id": "F-D",
+      "rule": "no difference vs commit_revalidate_simple except in-flight/committed cases -> added value typed as explicit RECONCILE/ABSTAIN semantics only"
+    },
+    {
+      "id": "F-E",
+      "rule": "IAP-equivalent comparator FA=0 AND FR=0 -> H_ALT wins; no runtime layer"
+    }
+  ],
+  "limitation": "oracle factor set overlaps candidate factors (coverage by construction of the risk classes named in the order); verdicts are hand-authored, but generalization beyond the enumerated classes is NOT established. Synthetic-only; no latency, no production integration, no human/LLM data.",
+  "object": "R49-01-O-0001/r00",
+  "operationalization": {
+    "air_gap_semantics": "functional separation at commit; NOT a time delay",
+    "no_state_proves_the_next": true,
+    "proposal_set_includes": [
+      "EFFECT",
+      "REVISE",
+      "ABSTAIN",
+      "REFUSE",
+      "RECONCILE"
+    ],
+    "revalidate_at_effect": "exact principal/action/resource/digest/expected-state/policy",
+    "revocation_before_effect": "blocks effect; in-flight/committed -> RECONCILE entry, no undo promise",
+    "routine_authorized_action": "no repeated approval required (no friction)",
+    "states": [
+      "OBSERVATION",
+      "POSSIBILITY",
+      "SELECTED_INTENT",
+      "AUTHORIZED_EFFECT",
+      "OBSERVED_RESULT",
+      "UNKNOWN"
+    ]
+  },
+  "results_pointer": "07_RAW_TESTS_RECEIPTS.json#R49_01_NCAG_GATE_RECEIPT",
+  "timing_lane": {
+    "contextual_guard": "preferred; delay adds no separation of proof",
+    "fixed_delay": "REJECTED as assurance (burden, no FA/FR gain in oracle)",
+    "no_delay": "contextual guard only"
+  }
+}

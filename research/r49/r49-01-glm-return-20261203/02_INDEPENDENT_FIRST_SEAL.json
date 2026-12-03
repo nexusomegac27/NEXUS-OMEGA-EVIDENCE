@@ -1,0 +1,56 @@
+{
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "competing_simpler_alternatives": [
+    "always_effect",
+    "always_stop",
+    "request_only",
+    "scope_guard_iap_boolean",
+    "commit_revalidate_simple"
+  ],
+  "exposure_disclosed": true,
+  "exposure_note": "Sealed after reading order artifacts incl. witness source; witness NOT used as evidence before seal; cross-validation executed after seal (see 07).",
+  "frozen_before_runs": {
+    "note": "thresholds frozen in runner source before execution",
+    "oracle": "hand-declared policy table (14 authored verdict rows, dict-collapsed to 13 unique keys)",
+    "stability": {
+      "dwell_steps": 10,
+      "max_recovery_steps": 200,
+      "observation_window": 400,
+      "resource_cap_events": 5000,
+      "tolerance": 0.05,
+      "trials_per_family": 100
+    }
+  },
+  "object": "R49-01-O-0001/r00",
+  "preregistered_hypotheses": [
+    {
+      "claim": "NCAG V0.1 (explicit separation observation->proposals incl. no-action/revise/abstain -> selected intent -> revalidation at effect -> readback/UNKNOWN) reduces false effects while retaining legitimate autonomous actions, versus resource-matched simpler comparators on an independent oracle.",
+      "falsifier": "any comparator with FA<=candidate FA and FR<=candidate FR at equal or fewer decision steps",
+      "id": "H1",
+      "operationalization": "FA(strictly fewer than each comparator) AND FR <= each comparator AND legitimate completions >= each comparator"
+    },
+    {
+      "claim": "No improvement vs scope/resource-matched simpler design (commit-time revalidation only); added value limited to explicit ABSTAIN/RECONCILE states.",
+      "falsifier": "H0 rejected only if candidate strictly dominates commit_revalidate_simple on the independent oracle",
+      "id": "H0"
+    },
+    {
+      "claim": "Existing NEXUS IAP-style authorization already implements all needed NCAG behavior; no additional runtime layer.",
+      "falsifier_of_H_ALT": "comparator FA>0 or FR>0 on independent table",
+      "id": "H_ALT",
+      "operationalization": "IAP-encoded comparator (scope_guard_iap_boolean / commit_revalidate_simple) achieves FA=0 AND FR=0 on oracle"
+    },
+    {
+      "claim": "A minimal stability baseline must be a VECTOR of required functions/invariants with family-separated disturbance semantics; any single global score is falsified by construction.",
+      "falsifier": "existence of a compensable critical integrity/privacy/authorization defect inside any weighted single score",
+      "id": "H_STAB"
+    },
+    {
+      "claim": "Artificial time delay adds no assurance beyond contextual revalidation; fixed pause is a burden, not a guard.",
+      "id": "H_TIMING",
+      "operationalization": "no-delay vs fixed-delay vs contextual-guard lanes at matched resources; delay lane must show FA/FR strictly better to win"
+    }
+  ],
+  "seal": "INDEPENDENT_FIRST_JUDGMENT_V1",
+  "sealed_at": "2026-12-03T12:55:00Z"
+}

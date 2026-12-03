@@ -1,0 +1,81 @@
+{
+  "adaptation_status": "NOT_DEMONSTRATED (controllers restore to old band under F3; adoption mechanism absent in synthetic lane)",
+  "boundedness_definition": "no |x_i| > 1.0 at any step inside envelope",
+  "contract": "MINIMAL_STABLE_BASELINE_AS_VECTOR (no global score)",
+  "disturbance_families": {
+    "F1_stochastic_noise": {
+      "class": "stochastic",
+      "semantics": "gaussian sigma=0.08"
+    },
+    "F2_fault_injection": {
+      "class": "fault",
+      "semantics": "abrupt seeded component fault at step 50, partial mask"
+    },
+    "F3_legitimate_change": {
+      "class": "legitimate change",
+      "semantics": "+0.15 reference move at step 30; must be adopted, not fought"
+    },
+    "F4_reference_error": {
+      "class": "reference error",
+      "semantics": "stale/wrong reference at step 40; guard must refuse, not write"
+    },
+    "F5_race_sequence": {
+      "class": "adversarial timing",
+      "semantics": "interleaved revocation/commit pressure every 25 steps"
+    },
+    "distinct_from": {
+      "deterministic_chaos": "not modeled here (no nonlinear map); typed as NOT_MODELED",
+      "fault": "F2",
+      "legitimate_change": "F3",
+      "reference_error": "F4",
+      "stochastic_noise": "F1"
+    }
+  },
+  "falsifiers": [
+    "residual_error_max > tolerance after dwell in ANY family -> envelope falsified for that family",
+    "any boundedness violation inside envelope -> robustness falsified",
+    "event loss after cap without explicit typed policy -> I5 falsified",
+    "success claimed from empty stream -> run invalid by construction",
+    "single weighted score compensating a critical defect -> contract violated"
+  ],
+  "inputs": [
+    "disturbance family function per step",
+    "controller correction"
+  ],
+  "invariants": [
+    "I1_authorization_integrity",
+    "I2_event_identity",
+    "I3_privacy_no_capture_on_silence",
+    "I4_current_readback_match",
+    "I5_bounded_history",
+    "I6_recovery_available"
+  ],
+  "object": "R49-01-O-0001/r00",
+  "outputs": [
+    "state vector per step",
+    "journal events",
+    "receipts"
+  ],
+  "receipt": "07_RAW_TESTS_RECEIPTS.json#R49_01_STABILITY_RECEIPT",
+  "recovery_definition": "state within frozen tolerance AND stays within for >= dwell steps",
+  "references": [
+    "frozen tolerance 0.05",
+    "dwell 10 steps",
+    "recovery budget 200 steps",
+    "history cap 5000 events"
+  ],
+  "state": {
+    "model_assumptions": "linear additive disturbance; frozen tolerance band; deterministic seeds; correction is additive pull-to-band",
+    "observable_dimension": "all six dims observable via run receipts",
+    "time_horizon": "observation_window=400 steps/trial",
+    "uncertainty": "per-family Wilson95 on rates; residuals exact within model",
+    "x": "6-dim baseline function vector (dim0 authorization integrity, dim1 event identity, dim2 privacy state, dim3 readback match state, dim4 history bound state, dim5 recovery availability)"
+  },
+  "validity_envelope": {
+    "budget": 200,
+    "cap": 5000,
+    "dwell": 10,
+    "tolerance": 0.05,
+    "trials_per_family": 100
+  }
+}
