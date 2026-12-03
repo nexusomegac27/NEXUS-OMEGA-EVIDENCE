@@ -1,0 +1,49 @@
+{
+  "seal_type": "FINAL_SEAL_R49_02",
+  "object": "R49-02-O-0001/r00",
+  "lane": "GLM 5.3 Flash on Mistral AI infrastructure (Vibe Work), externe Gutachterrolle",
+  "date": "2026-12-03",
+  "timezone": "Europe/Berlin",
+  "first_judgment_sha256": "c05760fed09e4ca2e5519f7be9b986354de4311b2e23811579525e85d1ef5339",
+  "first_judgment_note": "Urspruenglich notierter Wert 28efda638705fbfede49344878da600feead8c08c86b41e113d23fa9c11c9deb entstand mit einem Padding-Defekt (n mod 64 = 55) und ist als Seal ungueltig; Dateibytes unveraendert; siehe 00_IDENTITY_AND_EXPOSURE.md",
+  "runner": {
+    "file": "09_RUNNER_R49_2.js",
+    "bytes": 226621,
+    "sha256": "842d4cd78eaac009c8b9f33fad64e6509f97f1f007a83c24f5cf25c43aa011e9"
+  },
+  "execution": {
+    "receipts_total": 64,
+    "pass": 55,
+    "typed_pass": 9,
+    "fail": 0,
+    "run_sha256": "3c1f14cca0012f1200d08af46f97d9d67a3f746aa2da557b8169ea4c5005cf57",
+    "deterministic_runs": 3,
+    "identical_run_sha": true
+  },
+  "anchors": {
+    "order_zip_sha256": "22474fbd19f03da7715d7494d4137a8fc67c6737386bb58f5154975d267693e5",
+    "parent_r49_01_sha256": "7e925e1850b2fae5fb3f8b5ee9cc6abd4096b223a51201833c85bb4b51a08420",
+    "r1_return_sha256": "58ef684b442a3e992016d10206042cb4a161074dddf7d1f7ed43be60c7af39e7",
+    "anchors_A_D": "hash-only, bytes NOT_AVAILABLE"
+  },
+  "governance": {
+    "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+    "truth_authority": "NONE",
+    "automatic_adoption": "NO",
+    "r49_03_automatic_start": "NO",
+    "cursor_new_action": "NONE",
+    "bodytwin_validated": "NO",
+    "custody_writes": 0,
+    "smt_proofs": "0_OF_4",
+    "physical_work": "NOT_RUN_RESOURCE",
+    "producer_is_reviewer": true
+  },
+  "manifest": {
+    "file": "99_SHA256SUMS.txt",
+    "members": 15,
+    "membership": "00-14 (15 Dateien), self_excluded",
+    "sha256_of_manifest": "f9673a06316877d210b040ed09ae0692dd45e5260382703ae9c9395089b755b1"
+  },
+  "self_excluded": true,
+  "note": "Der SHA-256 dieser Final-Seal-Datei wird nach dem Schreiben extern berechnet und im ZIP-Beiblatt sowie in der Chatuebergabe dokumentiert, nicht in dieser Datei selbst."
+}
