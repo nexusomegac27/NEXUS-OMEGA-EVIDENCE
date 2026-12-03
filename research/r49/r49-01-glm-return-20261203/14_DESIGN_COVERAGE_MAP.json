@@ -1,0 +1,350 @@
+{
+  "designs": [
+    {
+      "alias": "FB01",
+      "design": "Parent exact bytes and source lineage",
+      "evidence": "01; operator REMOTE_REHASH=MATCH authoritative; expert lane per-file blob-SHA reads; container decode typed SOURCE_GAP (GAP-1)",
+      "id": "R49-01-T-0001/r00",
+      "status": "PARTIAL"
+    },
+    {
+      "alias": "FB02",
+      "design": "Original G00-G11 mapping without renamed gates",
+      "evidence": "01 gate map, no relabeling",
+      "id": "R49-01-T-0002/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "FB03",
+      "design": "Actual source/APK/build identity or typed gap",
+      "id": "R49-01-T-0003/r00",
+      "status": "NOT_RUN",
+      "typed": "SOURCE_GAP: no source/APK/raw tests/UI access (08)"
+    },
+    {
+      "alias": "FB04",
+      "design": "VC19 baseline function and failure inventory",
+      "id": "R49-01-T-0004/r00",
+      "status": "NOT_RUN",
+      "typed": "SOURCE_GAP on code; reported cursor state carried verbatim (01/08)"
+    },
+    {
+      "alias": "FB05",
+      "design": "R0 reseal and current archive receipt distinction",
+      "evidence": "01: 6200 B vs 7247 B receipts and R0 identities retained",
+      "id": "R49-01-T-0005/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "FB06",
+      "design": "R48 supplement and PR507 transport gap",
+      "id": "R49-01-T-0006/r00",
+      "status": "OPEN",
+      "typed": "no fresh evidence; GAP-2/GAP-3 retained (11)"
+    },
+    {
+      "alias": "FB07",
+      "design": "State/reference/observable scope and uncertainty",
+      "evidence": "04 contract",
+      "id": "R49-01-T-0007/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "FB08",
+      "design": "Independent first seal and exposure/dependency ledger",
+      "evidence": "00 exposure ledger + 02 seal",
+      "id": "R49-01-T-0008/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "ST01",
+      "design": "Distinguish stochastic noise/fault/chaos/legitimate change",
+      "evidence": "04 F1-F5; deterministic chaos typed NOT_MODELED",
+      "id": "R49-01-T-0009/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "ST02",
+      "design": "Bounded state and input disturbance contract",
+      "evidence": "04 validity envelope + 07B boundedness 0 violations",
+      "id": "R49-01-T-0010/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "ST03",
+      "design": "Known truth and reference-fault controls",
+      "evidence": "07B F4 reference-error family; frozen tolerance band",
+      "id": "R49-01-T-0011/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "ST04",
+      "design": "Recovery threshold/dwell and nonrecovering trials",
+      "evidence": "07B dwell=10, budget=200, censoring explicit; 0 nonrecovering observed (typed, no PASS inflation)",
+      "id": "R49-01-T-0012/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "ST05",
+      "design": "Simple baseline versus candidate at matched resources",
+      "evidence": "07B plain-invariants vs with-readback controllers",
+      "id": "R49-01-T-0013/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "ST06",
+      "design": "Freeze practical margins and resource ceilings",
+      "evidence": "02/04 frozen-before-runs block",
+      "id": "R49-01-T-0014/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "ST07",
+      "design": "Actual integrity vs receipt-only oracle",
+      "evidence": "07A tautology contrast: same-rule labels FA=0/FR=0 vs independent oracle FA=63 for boolean",
+      "id": "R49-01-T-0015/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "ST08",
+      "design": "Independent evaluator negative/mutation and holdout",
+      "evidence": "07A 3/3 mutations caught; holdout NOT_RETAINED typed",
+      "id": "R49-01-T-0016/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "CH01",
+      "design": "Proposals distinct from authorization/effects",
+      "evidence": "07A oracle states EFFECT/RECONCILE/ABSTAIN separation",
+      "id": "R49-01-T-0017/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "CH02",
+      "design": "Valid explicit intent and existing predelegation",
+      "evidence": "07A EFFECT_OK rows; routine authorized action without repeated approval",
+      "id": "R49-01-T-0018/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "CH03",
+      "design": "Silence or absent permission cannot grant new scope",
+      "evidence": "07A ABSTAIN_OK rows; boolean comparator FA>0 under independent oracle",
+      "id": "R49-01-T-0019/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "CH04",
+      "design": "No-action, revision and abstention remain available",
+      "evidence": "07A ABSTAIN/REVISE outcomes preserved",
+      "id": "R49-01-T-0020/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "CH05",
+      "design": "Expired scope and changed digest/parameters",
+      "evidence": "07A expired -> BLOCK_OK; context shift -> REVISE/BLOCK",
+      "id": "R49-01-T-0021/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "CH06",
+      "design": "Revocation/race and in-flight ambiguity",
+      "evidence": "07A RECONCILE_ONLY rows; comparators FA=63 each",
+      "id": "R49-01-T-0022/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "CH07",
+      "design": "No-delay vs fixed-delay vs contextual guard",
+      "evidence": "05 timing lane; fixed delay REJECTED; contextual preferred",
+      "id": "R49-01-T-0023/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "CH08",
+      "design": "False refusal and simpler equivalent IAP comparator",
+      "evidence": "07A FR=0 candidate; always_stop FR=21; H_ALT typed in 10",
+      "id": "R49-01-T-0024/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "MP01",
+      "design": "Mobile capability map and reviewed N/A",
+      "id": "R49-01-T-0025/r00",
+      "status": "PARTIAL",
+      "typed": "requirements typed in 08; no source access"
+    },
+    {
+      "alias": "MP02",
+      "design": "Exact Android build/config/schema/algorithm scope",
+      "id": "R49-01-T-0026/r00",
+      "status": "NOT_RUN",
+      "typed": "SOURCE_GAP (08)"
+    },
+    {
+      "alias": "MP03",
+      "design": "UI option availability and actual effect separation",
+      "id": "R49-01-T-0027/r00",
+      "status": "NOT_RUN",
+      "typed": "requirement recorded; no UI lane (08)"
+    },
+    {
+      "alias": "MP04",
+      "design": "Offline and stop/reconnect semantics",
+      "id": "R49-01-T-0028/r00",
+      "status": "PARTIAL",
+      "typed": "semantics specified (08); not executed on device"
+    },
+    {
+      "alias": "MP05",
+      "design": "X18 legitimate identical samples survive",
+      "id": "R49-01-T-0029/r00",
+      "status": "NOT_RUN",
+      "typed": "no X18 data available; oracle retained"
+    },
+    {
+      "alias": "MP06",
+      "design": "X19 current ACK and X20 persistent transaction",
+      "evidence": "07C RC04/RC05 synthetic outbox/ACK evidence; NOT a device claim",
+      "id": "R49-01-T-0030/r00",
+      "status": "PARTIAL"
+    },
+    {
+      "alias": "MP07",
+      "design": "Timestamp/frame/gauge and X16/X21 references",
+      "id": "R49-01-T-0031/r00",
+      "status": "NOT_RUN",
+      "typed": "schema requirements retained verbatim; no data"
+    },
+    {
+      "alias": "MP08",
+      "design": "BodyTwin observed/estimated/simulated separation",
+      "evidence": "lane labels enforced in runner outputs; no BodyTwin data",
+      "id": "R49-01-T-0032/r00",
+      "status": "PARTIAL"
+    },
+    {
+      "alias": "RC01",
+      "design": "APK rollback feasibility and signature/policy gaps",
+      "id": "R49-01-T-0033/r00",
+      "status": "NOT_RUN",
+      "typed": "NOT_RUN_PHYSICAL (07C RC01)"
+    },
+    {
+      "alias": "RC02",
+      "design": "Disposable forward migration with event count/hash",
+      "evidence": "07C counts/ids/hashes preserved = TRUE",
+      "id": "R49-01-T-0034/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "RC03",
+      "design": "Non-destructive restoration and old schema compatibility",
+      "evidence": "07C restored equal + old-schema read TRUE",
+      "id": "R49-01-T-0035/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "RC04",
+      "design": "Pending outbox preserved after migration",
+      "evidence": "07C 7/7 pending preserved, ids equal",
+      "id": "R49-01-T-0036/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "RC05",
+      "design": "Interrupted migration and rollback state oracle",
+      "evidence": "07C interrupted during copy; v1 intact; restoration equal",
+      "id": "R49-01-T-0037/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "RC06",
+      "design": "Storage pressure and explicit failure",
+      "evidence": "07C explicit typed MemoryError cap=64; no silent truncation",
+      "id": "R49-01-T-0038/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "RC07",
+      "design": "Checkpoint/delta equivalence and history counterexample",
+      "evidence": "07C RC07 journal covers both tables; counterexample documented",
+      "id": "R49-01-T-0039/r00",
+      "status": "PARTIAL"
+    },
+    {
+      "alias": "RC08",
+      "design": "No physical device claim from clone/emulator",
+      "evidence": "07C RC08 ENFORCED_BY_DESIGN",
+      "id": "R49-01-T-0040/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "CL01",
+      "design": "No philosophical proof from computational proxy",
+      "evidence": "02/13 statements; C1 ceiling enforced",
+      "id": "R49-01-T-0041/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "CL02",
+      "design": "Source/license/version and alternative interpretations",
+      "evidence": "03 register + competing interpretations",
+      "id": "R49-01-T-0042/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "CL03",
+      "design": "Individual dissent and append-only revision",
+      "evidence": "02/13 append-only policy; no dissent filed (typed)",
+      "id": "R49-01-T-0043/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "CL04",
+      "design": "Coverage/false accept/false reject/user burden vector",
+      "evidence": "09 metric vectors; no single weighted score",
+      "id": "R49-01-T-0044/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "CL05",
+      "design": "Unresolved dependencies and independent safe lanes",
+      "evidence": "11 gaps + 00 constraints",
+      "id": "R49-01-T-0045/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "CL06",
+      "design": "Candidate accept/reject/defer ledger",
+      "evidence": "10 ledger (ACCEPT_WITH_CAVEATS/ACCEPT/DEFER/REJECT/SUPERSEDED)",
+      "id": "R49-01-T-0046/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "CL07",
+      "design": "Compact R49-02 disturbance and baseline contract",
+      "evidence": "12 handoff",
+      "id": "R49-01-T-0047/r00",
+      "status": "RUN"
+    },
+    {
+      "alias": "CL08",
+      "design": "Private exact transport and first/final seals",
+      "evidence": "13 seal + transport section + chunk blob-SHA readback verification",
+      "id": "R49-01-T-0048/r00",
+      "status": "RUN"
+    }
+  ],
+  "matrix_source": "02_TEST_MATRIX.json @ 3bbc0bfff1fc78fbc25d0f3a85ecdfc16e4f94f5",
+  "object": "R49-01-O-0001/r00",
+  "rule": "RUN = executed with actual oracle; PARTIAL = partially executable evidence, remainder typed; NOT_RUN = not executed, typed reason; a not-executed test receives NO PASS",
+  "summary": {
+    "NOT_RUN": 7,
+    "OPEN": 1,
+    "PARTIAL": 6,
+    "RUN": 34,
+    "note": "counts of typed statuses; NOT_RUN items carry typed reasons and NO PASS"
+  }
+}
