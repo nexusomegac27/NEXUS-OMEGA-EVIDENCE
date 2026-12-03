@@ -40,7 +40,7 @@ def snapshot(db, ver=1):
     rows = db.execute("SELECT id,ts,kind,payload FROM %s ORDER BY id" % tbl).fetchall()
     ob = db.execute("SELECT id,event_id,state FROM outbox ORDER BY id").fetchall()
     return {"count": len(rows), "ids": [r[0] for r in rows],
-            "hashes": ash_row(r) for r in rows],
+            "hashes": [hash_row(r) for r in rows],
             "outbox_count": len(ob),
             "outbox_pending": sum(1 for o in ob if o[2] == "pending"),
             "outbox_ids": [o[0] for o in ob]}
