@@ -1,0 +1,133 @@
+{
+  "object": "NEXUS_OMEGA_AXIOM_R45_7_MISTRAL_VIBE_INTAKE_READBACK_AND_STACK_DELIVERY_20261203_R0",
+  "parent_object": "NEXUS_OMEGA_AXIOM_R45_7_TEMPORAL_DREAM_PHASE_CAUSAL_AUTHORITY_EXPERT_ORDER_20261126_R1",
+  "parent_git": {
+    "issue": 461,
+    "pr": 462,
+    "head": "332de9892c9b57d7bcdf19721c6bbb8ee0e42159"
+  },
+  "date_utc": "2026-12-03",
+  "transfer_policy": "GITHUB_ONLY",
+  "source_acquisition": "GitHub Contents API, pinned commit 332de9892c9b57d7bcdf19721c6bbb8ee0e42159, files research/r45/r45-7-temporal-dream-phase-20261126/{R45_7_EXPERT_ORDER_R1.zip,R45_7_EXPERT_ORDER_R1.zip.sha256}",
+  "verifier_implementation": "own FIPS-180-4 SHA-256 (K/H constants derived from primes), NIST test vectors 3/3 PASS",
+  "zip": {
+    "bytes": 35883,
+    "sha256": "0ff1cee1d2b33447265161316671250316515e1cfd4d6db2addee06fa9de7985",
+    "sidecar_reported": "0ff1cee1d2b33447265161316671250316515e1cfd4d6db2addee06fa9de7985",
+    "sidecar_blob_sha1_github": "67ee768625dc69a9674322d61c1bfcdb0fbf8e54",
+    "match": true
+  },
+  "structure": {
+    "entries": 14,
+    "compression": "STORED (method 0) all members",
+    "crc_check": "14/14 PASS"
+  },
+  "manifest": {
+    "file": "99_SHA256SUMS.txt",
+    "entries": 13,
+    "match": true,
+    "self_hash": "a0edf26e4f30172d784e5e1335608bf42de0b7542c4c87af6d812365be5385c0",
+    "self_hash_reported": "a0edf26e4f30172d784e5e1335608bf42de0b7542c4c87af6d812365be5385c0"
+  },
+  "members": [
+    {
+      "name": "00_START_HERE.md",
+      "bytes": 1757,
+      "sha256": "7633d045eacf498abae811869f50496598d2dfa75bc2af1b31ec8e7715807b4f",
+      "crc_ok": true,
+      "manifest_match": true
+    },
+    {
+      "name": "01_ORDER.md",
+      "bytes": 6936,
+      "sha256": "0c4c3f3c1e3eaae7a8efbe295a10aaca85267a0b56f6100b2d53a0a6727068b9",
+      "crc_ok": true,
+      "manifest_match": true
+    },
+    {
+      "name": "02_LINEAGE.json",
+      "bytes": 3126,
+      "sha256": "80a913778ec9239a9a1d80e92313656010e8a13cbd3276ee83e6642db28aa9a2",
+      "crc_ok": true,
+      "manifest_match": true
+    },
+    {
+      "name": "03_SOURCES.md",
+      "bytes": 3144,
+      "sha256": "5ed16512fb8a358e64feb86b29a9d34dfdb9992d4326213b7f53c7b2a5974cdc",
+      "crc_ok": true,
+      "manifest_match": true
+    },
+    {
+      "name": "04_CONTRACT.md",
+      "bytes": 2122,
+      "sha256": "775ab1823eeefd703b5eef48695a7fe45d8b9a742200219bf905f9cc93506d90",
+      "crc_ok": true,
+      "manifest_match": true
+    },
+    {
+      "name": "05_CONTROLS.json",
+      "bytes": 3474,
+      "sha256": "843a8c1e7f220521b80e3ac59ab206887de280ea270b76cf764298e97287271f",
+      "crc_ok": true,
+      "manifest_match": true
+    },
+    {
+      "name": "06_REFERENCE.js",
+      "bytes": 2122,
+      "sha256": "6a020682da57fa999bada300051274a360d7d6b51514b55092234a7a4b8b7bce",
+      "crc_ok": true,
+      "manifest_match": true
+    },
+    {
+      "name": "07_RECEIPT.json",
+      "bytes": 1835,
+      "sha256": "6a9864c49e9eb2646d788c343bb13cb17663c6d5449f713fd5204028c8843539",
+      "crc_ok": true,
+      "manifest_match": true
+    },
+    {
+      "name": "08_PRIOR_PREREG.json",
+      "bytes": 925,
+      "sha256": "9971add4ceb096b5cd7280fe2e00b801ef2715ee0c8d4efbeb5af52fa70e526c",
+      "crc_ok": true,
+      "manifest_match": true
+    },
+    {
+      "name": "09_PRIOR_SANDBOX.py",
+      "bytes": 5830,
+      "sha256": "b139266a171b116864741800675949da5d0ef5e05a2168e66e335b2c29d3fb64",
+      "crc_ok": true,
+      "manifest_match": true
+    },
+    {
+      "name": "10_PRIOR_TLA.tla",
+      "bytes": 1292,
+      "sha256": "ee5c5a341a6be5d2b6237eba9770667b6c2133100f6ba7c3ad846c2b8b8ffaf0",
+      "crc_ok": true,
+      "manifest_match": true
+    },
+    {
+      "name": "11_PRIOR_TLA.cfg",
+      "bytes": 114,
+      "sha256": "d9ed2813e72b5805e05d1ce2a7642af4f9b28f63f1c4f5c187d5171b842b9534",
+      "crc_ok": true,
+      "manifest_match": true
+    },
+    {
+      "name": "12_WALLS.json",
+      "bytes": 618,
+      "sha256": "130ee912d1fa08e05d0902a13e394b0476f10369ebc6bb39f5e6fbde70f9968e",
+      "crc_ok": true,
+      "manifest_match": true
+    },
+    {
+      "name": "99_SHA256SUMS.txt",
+      "bytes": 1070,
+      "sha256": "a0edf26e4f30172d784e5e1335608bf42de0b7542c4c87af6d812365be5385c0",
+      "crc_ok": true,
+      "manifest_self": true
+    }
+  ],
+  "verdict": "READBACK_ALL_MATCH"
+}

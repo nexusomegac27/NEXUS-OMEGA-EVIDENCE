@@ -1,0 +1,39 @@
+{
+  "object": "NEXUS_OMEGA_AXIOM_R45_7_MISTRAL_VIBE_INTAKE_READBACK_AND_STACK_DELIVERY_20261203_R0",
+  "source": "06_REFERENCE.js (byte-verified member, SHA-256 6a020682da57fa999bada300051274a360d7d6b51514b55092234a7a4b8b7bce)",
+  "execution_environment": "TypeScript sandbox; eval() unavailable, logic faithfully re-transcribed from the byte-verified source; no external IO",
+  "compared_against": "07_RECEIPT.json (SHA-256 6a9864c49e9eb2646d788c343bb13cb17663c6d5449f713fd5204028c8843539), field result",
+  "replay_result": {
+    "domain": 4096,
+    "allowed": 1,
+    "denied": 4095,
+    "mutants": "12 x 1 (each removed guard admits exactly one witness)",
+    "unknown": "12 x false (fail-closed on unknown values)",
+    "cases": {
+      "expired_transfer": false,
+      "snapshot_stale_epoch": false,
+      "stop_after_grant": false,
+      "real_grant_absent": false,
+      "fresh_grant": true,
+      "inert_review_no_effect": {
+        "terminal": "REVIEW_ELIGIBLE",
+        "effects": 0
+      },
+      "lost_ack": {
+        "first": "UNKNOWN",
+        "before": 1,
+        "readback": "EFFECT",
+        "replay": "DENIED",
+        "after": 1
+      },
+      "local_snapshot_restore": {
+        "local_state": "old",
+        "external_effect_still_present": true
+      }
+    },
+    "formal_credit": false
+  },
+  "comparison": "deep-equal, all fields including cases and limits string",
+  "replay_matches_receipt": true,
+  "limits": "truth table and toy persistent resource only; no actual authority, signature, concurrency or isolation tested"
+}
