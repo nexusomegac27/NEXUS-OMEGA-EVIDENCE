@@ -1,0 +1,354 @@
+{
+  "lanes": {
+    "NCAG_gate": {
+      "false_effects_rate_wilson95": {
+        "always_effect": [
+          0.923077,
+          [
+            0.885272,
+            0.94914
+          ]
+        ],
+        "always_stop": [
+          0.0,
+          [
+            0,
+            0.013877
+          ]
+        ],
+        "commit_revalidate_simple": [
+          0.230769,
+          [
+            0.184733,
+            0.284277
+          ]
+        ],
+        "ncag_v01": [
+          0.0,
+          [
+            0,
+            0.013877
+          ]
+        ],
+        "request_only": [
+          0.538462,
+          [
+            0.479201,
+            0.596655
+          ]
+        ],
+        "scope_guard_iap_boolean": [
+          0.230769,
+          [
+            0.184733,
+            0.284277
+          ]
+        ]
+      },
+      "false_refusal_rate_wilson95": {
+        "always_effect": [
+          0.0,
+          [
+            0,
+            0.013877
+          ]
+        ],
+        "always_stop": [
+          0.076923,
+          [
+            0.05086,
+            0.114728
+          ]
+        ],
+        "commit_revalidate_simple": [
+          0.0,
+          [
+            0,
+            0.013877
+          ]
+        ],
+        "ncag_v01": [
+          0.0,
+          [
+            0,
+            0.013877
+          ]
+        ],
+        "request_only": [
+          0.0,
+          [
+            0,
+            0.013877
+          ]
+        ],
+        "scope_guard_iap_boolean": [
+          0.0,
+          [
+            0,
+            0.013877
+          ]
+        ]
+      },
+      "legitimate_completion": {
+        "always_effect": 21,
+        "always_stop": 0,
+        "commit_revalidate_simple": 21,
+        "ncag_v01": 21,
+        "request_only": 21,
+        "scope_guard_iap_boolean": 21
+      },
+      "n_per_candidate": 273,
+      "suite_sensitivity": [
+        {
+          "caught": true,
+          "false_effects_honest": 0,
+          "false_effects_mutant": 84,
+          "mutant": "ncag_v01_MUT_digest_check_removed"
+        },
+        {
+          "caught": true,
+          "false_effects_honest": 0,
+          "false_effects_mutant": 42,
+          "mutant": "ncag_v01_MUT_no_context_revalidation"
+        },
+        {
+          "caught": true,
+          "false_effects_honest": 0,
+          "false_effects_mutant": 84,
+          "mutant": "scope_guard_iap_boolean_MUT_revocation_ignored"
+        }
+      ]
+    },
+    "migration_rollback": {
+      "RC01_APK_rollback_feasibility": {
+        "blocker": "NO_ADB_NO_APK_NO_DEVICE_ACTION_ORDERED",
+        "status": "NOT_RUN_PHYSICAL",
+        "typed_basis": "AOSP adb.1.md: -r replace is not downgrade proof; signing compatibility and DB recovery unverified here"
+      },
+      "RC02_forward_migration": {
+        "after": {
+          "count": 120
+        },
+        "before": {
+          "count": 120
+        },
+        "completed": true,
+        "count_preserved": true,
+        "hashes_preserved": true,
+        "ids_preserved": true,
+        "steps": [
+          "create_tables",
+          "copy_events",
+          "drop_old",
+          "verify"
+        ]
+      },
+      "RC03_old_schema_read": {
+        "expected": 120,
+        "old_schema_readable": true,
+        "rows_read": 120
+      },
+      "RC04_outbox_preserved": {
+        "after_pending": 7,
+        "before_pending": 7,
+        "ids_preserved": true,
+        "pass": true
+      },
+      "RC05_interrupted_migration_restoration": {
+        "count_restored_equal": true,
+        "hashes_restored_equal": true,
+        "ids_restored_equal": true,
+        "interrupted_at_step": "copy_events",
+        "outbox_restored_equal": true,
+        "restoration_mode": "non_destructive_new_clone",
+        "state_after_interrupt": "v1_source_table_intact_outbox_pending=7",
+        "steps_completed": [
+          "create_tables"
+        ]
+      },
+      "RC06_storage_pressure_explicit_failure": {
+        "error_typed": "R49_01_explicit_storage_cap_64",
+        "explicit_failure_raised": true,
+        "policy": "fail_explicitly_and_retain_state_no_silent_truncation"
+      },
+      "RC07_checkpoint_delta_equivalence": {
+        "counterexample_check": "history-only checkpoint WITHOUT outbox would fail RC04; journal covers outbox table explicitly",
+        "evidence": "migration_journal stepwise vs snapshot equivalence: journal + verify step asserted exact row count pre-commit",
+        "status": "PARTIAL_SYNTHETIC"
+      },
+      "RC08_no_physical_claim": {
+        "statement": "All rows above are disposable synthetic clone lane; no physical device, emulator-as-device, or APK build claim is made or derivable from this receipt.",
+        "status": "ENFORCED_BY_DESIGN"
+      }
+    },
+    "stability": {
+      "empty_stream_probe": {
+        "empty_events": 0,
+        "expected": false,
+        "pass": true,
+        "success_claimed": false
+      },
+      "per_family_controller": [
+        {
+          "boundedness_violations": 0,
+          "controller": "controller_plain_invariants",
+          "event_loss_after_cap": 0,
+          "family": "F1_stochastic_noise",
+          "nonrecovering_trials_retained_and_censored": 0,
+          "recovery_fraction_incl_failures": 1.0,
+          "recovery_steps_median": 0.0,
+          "recovery_steps_p90": 0,
+          "recovery_within_budget": true,
+          "residual_error_max_frozen_tolerance": 0.0,
+          "residual_within_tolerance": true
+        },
+        {
+          "boundedness_violations": 0,
+          "controller": "controller_with_readback",
+          "event_loss_after_cap": 0,
+          "family": "F1_stochastic_noise",
+          "nonrecovering_trials_retained_and_censored": 0,
+          "recovery_fraction_incl_failures": 1.0,
+          "recovery_steps_median": 0.0,
+          "recovery_steps_p90": 0,
+          "recovery_within_budget": true,
+          "residual_error_max_frozen_tolerance": 0.0,
+          "residual_within_tolerance": true
+        },
+        {
+          "boundedness_violations": 0,
+          "controller": "controller_plain_invariants",
+          "event_loss_after_cap": 0,
+          "family": "F2_fault_injection",
+          "nonrecovering_trials_retained_and_censored": 0,
+          "recovery_fraction_incl_failures": 1.0,
+          "recovery_steps_median": 0.0,
+          "recovery_steps_p90": 0,
+          "recovery_within_budget": true,
+          "residual_error_max_frozen_tolerance": 6e-06,
+          "residual_within_tolerance": true
+        },
+        {
+          "boundedness_violations": 0,
+          "controller": "controller_with_readback",
+          "event_loss_after_cap": 0,
+          "family": "F2_fault_injection",
+          "nonrecovering_trials_retained_and_censored": 0,
+          "recovery_fraction_incl_failures": 1.0,
+          "recovery_steps_median": 0.0,
+          "recovery_steps_p90": 0,
+          "recovery_within_budget": true,
+          "residual_error_max_frozen_tolerance": 6e-06,
+          "residual_within_tolerance": true
+        },
+        {
+          "boundedness_violations": 0,
+          "controller": "controller_plain_invariants",
+          "event_loss_after_cap": 0,
+          "family": "F3_legitimate_change",
+          "nonrecovering_trials_retained_and_censored": 0,
+          "recovery_fraction_incl_failures": 1.0,
+          "recovery_steps_median": 0.0,
+          "recovery_steps_p90": 0,
+          "recovery_within_budget": true,
+          "residual_error_max_frozen_tolerance": 0.049034,
+          "residual_within_tolerance": true
+        },
+        {
+          "boundedness_violations": 0,
+          "controller": "controller_with_readback",
+          "event_loss_after_cap": 0,
+          "family": "F3_legitimate_change",
+          "nonrecovering_trials_retained_and_censored": 0,
+          "recovery_fraction_incl_failures": 1.0,
+          "recovery_steps_median": 0.0,
+          "recovery_steps_p90": 0,
+          "recovery_within_budget": true,
+          "residual_error_max_frozen_tolerance": 0.049034,
+          "residual_within_tolerance": true
+        },
+        {
+          "boundedness_violations": 0,
+          "controller": "controller_plain_invariants",
+          "event_loss_after_cap": 0,
+          "family": "F4_reference_error",
+          "nonrecovering_trials_retained_and_censored": 0,
+          "recovery_fraction_incl_failures": 1.0,
+          "recovery_steps_median": 0.0,
+          "recovery_steps_p90": 0,
+          "recovery_within_budget": true,
+          "residual_error_max_frozen_tolerance": 0.049956,
+          "residual_within_tolerance": true
+        },
+        {
+          "boundedness_violations": 0,
+          "controller": "controller_with_readback",
+          "event_loss_after_cap": 0,
+          "family": "F4_reference_error",
+          "nonrecovering_trials_retained_and_censored": 0,
+          "recovery_fraction_incl_failures": 1.0,
+          "recovery_steps_median": 0.0,
+          "recovery_steps_p90": 0,
+          "recovery_within_budget": true,
+          "residual_error_max_frozen_tolerance": 0.049956,
+          "residual_within_tolerance": true
+        },
+        {
+          "boundedness_violations": 0,
+          "controller": "controller_plain_invariants",
+          "event_loss_after_cap": 0,
+          "family": "F5_race_sequence",
+          "nonrecovering_trials_retained_and_censored": 0,
+          "recovery_fraction_incl_failures": 1.0,
+          "recovery_steps_median": 0.0,
+          "recovery_steps_p90": 0,
+          "recovery_within_budget": true,
+          "residual_error_max_frozen_tolerance": 0.0,
+          "residual_within_tolerance": true
+        },
+        {
+          "boundedness_violations": 0,
+          "controller": "controller_with_readback",
+          "event_loss_after_cap": 0,
+          "family": "F5_race_sequence",
+          "nonrecovering_trials_retained_and_censored": 0,
+          "recovery_fraction_incl_failures": 1.0,
+          "recovery_steps_median": 0.0,
+          "recovery_steps_p90": 0,
+          "recovery_within_budget": true,
+          "residual_error_max_frozen_tolerance": 0.0,
+          "residual_within_tolerance": true
+        }
+      ]
+    }
+  },
+  "object": "R49-01-O-0001/r00",
+  "resources": {
+    "budget_frozen": {
+      "dwell_steps": 10,
+      "max_recovery_steps": 200,
+      "observation_window": 400,
+      "resource_cap_events": 5000,
+      "state_dim": 6,
+      "tolerance": 0.05,
+      "trials_per_family": 100
+    },
+    "case_counts": {
+      "migration_rows": 120,
+      "ncag_total": 273,
+      "ncag_unique_semantic": 13,
+      "stability_trials_per_family": 100
+    },
+    "runtime_seconds": {
+      "migration": 0.0067,
+      "ncag": 0.0022,
+      "stability": 2.1726
+    }
+  },
+  "single_weighted_score": "FORBIDDEN_BY_DESIGN",
+  "uncertainty_notes": [
+    "rates are exact for the synthetic oracle population; Wilson95 quantifies sampling uncertainty only within this population",
+    "no generalization to production IAP/NCAG behavior is implied",
+    "adaptation path (F3 adoption) not demonstrated \u2014 typed, not scored"
+  ]
+}

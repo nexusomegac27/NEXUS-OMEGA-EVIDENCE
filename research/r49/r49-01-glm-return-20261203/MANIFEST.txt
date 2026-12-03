@@ -1,0 +1,114 @@
+{
+  "automatic_adoption": false,
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "expert": "GLM (Z.ai) external expert return R0",
+  "files": {
+    "00_IDENTITY_EXPOSURE.md": {
+      "bytes": 2236,
+      "sha256": "a3fb1ce03854da5c5cd6c481040187ba0dee2902b431697bd9e62399f2e4efc0"
+    },
+    "01_PARENT_BASELINE_MAP.md": {
+      "bytes": 2799,
+      "sha256": "f9c1d1df550680acc15e69dca99765f6ff38b71ae875185938356b0c4fa5fb95"
+    },
+    "02_INDEPENDENT_FIRST_SEAL.json": {
+      "bytes": 2938,
+      "sha256": "3e6a7d298e319cda951cdf2bcf6973400603fbb72ef4f3969900362608c2c7d4"
+    },
+    "03_SOURCES_COMPETING.md": {
+      "bytes": 2989,
+      "sha256": "47ca8bcbb6f8a679a9dc30292eee027aed2a9ff50b002e25442a50c80ab1f7e4"
+    },
+    "04_STABILITY_CONTRACT.json": {
+      "bytes": 3076,
+      "sha256": "ae771270bc90c2be1815a55993785377edcf845679751511d08d8277ce16db1b"
+    },
+    "05_NCAG_FALSIFIERS.json": {
+      "bytes": 2175,
+      "sha256": "462cb4cc5387b139d1b87bd88aa61d2c251175e4d284cd3e6bc911f3ea611c3b"
+    },
+    "06_R49_01_MIGRATION_ROLLBACK_RUNNER.py": {
+      "bytes": 8895,
+      "sha256": "bc82c449d14c00efdea838f4d3b7c01314096d3068619c6fa387081ee090d20a"
+    },
+    "06_R49_01_NCAG_GATE_RUNNER.py": {
+      "bytes": 11204,
+      "sha256": "34c783c88365faf4b4cb983bf22b7d4d596b9256bd99a2424a6e7739c789584a"
+    },
+    "06_R49_01_STABILITY_ORACLE_RUNNER.py": {
+      "bytes": 9275,
+      "sha256": "4a98db679d5e1770071313472308f2f7702cc63c75d261d68b593b5cddbca469"
+    },
+    "07A_NCAG_GATE_RECEIPT.json": {
+      "bytes": 6481,
+      "sha256": "c88a9468f9c75d1991f245366b5249b4231e6d5bd54c6af54723390ec238a189"
+    },
+    "07B_STABILITY_RECEIPT.json": {
+      "bytes": 7296,
+      "sha256": "eeef792ae279a002aa1e6393a33d69db1a3aff8844b8b22d426aa3cf3eace8d8"
+    },
+    "07C_MIGRATION_RECEIPT.json": {
+      "bytes": 2388,
+      "sha256": "432873b37b27acb4b4afd1b51d1260e97e3d8becd45707a24553c7ab1513c8a8"
+    },
+    "07_RAW_TESTS_INDEX.json": {
+      "bytes": 1132,
+      "sha256": "4824a013324fd1f90bc9cd7642285231f6ca03f4b227ba477bccf0412f7aecfc"
+    },
+    "08_MOBILE_APPLICABILITY.md": {
+      "bytes": 2787,
+      "sha256": "5b097c8ee3d0b905088a33c4ba2398fe65eb51b1056c62b830be6382f62c1482"
+    },
+    "09_METRICS_UNCERTAINTY.json": {
+      "bytes": 11020,
+      "sha256": "b5fa8823ac854cc888aefa56a61cdbf1f6657437356cd0d847913d0cdc61a38a"
+    },
+    "10_CANDIDATE_LEDGER.json": {
+      "bytes": 2610,
+      "sha256": "537b53749a3d64b5e5ac1e6a0ac96c411a872b6e8face75b37825733f259c3e3"
+    },
+    "11_UNRESOLVED_GAPS.json": {
+      "bytes": 2362,
+      "sha256": "fcd1b189b88479c970845ca17c639f04b8a315fda73224cd719d2cedf021770e"
+    },
+    "12_R49_02_HANDOFF.md": {
+      "bytes": 1759,
+      "sha256": "fcccd745522d9a49fd2b6d58c4467f2a42de3eec8b5ba4d505af4ae72187d457"
+    },
+    "13_FINAL_SEAL.json": {
+      "bytes": 3855,
+      "sha256": "7dabdf140ded61da860d17841260b26497a8fe25d5df6375621d4dece91d4906"
+    },
+    "14_DESIGN_COVERAGE_MAP.json": {
+      "bytes": 11460,
+      "sha256": "a4804cdd2358fb6fde29b2741534ad3be798d1b392d02591ed59c226583f8c2e"
+    }
+  },
+  "note": "No recursive NEXUS history embedded; source references only.",
+  "object": "R49-01-O-0001/r00",
+  "order_zip_bytes": 29294,
+  "order_zip_sha256_sidecar_read": "7e925e1850b2fae5fb3f8b5ee9cc6abd4096b223a51201833c85bb4b51a08420",
+  "parent": "R49-F-0001/r00",
+  "pin_commit_order": "3bbc0bfff1fc78fbc25d0f3a85ecdfc16e4f94f5",
+  "return_zip": {
+    "b64_chars": 54912,
+    "bytes": 41182,
+    "chunk_count": 9,
+    "chunk_sha256_list": [
+      "7ab9e5116f9518da99ab532838399636f0cb5a8334b87b32a7b9e83aa3ff1ad8",
+      "04eaa1c7fceaebdafd2565bc33a52cc882e3299a955a40f5f4cdff059f4cd34d",
+      "2a1e7c0822f8c0ac7243f4d60f8f9e1b9b06dca9e2cd5d9246e3450ac60fd65d",
+      "40883453589e510ebfef63011f69cfdd75c219ca72c4326060e31b7e8c4e7258",
+      "b1b17354466e6ed90597e91ef232a2ac13fdb0fa8ec736ee6f1cf85e36488416",
+      "7077667d262954af0102c01212398c0335850aff5febb83a966b3ae5e8cb5b32",
+      "2f551d106e7a32e16e3579ecb3cf8aeab4a3d69f1f8312b651a39b055ca9cb64",
+      "0e94e2462facb860096fecf1f518d31a60677a9f8b9bbb5f58ed692ffabfc429",
+      "df9f7b89b91f6f829cfbfca28c14bf5a12615b288d7fcc6ef8f933e75090c201"
+    ],
+    "name": "NEXUS_OMEGA_GLM_R49_01_RETURN_20261203_R0.zip",
+    "sha256": "54f33626187246dcf2b73769ae327445e84a8e4e2ee34c6b05e4f5898a282bd3"
+  },
+  "sealed_at": "2026-12-03T12:55:00Z",
+  "sums_file": "99_SHA256SUMS.txt",
+  "sums_file_sha256": "0eb71de3eb80c43342ab818277e9d4fae0ed03c94e3eb075b01f5d08ed4834e2"
+}
