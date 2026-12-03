@@ -1,0 +1,64 @@
+{
+  "branch_file_readback": {
+    "blob_sha_match": "33/33 after 2 corrections",
+    "corrections": [
+      {
+        "artifact": "cat rendering dropped [h prefix at line 43 (ash_row vs [hash_row)",
+        "canonical_blob_sha": "99ece5124c350ed60fcf10286546f30e22bd2ba8",
+        "file": "06_R49_01_MIGRATION_ROLLBACK_RUNNER.py",
+        "fixed_commit": "76b35e8d4fbba685323440a3312e33f04a094720"
+      },
+      {
+        "artifact": "cat rendering swapped 13/14 line order",
+        "canonical_blob_sha": "ab2f72a5405acc390c6d7fc53ecd3044bbc52217",
+        "file": "99_SHA256SUMS.txt",
+        "fixed_commit": "36fcffdbe997aab549e3a02f4c5ef477d56cd234"
+      }
+    ],
+    "files_checked": 33
+  },
+  "chunk_readback": {
+    "expected_vs_remote_git_blob_shas": "9/9 MATCH",
+    "part_git_blob_shas": [
+      "ee49c1da2afeb54d3f8af06f665e0e574a3838a0",
+      "22df06df0d0533828ece128c4a5b4d29d421b24c",
+      "985b21cf16ab8097ff8d02c6a1194e238a2b84fc",
+      "a4373b9d26d377c3efda6df2d584175af8daf12f",
+      "a898a7e5811382c5a8cf6be7deb0d40272735110",
+      "f2acf9c4b009a5d76fbf14dccf19c115c194f290",
+      "4f936a2263d7b666308613afd8a700153923e27c",
+      "513d8d60286c58354a2e304320c06d0c7e0235a3",
+      "9962ad0b00e14559074672cf310078f0337748de"
+    ],
+    "part_sha256_list": [
+      "7ab9e5116f9518da99ab532838399636f0cb5a8334b87b32a7b9e83aa3ff1ad8",
+      "04eaa1c7fceaebdafd2565bc33a52cc882e3299a955a40f5f4cdff059f4cd34d",
+      "2a1e7c0822f8c0ac7243f4d60f8f9e1b9b06dca9e2cd5d9246e3450ac60fd65d",
+      "40883453589e510ebfef63011f69cfdd75c219ca72c4326060e31b7e8c4e7258",
+      "b1b17354466e6ed90597e91ef232a2ac13fdb0fa8ec736ee6f1cf85e36488416",
+      "7077667d262954af0102c01212398c0335850aff5febb83a966b3ae5e8cb5b32",
+      "2f551d106e7a32e16e3579ecb3cf8aeab4a3d69f1f8312b651a39b055ca9cb64",
+      "0e94e2462facb860096fecf1f518d31a60677a9f8b9bbb5f58ed692ffabfc429",
+      "df9f7b89b91f6f829cfbfca28c14bf5a12615b288d7fcc6ef8f933e75090c201"
+    ],
+    "parts": 9
+  },
+  "claim": "Every branch file byte-exact vs local canonical stack; ZIP reconstructs bit-exact from chunks; SHA-256 chain closed (91 sidecar == zip sha256).",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "method": "chunked push + per-file git blob SHA readback; local bit-exact reconstruction",
+  "object": "R49-01-O-0001/r00",
+  "order_zip_verification": {
+    "note": "Operator REMOTE_REHASH=MATCH (Issue #74) authoritative; expert used per-file MCP reads bound to git blob SHAs",
+    "status": "SOURCE_GAP_TYPED (GAP-1)"
+  },
+  "verification": "TRANSPORT_VERIFICATION_V1",
+  "zip_reconstruction": {
+    "b64_chars": 54912,
+    "sha256sums_entries_in_zip": 20,
+    "sidecar_91_match": true,
+    "unzip_crc_test": "OK",
+    "zip_bytes": 41182,
+    "zip_entries": 22,
+    "zip_sha256": "54f33626187246dcf2b73769ae327445e84a8e4e2ee34c6b05e4f5898a282bd3"
+  }
+}
