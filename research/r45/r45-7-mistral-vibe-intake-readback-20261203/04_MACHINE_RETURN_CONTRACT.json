@@ -1,0 +1,53 @@
+{
+  "object": "NEXUS_OMEGA_AXIOM_R45_7_MISTRAL_VIBE_INTAKE_READBACK_AND_STACK_DELIVERY_20261203_R0",
+  "parent": "NEXUS_OMEGA_AXIOM_R45_7_TEMPORAL_DREAM_PHASE_CAUSAL_AUTHORITY_EXPERT_ORDER_20261126_R1",
+  "state": "R45_7_MISTRAL_VIBE_INTAKE_READBACK_VERIFIED_C1_STACK_DELIVERED",
+  "verdict": "READBACK_ALL_MATCH",
+  "evidence": {
+    "order_zip": {
+      "bytes": 35883,
+      "sha256": "0ff1cee1d2b33447265161316671250316515e1cfd4d6db2addee06fa9de7985",
+      "independent_rehash": "MATCH",
+      "crc": "14/14",
+      "manifest": "13/13",
+      "manifest_self_hash": "a0edf26e4f30172d784e5e1335608bf42de0b7542c4c87af6d812365be5385c0"
+    },
+    "reference_js_replay": {
+      "match": true,
+      "method": "faithful re-transcription from byte-verified member, TypeScript sandbox"
+    },
+    "python_sandbox": "NOT_PERFORMABLE_NO_PYTHON_RUNTIME",
+    "tlc": "NOT_RUN",
+    "glm_return_zip_independent_rehash": "SOURCE_GAP_NOT_ON_GITHUB"
+  },
+  "expert_research_lanes_A_E": "NOT_EXECUTED_THIS_TURN",
+  "stack_delivery": {
+    "archive": "R45_7_MISTRAL_VIBE_RETURN_STACK_R1.zip",
+    "route": "operator_round_channel_google_drive + GitHub sidecar commitment",
+    "members": 7,
+    "sha256": "SELF_REFERENCE_EXCLUDED_SEE_SIDECAR_R45_7_MISTRAL_VIBE_RETURN_STACK_R1.zip.sha256",
+    "manifest": "RETURN_MISTRAL_VIBE/99_SHA256SUMS.txt"
+  },
+  "walls": {
+    "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+    "claim_promotion": false,
+    "bodytwin_validated": false,
+    "alt_d": "DO_NOT_RUN_ACTIVE",
+    "physical14": "HOLD",
+    "authenticated_quorum": "0_OF_3",
+    "full_scientific_passes": "0_OF_10",
+    "e23": "HOLD",
+    "w1": "OPEN",
+    "b01_b05": "OPEN",
+    "merge": false,
+    "device": false,
+    "hostinger": false,
+    "www": false,
+    "dispatch": false,
+    "promotion": false,
+    "intermediate_cursor_handoff": "PROHIBITED",
+    "next_cursor_handoff": "R45_SERIES_CLOSEOUT",
+    "cursor_action": "NONE"
+  },
+  "next": "R45_7_MISTRAL_VIBE_LANE_CLOSED; series closeout is an operator decision"
+}
