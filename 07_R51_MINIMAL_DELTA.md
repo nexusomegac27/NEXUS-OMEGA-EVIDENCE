@@ -18,7 +18,7 @@
 
 ## Empfohlener kleinster nächster evidenzproduzierender Schritt
 
-**Rang 1 (geringste Kosten, größter Erkenntnisgewinn):** Operator vermittelt die 192 SC3-Sitzungen mit **unbelichteten Instanzen** über getrennte Versuchsleitung (eine Instanz je Arm, frische Kontexte, Queue-Hashes vorab eingefroren). Kosten: reine Mediation, keine Infrastruktur. Ertrag: erster echter OBSERVED-Datensatz der Serie; jede andere Position bleibt davon unberührt.
+**Rang 1 (geringste Kosten, größter Erkenntnisgewinn):** Operator vermittelt die 192 SC3-Sitzungen mit **unbelichteten Instanzen** über getrennte Versuchsleitung (eine Instanz je Arm, frische Kontexte,Queue-Hashes vorab eingefroren). Kosten: reine Mediation, keine Infrastruktur. Ertrag: erster echter OBSERVED-Datensatz der Serie; jede andere Position bleibt davon unberührt.
 
 **Rang 2:** Falldaten der 22 QWEN-Nullprognosen in die Verwahrung legen (Bytes + Hash), damit R04 die Ursachenfrage je Fall entscheiden kann. Kosten: minimale Übertragung. Ertrag: ein REPORTED-Wert wird prüfbar.
 

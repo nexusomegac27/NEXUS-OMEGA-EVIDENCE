@@ -19,7 +19,7 @@ Behauptung: Bei Einzelvarianz 1, Korrelation ρ=0.5 und gemeinsamem Bias b gilt 
 Unabhängige Herleitung: Var(Mittelwert) = (1 + 1 + 2·0.5)/4 = 0.75. MSE(Mittelwert) = b² + 0.75; MSE(Einzelgerät) = b² + 1. Verhältnis wie behauptet. Die analytischen Werte 0.75 / 0.875 / 0.975 (für b = 0, 1, 3) stimmen mit den Monte-Carlo-Werten von `controls.py` (200.000 Ziehungen) überein:
 
 | b | MC-Verhältnis (Replay) | MC-Verhältnis (belegt) | Analytik |
-|---:|---:|---:|---:|---:|
+|---:|---:|---:|---:|
 | 0.0 | 0.7517750296242306 | 0.7517750296242307 | 0.75 |
 | 1.0 | 0.8751738225171574 | 0.8751738225171576 | 0.875 |
 | 3.0 | 0.9768937372900645 | 0.9768937372900645 | 0.975 |
