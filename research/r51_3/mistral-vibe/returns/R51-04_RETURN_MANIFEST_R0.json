@@ -1,0 +1,19 @@
+{
+  "object": "NEXUS_OMEGA_AXIOM_R51_3_MISTRAL_VIBE_SOURCE_CROSSVALIDATION_RETURN_DETACHED_MANIFEST_20261209_R0",
+  "schema_version": "1.0.0",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "produced_by": "MISTRAL/VIBE (GLM 5.3 Flash via Vibe Work), operator-mediated transfer",
+  "date_utc": "2026-12-09",
+  "transport": "OPERATOR_TO_AXIOM_TRANSFER_NOT_AGENT_GITHUB_SEND",
+  "parent_order_binding": "R51.3-Order liegt nur als Chat-Transkript vor; ORDER_BYTES_NOT_IN_CUSTODY; kanonische Nachablage noetig",
+  "manifest_self_hash": "EXCLUDED; MANIFEST_SHA256_POSTED_BY_RECEIVER_IN_PR_COMMENT",
+  "files": [
+    {
+      "path": "research/r51_3/mistral-vibe/returns/R51-03_MISTRAL_VIBE_SOURCE_CROSSVALIDATION_RETURN_R0.md",
+      "bytes": 15517,
+      "sha256": "96ec7b005e3106acab3c4ae643af92b62ed126bfd35b7e53de6b2d2bbb47bdaa",
+      "encoding": "UTF-8",
+      "line_endings": "LF"
+    }
+  ]
+}
