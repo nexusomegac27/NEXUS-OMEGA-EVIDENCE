@@ -1,0 +1,15 @@
+=== identity.py author.jsonl --test ===
+6 mutants rejected
+1 entries structurally valid. Attribution, completeness against artifacts and drift require independent review.
+=== identity.py authors.jsonl ===
+19 entries structurally valid. Attribution, completeness against artifacts and drift require independent review.
+=== trial.py test ===
+192 synthetic sessions, 8 arms, injected I effect recovered, 4 malformed sets rejected. NO MODEL RUN.
+=== controls.py ===
+kappa, normalized propagation SVD/QR, kappa^2 * eps 2 3.659158220189449 3.6591582201894486 8.881784197001252e-16
+kappa, normalized propagation SVD/QR, kappa^2 * eps 10000.0 10128.011052021875 10128.011052021891 2.220446049250313e-08
+kappa, normalized propagation SVD/QR, kappa^2 * eps 1000000000.0 1000125630.1993117 1000125630.1993122 222.0446049250313
+bias, MSE ratio vs zero, analytic 0.0 0.7517750296242306 0.75
+bias, MSE ratio vs zero, analytic 1.0 0.8751738225171574 0.875
+bias, MSE ratio vs zero, analytic 3.0 0.9768937372900645 0.975
+C1 synthetic controls only. 1e-8 is a test fixture, no adoption threshold.

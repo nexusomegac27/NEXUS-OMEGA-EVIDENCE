@@ -1,0 +1,43 @@
+=== UNABHAENGIGE MANIFEST-PRUEFUNG R51_3 ===
+Manifest-Eintraege: 14
+  MATCH    00_AUFTRAG.md  ed1054a7990bf673
+  MATCH    01_URHEBERPFLICHT.md  6f7aa331920d5446
+  MATCH    02_VERSUCH.md  a9b689c1ff1d0feb
+  MATCH    03_PRUEFMATRIX.md  aa699d04ae0fbad6
+  MATCH    04_QUELLEN.md  fc5cccc2334dd7ac
+  MATCH    SELFTEST.txt  9f1a0fec4679d936
+  MATCH    author.jsonl  c04e6077a60fd282
+  MATCH    authors.jsonl  88fc1a2bfe4bc4cc
+  MATCH    controls.py  3a974be8a6b9fca2
+  MATCH    identity.py  e398beaa750eb7e6
+  MATCH    lineage.json  6b74d26b79492d1a
+  MATCH    parent/NEXUS_OMEGA_R51_2_SCAR_EXPERT_ORDER_20261209_R2.zip  71674d5638f05ee1
+  MATCH    parent/NEXUS_OMEGA_R51_2_SCAR_EXPERT_ORDER_20261209_R2.zip.sha256  6dcc6e50f6ca3ea9
+  MATCH    trial.py  b86b458988f64c41
+ERGEBNIS: 14 MATCH / 0 MISMATCH / 0 MISSING von 14 Eintraegen
+
+=== VOLLSTANDIGER DATEIBESTAND (unabhaengig vom Manifest) ===
+  im Manifest  00_AUFTRAG.md  (4855 Bytes)
+  im Manifest  01_URHEBERPFLICHT.md  (3189 Bytes)
+  im Manifest  02_VERSUCH.md  (4979 Bytes)
+  im Manifest  03_PRUEFMATRIX.md  (5002 Bytes)
+  im Manifest  04_QUELLEN.md  (2759 Bytes)
+  im Manifest  SELFTEST.txt  (871 Bytes)
+  NICHT im Manifest  SHA256SUMS.txt  (1216 Bytes)
+  im Manifest  author.jsonl  (905 Bytes)
+  im Manifest  authors.jsonl  (20111 Bytes)
+  im Manifest  controls.py  (1323 Bytes)
+  im Manifest  identity.py  (2292 Bytes)
+  im Manifest  lineage.json  (1219 Bytes)
+  im Manifest  parent/NEXUS_OMEGA_R51_2_SCAR_EXPERT_ORDER_20261209_R2.zip  (15573 Bytes)
+  im Manifest  parent/NEXUS_OMEGA_R51_2_SCAR_EXPERT_ORDER_20261209_R2.zip.sha256  (125 Bytes)
+  im Manifest  trial.py  (6324 Bytes)
+
+=== URHEBERREGISTER authors.jsonl ===
+Gueltige JSONL-Eintraege: 19, ungueltige: 0, Eintraege mit UNKNOWN-Feldern: 19
+Autor-Claim im TXT: 19 Eintraege -> tatsaechlich: 19 gueltige
+
+=== VERSCHACHTELTES ELTERNPAKET R51_2 ===
+  erwartet: 71674d5638f05ee107feb753c1efae271ca2c8d87168e90f0ca26f9ea39a582a
+  aktuell:  71674d5638f05ee107feb753c1efae271ca2c8d87168e90f0ca26f9ea39a582a
+  ELTERNPAKET: MATCH

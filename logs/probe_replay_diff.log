@@ -1,0 +1,27 @@
+# F51-REPLAY PROTOKOLL · R2-Generator probe.py · 2026-12-10
+
+Befehl: python3 probe.py > replay.json (unverändert aus parent/NEXUS_OMEGA_R51_2_…R2.zip,
+SHA-256 71674d5638f05ee107feb753c1efae271ca2c8d87168e90f0ca26f9ea39a582a, MATCH)
+
+Umgebung dieses Läufs:
+  python 3.12.16 · numpy 2.1.3 · scipy 1.14.1 · seed 5102
+Belegte Umgebung (results.json):
+  python 3.12.16 · numpy 2.3.5 · scipy 1.17.0 · seed 5102
+
+Vergleich Replay gegen results.json:
+  flat   test roh       belegt 19.4521 mg · replay 19.4521 mg · Abweichung 0.0000
+  flat   test korrigiert belegt 183.2774 mg · replay 183.2774 mg · Abweichung 0.0000
+  cone2  test korrigiert belegt 141.7694 mg · replay 141.7694 mg · Abweichung 0.0000
+  spread test korrigiert belegt 1.0614 mg  · replay 1.0614 mg  · Abweichung 0.0000
+  shift  test korrigiert belegt 26.4263 mg · replay 26.4263 mg · Abweichung 0.0000
+  Zählwerte (accepted / accepted_and_worse / test_worse / fit_rank6 /
+  accepted_if_change_after_validation) für alle vier Fälle: identisch
+  NIS d=1,3,6: pre/post identisch (d=3: 2.9897932924148014 / 2.62680640956819)
+  clock static/periodic/rich: 301 / 3 / 1 — identisch
+  uce ordered/reversed Digests: identisch · nine_byte_rejects: 5
+
+Größennotiz: replay.json 3173 Bytes vs. results.json 3172 Bytes (Float-Darstellung,
+inhaltlich numerisch gleich bei allen verglichenen Werten). Keine Abweichung festgestellt.
+
+Interpretationsgrenze: synthetische Reproduktion — belegt Generator/Beleg-Konsistenz und
+Versionsunabhängigkeit, keine reale Geräte- oder Systemaussage (siehe 06 D1).

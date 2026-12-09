@@ -1,0 +1,45 @@
+# EXTERNE QUELLENPRUEFUNG · Protokoll · 2026-12-10
+
+Prüfweg: curl/WebFetch auf die jeweiligen Primärquellen; ohne Zwischenspeicher-Bewertung.
+
+## GitHub (Plugin-API, verbundenes Konto: nexusomegac27)
+- PR 510 nexusomegac27/NEXUS-OMEGA-EVIDENCE: state=open, draft=true, merged=false,
+  head.ref=research/r51_3_mistral_vibe_crossvalidation_20261209,
+  head.sha=347b3124bdd484a1ec1cb663c083d30e6c714b24, changed_files=2, commits=1,
+  created_at=2026-12-09T18:55:26Z → BEHAUPTUNG BESTÄTIGT (Draft, nicht gemergt beim Abruf)
+- Issue 123 nexusomegac27/NEXUS-OMEGA-PRIVATE-SCIENCE-CUSTODY: state=open, created 2026-12-09,
+  author_association=OWNER, Titel "R51_2-SCAR ..." → EXISTIERT; Autor ist dasselbe Konto
+- Konto nexusomegac27: auch das verbundene Konto dieses Gutachtens (Provenienzgrenze D2 dokumentiert)
+
+## Rohbytes vom PR-Head (curl raw.githubusercontent.com)
+- R51-03_MISTRAL_VIBE_SOURCE_CROSSVALIDATION_RETURN_R0.md
+  15517 Bytes · sha256 96ec7b005e3106acab3c4ae643af92b62ed126bfd35b7e53de6b2d2bbb47bdaa
+  → MATCH lineage.json "pr0" und PR-Body; Bytecopy: logs/pr510_return_bytecopy_15517B.md
+- R51-04_RETURN_MANIFEST_R0.json
+  890 Bytes · sha256 8627da523819a7e517450c4c481a239cc242eb2c3c1fee7c8b7424a0de7deaf3
+  → MATCH lineage.json "pr1"
+
+## Bibliographie (Primärabruf)
+- aclanthology.org/2024.findings-emnlp.888 → "When 'A Helpful Assistant' Is Not Really Helpful:
+  Personas in System Prompts Do Not Improve Performances of Large Language Models"
+  (Zheng, Pei, Logeswaran, Lee, Jurgens; Findings EMNLP 2024) → BESTÄTIGT
+- arxiv.org/abs/2310.13548 → "Towards Understanding Sycophancy in Language Models" → BESTÄTIGT
+- arxiv.org/abs/1210.5552 → "Quickest Change Detection" → BESTÄTIGT
+- arxiv.org/abs/2605.12406 → "Semantic Reward Collapse and the Preservation of Epistemic
+  Integrity in Adaptive AI Systems" → BESTÄTIGT
+- arxiv.org/abs/2605.22781 → "DeltaBox: Millisecond-Scale Sandbox Checkpoint and Rollback
+  for Stateful AI Agents" → BESTÄTIGT; Repo github.com/dongyunpeng-sjtu/deltabox existiert
+  (öffentlich, Python, erstellt 2026-05-23); Lizenzprüfung bleibt offen (K8 ungeändert)
+- arxiv.org/abs/2611.11216 → "Replay Fidelity in LLM Agent Evaluation: Randomness, Hidden
+  State, and Test Oracles in AppWorld" → BESTÄTIGT (K9: jetzt primär abrufbar)
+- PubMed PMID 42826112 (E-utilities esummary) → "Quickest Causal Change Point Detection by
+  Adaptive Intervention", IEEE Trans Pattern Anal Mach Intell, 2026 Oct 2,
+  doi 10.1109/TPAMI.2026.3740105, Autoren Xu H, Zhang B, Guo J, Zhang C → BESTÄTIGT
+- Crossref api.crossref.org/works/10.1109/TPAMI.2026.3740105 → registriert, TPAMI 2026 → BESTÄTIGT
+  (K7 damit über zwei getrennte Nachweise geschlossen)
+- RFC 8493 (rfc-editor.org) → "The BagIt File Packaging Format (V1.0)", October 2018 → BESTÄTIGT
+
+## Abbruchs-/Fehlerprotokoll
+- Erster WebFetch auf PubMed/arXiv lief 2026-12-10 in HTTP-408-Fehler des Abrufdienstes
+  (kein 404); Wiederholung über curl bzw. E-utilities erfolgreich. Kein 404-Ergebnis wurde
+  als Nichtexistenz gewertet.
