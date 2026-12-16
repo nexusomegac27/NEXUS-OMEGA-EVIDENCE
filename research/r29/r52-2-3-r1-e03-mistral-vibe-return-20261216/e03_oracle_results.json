@@ -1,0 +1,128 @@
+{
+ "object": "NEXUS_OMEGA_MISTRAL_VIBE_R52_2_3_R1_E03_RETURN_20261216_R0",
+ "expert": "MISTRAL/VIBE (Vibe Code, model zai-glm-5-3-flash-vibe-free)",
+ "mandate": "E03 \u2014 Event-Time, Reorder, SR-UKF: independent sorting and filter oracle",
+ "environment": {
+  "python": "3.12.14",
+  "platform": "Linux-6.18.62-x86_64-with-glibc2.41",
+  "dependencies": "none (pure standard library)"
+ },
+ "order_attachment": {
+  "file": "R52_2_3_R1_ORDER_ATTACHMENT_ORIGINAL.txt",
+  "bytes": 47187,
+  "sha256": "e94288618903a901427a012ac9449e03e363aea0c51268c1e20441c3ce629fde"
+ },
+ "filter_oracles": {
+  "filter_oracles": [
+   {
+    "oracle": "F-O1_linear_equivalence_ukf_vs_joseph_kf",
+    "steps": 200,
+    "max_relative_state_deviation": 4.440692297930651e-09,
+    "tolerance": 1e-08,
+    "pass": true
+   },
+   {
+    "oracle": "F-O2_nis_consistency_dof1",
+    "steps": 500,
+    "mean_nis": 0.921471962870087,
+    "expected_mean_band": [
+     0.5,
+     2.0
+    ],
+    "q99_tail_fraction": 0.008,
+    "expected_tail_band": [
+     0.001,
+     0.05
+    ],
+    "pass": true
+   },
+   {
+    "oracle": "F-O3_sqrt_factor_validity",
+    "steps": 300,
+    "all_diagonals_positive": true,
+    "pass": true
+   },
+   {
+    "oracle": "F-O4_nonlinear_rmse_vs_dead_reckoning",
+    "steps": 400,
+    "rmse_filter_channel0": 0.0025996237318455413,
+    "rmse_dead_reckoning_channel0": 0.010294474390081156,
+    "pass": true
+   }
+  ],
+  "all_pass": true
+ },
+ "mutation_harness": {
+  "reorder_mutations": [
+   {
+    "mutation": "M01_strict_release_comparator",
+    "expected_effect": "oracle must FAIL for the mutant",
+    "detected": true
+   },
+   {
+    "mutation": "M02_reversed_tie_order",
+    "expected_effect": "oracle must FAIL for the mutant",
+    "detected": true
+   },
+   {
+    "mutation": "M03_no_identity_separation",
+    "expected_effect": "oracle must FAIL for the mutant",
+    "detected": true
+   },
+   {
+    "mutation": "M04_no_late_check",
+    "expected_effect": "oracle must FAIL for the mutant",
+    "detected": true
+   },
+   {
+    "mutation": "M05_no_final_flush",
+    "expected_effect": "oracle must FAIL for the mutant",
+    "detected": true
+   },
+   {
+    "mutation": "M06_watermark_off_by_one",
+    "expected_effect": "oracle must FAIL for the mutant",
+    "detected": true
+   },
+   {
+    "mutation": "M07_conflict_accepted",
+    "expected_effect": "oracle must FAIL for the mutant",
+    "detected": true
+   },
+   {
+    "mutation": "M08_seal_reopenable",
+    "expected_effect": "oracle must FAIL for the mutant",
+    "detected": true
+   }
+  ],
+  "filter_mutations": [
+   {
+    "mutation": "FM01_R_inflated_x100",
+    "detected": true
+   },
+   {
+    "mutation": "FM02_Q_dropped",
+    "detected": true
+   },
+   {
+    "mutation": "FM03_gamma_sqrt_n_instead_sqrt_n_plus_lambda",
+    "detected": true
+   },
+   {
+    "mutation": "FM04_stale_measurement_admission_oos",
+    "detected": true
+   }
+  ],
+  "reorder_detected": 8,
+  "filter_detected": 4,
+  "reorder_total": 8,
+  "filter_total": 4,
+  "all_detected": true
+ },
+ "unittest_suite": {
+  "tests_run": 18,
+  "failures": 0,
+  "errors": 0,
+  "ok": true
+ }
+}

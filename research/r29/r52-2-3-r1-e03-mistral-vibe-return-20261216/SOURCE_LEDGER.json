@@ -1,0 +1,102 @@
+{
+  "object": "NEXUS_OMEGA_MISTRAL_VIBE_R52_2_3_R1_E03_RETURN_20261216_R0",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "custody_rule": "only byte-verified items are IN_CUSTODY; all other items carry their declared identity UNVERIFIED",
+  "sources": [
+    {
+      "id": "S01",
+      "role": "OPERATIONAL_ORDER",
+      "description": "AXIOM order attachment: R52_2_3 Expert Delta Audit + R52_2_3 R1 Targeted Expert Preflight (two documents in one transmission)",
+      "file": "R52_2_3_R1_ORDER_ATTACHMENT_ORIGINAL.txt",
+      "bytes": 47187,
+      "sha256": "e94288618903a901427a012ac9449e03e363aea0c51268c1e20441c3ce629fde",
+      "status": "IN_CUSTODY_BYTE_VERIFIED"
+    },
+    {
+      "id": "S02",
+      "role": "DECLARED_PACKAGE_NOT_IN_CUSTODY",
+      "description": "AXIOM Package A: NEXUS_OMEGA_AXIOM_R52_2_3_R1_TARGETED_EXPERT_PREFLIGHT_20261216_R0.zip (sandbox:/mnt/data link unresolvable outside origin session)",
+      "declared_bytes": 14068,
+      "declared_sha256": "dbc57536bd720507d295475d8dd276e3fa353b0e2badea47d10ef6a26310a89c",
+      "status": "NOT_IN_CUSTODY_NOT_VERIFIED"
+    },
+    {
+      "id": "S03",
+      "role": "DECLARED_PACKAGE_NOT_IN_CUSTODY",
+      "description": "AXIOM Package B: NEXUS_OMEGA_AXIOM_R52_2_3_R1_INTERNAL_PREFLIGHT_BIND_20261216_R0.zip (sandbox:/mnt/data link unresolvable outside origin session)",
+      "declared_bytes": 9744,
+      "declared_sha256": "e1ffd2dcf42ad57ab04c2fcdaef308d9aa5f7cc6dee7915252e7ed884e85b11b",
+      "status": "NOT_IN_CUSTODY_NOT_VERIFIED"
+    },
+    {
+      "id": "S04",
+      "role": "DECLARED_PACKAGE_NOT_IN_CUSTODY",
+      "description": "AXIOM Delta Audit receipt JSON: NEXUS_OMEGA_AXIOM_R52_2_3_EXPERT_DELTA_AUDIT_20261216_R0.json (sandbox:/mnt/data link unresolvable outside origin session)",
+      "declared_bytes": 4517,
+      "declared_sha256": "dd617fbfba357e76f717e8e57ac5be62cf0cc547db2d3601a2724ee0f07a7f43",
+      "status": "NOT_IN_CUSTODY_NOT_VERIFIED"
+    },
+    {
+      "id": "S05",
+      "role": "HISTORICAL_RAW_DATA_NOT_IN_CUSTODY",
+      "description": "Historical T18 IMU raw records (Pixel 10472 / OPPO 14456, 50-byte format). OPPO watermark bound DeltaW_min = 1497686147 ns and L_max = 1517664636 ns are taken as AXIOM-declared values, NOT recomputed; raw bytes never in this expert's custody.",
+      "status": "NOT_IN_CUSTODY_NOT_VERIFIED"
+    },
+    {
+      "id": "S06",
+      "role": "PRIMARY_SOURCE_CITED",
+      "citation_din_iso_690": "Android Open Source Project: Sensors HAL interface. In: source.android.com. URL: https://source.android.com/docs/core/interaction/sensors/hal-interface [accessed 2026-12-16].",
+      "used_for": "SensorEvent.timestamp synchronized with elapsedRealtimeNanos (CLOCK_BOOTTIME) time base",
+      "status": "CONSULTED"
+    },
+    {
+      "id": "S07",
+      "role": "PRIMARY_SOURCE_CITED",
+      "citation_din_iso_690": "Android Open Source Project: Sensors HAL 2.0. In: source.android.com. URL: https://source.android.com/docs/core/interaction/sensors/sensors-hal2 [accessed 2026-12-16].",
+      "used_for": "Hardware FIFO batching under maximum reporting latency; flush completion semantics",
+      "status": "CONSULTED"
+    },
+    {
+      "id": "S08",
+      "role": "PRIMARY_SOURCE_CITED",
+      "citation_din_iso_690": "BEGOLI, Ed; HUESKE, Fabian; HUESKE, et al.: Watermarks in Stream Processing Systems: Semantics and Comparative Analysis. In: Proceedings of the VLDB Endowment, 2021, Vol. 14, No. 12, pp. 3135-3144. URL: http://www.vldb.org/pvldb/vol14/p3135-begoli.pdf [accessed 2026-12-16].",
+      "used_for": "Watermark semantics: W declares all event times <= W received; later-arriving smaller keys are late",
+      "status": "CONSULTED"
+    },
+    {
+      "id": "S09",
+      "role": "PRIMARY_SOURCE_CITED",
+      "citation_din_iso_690": "Google Cloud: Use eager watermark advancement. In: cloud.google.com Dataflow documentation. URL: https://docs.cloud.google.com/dataflow/docs/guides/eager-watermark-advancement [accessed 2026-12-16].",
+      "used_for": "Bounded out-of-orderness: watermark = observed maximum minus bounded delay; behaviour on delayed bursts",
+      "status": "CONSULTED"
+    },
+    {
+      "id": "S10",
+      "role": "PRIMARY_SOURCE_CITED",
+      "citation_din_iso_690": "WAN, Eric A.; VAN DER MERWE, Rudolph: The Unscented Kalman Filter for Nonlinear Estimation. In: Proceedings of the IEEE AS-SPCC, 2000. URL: https://groups.seas.harvard.edu/courses/cs281/papers/unscented.pdf [accessed 2026-12-16].",
+      "used_for": "Sigma-point scaling and weights (alpha, beta, kappa, lambda)",
+      "status": "CONSULTED"
+    },
+    {
+      "id": "S11",
+      "role": "PRIMARY_SOURCE_CITED",
+      "citation_din_iso_690": "VAN DER MERWE, Rudolph; WAN, Eric A.: The Square-Root Unscented Kalman Filter for State and Parameter Estimation. In: IEEE Aerospace Conference Proceedings, 2001. URL (AIAA 2004 variant): http://webdiis.unizar.es/~rmcantin/glrobot/sesion2/2004_Paper_VanDerMerwe_AIAA.pdf [accessed 2026-12-16].",
+      "used_for": "Square-root UKF form; distinction between QR-propagated SR-UKF and re-factorised Cholesky form declared in the oracle",
+      "status": "CONSULTED"
+    },
+    {
+      "id": "S12",
+      "role": "PRIMARY_SOURCE_CITED",
+      "citation_din_iso_690": "kalman-filter.net GmbH: Normalized Innovation Squared (NIS). URL: https://kalman-filter.com/normalized-innovation-squared/ [accessed 2026-12-16].",
+      "used_for": "NIS = nu^T S^-1 nu chi-square distributed with m degrees of freedom; consistency testing",
+      "status": "CONSULTED"
+    },
+    {
+      "id": "S13",
+      "role": "PRIMARY_SOURCE_CITED",
+      "citation_din_iso_690": "BIPM; IEC; IFCC; ILAC; ISO; IUPAC; IUPAP; OIML: Guide to the Expression of Uncertainty in Measurement — Supplement 1: Propagation of distributions using a Monte Carlo method. JCGM 101:2008. URL: https://www.bipm.org/en/doi/10.59161/jcgm101-2008 [accessed 2026-12-16].",
+      "used_for": "Uncertainty treatment bound cited by AXIOM; noted as binding for the later physical calibration phase (E06), not exercised in this return",
+      "status": "CONSULTED_REFERENCE_ONLY"
+    }
+  ]
+}
