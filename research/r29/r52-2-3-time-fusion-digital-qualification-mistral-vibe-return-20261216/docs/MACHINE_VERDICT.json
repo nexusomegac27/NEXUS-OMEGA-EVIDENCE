@@ -1,0 +1,44 @@
+{
+  "machine_verdict": {
+    "schema": "nexus.machine-verdict/0.3",
+    "object": "NEXUS_OMEGA_AXIOM_R52_2_3_GUTACHTER_RETURN_MISTRAL_VIBE_R0",
+    "generated_by": "MISTRAL/VIBE (Vibe Code agent, model zai-glm-5-3-flash-vibe-free)",
+    "timestamp": "2026-12-16",
+    "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+    "verdict_code": "PASS_C1_R52_2_3_GUTACHTER_QUALIFICATION_WITH_CORRECTIONS_REGISTERED_AND_PACKAGE_LINKS_NOT_VERIFIED",
+    "verdict_statement": "Gutachter-Return zum Cursor-Auftrag R52_2_3: append-only Selbstkorrekturen (C1-C5) registriert, Watermark-Grenz-Methode unabhaengig hergeleitet und am synthetischen Stream verifiziert (PASS), P00-P08 strukturell geprueft mit Akzeptanzkriterien-Entwuerfen. Keine Implementierung, keine Geraeteausfuehrung, F2 unveraendert HOLD.",
+    "execution_classes": {
+      "LAB_SYNTHETIC_EXECUTED": ["watermark_boundary_lab.py: dW_min analytisch (praefix==paarweise, 1.597.520.000 ns), Simulation 0 Drops bei dW_min, 1 Drop bei dW_min - min_gap, AXIOM-Dokumentarkonsistenz CONSISTENT"],
+      "PREPARED_NOT_EXECUTED": ["Exakte Nachrechnung dW_min,OPPO auf Rohbytes (NOT_IN_CUSTODY)", "P04 Clean-APK-Builds (APK_BUILD=NO, Cursor vorbehalten)", "P05 Regression (Cursor vorbehalten)", "P06 Android-End-to-End-Recovery"],
+      "DEVICE_EXECUTED": []
+    },
+    "corrections_registered": {
+      "C1_unit_error_x1000": "H-B retracted; OPPO max delay = 1917.796 ms (unit-corrected)",
+      "C2_late_drop_counter": "acknowledged; already fixed identity-based in final E03 lab",
+      "C3_fixed_lag_not_established": "aligned: bounded reorder first, A4 stays PREPARED",
+      "C4_A5_refutation": "stands (NIS-sensitive, lag-insensitive)",
+      "C5_synthesis_structure": "stands as method verification basis"
+    },
+    "p00_p08_review": {
+      "packages": 9,
+      "acceptance_criteria_drafts": 9,
+      "blocking_conflicts": 0,
+      "binding_consequences": ["keine Mega-Tail-Annahmen", "identitaetsbasierte Late-Drop/Duplicate-Zaehler", "kein Fixed-lag-Replay im Implementierungspfad", "dW >= dW_min konfigurierbar + DIAG"]
+    },
+    "custody": {
+      "order_attachment": "IN_CUSTODY 13.503 B babb3f45bcdfabc85ac871ff74ab79ab8145847375f5737a19d3d0ebe8827a56",
+      "adjudication_zip": "NOT_IN_CUSTODY (declared 16.951 B, fcf01c01...0c24) -> NOT_VERIFIED",
+      "cursor_order_zip": "NOT_IN_CUSTODY (declared 24.352 B, 04a46cd2...9c0) -> NOT_VERIFIED",
+      "parent_bindings_11_11": "REPORTED_NOT_INDEPENDENTLY_VERIFIED"
+    },
+    "boundaries": {
+      "F2": "HOLD (unchanged)", "TYPE_C": "LOCKED", "DEVICE_IO": false, "ADB": false,
+      "APK_BUILD": false, "APK_INSTALL": false, "CALIBRATION_ADOPT": false,
+      "NEW_RUNTIME_FRAGMENTS": false, "R53_OPERATIONAL": "NOT_AUTHORIZED",
+      "TRUTH_AUTHORITY": "NONE", "CLAIM_PROMOTION": false,
+      "CORPUS_MERGE": "PROHIBITED_WITHOUT_PROVENANCE", "PHYSICAL_PHONE_ACCESS": "NOT_GRANTED"
+    },
+    "adjudication_requested": true,
+    "transport": "GitHub handshake: commit -> SHA-256 manifest -> draft PR -> receiver receipt -> AXIOM adjudication (repo nexusomegac27/NEXUS-OMEGA-EVIDENCE); no self-merge; receiver NEXUS_OPERATOR_AXIOM"
+  }
+}
