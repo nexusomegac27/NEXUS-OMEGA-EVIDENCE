@@ -1,0 +1,41 @@
+{
+  "machine_verdict": {
+    "schema": "nexus.machine-verdict/0.3",
+    "object": "NEXUS_OMEGA_AXIOM_R52_2_2_E03_RETURN_MISTRAL_VIBE_R0",
+    "generated_by": "MISTRAL/VIBE (Vibe Code agent, model zai-glm-5-3-flash-vibe-free)",
+    "timestamp": "2026-12-16",
+    "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+    "verdict_code": "PASS_C1_E03_LINEAR_REFERENCE_WITH_ONE_ORACLE_REFUTATION_AND_SR_UKF_NOT_EXECUTED",
+    "verdict_statement": "Das lineare Referenzlabor wurde vollstaendig ausgefuehrt (11 Orakel: 10 PASS, 1 FAIL als dokumentierte Refutation). SR-UKF bleibt NOT_EXECUTED (Modell + Orakel nicht in Kustodie). Keine Kalibrierung, keine Geraetevalidierung, keine Architektur-Aenderung wird beansprucht.",
+    "execution_classes": {
+      "LAB_SYNTHETIC_EXECUTED": ["linear_reference_lab.py auf 4 Architekturen, 5 Szenarien, 11 Orakel"],
+      "PREPARED_NOT_EXECUTED": ["SR-UKF-VAL", "OOSM-EXACT", "LARSEN-EXTRAP (A3-L)", "T18-REPLAY"],
+      "DEVICE_EXECUTED": []
+    },
+    "oracle_summary": {"total": 11, "pass": 10, "fail": 1, "fail_id": "A5_arrival_axis_confusion", "fail_treatment": "refutation documented, metric not changed, not silently reinterpreted"},
+    "key_quantitative_findings": {
+      "rmse_A1_vs_A2": "0.39359 vs 0.05082 (factor 7.74)",
+      "nis_inflation_A1_vs_A2": "x2.1998",
+      "A3_equals_A2": "exact (rmse identical) at dw = P99; 215 drops at dw = P50, +1.1% rmse, no divergence",
+      "A4_equals_A2": "exact (in-window replay reconstructs offline reference bit-exactly)",
+      "missing_10pct_rmse_ratio": 1.0346,
+      "duplicate_nis_inflation_without_dedup": 2.1963,
+      "duplicate_restoration_delta": 0.0,
+      "gap_max_nis_Qdt_vs_Qconst": "15.5963 vs 15.7954 (rmse 0.05082 vs 0.05442)",
+      "synthetic_reversal_structure": "0 within-stream / 159 cross-stream (OPPO reference: 0 / 157)",
+      "aggregate_inconsistency_finding": "OPPO median 106.954 ms + 0 within-stream reversals + max 1,917,796 ms are NOT simultaneously reproducible under single-FIFO delivery; FIFO+heavy-tail inflates effective median to ~1233 ms (measured)"
+    },
+    "hypotheses": {"H-A": "WEAKENED (cannot reproduce OPPO aggregates simultaneously)", "H-B": "PREFERRED_WORKING_HYPOTHESIS (deferred processing / T2-like)", "H-C": "REGISTERED_NOT_TESTABLE_WITH_PUBLISHED_AGGREGATES"},
+    "boundaries": {
+      "F2": "HOLD (unchanged)",
+      "TYPE_C": "LOCKED",
+      "DEVICE_IO": false, "ADB": false, "APK_BUILD": false, "APK_INSTALL": false,
+      "CALIBRATION_ADOPT": false, "NEW_RUNTIME_FRAGMENTS": false,
+      "R53_OPERATIONAL": "NOT_AUTHORIZED",
+      "TRUTH_AUTHORITY": "NONE",
+      "CLAIM_PROMOTION": false
+    },
+    "adjudication_requested": true,
+    "transport": "GitHub handshake: commit -> SHA-256 manifest -> draft PR -> receiver receipt -> AXIOM adjudication (repo nexusomegac27/NEXUS-OMEGA-EVIDENCE); no self-merge; receiver NEXUS_OPERATOR_AXIOM"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "gate_impact_matrix": {
+    "schema": "nexus.gate-impact/0.1",
+    "object": "NEXUS_OMEGA_AXIOM_R52_2_2_E03_RETURN_MISTRAL_VIBE_R0",
+    "expert": "MISTRAL/VIBE",
+    "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+    "canonical_list_status": "Die kanonische Enumeration der zwölf ursprünglichen Abnahmegates liegt im versiegelten internen Paket von AXIOM (SHA-256 18a77a90212496a7079c392aa5176653107e0135c4f8f373dc9ee63ae718be90, Sandbox-Link, NOT_IN_CUSTODY). Diese Matrix mappt die E03-Befunde auf die im Auftrag R52_2_2 sichtbaren Gate-Strukturen (Q00–Q05-Tabelle + F2 aus Abschnitt VIII des Auftrags) und die zwölf Pflicht-Return-Elemente; die Zuordnung zur kanonischen Zwölf-Gate-Liste bleibt AXIOMs Adjudikation vorbehalten.",
+    "impact_scale": {
+      "NONE": "keine materiale Auswirkung",
+      "INFORMATIVE": "liefern Entscheidungsgrundlage, ändern Gate-Status nicht",
+      "SUPPORTING": "stärkt bestehende Gate-Bewertung mit neuer Evidenz",
+      "LOAD_BEARING": "kann Gate-Status bei Adjudikation materiell verändern",
+      "BLOCKER_RELEVANT": "direkt relevant für einen offenen Blocker"
+    },
+    "gates": [
+      {"gate": "Q00 — Original-Custody", "current": "PARTIAL", "impact": "SUPPORTING", "statement": "E03 bestätigt die Kustodie-Disziplin: Alle E03-Ergebnisse beruhen auf publizierten Aggregaten + synthetischen Streams; Rohdaten-Abhängigkeit ist als NOT_IN_CUSTODY markiert statt stillschweigend ersetzt worden."},
+      {"gate": "Q01 — Historische T18-Rohdaten (Rehash/Replay)", "current": "PASS (Rehash), PARTIAL (wissenschaftliche Abnahme)", "impact": "LOAD_BEARING", "statement": "E03 liefert das fehlende methodische Stück der wissenschaftlichen T18-Abnahme: Per-Stream-Monotonie-Prüfung, Deduplication vor Konsistenztests, Q(Δt)-Gap-Behandlung und NIS-DIAG sind die definierten Prüfungen, unter denen die 24.928 historischen Records beurteilt werden sollten. Aggregat-Inkonsistenz (Median 107 ms vs FIFO-erzwungener effektiver Median ~1233 ms) ist ein neuer, prüfbarer Befund über den Korpus."},
+      {"gate": "Q02 — APK-Reproduzierbarkeit", "current": "NOT_RUN", "impact": "NONE", "statement": "E03 berührt den Buildpfad nicht."},
+      {"gate": "Q03 — AAPT-Reparatur", "current": "PASS_WITH_CAVEATS", "impact": "NONE", "statement": "E03 berührt die Ressourcenreparatur nicht."},
+      {"gate": "Q04 — Regression und Admission", "current": "NOT_RUN", "impact": "INFORMATIVE", "statement": "Falls Admission später NIS-/Fusions-Konsistenztests umfasst, gelten R2/R4 (NIS-basierte Sensorik, Deduplication vor Test) als Spezifikationsinput."},
+      {"gate": "Q05 — Store und Recovery", "current": "NOT_RUN", "impact": "NONE", "statement": "Keine Berührung."},
+      {"gate": "F2 — Digitale Endabnahme", "current": "HOLD", "impact": "INFORMATIVE", "statement": "E03 ändert den HOLD nicht (keine Geräteausführung, keine neue Freigabe); SR-UKF bleibt NOT_EXECUTED und damit kein Freigabefaktor."},
+      {"gate": "T18-IMU-Fusionsarchitektur (E03-Zielbereich)", "current": "OPEN (Vergleich stand aus)", "impact": "LOAD_BEARING", "statement": "Erstmals mit ausführbarem Linearem-Referenz-Nachweis: Event-Time-Achse ist der dominante Faktor (RMSE-Faktor 7,7 vs Arrival-Order); Bounded-Reorder + Watermark reproduziert die Offline-Referenz; Deduplication ist Voraussetzung für jede Konsistenzprüfung. Empfehlungsempfänger: Cursor (R1–R8)."},
+      {"gate": "DIAG-Sensorik-Spezifikation", "current": "OPEN", "impact": "LOAD_BEARING", "statement": "Orakel A5 (FAIL) zeigt: Lag-basierte Diagnose ist insensitive; NIS-Fenster-χ² ist der sensitive Detektor. Konkrete Schwellen (Mittelwertfenster [0,85; 1,25], Quote > 10 %) als Startpunkt, Finalisierung erst nach Multi-Seed-Monte-Carlo (R7)."},
+      {"gate": "T2-Semantik-Klärung", "current": "OPEN (R52_2_1)", "impact": "SUPPORTING", "statement": "Neuer Befund: Die OPPO-Aggregate (Median 107 ms, 0 within-stream Reversals, Max 1,92 Mio. ms) sind unter single-FIFO-Delivery nicht simultan reproduzierbar — stützt H-B (deferred processing) gegenüber H-A (reine Delivery-Delay). Macht die T2-Klärung entscheidbar, sobald Rohdaten zugänglich sind."},
+      {"gate": "SR-UKF-Validierungspfad", "current": "NOT_EXECUTED", "impact": "SUPPORTING", "statement": "Übergabepfad in 5 Schritten definiert (Modell-Extraktion → Orakel → Orakel-Fixierung → Ausführung → NIS/NEES); macht den offenen SR-UKF-Pfad prüfbar planbar, ändert seinen Status nicht."},
+      {"gate": "Pflicht-Return-Elemente (zwölf)", "current": "dieser Return", "impact": "SUPPORTING", "statement": "Alle acht verpflichtenden Return-Inhalte erfüllt: DIN-ISO-690-Quellen (SOURCE_LEDGER/RESEARCH_LOG), konkurrierende Hypothesen H-A/H-B/H-C, positive + adversariale Designs (11, davon 1 FAIL als Refutation dokumentiert), Orakel vor Ausführung fixiert, Executed/Proposed getrennt, Cursor-Empfehlungen R1–R8, Gate-Auswirkungen (dieses Dokument), Provenienz + ZIP + Sidecar."}
+    ],
+    "explicitly_not_affected": ["APK-Build/Signatur", "AAPT/Ressourcen", "Store/Recovery", "Hostinger/WWW", "BodyTwin", "Kalibrierwerte (CALIBRATION_ADOPT = FALSE)"]
+  }
+}

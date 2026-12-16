@@ -1,0 +1,109 @@
+{
+  "artifact": "ORACLE_DEFINITIONS",
+  "expert": "MISTRAL/VIBE",
+  "order": "R52_2_2 / E03 - Asynchrone Sensorfusion, SR-UKF und DIAG",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "pinned_before_execution": true,
+  "pinned_at": "2026-12-16 (sandbox session, before lab/linear_reference_lab.py was ever run)",
+  "binding_statement": "Diese Orakel wurden VOR der ersten Labor-Ausführung fixiert und dürfen nachträglich nicht geändert werden. Ein FAIL ist ein gültiges wissenschaftliches Ergebnis (C1) und darf nicht durch Threshold-Anpassung 'bestanden' werden. Wird ein Orakel nachträglich geändert, muss dies als PROTOCOL_VIOLATION verzeichnet werden.",
+  "reference_model": {
+    "type": "linear, discretized constant-velocity, 1 axis (position p, velocity v)",
+    "state": "x = [p, v]^T, dim n_x = 2",
+    "transition": "x_k = F(Δt) x_{k-1} + w, F(Δt) = [[1, Δt],[0, 1]]",
+    "process_noise": "Q(Δt) = q * [[Δt^3/3, Δt^2/2],[Δt^2/2, Δt]] (continuous white-noise acceleration, spectral density q), REQUIRED time-dependent per order: P_{k|k-1} = F(Δt) P F(Δt)^T + Q(Δt)",
+    "measurement": "z_k = p + noise, H = [1, 0], R = sigma_z^2, n_z = 1",
+    "constants": {
+      "q": 0.01,
+      "sigma_z": 0.35,
+      "sigma_w_init": 1.0,
+      "x0_true": [0.0, 1.0],
+      "base_interval_ms": 19.969,
+      "note": "Konstanten aus den R52_2_1-Aggregaten abgeleitet: Basisintervall = OPPO-Regular-Intervall (median 19.969 ms). q/sigma_z sind Labor-Konstanten (kein Anspruch auf Gerätreue)."
+    }
+  },
+  "synthetic_stream_spec": {
+    "purpose": "Reproduziert die von AXIOM in R52_2_1 veröfffentlichen OPPO-Aggregate Muster-true, NICHT bytetreu (Rohdaten NICHT in Kustodie).",
+    "accel_stream": {
+      "n_events": 4500,
+      "delivery_delay_ms": "lognormal, parameterized so that median ≈ 107 ms (OPPO median 106.954), p95 ≈ 914 ms (OPPO 913.510), tail ≈ 1900 ms (OPPO max 1917.796)",
+      "t0_axis": "regular grid 19.969 ms, per-stream monotone"
+    },
+    "gyro_stream": {
+      "n_events": 4500,
+      "delivery_delay_ms": "lognormal, median ≈ 8 ms, p95 ≈ 60 ms",
+      "t0_gaps": "9 gap outliers at integer multiples of 19.969 ms, largest ≈ 419.4 ms (OPPO: 9 T0-Gap-Outliers, largest 419.369 ms), offsets compounding (missing events)",
+      "t0_axis": "per-stream monotone"
+    },
+    "cross_stream_reversals_target": 157,
+    "reversal_mechanism": "Merged arrival (T1) order of the two streams; accel-delay tail produces T1-order pairs (i<j in arrival, T0_i > T0_j). Count reported by the lab; count is descriptive, not a fitted target.",
+    "duplicates": "5% duplicated accel events (same T0, same seq) in arrival stream for the duplicate scenario",
+    "missing": "10% dropped accel events in the missing scenario",
+    "seed": 424242,
+    "seed_policy": "Ground-truth trajectory, measurement noise and delay draws use independent seeds derived from seed 424242; seeds are fixed BEFORE execution and recorded in lab output."
+  },
+  "positive_oracles": {
+    "P1_event_time_reference_consistency": {
+      "statement": "Architektur 2 (Event-Time Offline Reference) ist im χ²-Sinne konsistent: Fenstermittel der NIS ∈ [0.85, 1.25] und Anteil der Einzelschritte mit NIS > q_chi2(0.975, n_z=1) = 5.024 ist ≤ 10%.",
+      "metric": ["nis_mean", "nis_exceedance_rate"],
+      "acceptance": "0.85 <= nis_mean <= 1.25 AND nis_exceedance_rate <= 0.10"
+    },
+    "P2_reference_not_worse_than_baseline": {
+      "statement": "RMSE(A2) <= RMSE(A1) + 5% (Event-Time-Referenz mindestens so gut wie Arrival-Order-Baseline).",
+      "metric": "rmse_position",
+      "acceptance": "rmse_A2 <= 1.05 * rmse_A1"
+    },
+    "P3_bounded_reorder_regains_majority": {
+      "statement": "Architektur 3 (Bounded Reorder with Watermark) gewinnt mindestens 70% des RMSE-Abstands zwischen Baseline und Referenz zurück: (RMSE(A1) - RMSE(A3)) / (RMSE(A1) - RMSE(A2)) >= 0.7.",
+      "metric": "rmse_recovery_ratio",
+      "acceptance": "ratio >= 0.7"
+    },
+    "P4_fixed_lag_not_worse_than_bounded_reorder": {
+      "statement": "RMSE(A4) <= RMSE(A3) + 5% (Fixed-lag Replay ist mindestens ebenbürtig mit Bounded Reorder).",
+      "metric": "rmse_position",
+      "acceptance": "rmse_A4 <= 1.05 * rmse_A3"
+    },
+    "P5_missing_measurement_robustness": {
+      "statement": "10% fehlende Messungen erhöhen RMSE(A2) um höchstens Faktor 1.15 (theoretische Erwartung ~ sqrt(1/0.9) ≈ 1.054; Schwelle bewusst grob).",
+      "metric": "rmse_ratio_missing",
+      "acceptance": "rmse_A2_missing <= 1.15 * rmse_A2_full"
+    },
+    "P6_duplicate_suppression_exactness": {
+      "statement": "Mit Sequenznummern-Deduplication ist das Filterergebnis der Duplikat-Stroms identisch mit dem der bereinigten Referenz (max |Δx| <= 1e-9 in Position und Geschwindigkeit am Endpunkt).",
+      "metric": "max_abs_state_delta_after_dedup",
+      "acceptance": "delta <= 1e-9"
+    }
+  },
+  "adversarial_oracles": {
+    "A1_reversal_inflation_on_baseline": {
+      "statement": "Injiziert man die synthetischen Cross-Stream-Reversals in die Arrival-Order-Baseline, muss deren NIS-Mittel signifikant ansteigen (nis_mean_baseline_reversed / nis_mean_A2 >= 1.5) - sonst wäre die Architektur-1-Diagnose im DIAG-Mandat nicht nachweisbar.",
+      "metric": "nis_mean_ratio",
+      "acceptance": "ratio >= 1.5"
+    },
+    "A2_too_small_watermark_no_divergence": {
+      "statement": "Mit absichtlich zu kleinem Wasserzeichen (Δw = p50 der Delays statt p99) darf Architektur 3 NICHT divergieren (|p_est - p_true| <= 10 * |p_true - p_init_range| an jedem Schritt mit Messung); Late-Drops müssen gezählt und als DIAG-Ereignis ausgegeben werden (count > 0).",
+      "metric": ["divergence_flag", "late_drop_count"],
+      "acceptance": "divergence_flag == False AND late_drop_count > 0"
+    },
+    "A3_gap_handling_time_dependent_q": {
+      "statement": "Über den 9 Gap-Outliern erzeugt der Filter mit zeitabhängigem Q(Δt) kleinere NIS-Spitzen als derselbe Filter mit konstantem Q(Δt=19.969 ms): max NIS im Gap-Fenster(Q(Δt)) < max NIS im Gap-Fenster(Q_const).",
+      "metric": "max_nis_in_gap_window",
+      "acceptance": "max_nis_Qdt < max_nis_Qconst"
+    },
+    "A4_duplicate_attack_detected": {
+      "statement": "Ohne Deduplication erhöhen die 5% Duplikate das NIS-Mittel gegenüber der duplikatfreien Referenz um mindestens 20%; mit Deduplication wird der Referenzwert wiederhergestellt (Verhältnis <= 1.05).",
+      "metric": ["nis_mean_ratio_unduped", "nis_mean_ratio_duped_restored"],
+      "acceptance": "unduped_ratio >= 1.20 AND restored_ratio <= 1.05"
+    },
+    "A5_arrival_axis_confusion": {
+      "statement": "Verwendet eine Architektur T1 (Ankunftszeit) statt T0 (Event-Time) als Vorhersageachse, entsteht ein messbarer systematischer Schätzlack: mittlere Cross-Correlation-Lag zwischen Schätzung und Wahrheit > 0 für A1 und == 0 für A2 (ganzzahlige Grid-Auswertung, Toleranz ±1 Grid-Schritt).",
+      "metric": "estimated_lag_grid_steps",
+      "acceptance": "lag_A1 >= 1 AND lag_A2 <= 1"
+    }
+  },
+  "sr_ukf_oracle": {
+    "status": "NOT_EXECUTED_BY_DESIGN",
+    "statement": "SR-UKF-Validierung erfordert nichtlineares Modell + unabhängiges Orakel; beides nicht in Kustodie. Kein SR-UKF-Orakel wird definiert oder ausgeführt; jede SR-UKF-Leistungsaussage bleibt PREPARED / NOT_EXECUTED.",
+    "evidence_boundary": "Nur Literatur-Evidenz (RESEARCH_LOG.md R5)."
+  },
+  "out_of_scope_by_order": ["DEVICE_IO", "ADB", "APK_BUILD", "APK_INSTALL", "CALIBRATION_ADOPT", "NEW_RUNTIME_FRAGMENTS", "R53_OPERATIONAL"]
+}

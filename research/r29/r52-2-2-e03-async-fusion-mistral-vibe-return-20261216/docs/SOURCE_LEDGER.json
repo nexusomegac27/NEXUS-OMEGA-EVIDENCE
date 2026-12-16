@@ -1,0 +1,94 @@
+{
+  "source_ledger": {
+    "schema": "nexus.source-ledger/0.3",
+    "object": "NEXUS_OMEGA_AXIOM_R52_2_2_E03_RETURN_MISTRAL_VIBE_R0",
+    "expert": "MISTRAL/VIBE",
+    "citation_style": "DIN ISO 690",
+    "access_date": "2026-12-16",
+    "tooling": "connector_web_search (Brave-Suche + open_url Primärquelle); GitHub-Transport (connector_github_app / gh CLI)",
+    "connectors_used": [
+      {"connector": "connector_web_search", "use": "6 dokumentierte Forschungsrunden + 1 offene Primärquelle (MDPI Sensors 2018, Volltext geprüft); 1 URL (Apache-Flink-Doku) verweigerte automatisierten Zugriff → als Such-Snippet-Evidenz verzeichnet (RESEARCH_LOG R3/R7)"},
+      {"connector": "connector_github_app / gh CLI", "use": "autorisierte Transportlieferung des Return-Stacks (Draft-PR); Rückgriff auf Vorgänger-Return-Stacks (PR #512 Branch) zur Gate-Rekonstruktion"}
+    ],
+    "connectors_not_used": [
+      {"connector": "connector_bigquery", "reason": "(a) kein bekannter, auftragsgemäß autorisierter BigQuery-Datensatz für R52_2_2/E03; (b) Übertragung privater Daten in einen Cloud-Dienst ohne ausdrückliche Operator-Freigabe nicht zulässig; (c) E03 benötigt keine Datenbankabfrage (Synthese + Linearkalman in-Sandbox)."},
+      {"connector": "connector_notion", "reason": "keine auftragsrelevante Fähigkeit für E03"},
+      {"connector": "connector_atlassian", "reason": "keine auftragsrelevante Fähigkeit für E03"}
+    ],
+    "sources": [
+      {
+        "id": "S1",
+        "citation": "BAR-SHALOM, Yaakov. Update with Out-of-Sequence Measurements in Tracking: Exact Solution. In: IEEE Transactions on Aerospace and Electronic Systems. 2002, Bd. 38(3), S. 769–778.",
+        "role": "Auftragsbenannter Ausgangspunkt für OOSM; nicht ungetestet übertragen (Auftragsbedingung).",
+        "access": "Such-Snippets (ResearchGate, Semantic Scholar, SPIE), 2026-12-16"
+      },
+      {
+        "id": "S2",
+        "citation": "LARSEN, T. D.; ANDERSEN, N. A.; RAVN, O.; POULSEN, N. K. Incorporation of Time Delayed Measurements in a Discrete-time Kalman Filter. In: Proceedings of the 37th IEEE Conference on Decision and Control. Tampa, FL: IEEE, 1998, Bd. 4, S. 3972–3977. DOI 10.1109/CDC.1998.761918.",
+        "role": "Delayed-Measurement-Methode (Messungs-Extrapolation) als Alternative zum Late-Drop; Grundlage Vorschlag OOSM-EXTPOL/A3-L.",
+        "access": "Such-Snippets inkl. DTU-Orbit-PDF-Link (backend.orbit.dtu.dk/ws/files/4363506/Larsen.pdf); Volltext nicht in Kustodie genommen"
+      },
+      {
+        "id": "S3",
+        "citation": "APACHE SOFTWARE FOUNDATION. Event Time and Watermarks; Generating Watermarks. In: Flink Documentation (stable) [online]. https://nightlies.apache.org/flink/flink-docs-stable/docs/learn-flink/streaming_analytics/ und .../docs/dev/datastream/event-time/generating_watermarks/",
+        "role": "Semantik von Watermark/Bounded-Out-of-Orderness/Late-Drops → Architektur A3.",
+        "access": "Such-Snippets 2026-12-16; direkter Seitenzugriff verweigert (robots) — Snippet-Evidenz, im RESEARCH_LOG vermerkt"
+      },
+      {
+        "id": "S4",
+        "citation": "BAR-SHALOM, Yaakov; LI, X.-Rong; KIRUBARAJAN, Thiagalingam. Estimation with Applications to Tracking and Navigation: Theory, Algorithms and Software. New York: Wiley, 2001.",
+        "role": "NIS/NEES-χ²-Konsistenztests — theoretische Grundlage der DIAG-Orakel.",
+        "access": "Such-Snippets (kalman-filter.com-Referenzangaben), 2026-12-16"
+      },
+      {
+        "id": "S5",
+        "citation": "VAN DER MERWE, Rudolph; WAN, Eric A. The Square-Root Unscented Kalman Filter for State and Parameter-Estimation. In: Proceedings of the IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP). IEEE, 2001.",
+        "role": "SR-UKF-Form (QR + Cholesky-Update); Status NOT_EXECUTED, nur Literatur-Evidenz.",
+        "access": "Such-Snippets inkl. PDF-Spiegel, 2026-12-16"
+      },
+      {
+        "id": "S6",
+        "citation": "JULIER, Simon J.; UHLMANN, Jeffrey K. A New Extension of the Kalman Filter to Nonlinear Systems. In: Proc. AeroSense: 11th Int. Symp. on Aerospace/Defence Sensing, Simulation and Controls. 1997.",
+        "role": "Unscented Transformation — Grundlage S5.",
+        "access": "Such-Snippets, 2026-12-16"
+      },
+      {
+        "id": "S7",
+        "citation": "RAUCH, Herbert E.; TUNG, Frank; STRIEBEL, Charlotte T. Maximum likelihood estimates of linear dynamic systems. In: AIAA Journal. 1965, Bd. 3(8), S. 1445–1450.",
+        "role": "RTS-Smoothing — Grundlage Architektur A4 (Fixed-lag).",
+        "access": "Such-Snippets (Labbe, Kalman and Bayesian Filters in Python, Kap. 13), 2026-12-16"
+      },
+      {
+        "id": "S8",
+        "citation": "Multisensor-Based Target-Tracking Algorithm with Out-of-Sequence-Measurements in Cluttered Environments. In: Sensors. 2018, Bd. 18(11), 4043. DOI 10.3390/s18114043.",
+        "role": "OOSM + RTS-Fixed-Lag-Kombination in der Praxis; Primärquelle per open_url verifiziert (Titel, Abstract, §1 gelesen).",
+        "access": "open_url Volltext (mdpi.com), 2026-12-16 — EINZIGE vollständig geöffnete Primärquelle dieser Runden"
+      },
+      {
+        "id": "S9",
+        "citation": "A General Solution for Update with Out-of-Sequence Measurements: The Augmented Fixed-Lag Smoother. In: AIAA SciTech Forum. 2016. DOI 10.2514/6.2016-1619.",
+        "role": "Augmented Fixed-Lag als alternative A4-Linie (nur Literatur, PREPARED).",
+        "access": "Such-Snippet, 2026-12-16"
+      },
+      {
+        "id": "S10",
+        "citation": "Selection-Induced Contraction of Innovation Statistics in Gated Kalman Filters. In: arXiv. 2512.18508.",
+        "role": "Warnt vor NIS-Verzerrung durch Gating — begründet Fenster-NIS-Design und Vorsicht bei Schwellen.",
+        "access": "Such-Snippet, 2026-12-16"
+      },
+      {
+        "id": "S11",
+        "citation": "NEXUS Ω OMEGA / AXIOM. R52_2_1-F2-T18-Adjudication-Attachment (Auftragsanlage R52_2_2). 2026-12-16.",
+        "role": "Primärquelle aller OPPO-Aggregate (Median/P95/Max-Delays, 9 Gap-Outliers, 157 Cross-Stream-Reversals, 0 within-stream, T2-Semantik offen, Q00–Q05-Tabelle).",
+        "custody": "R52_2_2_ORDER_ATTACHMENT_ORIGINAL.txt, 41.152 B, SHA-256 c2c025886e3720b920acfa4672e23203f3ab3d8c81e9d649a9631fc618815056",
+        "access": "Operator-Übermittlung in dieser Session — in Kustodie"
+      }
+    ],
+    "not_in_custody_register": [
+      {"item": "AXIOM-Parser-Paket NEXUS_OMEGA_AXIOM_R52_2_1_F2_T18_ADJUDICATION_20261216_R0.zip", "declared_sha256": "18a77a90212496a7079c392aa5176653107e0135c4f8f373dc9ee63ae718be90", "status": "NOT_VERIFIED (Sandbox-Link nicht auflösbar in dieser Session)"},
+      {"item": "Historische T18-IMU-Rohdaten (24.928 Records, Pixel 10.472 / OPPO 14.456)", "status": "NOT_IN_CUSTODY — Aggregate aus S11 verwendet"},
+      {"item": "VC27-nichtlineares Fusionsmodell (für SR-UKF)", "status": "NOT_IN_CUSTODY — Grund des SR-UKF-Ausschlusses"},
+      {"item": "Kanonische Liste der zwölf ursprünglichen Abnahmegates", "status": "NOT_IN_CUSTODY — GATE_IMPACT_MATRIX mappt auf sichtbare Gate-Struktur"}
+    ]
+  }
+}

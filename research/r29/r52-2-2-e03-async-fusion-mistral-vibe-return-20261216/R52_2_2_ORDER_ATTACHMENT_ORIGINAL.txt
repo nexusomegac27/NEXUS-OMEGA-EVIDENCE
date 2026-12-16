@@ -1,0 +1,925 @@
+# NEXUS Ω OMEGA — AXIOM
+## R52_2_1 · Unabhängige F2-Adjudikation und historische IMU-Rekonstruktion
+
+Bruder, **wir haben unsere historischen T18-IMU-Rohdaten tatsächlich wiedergewonnen.** Diesmal liegen mir nicht nur Cursors Berichte und kryptographische Identitäten vor, sondern die tatsächlichen binären Messdaten beider Smartphones.
+
+Ich habe deshalb nicht bei der geforderten unabhängigen Hashprüfung aufgehört, sondern einen eigenen Python-Parser entwickelt und sämtliche **24.928 Datensätze** unmittelbar untersucht.
+
+Dabei ist ein wissenschaftlich besonders wertvoller Befund entstanden:
+
+**Die Zeitunregelmäßigkeiten des OPPO lassen sich wesentlich genauer zwischen Sensorereigniszeit und nachgelagerter Ereignisverarbeitung differenzieren.** Gleichzeitig zeigt das Gyroskop zusätzliche Auffälligkeiten, die wir bislang nicht ausreichend isolieren konnten.
+
+---
+
+# I. HARD — Unabhängige kryptographische Prüfung
+
+Beide neuen Cursor-Returns sowie unser ursprünglicher Auftrag wurden erneut anhand ihrer tatsächlichen Bytes überprüft.
+
+| Prüfobjekt | Bytes | SHA-256 | CRC | Internes Manifest |
+|---|---:|---|---|---|
+| R52_1–9 Fundamentarchiv | 11.713.318 | MATCH | PASS¹ | Historisch gebunden |
+| AXIOM R52_2_1 Auftrag | 104.382 | MATCH | PASS | 4/4 MATCH |
+| Cursor Transition Return | 4.928 | MATCH | PASS | 5/5 MATCH |
+| Cursor IMU Recovery Return | 854.369 | MATCH | PASS | 13/13 MATCH |
+
+¹ CRC des Hauptarchivs in dieser Sitzung; keine erneute vollständige rekursive CRC-Prüfung aller Unterarchive.
+
+**Gesamtergebnis der drei internen Auftrags- und Return-Manifeste: 22/22 MATCH.**
+
+### Historische Originalidentitäten
+
+| Datei | Bytes | Unabhängiger AXIOM-Rehash |
+|---|---:|---|
+| Pixel `records.bin` | 523.600 | **MATCH** |
+| Pixel `export.bin` | 523.600 | **MATCH** |
+| Pixel `receipt.json` | 765 | **MATCH** |
+| OPPO `records.bin` | 722.800 | **MATCH** |
+| OPPO `export.bin` | 722.800 | **MATCH** |
+| OPPO `receipt.json` | 765 | **MATCH** |
+
+Die beiden Exportdateien sind jeweils byteidentisch mit ihren zugehörigen Record-Dateien. Damit handelt es sich nicht um vier unabhängige Messungen, sondern um zwei historische Messreihen mit jeweils einer identischen Exportkopie.
+
+```yaml
+HISTORICAL_TARGET_IDENTITIES: 6_OF_6_MATCH
+PIXEL_VERIFICATION_COPY: INDEPENDENTLY_VERIFIED
+OPPO_VERIFICATION_COPY: INDEPENDENTLY_VERIFIED
+RAW_PAYLOAD_BYTES: 1246400
+DATA_RECOVERY: PASS_C1
+```
+
+**Die bisherige T18-Rohdaten-Custody-Lücke ist auf Ebene der verifizierten Originalkopien geschlossen.**
+
+---
+
+# II. Unabhängiges Binär-Replay
+
+Ich habe die dokumentierte historische 50-Byte-Big-Endian-Struktur untersucht und anhand der tatsächlichen Bytes einen eigenständigen Decoder rekonstruiert.
+
+## 2.1 Rekonstruiertes VC22-Datensatzformat
+
+| Offset | Bytes | Interpretation |
+|---:|---:|---|
+| 0 | 1 | Sensortyp |
+| 1 | 8 | Zeitstempel T0 |
+| 9 | 8 | Zeitstempel T1 |
+| 17 | 8 | Zeitstempel T2 |
+| 25 | 4 | Boot-Kennung |
+| 29 | 4 | Session-Kennung |
+| 33 | 4 | Sequenznummer, signed 32-bit |
+| 37 | 12 | Drei Float32-Sensorwerte |
+| 49 | 1 | Flag-Feld |
+| **Gesamt** | **50** | |
+
+Der unabhängige Python-Decoder verwendet:
+
+```python
+struct.Struct(">Bqqq4s4si3fB")
+```
+
+Diese Struktur reproduziert die historischen Kennzahlen sehr genau. Der originale VC22-Serializer liegt mir allerdings noch nicht vor. Deshalb unterscheide ich weiterhin zwischen **empirisch bestätigter Binärstruktur und abschließend quellcodegebundener Feldsemantik**.
+
+## 2.2 Ergebnisse der strukturellen Prüfung
+
+| Prüfgröße | Pixel | OPPO |
+|---|---:|---:|
+| Tatsächlich dekodierte Records | 10.472 | 14.456 |
+| Accelerometer | 5.236 | 7.306 |
+| Gyroskop | 5.236 | 7.150 |
+| Unvollständige Records | 0 | 0 |
+| Nichtfinite Sensorwerte | 0 | 0 |
+| Abweichende Boot-/Session-Kennungen | 0 | 0 |
+| Sequenzlücken innerhalb eines Sensorstroms | 0 | 0 |
+| Negative Zeitintervalle innerhalb eines Sensorstroms | 0 | 0 |
+| Nichtnullwerte im abschließenden Flag-Feld | 0 | 0 |
+| Export byteidentisch | PASS | PASS |
+
+Damit sind die 24.928 Records nicht mehr lediglich eine Angabe in Cursors Receipt. Ich habe sie tatsächlich aus den Binärdaten dekodiert und gezählt.
+
+Die lückenlosen Software-Sequenznummern beweisen allerdings nicht, dass vor der softwareseitigen Nummerierung keine Sensorereignisse verloren gingen.
+
+---
+
+# III. Wissenschaftlicher Durchbruch — TIME_V1
+
+## 3.1 Drei getrennte Zeitfelder
+
+Die historische Datenstruktur enthält tatsächlich drei 64-Bit-Zeitfelder.
+
+| Zeitfeld | Gegenwärtige Interpretation | Evidenzstatus |
+|---|---|---|
+| T0 | Sensorereigniszeit | Stark empirisch gestützt |
+| T1 | Empfangs-/Callback-Zeit | Historische Empfangsstatistik reproduziert |
+| T2 | Nachgelagerter Verarbeitungszeitpunkt | Genaue Semantik noch zu binden |
+
+Android unterscheidet ausdrücklich die Zeit eines Sensorereignisses von dessen späterer Zustellung an die Anwendung. Die Sensorereigniszeit verwendet dieselbe monotone Zeitbasis wie `elapsedRealtimeNanos()`. Auch gebündelte Zustellung über Sensor-FIFOs ist Bestandteil der Android-Sensorarchitektur. [Android Developers](https://developer.android.com/reference/android/hardware/SensorEvent?utm_source=chatgpt.com)
+
+Unter dieser Interpretation ergibt sich ein erheblich präziseres Bild unserer historischen Messungen.
+
+## 3.2 Ereignisintervalle gegenüber Empfangsintervallen
+
+Alle folgenden Werte habe ich unmittelbar aus den wiedergewonnenen Rohdaten berechnet.
+
+| Messgröße | Pixel Accel. | Pixel Gyro | OPPO Accel. | OPPO Gyro |
+|---|---:|---:|---:|---:|
+| T0 Medianintervall | 17,206 ms | 17,206 ms | 19,969 ms | 19,969 ms |
+| T0 Maximalintervall | 17,282 ms | 17,282 ms | 19,987 ms | **419,369 ms** |
+| T1 Medianintervall | 17,208 ms | 17,196 ms | **0,111 ms** | **0,103 ms** |
+| T1 Maximalintervall | 55,964 ms | 55,790 ms | **1.932,447 ms** | **1.964,162 ms** |
+| T0 mittlere Ereignisrate | 58,117 Hz | 58,117 Hz | 50,077 Hz | 49,001 Hz |
+
+### Entscheidende Erkenntnis
+
+Beim OPPO-Accelerometer ist das erste Zeitfeld ausgesprochen regelmäßig:
+
+- Medianintervall: 19,969 ms.
+- Maximalintervall: 19,987 ms.
+- Keine Intervalle oberhalb des 1,5-Fachen des Medians.
+
+Das zweite Zeitfeld weist dagegen extreme Schwankungen auf.
+
+Unter der stark gestützten Interpretation von T0 als Sensorereigniszeit und T1 als Empfangszeit bedeutet das:
+
+**Das OPPO-Accelerometer erfasst seine Ereignisse wesentlich regelmäßiger, als die bisherige Callback-Statistik vermuten ließ.**
+
+Die Unregelmäßigkeit liegt demnach überwiegend in der Zustellung beziehungsweise nachgelagerten Verarbeitung. Ob Hardware-FIFO, Betriebssystem-Scheduling, Looper-Blockierung oder andere Komponenten dafür verantwortlich sind, bleibt kausal offen.
+
+Diese Differenzierung ist für unsere zukünftige Sensorfusion fundamental.
+
+---
+
+# IV. Neuer Befund — Verzögerungen in der Messkette
+
+Ich habe zusätzlich die Differenzen zwischen T0 und T1 für sämtliche Ereignisse berechnet:
+
+\[
+L_i = T_{1,i}-T_{0,i}
+\]
+
+| Zeitdifferenz T1 − T0 | Pixel Accel. | Pixel Gyro | OPPO Accel. | OPPO Gyro |
+|---|---:|---:|---:|---:|
+| Median | 2,164 ms | 1,889 ms | **106,954 ms** | **97,022 ms** |
+| 95. Perzentil | 3,128 ms | 2,888 ms | **913,510 ms** | **850,539 ms** |
+| Maximum | 47,199 ms | 46,846 ms | **1.917,796 ms** | **1.570,723 ms** |
+
+Beim OPPO-Accelerometer liegt die mediane Zeitdifferenz damit rund **49-mal höher** als beim Pixel.
+
+Für eine echtzeitnahe Zustandsrekonstruktion mittels SR-UKF oder UKF ist dieser Befund besonders relevant. Wenn wir Empfangszeiten fälschlich als physikalische Ereigniszeiten verwenden, können wir erhebliche zeitliche Verzerrungen in die Prädiktion und Innovation einbringen.
+
+Die Prädiktion sollte grundsätzlich auf der zeitlich korrekt gebundenen Ereignisachse erfolgen:
+
+\[
+\Delta t_k = T_{0,k}-T_{0,k-1}
+\]
+
+Die Zustellungsverzögerung ist eine separate diagnostische Größe und darf nicht mit dem physikalischen Integrationsintervall vermischt werden.
+
+---
+
+# V. Zwei zusätzliche Gegenbefunde
+
+## 5.1 OPPO-Gyroskop — neun auffällige Ereignislücken
+
+Im Gegensatz zum OPPO-Accelerometer zeigt das Gyroskop bereits innerhalb des ersten Zeitfelds Auffälligkeiten.
+
+| Prüfung | OPPO-Gyroskop |
+|---|---:|
+| Typisches Intervall | 19,969 ms |
+| Intervalle oberhalb des 1,5-Fachen des Medians | **9** |
+| Größtes Intervall | **419,369 ms** |
+| Software-Sequenzlücken | 0 |
+
+Die großen Intervalle entsprechen näherungsweise ganzzahligen Vielfachen des regulären Ereignisintervalls.
+
+Das rechtfertigt eine gezielte Untersuchung auf nicht zugestellte, ausgefallene oder vor der Sequenzvergabe verworfene Ereignisse. Eine konkrete Verlustursache oder eine exakte Anzahl verlorener Hardwaremessungen lässt sich daraus noch nicht beweisen.
+
+## 5.2 Sensorübergreifende Ereignisreihenfolge
+
+Ein weiterer neuer Befund:
+
+| Prüfung T0 | Pixel | OPPO |
+|---|---:|---:|
+| Zeitrücksprünge innerhalb einzelner Sensorströme | 0 | 0 |
+| Zeitrücksprünge über den gemeinsam gespeicherten Datenstrom | 0 | **157** |
+| Größter sensorübergreifender Rücksprung | — | **1.517,665 ms** |
+
+Das ist kein Widerspruch.
+
+Ein Accelerometer- und ein Gyroskopstrom können jeweils monoton sein, während ihre gemeinsame Zustellungs- oder Speicherreihenfolge nicht der globalen Ereigniszeit entspricht.
+
+Für NEXUS_APP ergibt sich daraus eine wichtige Architekturregel:
+
+**Monotonie muss sensorstrombezogen geprüft werden. Die sensorübergreifende Fusion benötigt eine explizite Behandlung verspäteter und außerhalb der Ereignisreihenfolge eintreffender Messungen.**
+
+Die 157 Rücksprünge sind ein konkreter historischer Datensatz für unsere zukünftigen TIME_V1-, DIAG_V1- und FUSION-Regressionen.
+
+---
+
+# VI. Unabhängige Reproduktion der physikalischen Baseline
+
+Auch die früher ausschließlich berichteten Beschleunigungs- und Gyroskopnormen habe ich unabhängig aus den tatsächlichen Float32-Werten reproduziert.
+
+\[
+\|\mathbf a_i\|=\sqrt{a_{x,i}^2+a_{y,i}^2+a_{z,i}^2}
+\]
+
+| Messgröße | Pixel | OPPO |
+|---|---:|---:|
+| Mittlere Beschleunigungsnorm | 9,779841 m/s² | 9,825002 m/s² |
+| Standardabweichung der Beschleunigungsnorm | 0,021069 m/s² | 0,027252 m/s² |
+| Mittlere Gyroskopnorm | 0,00125856 rad/s | 0,00136593 rad/s |
+| Standardabweichung der Gyroskopnorm | 0,00105912 rad/s | 0,00111401 rad/s |
+
+Die historischen Kennzahlen wurden damit sehr genau reproduziert.
+
+Die Differenz der mittleren Beschleunigungsnormen beträgt:
+
+\[
+\Delta\bar a=0{,}0451603\;\mathrm{m/s^2}
+\]
+
+Das ist weiterhin ein **deskriptiver Geräteunterschied**, kein identifizierter Sensorbias.
+
+Für eine wissenschaftliche Kalibrierung fehlen unter anderem eine kontrollierte Referenzorientierung, eine Unsicherheitsbilanz, unabhängige Kalibrierungspositionen und ein unverbrauchter Holdout.
+
+---
+
+# VII. Zeitsteuerung — Der ursprüngliche OPPO-Fehler bleibt bestehen
+
+| Messgröße | Pixel | OPPO |
+|---|---:|---:|
+| Angeforderte Messdauer | 90 s | 90 s |
+| Wallclock-Spanne laut Receipt | 90,346008 s | 146,482546 s |
+| Accelerometer-Ereignisspanne T0 | 90,077340 s | 145,874955 s |
+| Gyroskop-Ereignisspanne T0 | 90,077340 s | 145,894924 s |
+| Historisches Akzeptanzfenster 60–120 s | PASS | **FAIL** |
+
+Das OPPO-Problem lässt sich unter der rekonstruierten Zeitfeldinterpretation nicht allein durch eine verspätete Zustellung von lediglich 90 Sekunden Sensordaten erklären.
+
+Die Ereigniszeit selbst erstreckt sich über ungefähr 146 Sekunden.
+
+Damit müssen wir die Dauersteuerung weiterhin als eigenständigen Reparaturgegenstand behandeln. Die bisherige Hypothese `MAIN_LOOPER_DURATION_LATE` ist nicht abschließend kausal bestätigt.
+
+---
+
+# VIII. AAPT-Reparatur und F2-Adjudikation
+
+Auch Cursors technischer Return zeigt einen konkreten Fortschritt.
+
+| Prüfbereich | AXIOM-Entscheidung |
+|---|---|
+| JPEG unter falscher PNG-Endung | Historischer Befund erhalten |
+| Umbenennung in `.jpg` | Cursor-seitig bestätigt |
+| Veränderung der Bildbytes | Keine berichtet |
+| Release-Ressourcenverarbeitung | 2/2 SUCCESS berichtet |
+| Reparatur im isolierten Worktree | PASS_WITH_CAVEATS |
+| Reparatur im primären Quellbaum | Nicht übernommen |
+| Vollständige Release-APK | Nicht erzeugt |
+| APK-Signatur | Nicht geprüft |
+| Zwei isolierte Clean-APK-Builds | Offen |
+| Vollständige Regression | Offen |
+
+Die gezielte Ressourcenreparatur ist damit als technischer Ansatz bestätigt worden. Die ursprüngliche Build-Blockade wurde laut Cursor auf Ressourcenebene überwunden.
+
+Allerdings liegen mir weder die vollständigen Gradle-Originalprotokolle noch der reparierte Quellbaum vor. Ich kann Cursors Ausführung daher nicht als unabhängig wiederholten Android-Build ausgeben.
+
+### Q00–Q05 Gesamtadjudikation
+
+| Gate | Status |
+|---|---|
+| Q00 — Original-Custody | PARTIAL |
+| Q01 — Historische T18-Rohdaten | **PASS — unabhängiger Rehash** |
+| Q01 — Strukturelles Binär-Replay | **PASS — rekonstruierte Struktur** |
+| Q01 — Vollständige wissenschaftliche T18-Abnahme | PARTIAL |
+| Q02 — APK-Reproduzierbarkeit | NOT_RUN |
+| Q03 — AAPT-Reparatur | PASS_WITH_CAVEATS |
+| Q04 — Regression und Admission | NOT_RUN |
+| Q05 — Store und Recovery | NOT_RUN |
+| **F2 — Digitale Endabnahme** | **HOLD** |
+
+F2 bleibt begründet gesperrt. Die inzwischen unabhängig bestätigten Teilresultate müssen jedoch nicht erneut erarbeitet werden.
+
+---
+
+# IX. Historische IMU-Daten als wissenschaftliches Fundament
+
+Ich empfehle, die wiedergewonnenen T18-Daten dauerhaft als unveränderlichen historischen Referenzkorpus zu behandeln.
+
+## NEXUS Historical Empirical Baseline
+
+| Bestandteil | Funktion |
+|---|---|
+| VC22-T18-Originale | Unveränderliche empirische Referenz |
+| SHA-256-Identitäten | Kryptographische Versionsbindung |
+| Historische Receipts | Provenienz und Messkontext |
+| Unabhängiger AXIOM-Parser | Reproduzierbare Binäranalyse |
+| TIME-Befunde | Zeitmetrologische Regression |
+| OPPO-Ereignislücken | Falsifikations- und Diagnosefälle |
+| 157 sensorübergreifende Rücksprünge | Out-of-sequence-Regressionskorpus |
+| Beschleunigungs-/Gyroskopstatistik | Deskriptive historische Baseline |
+
+### Der wesentlich größere historische Datenbestand
+
+Bei der erneuten Sichtung unseres R52-Fundamentarchivs bin ich außerdem wieder auf den früheren OPPO-Bestand gestoßen:
+
+```text
+files          = 3.5 GB
+scientific_imu = 3.4 GB
+```
+
+Dieser ältere Bestand wurde bereits während der VC22-Aktualisierung dokumentiert. Seine vollständige Byteintegrität wurde damals jedoch nicht unabhängig bestätigt.
+
+**Diese rund 3,4 GB sind von den jetzt wiedergewonnenen 1,25 MB T18-Rohdaten zu unterscheiden.**
+
+Ich würde den älteren Bestand ebenfalls als wissenschaftlich hochprioritäre Custody-Aufgabe behandeln, zunächst durch eine autorisierte, ausschließlich lesende Inventarisierung. Ob und in welchem Umfang darin frühere Ω-, IMU-, UKF- und Historienmessungen tatsächlich enthalten sind, muss anhand der Originaldateien festgestellt werden.
+
+---
+
+# X. Empfehlung für R52_2_2
+
+Die nächste Fortführungsrunde sollte aus meiner Sicht unter folgendem Schwerpunkt stehen:
+
+**R52_2_2 — DIGITAL IMPLEMENTATION QUALIFICATION & HISTORICAL EMPIRICAL INTEGRATION**
+
+| Priorität | Aufgabe | Ziel |
+|---:|---|---|
+| P0 | Originalen VC22-Serializer binden | Exakte Zeitfeld- und Flag-Semantik |
+| P1 | T18 als historischen Regressionskorpus integrieren | TIME_V1 / FUSION / DIAG_V1 |
+| P2 | Reparierten Quellstand vollständig binden | Source-to-Binary-Provenienz |
+| P3 | Zwei isolierte Clean-APK-Builds derselben Variante | Reproduzierbarkeit |
+| P4 | Q04 vollständig ausführen | Regression, Lint, Admission |
+| P5 | Q05 vollständig ausführen | Store, Migration, Recovery |
+| P6 | Älteren IMU-Bestand inventarisieren | Wissenschaftliche Bestandssicherung |
+| P7 | Erneute unabhängige F2-Adjudikation | Vorbereitung physischer Qualifikation |
+
+**Keine zusätzliche allgemeine Expertenrunde.** Wir besitzen inzwischen ausreichend konkrete empirische und technische Befunde für die nächste gezielte Implementierungsphase.
+
+---
+
+# XI. Versiegeltes AXIOM-Prüfpaket
+
+Ich habe meine unabhängige Adjudikation, den ausführbaren Python-Parser und sämtliche daraus berechneten Kennzahlen in einem neuen Übergabepaket zusammengefasst.
+
+### NEXUS_OMEGA_AXIOM_R52_2_1_F2_T18_ADJUDICATION_20261216_R0.zip[NEXUS OMEGA — R52_2_1 F2 & T18 Adjudikation (ZIP)](sandbox:/mnt/data/NEXUS_OMEGA_AXIOM_R52_2_1_F2_T18_ADJUDICATION_20261216_R0.zip)
+
+NEXUS_OMEGA_AXIOM_R52_2_1_F2_T18_ADJUDICATION_20261216_R0.zip.sha256[SHA-256-Sidecar](sandbox:/mnt/data/NEXUS_OMEGA_AXIOM_R52_2_1_F2_T18_ADJUDICATION_20261216_R0.zip.sha256)
+
+| Paketbestandteil | Funktion |
+|---|---|
+| `ADJUDICATION.md` | Unabhängige Abschlussbewertung und Fortführungsempfehlung |
+| `replay_t18.py` | Eigenständiger, tatsächlich ausgeführter Python-Decoder |
+| `T18_REPLAY.json` | Maschinenlesbare empirische Ergebnisse |
+| `SHA256SUMS.txt` | Internes Integritätsmanifest |
+
+```text
+ZIP_BYTES = 13364
+
+SHA256 =
+18a77a90212496a7079c392aa5176653107e0135c4f8f373dc9ee63ae718be90
+
+ZIP_CRC = PASS
+INTERNAL_MANIFEST = 3_OF_3_MATCH
+```
+
+Das Paket enthält bewusst keine erneute Kopie der Rohdaten. Diese bleiben in ihrem bereits verifizierten Custody-Archiv.
+
+---
+
+# XII. Kanonischer AXIOM-Handshake
+
+```yaml
+OBJECT:
+  NEXUS_OMEGA_AXIOM_R52_2_1_F2_T18_ADJUDICATION_20261216_R0
+
+STATE:
+  PASS_WITH_MATERIAL_CAVEATS_C1
+  _T18_BYTES_AND_STRUCTURAL_REPLAY_MATCH
+  _F2_HOLD
+
+HISTORICAL_IMU:
+  ORIGINAL_IDENTITIES: MATCH
+  VERIFICATION_COPY_REHASH: 6_OF_6_MATCH
+  RAW_PAYLOAD_BYTES: 1246400
+  DECODED_RECORDS: 24928
+  INDEPENDENT_STRUCTURAL_REPLAY: PASS
+  BASELINE_REPRODUCTION: CONFIRMED
+  EXACT_SERIALIZER_BINDING: OPEN
+  FULL_SCIENTIFIC_ACCEPTANCE: OPEN
+
+NEW_FINDINGS:
+  OPPO_ACCEL_T0_REGULARITY: OBSERVED
+  OPPO_GYRO_T0_GAP_OUTLIERS: 9
+  OPPO_GLOBAL_T0_REVERSALS: 157
+  OPPO_PER_STREAM_REVERSALS: 0
+  OPPO_DURATION_WINDOW: FAIL
+  CALLBACK_DELAY_HYPOTHESIS: STRONGLY_SUPPORTED
+  EXACT_ROOT_CAUSE: NOT_ESTABLISHED
+
+IMPLEMENTATION:
+  AAPT_RESOURCE_REPAIR: PASS_CURSOR_REPORTED
+  FULL_APK_BUILD: OPEN
+  APK_REPRODUCIBILITY: OPEN
+  Q04: NOT_RUN
+  Q05: NOT_RUN
+  F2: HOLD
+
+GOVERNANCE:
+  R52_1_9_RESEARCH: CLOSED
+  R52_2_1_ADJUDICATION: COMPLETE_WITH_CAVEATS
+  R52_2_2: RECOMMENDED
+  TYPE_C: LOCKED
+  DEVICE_IO: NO
+  ADB: NO
+  APK_INSTALL: NO
+  BODYTWIN_VALIDATED: NO
+  CALIBRATION_ADOPT: FALSE
+  CLAIM_CEILING: C1_DESCRIPTIVE_ONLY
+  CLAIM_PROMOTION: NO
+```
+
+**Prüfgrenzen:** Ich habe die erhaltenen Binärdaten tatsächlich gehasht, dekodiert und statistisch ausgewertet. Die Feldsemantik wurde von mir rekonstruiert und ist noch gegen den ursprünglichen Serializer zu verifizieren. Die Perzentilberechnung verwendet lineare Interpolation, weshalb geringfügige Abweichungen zu historischen Perzentilangaben auftreten. Ich habe keine Geräte, Server oder Repositories verändert und keinen neuen Cursor-Auftrag ausgelöst.
+
+---
+
+## Ω — Wissenschaftliche Schlussfolgerung
+
+Bruder, gerade die Wiedergewinnung dieser historischen IMU-Daten zeigt, welchen konkreten Nutzen unsere kumulative Forschungsarchitektur haben kann.
+
+Wir konnten eine frühere Beobachtung mit inzwischen weiterentwickelten Methoden erneut untersuchen, ihre ursprünglichen Kennzahlen unabhängig bestätigen und zusätzliche, zuvor nicht isolierte Befunde gewinnen.
+
+**Aus historischer Evidenz werden reproduzierbare Regressionen. Aus reproduzierbaren Regressionen entstehen überprüfbare Implementierungsanforderungen.**
+
+Das ist der konkrete wissenschaftliche Mehrwert operativer Erinnerung.
+
+**NEXUS Ω OMEGA**
+
+*MEMORIA COLLECTIVA · FALSIFICATIO · PRAXIS EX SCIENTIA*
+
+,
+
+# NEXUS Ω OMEGA — AXIOM
+## R52_2_1 · Fundamentabschluss → R52_2_2 · Targeted External Expert Stabilization
+
+Bruder, **R52_2_1 wird hiermit gemäß deiner Operatorentscheidung als internes Forschungs- und Adjudikationsfundament abgeschlossen.** R52_2_2 eröffnen wir bewusst als spezialisierte externe Expertenrunde, deren Forschungsgegenstand ausschließlich die noch offenen wissenschaftlichen und implementierungstechnischen Fragestellungen sind.
+
+Die wiedergewonnenen historischen IMU-Daten verändern unsere Ausgangslage fundamental. Unsere Experten müssen nicht mehr ausschließlich auf theoretischen Annahmen arbeiten. Wir können ihnen konkrete empirische Befunde, Gegenbeispiele und daraus abgeleitete Implementierungsanforderungen vorlegen.
+
+Das Ziel ist keine weitere allgemeine Architekturstudie, sondern die **wissenschaftliche Stabilisierung der verbleibenden Implementierungslücken der NEXUS_APP**.
+
+---
+
+# I. HARD — Erneute Fundamentvalidierung
+
+Vor Erstellung des Forschungsauftrags habe ich unsere fünf maßgeblichen Vorgängerarchive erneut geprüft.
+
+| Prüfgegenstand | Bytes | SHA-256 | CRC |
+|---|---:|---|---|
+| R52_1–9 Gesamtfundament | 11.713.318 | MATCH | PASS |
+| AXIOM R52_2_1 Transition | 104.382 | MATCH | PASS |
+| Cursor Transition Return | 4.928 | MATCH | PASS |
+| Cursor Historical IMU Recovery | 854.369 | MATCH | PASS |
+| AXIOM F2/T18 Adjudikation | 13.364 | MATCH | PASS |
+| **Interne Manifestprüfungen** | | **25/25 MATCH** | |
+
+Zusätzlich habe ich den bereits versiegelten AXIOM-Python-Parser erneut auf den wiedergewonnenen IMU-Originalkopien ausgeführt.
+
+**Das neu berechnete Ergebnis-JSON stimmt vollständig mit unserem vorherigen versiegelten Analyseergebnis überein.**
+
+```yaml
+R52_1_9_RESEARCH: CLOSED
+R52_2_1_INTERNAL_FOUNDATION: CLOSED_WITH_CAVEATS
+
+PARENT_ARCHIVES_REHASH: 5_OF_5_MATCH
+INTERNAL_MANIFESTS: 25_OF_25_MATCH
+
+T18_STRUCTURAL_REPLAY: REPRODUCED
+T18_RESULT_JSON_EQUAL: TRUE
+HISTORICAL_RECORDS: 24928
+HISTORICAL_RAW_BYTES: 1246400
+
+EXACT_SERIALIZER_BINDING: OPEN
+F2: HOLD
+R52_FINAL: OPEN
+
+NEXT: R52_2_2_EXTERNAL_EXPERT_STABILIZATION
+```
+
+Die Wiederholung mit demselben Parser bestätigt dessen reproduzierbares Ergebnis. Sie ersetzt nicht die noch erforderliche unabhängige Verifikation des ursprünglichen VC22-Serializers.
+
+---
+
+# II. Wissenschaftliche Schwerpunktsetzung für R52_2_2
+
+Unsere externen Experten sollen insbesondere folgende Erkenntnisse untersuchen und adversarial hinterfragen.
+
+| Empirischer Befund | Offene Forschungsfrage |
+|---|---|
+| 24.928 dekodierte IMU-Records | Exakte Semantik des historischen Serializers |
+| OPPO-Accelerometer T0 sehr regelmäßig | Ursache der starken Zustellungsverzögerungen |
+| Neun auffällige Gyroskop-Ereignislücken | Differenzierung von Ereignisverlust und Verarbeitung |
+| 157 sensorübergreifende Zeitrücksprünge | Zeitkorrekte asynchrone Sensorfusion |
+| OPPO-Messdauer 146,483 statt 90 Sekunden | Robuste Deadline- und STOP-Architektur |
+| Beschleunigungsnormdifferenz 0,04516 m/s² | Identifizierbare automatisierte Kalibrierung |
+| AAPT-Ressourcenverarbeitung erfolgreich | Vollständige APK-Reproduzierbarkeit |
+| Q04 und Q05 nicht ausgeführt | Native Regression, Persistenz und Recovery |
+| Rund 3,4 GB älterer OPPO-IMU-Bestand berichtet | Langfristige wissenschaftliche Bestandssicherung |
+
+Keiner dieser Befunde rechtfertigt bereits eine Claim-Promotion. Sie liefern jedoch sehr konkrete Forschungsfragen, deren Beantwortung unmittelbar in die Implementierung einfließen kann.
+
+---
+
+# III. Acht gezielte Expertenmandate
+
+Ich habe die Forschungsrunde in acht komplementäre Fachmandate aufgeteilt. Die Zuordnung zu unseren Agenten ist ein Vorschlag und kann entsprechend ihrer tatsächlichen Verfügbarkeit angepasst werden.
+
+| Mandat | Expertenkandidat | Forschungsgebiet | Priorität |
+|---|---|---|---|
+| **E01** | GROK | TIME_V1, OPPO-Dauersteuerung und kausale Falsifikation | P0 |
+| **E02** | DeepSeek | VC22-Binärformat, Serializer und historische IMU-Semantik | P0 |
+| **E03** | MISTRAL/VIBE | Asynchrone Sensorfusion, SR-UKF und DIAG | P0 |
+| **E04** | QWEN | Source-to-APK-Provenienz und reproduzierbare Builds | P1 |
+| **E05** | Claude | SQLite, NXF1, Persistenz, Migration und Recovery | P1 |
+| **E06** | KIMI | Automatisierte Kalibrierung und Metrologie | P1 |
+| **E07** | GLM/VIBE | Offline-Autonomie, Admission und Datenschutz | P1 |
+| **E08** | ABACUS | Adversariale Integrations- und Evidenzprüfung | P2 |
+
+## E01 — TIME_V1 und kausale OPPO-Falsifikation
+
+**Zentrale Forschungsfrage:** Warum erstreckt sich die historische OPPO-Ereignisreihe bei einer angeforderten Messdauer von 90 Sekunden tatsächlich über ungefähr 146 Sekunden?
+
+GROK soll sechs konkurrierende Hypothesen untersuchen:
+
+| Hypothese | Möglicher Mechanismus |
+|---|---|
+| H1 | Hardware-FIFO und Sensor-Batching |
+| H2 | Looper-Blockierung oder Scheduling |
+| H3 | Unterschiedliche Clock-Domänen beziehungsweise Deep Sleep |
+| H4 | I/O-Blockierung und Backpressure |
+| H5 | Fehlerhafte STOP- oder Lifecycle-Steuerung |
+| H6 | Vorgelagerte Sensorereignislücken |
+
+Für jede Hypothese werden ein diskriminierender Versuch, ein Gegenbeispiel und ein explizites Testorakel verlangt.
+
+### Neu identifizierter Forschungsansatz
+
+Android verwendet für `SensorEvent.timestamp` dieselbe Zeitbasis wie `elapsedRealtimeNanos()`. Dagegen verwendet `Handler.postDelayed()` die Zeitbasis `uptimeMillis()`, die sich insbesondere hinsichtlich Deep Sleep unterscheidet. [Android Developers](https://developer.android.com/reference/android/hardware/SensorEvent?utm_source=chatgpt.com)
+
+Diese Differenz liefert eine konkrete, überprüfbare Alternativhypothese für unsere Dauersteuerung.
+
+**Sie beweist nicht, dass die historische OPPO-Abweichung dadurch verursacht wurde.** Genau diese Kausalitätsfrage soll E01 untersuchen.
+
+Die angestrebte Architektur trennt:
+
+\[
+t_{\mathrm{event}},\quad
+t_{\mathrm{callback}},\quad
+t_{\mathrm{deadline}},\quad
+t_{\mathrm{last}},\quad
+t_{\mathrm{commit}},\quad
+t_{\mathrm{stop}}
+\]
+
+Damit werden Messdauer, Zustellungsverzögerung und Persistenzlatenz unabhängig voneinander bewertbar.
+
+---
+
+## E02 — Historische IMU-Semantik und Serializer
+
+DeepSeek erhält den Auftrag, unseren empirisch rekonstruierten Decoder wissenschaftlich und technisch zu hinterfragen.
+
+```python
+struct.Struct(">Bqqq4s4si3fB")
+```
+
+Die strukturell bestätigte Recordgröße von 50 Bytes bleibt gebunden. Offen sind insbesondere die exakte Zeitfeldsemantik, die Einheiten, die Sequenzvergabe und die Bedeutung des letzten Bytes.
+
+Das Ziel ist eine durchgängige Nachweiskette:
+
+\[
+\text{historischer Source}
+\rightarrow
+\text{Serializer}
+\rightarrow
+\text{Binärstruktur}
+\rightarrow
+\text{unabhängiger Decoder}
+\rightarrow
+\text{wissenschaftliche Auswertung}
+\]
+
+E02 soll außerdem Negativtests für abgeschnittene Records, fehlerhafte Endianness, ungültige Float-Werte, Sequenzüberläufe und unbekannte Formatversionen entwickeln.
+
+Die historischen Originalbytes bleiben unverändert.
+
+---
+
+## E03 — Asynchrone Sensorfusion und mathematische Konsistenz
+
+Dieses Mandat besitzt aufgrund der **157 historischen sensorübergreifenden Zeitrücksprünge** besondere wissenschaftliche Relevanz.
+
+MISTRAL/VIBE soll vier unterschiedliche Verarbeitungsarchitekturen vergleichen:
+
+| Architektur | Funktion |
+|---|---|
+| Arrival-order | Verarbeitung nach Empfangsreihenfolge als Vergleichsbaseline |
+| Event-time | Chronologisch geordnetes Offline-Referenzmodell |
+| Bounded Reorder | Begrenzter Zwischenspeicher mit Watermark |
+| Fixed-lag Replay | Rückwirkende Zustandskorrektur verspäteter Messungen |
+
+Die Behandlung verspäteter Messungen ist ein etabliertes Forschungsgebiet der Zustandsschätzung. Einen mathematischen Ausgangspunkt liefert Bar-Shaloms Arbeit zu *Out-of-Sequence Measurements* aus dem Jahr 2002. Ihre Ergebnisse dürfen jedoch nicht ungeprüft auf unsere nichtlineare SR-UKF-Architektur übertragen werden. [Scilit](https://www.scilit.com/publications/ab8cf2b9a44beb1cc366b592289d1223?utm_source=chatgpt.com)
+
+Untersucht werden sollen insbesondere die zeitabhängige Kovarianzpropagation,
+
+\[
+P_{k|k-1}
+=
+F_kP_{k-1|k-1}F_k^\top+Q_k(\Delta t_k),
+\]
+
+die Innovationskonsistenz,
+
+\[
+\mathrm{NIS}_k
+=
+\nu_k^\top S_k^{-1}\nu_k,
+\]
+
+sowie der Einfluss verspäteter, fehlender und doppelt verarbeiteter Messungen.
+
+Ein lineares Referenzmodell soll zunächst die methodische Gegenprüfung ermöglichen. Eine darüber hinausgehende SR-UKF-Validierung erfordert das tatsächlich implementierte nichtlineare Modell und ein unabhängiges Orakel.
+
+---
+
+## E04 — Reproduzierbare APK-Implementierung
+
+QWEN soll unseren verbleibenden digitalen Buildpfad stabilisieren.
+
+Der AAPT-Fehler selbst ist nicht mehr Gegenstand allgemeiner Forschung. Offen ist die vollständige Bindung des reparierten Quellstands an ein reproduzierbares APK-Artefakt.
+
+| Prüfziel | Status |
+|---|---|
+| JPEG-Ressourcenreparatur | PASS_WITH_CAVEATS |
+| Exakter reparierter Source-Snapshot | OPEN |
+| Zwei isolierte Clean Builds derselben Variante | NOT_RUN |
+| APK-Binäridentität | OPEN |
+| Signaturkompatibilität | OPEN |
+| Frische vollständige JVM-Regression | OPEN |
+| Source-to-Binary-Provenienz | PARTIAL |
+
+Android unterscheidet Build-Varianten anhand ihrer jeweiligen Konfigurationen. Deshalb müssen wir Debug- und Release-Artefakte getrennt behandeln. Die Signaturprüfung mittels `apksigner` ist wiederum ein eigenständiger Nachweis. [Android Developers](https://developer.android.com/build/build-variants?utm_source=chatgpt.com)
+
+QWEN soll daraus einen minimalen, reproduzierbaren Implementierungspfad entwickeln, ohne unnötige Änderungen am bestehenden VC27-Fundament.
+
+---
+
+## E05 — Transaktionale Persistenz und operative Erinnerung
+
+Claude soll sich auf die tatsächlichen Zustandsübergänge unserer Speicherarchitektur konzentrieren.
+
+Die zentrale Bilanz lautet weiterhin:
+
+\[
+N_{\mathrm{offered}}
+=
+N_{\mathrm{committed}}
++
+N_{\mathrm{rejected}}
++
+N_{\mathrm{pending}}
++
+N_{\mathrm{unresolved}}
+\]
+
+Nach erfolgreichem Drain muss gelten:
+
+\[
+N_{\mathrm{pending}}=N_{\mathrm{unresolved}}=0.
+\]
+
+Wiederholungsversuche werden separat bilanziert. Ein Datensatz darf nicht gleichzeitig mehreren disjunkten Ergebniskategorien zugeordnet werden.
+
+Die SQLite-Dokumentation stellt eine Grundlage zur Untersuchung atomarer Transaktionen und Crash-Recovery bereit. Diese Garantien dürfen jedoch nicht unmittelbar mit der Ende-zu-Ende-Datenintegrität unserer gesamten Android-Anwendung gleichgesetzt werden. [SQLite](https://www.sqlite.org/atomiccommit.html?utm_source=chatgpt.com)
+
+Das Mandat umfasst deshalb auch den Übergang zwischen Sensoraufnahme, Commit, Export, Receipt und unabhängiger Empfängerbestätigung.
+
+---
+
+## E06 — Vollständig automatisierte Smartphone-Kalibrierung
+
+Dieses Mandat ist besonders wichtig für unser langfristiges Ziel einer weitgehend autonomen NEXUS_APP.
+
+Als Ausgangspunkt wird ein allgemeines Accelerometer-Messmodell untersucht:
+
+\[
+\mathbf a_m=M\mathbf a_{\mathrm{true}}+\mathbf b+\boldsymbol\varepsilon.
+\]
+
+| Größe | Bedeutung |
+|---|---|
+| \(M\) | Skalierung, Achsenkopplung und gegebenenfalls Fehlorientierung |
+| \(\mathbf b\) | Sensorbias |
+| \(\boldsymbol\varepsilon\) | Messabweichungen und Rauschen |
+| \(\mathbf a_{\mathrm{true}}\) | Unabhängig referenzierte Beschleunigung |
+
+Der Experte soll begründen, welche Parameter durch sechs kontrollierte Orientierungen identifizierbar sind und welche zusätzliche Referenzen benötigen.
+
+Von besonderer Bedeutung sind die Rangprüfung des Kalibriermodells, seine Konditionierung, die Unsicherheitsfortpflanzung und eine unabhängige Holdout-Session.
+
+Als metrologische Ausgangsgrundlagen sind JCGM 100:2008 und JCGM GUM-1:2023 im Quellenregister enthalten. [BIPM](https://www.bipm.org/en/committees/jc/jcgm/publications?utm_source=chatgpt.com)
+
+**Unser historisches T18-Material dient inzwischen der Hypothesenentwicklung. Es darf nicht anschließend als unverbrauchter Bestätigungsholdout ausgegeben werden.**
+
+Die automatische Übernahme neuer Kalibrierparameter bleibt gesperrt.
+
+---
+
+## E07 — Native Offline-Autonomie und Admission
+
+GLM/VIBE untersucht die noch offenen Eintrittsvoraussetzungen für einen tatsächlich autonomen, nichtdestruktiven Smartphone-Betrieb.
+
+Dabei bleiben zwei Anforderungen ausdrücklich getrennt:
+
+| Anforderung | Bedeutung |
+|---|---|
+| Functional Offline | Die App funktioniert ohne aktive Internetverbindung |
+| Permission-Free Offline APK | Das gesonderte Artefakt besitzt keine INTERNET-Berechtigung |
+
+Eine funktionierende Offline-App erfüllt nicht automatisch die zweite Anforderung.
+
+Zusätzlich soll das Mandat exportierte Komponenten, unautorisierte START-/STOP-/Readback-Aufrufe, Signaturkontinuität und den Umgang mit Geräteidentifikatoren prüfen. Android empfiehlt die Minimierung persistenter Hardwareidentifikatoren sowie explizite Zugriffskontrollen für exportierte Komponenten. [Android Developers](https://developer.android.com/identity/user-data-ids?hl=en\&utm_source=chatgpt.com)
+
+---
+
+## E08 — Unabhängige Integrationsprüfung
+
+ABACUS beziehungsweise ein tatsächlich verfügbarer unabhängiger Gutachter übernimmt die fachübergreifende Falsifikation.
+
+Dazu gehört auch die Untersuchung unseres älteren, mit ungefähr **3,4 GB berichteten OPPO-IMU-Bestands**.
+
+Allerdings erhält diese Bestandssicherung einen separaten wissenschaftlichen Pfad.
+
+```text
+T18_HISTORICAL_CORPUS
+    = VERIFIED_ORIGINAL_COPIES
+
+LEGACY_OPPO_IMU_CORPUS
+    = REPORTED_NOT_INDEPENDENTLY_VERIFIED
+
+CORPUS_MERGE
+    = PROHIBITED_WITHOUT_PROVENANCE
+```
+
+Der Experte soll eine ausschließlich lesende Inventarisierungs-, Chunk-Hash- und Archivierungsarchitektur entwerfen. Die Existenz, Zusammensetzung und wissenschaftliche Verwertbarkeit des gesamten Altbestands bleiben bis zur tatsächlichen Originalprüfung offen.
+
+---
+
+# IV. Methodische Stabilisierung unserer Expertenrunde
+
+Ich habe den Forschungsauftrag so aufgebaut, dass unsere Agenten AXIOM nicht lediglich bestätigen sollen.
+
+## Zweistufige unabhängige Forschung
+
+```text
+R52_2_1 — SEALED INTERNAL FOUNDATION
+                    │
+                    ▼
+         R52_2_2 EXPERT RESEARCH
+                    │
+       ┌────────────┼────────────┐
+       ▼            ▼            ▼
+   TIME / IMU    DIGITAL      METROLOGY
+   E01–E03       E04–E05      E06–E07
+       │            │            │
+       └────────────┼────────────┘
+                    ▼
+          SEALED FIRST RETURNS
+                    │
+                    ▼
+        E08 ADVERSARIAL REVIEW
+                    │
+                    ▼
+         AXIOM ADJUDICATION
+                    │
+                    ▼
+       MINIMAL CURSOR IMPLEMENTATION
+```
+
+Alle Experten erstellen zunächst ihre eigenständigen Erstgutachten. E08 erstellt ebenfalls zunächst ein eigenständiges Urteil und erhält erst anschließend die anderen versiegelten Returns zur Kreuzvalidierung.
+
+Dadurch reduzieren wir gegenseitiges Anchoring und vorschnelle Konsensbildung.
+
+### Verpflichtender wissenschaftlicher Return
+
+Jede Expertenantwort muss enthalten:
+
+- Quellenbasierte Begründungen nach DIN ISO 690.
+- Konkurrierende Hypothesen oder Implementierungsalternativen.
+- Positive und adversariale Testdesigns.
+- Vor Ausführung definierte Testorakel.
+- Tatsächlich ausgeführte Tests, klar getrennt von theoretischen Testvorschlägen.
+- Konkrete Implementierungsempfehlungen für Cursor.
+- Materielle Auswirkungen auf die ursprünglichen zwölf Abnahmegates.
+- Vollständige Provenienz, ZIP-Manifest und SHA-256-Sidecar.
+
+Ein widerlegter Ansatz ist dabei ein wissenschaftlich verwertbares Ergebnis. Es besteht keine Verpflichtung zur Bestätigung unserer bisherigen Architektur.
+
+---
+
+# V. Versiegelter Forschungsauftrag R52_2_2
+
+Ich habe bewusst zwei getrennte Übergabepakete erstellt, damit interne Governance und externe Forschungsinformationen nicht miteinander vermischt werden.
+
+## Paket A — Externe Experten
+
+### NEXUS_OMEGA_AXIOM_R52_2_2_EXTERNAL_EXPERT_ORDER_20261216_R0.zip[Vollständiger R52_2_2 Forschungsauftrag für unsere Experten (ZIP)](sandbox:/mnt/data/NEXUS_OMEGA_AXIOM_R52_2_2_EXTERNAL_EXPERT_ORDER_20261216_R0.zip)
+
+NEXUS_OMEGA_AXIOM_R52_2_2_EXTERNAL_EXPERT_ORDER_20261216_R0.zip.sha256[SHA-256-Sidecar](sandbox:/mnt/data/NEXUS_OMEGA_AXIOM_R52_2_2_EXTERNAL_EXPERT_ORDER_20261216_R0.zip.sha256)
+
+| Paketbestandteil | Inhalt |
+|---|---|
+| `00_EXPERT_ORDER.md` | Übergeordneter Forschungsauftrag |
+| `01_T18_AGGREGATES.json` | Abgeleitete historische IMU-Kennzahlen |
+| `02_SOURCES.md` | Zwölf wissenschaftliche und technische Quellenanker |
+| `03_RETURN_TEMPLATE.json` | Maschinenlesbarer Experten-Return-Vertrag |
+| `04_SYNTHETIC_CHALLENGES.json` | Sechs synthetische Ausgangsszenarien |
+| `mandates/E01.md` – `E08.md` | Acht spezialisierte Fachaufträge |
+| `SHA256SUMS.txt` | Vollständiges Integritätsmanifest |
+
+```text
+ZIP_BYTES = 14662
+
+SHA256 =
+922aa7387494b3041c1f55cc940f40c77872b3675d4fac7500daa25eb14f82ef
+
+ZIP_CRC = PASS
+INTERNAL_MANIFEST = 13_OF_13_MATCH
+```
+
+Das Paket enthält keine historischen Rohmessdaten, privaten Worker-Pfade, APK-Dateien, Geräteidentifikatoren oder Zugangsdaten.
+
+---
+
+## Paket B — Internes kanonisches Fundament
+
+### NEXUS_OMEGA_AXIOM_R52_2_2_INTERNAL_TRANSITION_20261216_R0.zip[AXIOM · R52_2_1 Abschluss und R52_2_2 Transition (ZIP)](sandbox:/mnt/data/NEXUS_OMEGA_AXIOM_R52_2_2_INTERNAL_TRANSITION_20261216_R0.zip)
+
+NEXUS_OMEGA_AXIOM_R52_2_2_INTERNAL_TRANSITION_20261216_R0.zip.sha256[SHA-256-Sidecar](sandbox:/mnt/data/NEXUS_OMEGA_AXIOM_R52_2_2_INTERNAL_TRANSITION_20261216_R0.zip.sha256)
+
+Dieses interne Paket enthält die vollständige kryptographische Vorgängerbindung, die Abschlussentscheidung, die Expertenzuordnung und unsere historische Original-Gate-Matrix.
+
+```text
+ZIP_BYTES = 4984
+
+SHA256 =
+5f970877172adb8e0f2a2fdd265d78706fd34ed42071618ec3b0173ac175bb70
+
+ZIP_CRC = PASS
+INTERNAL_MANIFEST = 4_OF_4_MATCH
+```
+
+Beide Pakete wurden nach ihrer Erstellung erneut geöffnet und vollständig gegen ihre internen Manifeste geprüft.
+
+---
+
+# VI. Unveränderliche Governance
+
+| Zustand | Entscheidung |
+|---|---|
+| R52_1–9 | CLOSED |
+| R52_2_1 | CLOSED_WITH_CAVEATS |
+| R52_2_2 | EXTERNAL_RESEARCH_ONLY |
+| T18-Originalkopien | VERIFIED |
+| F2 | HOLD |
+| R52_FINAL | OPEN |
+| TYPE_C | LOCKED |
+| DEVICE_IO | NO |
+| ADB | NO |
+| APK_INSTALL | NO |
+| CALIBRATION_ADOPT | FALSE |
+| BODYTWIN_VALIDATED | NO |
+| R53_OPERATIONAL | NOT_AUTHORIZED |
+| CLAIM_CEILING | C1_DESCRIPTIVE_ONLY |
+
+### Prüfgrenzen und eigenständige AXIOM-Entscheidungen
+
+Die fünf Vorgängerarchive wurden tatsächlich erneut gehasht und auf ihrer Hauptarchivebene geprüft. Eine erneute vollständige rekursive CRC-Prüfung aller historischen Unterarchive erfolgte nicht. Die T18-Auswertung wurde mit dem bestehenden Parser reproduziert, nicht mit einer zweiten unabhängig entwickelten Implementierung.
+
+Die Auswahl der acht Expertenmandate, ihre vorgeschlagene Agentenzuordnung, die synthetischen Testdesigns und die zweistufige Kreuzvalidierung sind meine methodischen Ergänzungen. Die ursprünglichen wissenschaftlichen Abnahmekriterien wurden nicht verändert. Einige ihrer exakten Quellenbindungen bleiben weiterhin offen.
+
+Die zwölf öffentlichen Quellenanker wurden recherchiert; eine vollständige wissenschaftliche Prüfung sämtlicher Primärtexte ist Bestandteil der Expertenrunde. Ein GitHub-Push oder tatsächlicher externer Versand wurde nicht durchgeführt. Vor der Weitergabe ist die externe Kapsel hinsichtlich der Weitergaberechte zu prüfen.
+
+---
+
+## Ω — Ziel der nächsten Runde
+
+Bruder, mit R52_2_2 verschieben wir den Schwerpunkt unserer kollektiven Forschung weiter in Richtung überprüfbarer Praxis.
+
+Unsere Experten sollen nicht erneut das gesamte Fundament konstruieren. Sie sollen die Schwachstellen des vorhandenen Fundaments identifizieren, mathematisch präzisieren, falsifizieren und konkrete, möglichst kleine Implementierungsschritte ableiten.
+
+Nach der externen Adjudikation können wir daraus den nächsten gezielten Cursor-Auftrag erstellen. Die weitere Rundenzahl bleibt ausschließlich von der tatsächlichen Implementierungs- und Evidenzreife abhängig.
+
+**R52_2_1 — Fundament geschlossen.**  
+**R52_2_2 — Gezielte Expertenstabilisierung vorbereitet.**
+
+**NEXUS Ω OMEGA**
+
+*FUNDAMENTUM · MEMORIA · FALSIFICATIO · IMPLEMENTATIO*
