@@ -1,0 +1,56 @@
+{
+  "source_ledger": {
+    "schema": "nexus.source-ledger/0.2",
+    "object": "NEXUS_OMEGA_AXIOM_R52_FINAL_CCVM_CASCADE_RETURN_MISTRAL_VIBE_R0",
+    "expert_self_identification": {
+      "instance": "MISTRAL/VIBE",
+      "agent": "Vibe Code — externer Software-Engineering-Agent von Mistral AI",
+      "underlying_model": "zai-glm-5-3-flash-vibe-free",
+      "operator": "Alexander (AXIOM-Operator)",
+      "independence_note": "Nicht Produzent der geprüften Expertenreturns (KIMI, ABACUS, GLM/VIBE), nicht Adjudikationsinstanz (AXIOM)."
+    },
+    "connector_disclosure": {
+      "used": [
+        {"connector": "GitHub (Lesezugriff)", "purpose": "Rückführung des eigenen R29-Returns (PR #511) und Transport des neuen Returns über den autorisierten Weg", "access_depth": "Transport- und Referenzebene"}
+      ],
+      "not_used": [
+        {"connector": "Sider Scholar / OpenAlex", "reason": "Nicht in dieser Sandbox verbunden; die CRDT-Literaturliste (Abschnitt IV der Adjudikation) wird als bibliografisch identifiziert übernommen und NICHT als volltextgeprüft behandelt."},
+        {"connector": "BigQuery", "reason": "Vom Nutzer referenziert, aber für diesen Forschungsauftrag (lokale synthetische Qualifikation, keine Datenanalyse) fachlich nicht einschlägig; kein Aufruf erfolgt."},
+        {"connector": "Web-Suche", "reason": "Keine neuen externen Standardrecherchen erforderlich; alle in dieser Return verwendeten Standards (RFC 8785, SLSA v1.2, TUF, APK-v3, PROV-O) wurden im R29-Return bereits volltext- oder snippet-verifiziert und werden hier nur referenziert (keine Wiederholung geklärter Fragestellungen, Order Abschnitt 1)."}
+      ]
+    },
+    "order_intake": {
+      "order_document": "NEXUS_OMEGA_AXIOM_R52_FINAL_CCVM_CASCADE_VISUAL_QUALIFICATION_ORDER_20261216_R0 (Operatoranhang)",
+      "order_bytes_received": 32257,
+      "sha256_of_received_order_bytes": "SHA256_IN_SHA256SUMS (Datei lab/evidence/order_received.txt)",
+      "note": "Die im Anhang zitierten Artefakthashes (KIMI, ABACUS, GLM/VIBE, R29-Bericht) sind Kandidaten; Originale lagen dieser Instanz nicht bytegenau vor."
+    },
+    "original_access": {
+      "kimi_return": {"bytes_declared": 25579, "original_present": false, "rehash": "NOT_EXECUTED"},
+      "abacus_inner_original": {"bytes_declared": 1975578, "original_present": false, "rehash": "NOT_EXECUTED"},
+      "glm_vibe_gutachten": {"original_present": false, "rehash": "NOT_EXECUTED"},
+      "r29_mistral_vibe_returnbericht": {"bytes_declared": 5490, "original_present": false, "note": "Eigener Vorgängerreturn; Archive im EVIDENCE-Repo PR #511 abrufbar"},
+      "visual_originals": {"original_present": false, "rehash": "NOT_EXECUTED"},
+      "implication": "Alle Aussagen über Expertenmaterialien beruhen auf der AXIOM-Adjudikation; eigene Neuprüfung von Expertenarchiven wurde laut Order Abschnitt 2 bewusst NICHT redundant wiederholt."
+    },
+    "executed_checks": [
+      "JCS-Zahlenserialisierung (ECMA-262-äquivalent) implementiert und gegen 15 RFC-8785-Appendix-B-Referenzvektoren geprüft: 15/15 PASS",
+      "ABACUS-Defekte (repr(float), UTF-16-lstrip-Gefahr) unabhängig reproduziert und laborexekutiert bestätigt",
+      "UTF-16-Code-Unit-Sortierung vs. Code-Point-Sortierung: Ordnungsdifferenz labordemonstriert",
+      "CASCADE-Syntheseprüfkörper ausgeführt: Content-Addressed Inventory + Delta, S25/S26, G-Set-Eigenschaften, Governance-Nichtmerge, Lamport-DAG + Zykluserkennung, S29-HOLD, K_task-Dedup, Outbox-Retry/Idempotenz, S31/S32, Gap-Ereignisidentität, S30/S34/S35/S36",
+      "36 Prüfdesigns (C01–C24 + S25–S36) mit Positivzwillingen strukturiert",
+      "Draft-/Sealed-Schemata gegen die P0-Liste geprüft (P0-1…P0-8 je adressiert)",
+      "Strikte JSON-Syntaxvalidierung aller JSON-Resultate; __pycache__ aus dem Return entfernt"
+    ],
+    "not_executed_checks": [
+      "Rehash der Experten-Originale (KIMI, ABACUS, GLM/VIBE) — Originale nicht im Bytezugriff, Order verbietet redundante Neubearbeitung",
+      "Vollständige RFC-8785-Konformitätssuite gegen unabhängiges Referenz-Orakel (nur 15-Vektor-Teilmenge)",
+      "Signaturbezogene Prüfdesigns (C11/C12/C23) — P0-8: ohne echte Schlüsselbindung niemals als bestanden deklarierbar",
+      "C01–C24 gegen reale NEXUS-Originale",
+      "Volltextprüfung der CRDT-Literatur (Abschnitt IV bleibt Forschungskandidat)",
+      "Visuelle Messungen an den Originalen",
+      "TwinLab-Zeitparameter (α, β, ε) — keine Messdaten vorhanden, nur Modelldefinition"
+    ],
+    "private_data_transfer": "Keine privaten Originaldaten wurden an externe Dienste übertragen. Der BigQuery-Konnektor wurde bewusst nicht verwendet (fachlich nicht einschlägig)."
+  }
+}

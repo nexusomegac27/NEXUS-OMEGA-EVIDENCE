@@ -1,0 +1,77 @@
+{
+  "machine_verdict": {
+    "schema": "nexus.machine-verdict/0.2",
+    "object": "NEXUS_OMEGA_AXIOM_R52_FINAL_CCVM_CASCADE_RETURN_MISTRAL_VIBE_R0",
+    "responds_to_order": "NEXUS_OMEGA_AXIOM_R52_FINAL_CCVM_CASCADE_VISUAL_QUALIFICATION_ORDER_20261216_R0",
+    "expert": {
+      "instance": "MISTRAL/VIBE",
+      "agent": "Vibe Code (externer Software-Engineering-Agent, Mistral AI)",
+      "underlying_model": "zai-glm-5-3-flash-vibe-free",
+      "role": "external_reviewer",
+      "not_producer_of_reviewed_expert_returns": true,
+      "not_adjudicator": true
+    },
+    "verdict_code": "PASS_C1_P0_QUALIFICATION_WITH_PENDING_CONFORMANCE_AND_SEAL_GAPS",
+    "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+    "mandatory_results": {
+      "EXPERT_RECONCILIATION.json": "DELIVERED",
+      "CCVM_SCHEMA_DRAFT.json": "DELIVERED",
+      "CCVM_SCHEMA_SEALED.json": "DELIVERED",
+      "CANONICALIZATION_CONFORMANCE_REPORT.md": "DELIVERED",
+      "CASCADE_SYNC_MODEL.md": "DELIVERED",
+      "AUTOMATION_STATE_MACHINE.json": "DELIVERED",
+      "FALSIFICATION_MATRIX.json": "DELIVERED",
+      "VISUAL_FIDELITY_REPAIR_REGISTER.md": "DELIVERED",
+      "SOURCE_LEDGER.json": "DELIVERED",
+      "IMPLEMENTATION_SCOPE.md": "DELIVERED",
+      "MACHINE_VERDICT.json": "DELIVERED",
+      "SHA256SUMS.txt": "DELIVERED_WITH_SEAL_NO_SELF_HASH",
+      "additional": ["EXPERT_REPORT.md", "RETURN_MANIFEST.json", "lab/"]
+    },
+    "p0_coverage": {
+      "P0-1_draft_sealed_split": "ADDRESSED",
+      "P0-2_rfc8785_reference_vectors": "ADDRESSED_SUBSET_15_15_PASS_FULL_ORACLE_PENDING",
+      "P0-3_self_reference_free": "ADDRESSED",
+      "P0-4_parent_binding_and_gap_events": "ADDRESSED_LAB_EXECUTED",
+      "P0-5_separate_identities": "ADDRESSED",
+      "P0-6_embedded_vs_external_manifest": "ADDRESSED",
+      "P0-7_positive_twins": "ADDRESSED_36_CONTROLS",
+      "P0-8_signature_cases_not_passed_without_keys": "ENFORCED"
+    },
+    "abacus_jcs_defects": {
+      "repr_float": "REPRODUCED_AND_CONFIRMED",
+      "utf16_lstrip_hazard": "REPRODUCED_AND_CONFIRMED",
+      "production_decision": "CCVM_JCS_CUSTOM_IMPLEMENTATION=NOT_ACCEPTED_FOR_PRODUCTION (AXIOM, übernommen)"
+    },
+    "lab_executions": {
+      "jcs_vectors": "15/15 PASS (RFC 8785 Appendix B subset)",
+      "cascade_synthetic_tasks": 10,
+      "cascade_results": "lab/cascade_evidence/cascade_lab_results.json",
+      "own_first_draft_serializer_defect": "1e-6 case FAILED in first version, FIXED, documented in EXPERT_REPORT.md"
+    },
+    "not_executed": {
+      "expert_original_rehash": "ORIGINALS_NOT_IN_CUSTODY_REDUndANT_REWORK_PROHIBITED",
+      "full_rfc8785_conformance_suite": "PENDING_INDEPENDENT_ORACLE",
+      "signature_related_controls": "NOT_EXECUTED_NO_KEY_BINDING (P0-8)",
+      "C01_C24_against_real_originals": "PREPARED_NOT_EXECUTED",
+      "crdt_literature_fulltext": "PENDING",
+      "visual_measurements": "ORIGINALS_NOT_AVAILABLE"
+    },
+    "boundaries": {
+      "R52_FINAL": "OPEN_PRIORITY_PRESERVED",
+      "F2_HOLD": "PRESERVED",
+      "TYPE_C": "LOCKED",
+      "DEVICE_IO": false, "ADB": false, "APK_BUILD": false, "APK_INSTALL": false,
+      "CALIBRATION_ADOPT": false, "NEW_RUNTIME_FRAGMENTS": false,
+      "PRODUCTION_KEY_CREATION": false, "UNAUTHORIZED_GIT_WRITE": false,
+      "HOSTINGER_WRITE": false, "WWW_WRITE": false, "BODYTWIN_VALIDATED": false,
+      "R53_OPERATIONAL": "NOT_AUTHORIZED", "CLAIM_PROMOTION": false, "TRUTH_AUTHORITY": "NONE"
+    },
+    "return_hygiene": {
+      "sha256sums_self_hash": false,
+      "unbound_runtime_caches": false,
+      "pycache_removed": true
+    },
+    "next": "AXIOM_ADJUDICATION_THEN_CCVM_1_STATIC_VALIDATOR_AND_ABACUS_SEAL_RECONCILIATION"
+  }
+}
