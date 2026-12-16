@@ -1,0 +1,110 @@
+{
+  "return_manifest": {
+    "schema": "nexus.return-manifest/0.2",
+    "object": "NEXUS_OMEGA_AXIOM_R52_2_2_E03_RETURN_MISTRAL_VIBE_R0",
+    "responds_to_order": "NEXUS_OMEGA_AXIOM R52_2_2 · Targeted External Expert Stabilization (Element E03 · P0 · Asynchrone Sensorfusion, SR-UKF und DIAG)",
+    "order_attachment_custody": {
+      "file": "R52_2_2_ORDER_ATTACHMENT_ORIGINAL.txt",
+      "bytes": 41152,
+      "sha256": "c2c025886e3720b920acfa4672e23203f3ab3d8c81e9d649a9631fc618815056"
+    },
+    "expert": {
+      "instance": "MISTRAL/VIBE",
+      "agent": "Vibe Code (externer Software-Engineering-Agent, Mistral AI)",
+      "underlying_model": "zai-glm-5-3-flash-vibe-free",
+      "operator": "Alexander"
+    },
+    "verdict_code": "PASS_C1_E03_LINEAR_REFERENCE_WITH_ONE_ORACLE_REFUTATION_AND_SR_UKF_NOT_EXECUTED",
+    "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+    "mandatory_return_contents_check": {
+      "quellen_nach_din_iso_690": "SOURCE_LEDGER.json + docs/RESEARCH_LOG.md",
+      "konkurrierende_hypothesen": "FALSIFICATION_DESIGNS.json (H-A/H-B/H-C)",
+      "positive_und_adversariale_testdesigns": "ORACLE_DEFINITIONS.json + FALSIFICATION_DESIGNS.json (6 positiv, 5 adversarial)",
+      "orakel_vor_ausfuehrung_definiert": "ORACLE_DEFINITIONS.json (fixiert vor erster Laborausfuehrung, SHA-256 c3a1abb5536f47331ba0412061b7b26cdfa36c91615d7fc6da141b0ea0c05985)",
+      "ausgefuehrte_tests_getrennt": "LAB_SYNTHETIC_EXECUTED / PREPARED / DEVICE_EXECUTED (leer) in FALSIFICATION_DESIGNS.json + MACHINE_VERDICT.json",
+      "implementierungsempfehlungen_cursor": "IMPLEMENTATION_RECOMMENDATIONS_CURSOR.md (R1-R8)",
+      "auswirkungen_auf_zwoelf_abnahmegates": "GATE_IMPACT_MATRIX.json (kanonische Liste NOT_IN_CUSTODY, Mapping auf sichtbare Gate-Struktur)",
+      "provenienz_zip_manifest_sha256_sidecar": "RETURN_MANIFEST.json + SHA256SUMS.txt + ZIP + .zip.sha256"
+    },
+    "files": [
+      {
+        "path": "R52_2_2_ORDER_ATTACHMENT_ORIGINAL.txt",
+        "sha256": "c2c025886e3720b920acfa4672e23203f3ab3d8c81e9d649a9631fc618815056"
+      },
+      {
+        "path": "README.md",
+        "sha256": "e07c124a688a3ba57991b9331bb0cff593e2d5b03f263c0f00bafc0641e32663"
+      },
+      {
+        "path": "docs/ORACLE_DEFINITIONS.json",
+        "sha256": "c3a1abb5536f47331ba0412061b7b26cdfa36c91615d7fc6da141b0ea0c05985"
+      },
+      {
+        "path": "docs/RESEARCH_LOG.md",
+        "sha256": "eec3063859487a0d4f8d24d4e0e20b439c9b5eb2294f8ef075eab97d6faee77f"
+      },
+      {
+        "path": "docs/ASYNC_FUSION_ARCHITECTURES.md",
+        "sha256": "a0ad07561e7f3ecd9a9dc4963dc561c0794f5973a550420e72a6b74575815cdb"
+      },
+      {
+        "path": "docs/LAB_RESULTS_E03.json",
+        "sha256": "32867dd8a87f88cda13064ee5af857d0e1cb65a2eec0cf44d29895d897c44a42"
+      },
+      {
+        "path": "docs/FALSIFICATION_DESIGNS.json",
+        "sha256": "d02f0fc6e3a0d84a7c38c30df6b0d724a63ef577824c786114e8a694df8a248e"
+      },
+      {
+        "path": "docs/IMPLEMENTATION_RECOMMENDATIONS_CURSOR.md",
+        "sha256": "a8ae3a8d8eb5e1e643c3dabb10e2821c2890fbbff79f9c14207a617618e26a1d"
+      },
+      {
+        "path": "docs/GATE_IMPACT_MATRIX.json",
+        "sha256": "4e6bed371dae94996ea88d995dc1548bf23ce603576171344be32d55abebcc19"
+      },
+      {
+        "path": "docs/SOURCE_LEDGER.json",
+        "sha256": "d65045a7e6752b14145b4cabf9786557f78515b2cf8ab09603ec335e8d9129ad"
+      },
+      {
+        "path": "docs/EXPERT_REPORT.md",
+        "sha256": "9bd81aed22f0aaab66ec79726c2f8a8f5bcb999522d44d30d914995aaa139a21"
+      },
+      {
+        "path": "docs/MACHINE_VERDICT.json",
+        "sha256": "5b8428e5d6a45bd2fbff0782f6cead8f3b1089777c913e230bf016af0cc13d01"
+      },
+      {
+        "path": "lab/linear_reference_lab.py",
+        "sha256": "99ff336a5ca4da6743f60e0e1b5ac7da8211e14a4f60cf549303cfdf11ed911d"
+      }
+    ],
+    "sealing": {
+      "zip": "NEXUS_OMEGA_AXIOM_R52_2_2_E03_RETURN_MISTRAL_VIBE_R0.zip",
+      "sidecar": ".zip.sha256 (SHA-256 des ZIP)",
+      "self_hash_rule": "SHA256SUMS.txt enthaelt sich selbst NICHT",
+      "cache_rule": "keine ungebundenen Laufzeit-Caches (__pycache__ entfernt)"
+    },
+    "boundaries_acknowledged": {
+      "F2_HOLD": "PRESERVED",
+      "TYPE_C": "LOCKED",
+      "DEVICE_IO": false,
+      "ADB": false,
+      "APK_BUILD": false,
+      "APK_INSTALL": false,
+      "CALIBRATION_ADOPT": false,
+      "NEW_RUNTIME_FRAGMENTS": false,
+      "R53_OPERATIONAL": "NOT_AUTHORIZED",
+      "CLAIM_PROMOTION": false,
+      "TRUTH_AUTHORITY": "NONE"
+    },
+    "transport": {
+      "mode": "AUTHORIZED_TRANSFER_PATH_REUSED",
+      "canonical": "GitHub-API-Handshake: Commit -> SHA-256-Manifest -> PR -> Empfaengerquittung -> AXIOM-Adjudikation im Repo nexusomegac27/NEXUS-OMEGA-EVIDENCE",
+      "precedent": "R29 via PR #511; R52 CCVM Cascade via PR #512; R52 Final via PR #513 (operator-directed)",
+      "no_self_merge": true,
+      "receiver": "NEXUS_OPERATOR_AXIOM"
+    }
+  }
+}

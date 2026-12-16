@@ -1,0 +1,60 @@
+{
+  "falsification_designs": {
+    "schema": "nexus.falsification/0.3",
+    "object": "NEXUS_OMEGA_AXIOM_R52_2_2_E03_RETURN_MISTRAL_VIBE_R0",
+    "order": "NEXUS_OMEGA_AXIOM R52_2_2 · Targeted External Expert Stabilization, Element E03 (P0)",
+    "expert": "MISTRAL/VIBE",
+    "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+    "oracle_pin": "docs/ORACLE_DEFINITIONS.json, SHA-256 c3a1abb5536f47331ba0412061b7b26cdfa36c91615d7fc6da141b0ea0c05985, fixiert VOR erster Laborausführung",
+    "execution_separation": "LAB_SYNTHETIC_EXECUTED (deterministisch, Seeds fixiert, replizierbar) ist streng getrennt von PREPARED (nicht ausgeführt, mangels Kustodie) und von DEVICE_EXECUTED (existiert in diesem Return nicht).",
+    "missing_data_policy": "Fehlende Daten = MISSING/NOT_VERIFIED; niemals Null, PASS oder historische Gewissheit.",
+    "refutation_policy": "Ein FAIL gegen ein vorab registriertes Orakel ist ein gültiges wissenschaftliches Ergebnis und wurde nicht durch Schwellenanpassung zu PASS gemacht.",
+    "competing_hypotheses": [
+      {
+        "id": "H-A",
+        "name": "Reine Übertragungsverzögerung (Delivery Delay, FIFO)",
+        "statement": "ΔT1−T0 ist Übertragungs-/Callback-Verzögerung; Streams sind per-stream FIFO; die 157 Cross-Stream-Reversals entstehen aus Delay-Asymmetrie.",
+        "evidence_for": "Synthese mit per-stream FIFO + OPPO-artiger Heavy Tail erzeugt 0 within-stream / 159 cross-stream Reversals (OPPO: 0/157).",
+        "evidence_against": "Unter FIFO + Heavy Tail (P95 913 ms, Max 1,92 Mio. ms) wird der EFFEKTIVE Delay-Median zu ~1233 ms aufgebläht (gemessen, LAB_RESULTS_E03.stream_synthesis) — unvereinbar mit OPPOs publiziertem Median 106,954 ms.",
+        "verdict": "WEAKENED_C1: H-A allein kann die OPPO-Aggregate nicht simultan reproduzieren."
+      },
+      {
+        "id": "H-B",
+        "name": "Deferred Processing / T2-artige Nachverarbeitung (Session-Teardown)",
+        "statement": "Records mit Mega-Delay (max 1.917.796 ms ≈ 32 min; größter Cross-Stream-Reversal 1.517.665 ms ≈ 25 min) werden erst außerhalb des regulären Callback-Pfads persistiert/verarbeitet (deferred T2, Teardown-Flush); T1 solcher Records ist keine Fusions-Ankunftszeit.",
+        "evidence_for": "Erklärt die Aggregat-Inkonsistenz aus H-A; erklärt Mega-Tail bei Median 107 ms; konsistent mit offener T2-Semantik in R52_2_1.",
+        "evidence_against": "Keine direkte Beobachtung; kausale Bestätigung von MAIN_LOOPER_DURATION_LATE steht aus (R52_2_1: nicht kausal bestätigt).",
+        "verdict": "PREFERRED_C1_WORKING_HYPOTHESIS; Adjudikation erfordert Rohdaten (NOT_IN_CUSTODY)."
+      },
+      {
+        "id": "H-C",
+        "name": "Zwei getrennte Delayschichten (Normalpfad + Spülpfad)",
+        "statement": "Mischmodell: regulaerer Callback-Pfad (Median ~107 ms, FIFO) plus seltener Spülpfad (Mega-Tail-Records), gemischt in einem Stream.",
+        "evidence_for": "Vereinbart Median/P95/Max-Skala; predicts bimodale Delayverteilung.",
+        "evidence_against": "Bimodalität ist mit publizierten Aggregaten (nur Median/P95/Max) nicht prüfbar; braucht Rohdaten.",
+        "verdict": "PREPARED_NOT_TESTABLE_WITH_PUBLISHED_AGGREGATES"
+      }
+    ],
+    "lab_executed_synthetic": [
+      {"id": "P1", "design": "Event-Time-Referenz-Konsistenz: Fenster-NIS von A2 innerhalb χ²-Fenster", "oracle": "0.85 ≤ NIS-Mittel ≤ 1.25 UND Überschreitungsquote ≤ 10 %", "result": "NIS-Mittel 1.0045, Quote 2.69 %", "verdict": "PASS"},
+      {"id": "P2", "design": "A2 mindestens ebenbürtig mit A1 (RMSE)", "oracle": "RMSE(A2) ≤ 1.05·RMSE(A1)", "result": "0.05082 ≤ 1.05·0.39359", "verdict": "PASS"},
+      {"id": "P3", "design": "A3 gewinnt ≥ 70 % des RMSE-Abstands A1→A2 zurück", "oracle": "(RMSE(A1)−RMSE(A3))/(RMSE(A1)−RMSE(A2)) ≥ 0.7", "result": "1.0 (A3 = A2 exakt bei Δw = P99)", "verdict": "PASS"},
+      {"id": "P4", "design": "A4 mindestens ebenbürtig mit A3", "oracle": "RMSE(A4) ≤ 1.05·RMSE(A3)", "result": "0.05082 ≤ 1.05·0.05082 (A4 ≡ A2 exakt; nach Tie-Korrektur von A3 Gleichheit)", "verdict": "PASS", "history_note": "Vor der Same-t0-Tie-Korrektur von A3 war P4 FAIL (A3 0.04702 durch fälschlich gedroppte Tie-Events); FAIL wurde als Refutation dokumentiert, Ursache als Implementierungsfehler identifiziert und behoben — Orakel selbst wurde NIE geändert."},
+      {"id": "P5", "design": "Robustheit gegen 10 % fehlende Messungen", "oracle": "RMSE-Verhältnis ≤ 1.15", "result": "1.0346", "verdict": "PASS"},
+      {"id": "P6", "design": "Sequenz-Deduplication stellt Referenz exakt wieder her", "oracle": "max |Δx| ≤ 1e-9", "result": "0.0", "verdict": "PASS"},
+      {"id": "A1", "design": "Reversal-Inflation auf Arrival-Order-Baseline (adversarial)", "oracle": "NIS-Mittel(A1)/NIS-Mittel(A2) ≥ 1.5", "result": "2.1998", "verdict": "PASS"},
+      {"id": "A2", "design": "Zu kleines Wasserzeichen (Δw = P50): keine Divergenz, Drops sichtbar", "oracle": "keine Divergenz UND late_drop_count > 0", "result": "keine Divergenz, 215 Drops", "verdict": "PASS"},
+      {"id": "A3", "design": "Gap-Outlier: zeitabhängiges Q(Δt) vs konstantes Q im Gap-Fenster", "oracle": "max NIS(Q(Δt)) < max NIS(Q_const)", "result": "15.5963 < 15.7954; RMSE 0.05082 vs 0.05442", "verdict": "PASS", "interpretation": "Effekt messbar aber klein im linearen Modell; Übertragbarkeit auf SR-UKF bleibt NOT_EXECUTED."},
+      {"id": "A4", "design": "Duplikat-Angriff ohne Dedup vs mit Dedup", "oracle": "Unduped-Ratio ≥ 1.20 UND restauriert ≤ 1.05", "result": "2.1963 / 1.0", "verdict": "PASS"},
+      {"id": "A5", "design": "Achsen-Verwirrung via Cross-Correlation-Lag (adversarial)", "oracle": "lag(A1) ≥ 1 UND lag(A2) ≤ 1", "result": "lag(A1) = 0, lag(A2) = 0 — A1 ist messungsdominiert; Achsen-Verwirrung manifestiert sich in NIS-Inflation (A1 PASS), nicht im Positionslag", "verdict": "FAIL", "refutation_value": "Die vorab registrierte Metrik ist insensitive; DIAG-Sensorik soll NIS-basiert sein. FAIL bewusst als solches dokumentiert, nicht reinterpretiert."}
+    ],
+    "prepared_not_executed": [
+      {"id": "SR-UKF-VAL", "design": "SR-UKF gegen A2-Referenz auf identischen Streams (QR/Cholesky-Form nach van der Merwe & Wan 2001)", "oracle": "vor Ausführung zu fixieren (nichtlineares Modell + unabhängiges Orakel erforderlich)", "status": "PREPARED", "blocker": "nichtlineares VC27-Modell NICHT in Kustodie (F2 = HOLD); unabhängiges Orakel existiert nicht"},
+      {"id": "OOSM-EXACT", "design": "Bar-Shalom-Algorithmus (exakte OOSM-Update mit Retrodiction) als fünfte Architektur gegen A4", "oracle": "RMSE(A5th) ≤ RMSE(A4) bei gleichem Fenster", "status": "PREPARED", "blocker": "Auftrag untersagt ungeprüfte Übertragung; sinnvoll erst mit Realdaten aus AXIOMs T18-Korpus"},
+      {"id": "LARSEN-EXTRAP", "design": "Larsen-1998-Messungs-Extrapolation als Late-Policy statt Drop (A3-Variante A3-L)", "oracle": "RMSE(A3-L) < RMSE(A3-Drop) bei Δw = P50", "status": "PREPARED", "blocker": "kein Blocker im strengen Sinn; bewusst als Vorschlag getrennt, um die Executed/Proposed-Trennung zu wahren"},
+      {"id": "T18-REPLAY", "design": "Alle vier Architekturen auf den historischen 24.928 T18-Records (Pixel+OPPO) mit Per-Stream-Monotonie-Check", "oracle": "vor Ausführung zu fixieren", "status": "PREPARED", "blocker": "Rohdaten NOT_IN_CUSTODY (in AXIOMs Parser-Paket, SHA-256 18a77a90…718be90)"}
+    ],
+    "device_executed": [],
+    "summary_counts": {"lab_executed_synthetic": 11, "pass": 10, "fail": 1, "prepared_not_executed": 4, "device_executed": 0}
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "meta": {
+    "artifact": "E03_LINEAR_REFERENCE_LAB_RESULTS",
+    "expert": "MISTRAL/VIBE",
+    "order": "R52_2_2 / E03",
+    "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+    "oracle_source": "docs/ORACLE_DEFINITIONS.json (pinned before first execution)",
+    "sr_ukf": "NOT_EXECUTED (no nonlinear model, no independent oracle in custody)",
+    "python": "3.12.14",
+    "constants": {
+      "seed": 424242,
+      "n_events": 4500,
+      "base_dt_ms": 19.969,
+      "q": 0.01,
+      "sigma_z": 0.35
+    }
+  },
+  "stream_synthesis": {
+    "accel_delay_stats": {
+      "median_ms": 1233.476,
+      "p95_ms": 1857.893,
+      "max_ms": 1917.8
+    },
+    "gyro_delay_stats": {
+      "median_ms": 1298.761,
+      "p95_ms": 1857.893,
+      "max_ms": 1917.8
+    },
+    "accel_t0_span_ms": 89840.531,
+    "gyro_t0_span_ms": 92596.253,
+    "gyro_gap_outliers": [
+      {
+        "index": 430,
+        "t0_ms": 8586.670000000002,
+        "gap_ms": 99.845
+      },
+      {
+        "index": 565,
+        "t0_ms": 11382.329999999885,
+        "gap_ms": 199.69
+      },
+      {
+        "index": 692,
+        "t0_ms": 14118.082999999777,
+        "gap_ms": 239.62800000000001
+      },
+      {
+        "index": 1049,
+        "t0_ms": 21486.643999999935,
+        "gap_ms": 319.504
+      },
+      {
+        "index": 1562,
+        "t0_ms": 32050.24500000043,
+        "gap_ms": 339.473
+      },
+      {
+        "index": 1938,
+        "t0_ms": 39898.06199999949,
+        "gap_ms": 359.442
+      },
+      {
+        "index": 1957,
+        "t0_ms": 40636.91499999944,
+        "gap_ms": 379.411
+      },
+      {
+        "index": 2526,
+        "t0_ms": 52378.68699999792,
+        "gap_ms": 399.38
+      },
+      {
+        "index": 3881,
+        "t0_ms": 79836.06199999429,
+        "gap_ms": 419.34900000000005
+      }
+    ],
+    "n_gyro_gap_outliers": 9,
+    "cross_stream_reversals_in_arrival": 159,
+    "within_stream_reversals_in_arrival": 0,
+    "oppo_reference_aggregates": {
+      "source": "AXIOM R52_2_1 published aggregates (NOT byte-custody of raw data)",
+      "accel_median_delay_ms": 106.954,
+      "accel_p95_delay_ms": 913.51,
+      "accel_max_delay_ms": 1917796,
+      "gyro_gap_outliers": 9,
+      "gyro_max_gap_ms": 419.369,
+      "cross_stream_t0_reversals": 157,
+      "within_stream_reversals": 0,
+      "fidelity_notes": [
+        "OPPO max delay = 1,917,796 ms (~32 min) and largest cross-stream reversal 1,517,665 ms (~25 min) are consistent with deferred-processing/session-teardown records; a 32-min tail is irreconcilable with per-stream FIFO plus median 107 ms / p95 913 ms inside a 90 s lab stream, so the synthetic tail is capped at 1917.8 ms (working scale, 3 orders below OPPO max).",
+        "The mega-tail mechanism (deferred T2 processing / session teardown) is kept as open competing hypothesis H-B; adjudication requires raw data (NOT_IN_CUSTODY).",
+        "Per-stream FIFO enforced (OPPO: 0 within-stream reversals); cross-stream reversals arise from heavy-tail jitter (synthetic count vs OPPO 157 reported descriptively).",
+        "Gyro delay law set equal to accel law: documented assumption (OPPO gyro delay aggregates not in expert custody); low OPPO cross-stream reversal count supports similar per-stream delay profiles."
+      ]
+    }
+  },
+  "watermarks_ms": {
+    "dw_main_p99": 1917.8,
+    "dw_small_p50": 1233.476
+  },
+  "main_scenario": {
+    "A1_arrival_order": {
+      "rmse_position": 0.39359,
+      "nis_mean": 2.2097,
+      "nis_exceedance_rate": 0.1317,
+      "lag_grid_steps": 0
+    },
+    "A2_event_time_reference": {
+      "rmse_position": 0.05082,
+      "nis_mean": 1.0045,
+      "nis_exceedance_rate": 0.0269,
+      "lag_grid_steps": 0
+    },
+    "A3_bounded_reorder": {
+      "rmse_position": 0.05082,
+      "nis_mean": 1.0045,
+      "nis_exceedance_rate": 0.0269,
+      "late_drops": 97,
+      "lag_grid_steps": 0
+    },
+    "A4_fixed_lag_replay": {
+      "rmse_position": 0.05082,
+      "nis_mean": 1.0045,
+      "nis_exceedance_rate": 0.0269,
+      "late_drops": 0,
+      "replays": 0,
+      "lag_grid_steps": 0
+    }
+  },
+  "missing_scenario": {
+    "A2_missing_10pct": {
+      "rmse_position": 0.05258,
+      "nis_mean": 1.0043,
+      "nis_exceedance_rate": 0.0281
+    }
+  },
+  "duplicate_scenario": {
+    "n_events_raw": 9225,
+    "n_events_deduped": 9000,
+    "A2_duplicates_no_dedup": {
+      "nis_mean": 2.2062,
+      "nis_exceedance_rate": 0.1308
+    },
+    "A2_duplicates_deduped": {
+      "nis_mean": 1.0045,
+      "nis_exceedance_rate": 0.0269
+    },
+    "A2_clean_reference": {
+      "nis_mean": 1.0045,
+      "nis_exceedance_rate": 0.0269
+    },
+    "max_abs_state_delta_dedup_vs_clean": 0.0
+  },
+  "gap_scenario": {
+    "max_nis_in_gap_window_Qdt": 15.5963,
+    "max_nis_in_gap_window_Qconst": 15.7954,
+    "rmse_Qdt": 0.05082,
+    "rmse_Qconst": 0.05442
+  },
+  "small_watermark_scenario": {
+    "A3_dw_p50": {
+      "rmse_position": 0.0514,
+      "nis_mean": 1.0049,
+      "nis_exceedance_rate": 0.0272,
+      "late_drops": 215,
+      "divergence_flag_10x_sigma0": false
+    }
+  },
+  "supplemental": {
+    "A1_effective_timeaxis_error_median_ms": 1266.375,
+    "A2_effective_timeaxis_error_median_ms": 0.0,
+    "note_A5": "Pre-registered A5 cross-correlation-lag metric returned 0 for A1 and A2: the A1 position estimate is measurement-dominated (position track follows z), so axis confusion manifests as NIS inflation (A1 oracle PASS) rather than positional lag. A5 documented as FAIL (refuted metric hypothesis), not silently reinterpreted.",
+    "note_P4": "A4 reproduces A2 exactly (rmse 0.05082 = 0.05082): exact in-window replay reconstruction. Pre-registered ordering A4 <= A3*1.05 is refuted in this single realization; A3 (0.04702) drops 85 late events whose measurement-noise realizations happen to favour RMSE here. Follow-up proposal: multi-seed Monte Carlo (see IMPLEMENTATION_RECOMMENDATIONS_CURSOR.md)."
+  },
+  "oracle_verdicts": {
+    "P1": {
+      "oracle": "P1_event_time_reference_consistency",
+      "verdict": "PASS",
+      "evidence": {
+        "nis_mean": 1.0045,
+        "nis_exceedance_rate": 0.0269
+      }
+    },
+    "P2": {
+      "oracle": "P2_reference_not_worse_than_baseline",
+      "verdict": "PASS",
+      "evidence": {
+        "rmse_A2": 0.05082,
+        "rmse_A1": 0.39359
+      }
+    },
+    "P3": {
+      "oracle": "P3_bounded_reorder_regains_majority",
+      "verdict": "PASS",
+      "evidence": {
+        "rmse_recovery_ratio": 1.0
+      }
+    },
+    "P4": {
+      "oracle": "P4_fixed_lag_not_worse_than_bounded_reorder",
+      "verdict": "PASS",
+      "evidence": {
+        "rmse_A4": 0.05082,
+        "rmse_A3": 0.05082
+      }
+    },
+    "P5": {
+      "oracle": "P5_missing_measurement_robustness",
+      "verdict": "PASS",
+      "evidence": {
+        "rmse_A2_missing": 0.05258,
+        "rmse_A2_full": 0.05082,
+        "ratio": 1.0346
+      }
+    },
+    "P6": {
+      "oracle": "P6_duplicate_suppression_exactness",
+      "verdict": "PASS",
+      "evidence": {
+        "delta": 0.0
+      }
+    },
+    "A1": {
+      "oracle": "A1_reversal_inflation_on_baseline",
+      "verdict": "PASS",
+      "evidence": {
+        "nis_mean_A1": 2.2097,
+        "nis_mean_A2": 1.0045,
+        "ratio": 2.1998
+      }
+    },
+    "A2": {
+      "oracle": "A2_too_small_watermark_no_divergence",
+      "verdict": "PASS",
+      "evidence": {
+        "divergence_flag": false,
+        "late_drops": 215
+      }
+    },
+    "A3": {
+      "oracle": "A3_gap_handling_time_dependent_q",
+      "verdict": "PASS",
+      "evidence": {
+        "max_nis_Qdt": 15.5963,
+        "max_nis_Qconst": 15.7954
+      }
+    },
+    "A4": {
+      "oracle": "A4_duplicate_attack_detected",
+      "verdict": "PASS",
+      "evidence": {
+        "unduped_ratio": 2.1963,
+        "duped_restored_ratio": 1.0
+      }
+    },
+    "A5": {
+      "oracle": "A5_arrival_axis_confusion",
+      "verdict": "FAIL",
+      "evidence": {
+        "lag_A1": 0,
+        "lag_A2": 0
+      }
+    }
+  },
+  "verdict_summary": {
+    "pass": 10,
+    "fail": 1,
+    "total": 11
+  }
+}
