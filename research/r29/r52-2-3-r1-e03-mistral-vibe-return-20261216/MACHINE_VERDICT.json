@@ -1,0 +1,64 @@
+{
+  "object": "NEXUS_OMEGA_MISTRAL_VIBE_R52_2_3_R1_E03_RETURN_20261216_R0",
+  "expert": "MISTRAL/VIBE (Vibe Code, model zai-glm-5-3-flash-vibe-free)",
+  "mandate": "E03 - Event-Time, Reorder, SR-UKF: independent sorting and filter oracle",
+  "date": "2026-12-16",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "execution_class": "LAB_SYNTHETIC_EXECUTED",
+  "boundaries": {
+    "DEVICE_IO": false,
+    "ADB": false,
+    "APK_BUILD": false,
+    "APK_INSTALL": false,
+    "CALIBRATION_ADOPT": false,
+    "NEW_RUNTIME_FRAGMENTS": false,
+    "HISTORICAL_BOUNDS_REPRODUCED": false,
+    "TRUTH_AUTHORITY": "NONE"
+  },
+  "order_binding": {
+    "attachment_bytes": 47187,
+    "attachment_sha256": "e94288618903a901427a012ac9449e03e363aea0c51268c1e20441c3ce629fde",
+    "mandate_row": "E03 -> MISTRAL -> Event-Time, Reorder, SR-UKF -> independent sorting and filter oracle",
+    "packages_a_b_delta_audit": "NOT_IN_CUSTODY_NOT_VERIFIED (sandbox: links unresolvable)"
+  },
+  "results": {
+    "unittest_suite": {"tests_run": 18, "failures": 0, "errors": 0, "ok": true},
+    "positive_controls": "O01-O12 PASS",
+    "axiom_counterexamples_integrated": ["P01_sealed_reopen", "P03a_out_of_window_order", "P03b_identity_conflict"],
+    "watermark_method": {
+      "exhaustive_permutations": "120_OF_120_MATCH (binary search == brute force)",
+      "size_separation_example": {"L_max_ns": 1517, "DeltaW_min_ns": 1001, "separation_proven": true},
+      "tie_only_minimum_ns": 1,
+      "historical_oppo_bound_ns": 1497686147,
+      "historical_oppo_bound_status": "AXIOM_DECLARED_NOT_REPRODUCED_RAW_BYTES_NOT_IN_CUSTODY"
+    },
+    "filter_oracles": {
+      "F-O1_linear_equivalence_ukf_vs_joseph_kf": {"max_rel_deviation": 4.440692297930651e-09, "tolerance": 1e-08, "pass": true},
+      "F-O2_nis_consistency_dof1": {"mean_nis": 0.9560944547857152, "q99_tail_fraction": 0.006, "pass": true},
+      "F-O3_sqrt_factor_validity": {"all_diagonals_positive": true, "pass": true},
+      "F-O4_nonlinear_rmse_vs_dead_reckoning": {"rmse_filter": 0.0025996237318455413, "rmse_dead": 0.010294474390081156, "pass": true}
+    },
+    "mutation_harness": {
+      "reorder": {"detected": 8, "total": 8},
+      "filter": {"detected": 4, "total": 4},
+      "all_detected": true,
+      "documented_undetectable_by_construction": [
+        "Wc0 weight term (central sigma deviation = 0 in all covariance sums)",
+        "naive non-Joseph update algebraically identical to Joseph form at optimal gain (FM04a, negative result)",
+        "initial M02 detector was value-symmetric and had to be hardened (detector coverage lesson)"
+      ]
+    }
+  },
+  "deliverables_for_cursor": [
+    "e03_reorder_oracle.py as reference oracle (inclusive release, canonical tie order, separated identities, explicit late disposition, final flush)",
+    "AXIOM counterexamples P01/P03a/P03b + mutations M01-M08 as mandatory JVM regression ports",
+    "filter oracle F-O1..F-O4 with pre-fixed NIS chi-square thresholds (dof 1-3)",
+    "DeltaW as configuration; historical OPPO bound as qualified reference; PRODUCTION_WINDOW NOT_YET_QUALIFIED"
+  ],
+  "verdict": "E03_MANDAT_FULFILLED_LAB_SYNTHETIC_EXECUTED_C1",
+  "caveats": [
+    "All numbers describe executed synthetic-lab computations in this sandbox run only",
+    "No claim about device, build, physical, or historical-data behaviour",
+    "PR #515 read as AXIOM-declared context, not binary-hashed by this expert"
+  ]
+}

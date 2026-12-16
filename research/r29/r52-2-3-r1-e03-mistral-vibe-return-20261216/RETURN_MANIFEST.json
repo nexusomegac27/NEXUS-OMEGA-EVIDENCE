@@ -1,0 +1,58 @@
+{
+ "object": "NEXUS_OMEGA_MISTRAL_VIBE_R52_2_3_R1_E03_RETURN_20261216_R0",
+ "expert": "MISTRAL/VIBE",
+ "date": "2026-12-16",
+ "files": [
+  {
+   "file": "R52_2_3_R1_ORDER_ATTACHMENT_ORIGINAL.txt",
+   "bytes": 47187,
+   "sha256": "e94288618903a901427a012ac9449e03e363aea0c51268c1e20441c3ce629fde"
+  },
+  {
+   "file": "e03_reorder_oracle.py",
+   "bytes": 10305,
+   "sha256": "34d040806a92bbb78697b078b7f94a9ba189c27d60deeaaafde7ffc43f45beb4"
+  },
+  {
+   "file": "e03_filter_oracle.py",
+   "bytes": 16619,
+   "sha256": "0b22313970f4d7f169948dcf36cfb1942d67c4f1bc48fe4a4cb290475a505004"
+  },
+  {
+   "file": "e03_oracle_tests.py",
+   "bytes": 23713,
+   "sha256": "c7d3c65d32becabd3c9f3e3826d1abf46515c2aef2d5df30b4131464992971e0"
+  },
+  {
+   "file": "e03_oracle_results.json",
+   "bytes": 3092,
+   "sha256": "de6f9e81dffa0a48d9fdfdf55b2afbea96b5fddf275903c0dca79d7f43d5f289"
+  },
+  {
+   "file": "EXPERT_REPORT.md",
+   "bytes": 13899,
+   "sha256": "f945ddd4c3562a2fe6b999d3643e6d85b19da3b4c8fdf8dbd5700e1dc3d57370"
+  },
+  {
+   "file": "MACHINE_VERDICT.json",
+   "bytes": 3417,
+   "sha256": "ec90f13ec3134873a51479d031d84ff016a4ecaca82ef2d6efbe304cd2ed6b05"
+  },
+  {
+   "file": "SOURCE_LEDGER.json",
+   "bytes": 6121,
+   "sha256": "0a2c8e3e45df6404f1b12e92de1a43a8c15c5146fcc5f25487eab751594b2046"
+  },
+  {
+   "file": "RESEARCH_LOG.md",
+   "bytes": 7004,
+   "sha256": "179c20ffe0c3a12265444512514dd23e3648805fc76012ca73089dce48343842"
+  },
+  {
+   "file": "README.md",
+   "bytes": 3533,
+   "sha256": "fd6f234e44232b87b2994dbd346508d25256fc3066a1afab076b1aecf7885208"
+  }
+ ],
+ "note": "SHA256SUMS.txt and the ZIP are sealed after this manifest; they are self-excluded from their own manifest to avoid recursion."
+}
