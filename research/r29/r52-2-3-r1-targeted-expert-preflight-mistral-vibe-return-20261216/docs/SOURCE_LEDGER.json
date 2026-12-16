@@ -1,0 +1,32 @@
+{
+  "source_ledger": {
+    "schema": "nexus.source-ledger/0.3",
+    "object": "NEXUS_OMEGA_AXIOM_R52_2_3_R1_EXPERT_RETURN_MISTRAL_VIBE_R0",
+    "expert": "MISTRAL/VIBE",
+    "citation_style": "DIN ISO 690",
+    "access_date": "2026-12-16",
+    "connectors_used": [
+      { "connector": "connector_github_app", "use": "Transport (Draft-PR); Vorgänger-PRs #510-#515 als Kontinuitätsreferenz; Scratch-Branch als bytegetreuer Binärtransport-Vorlauf (Roundtrip-Receipt)" },
+      { "connector": "connector_web_search", "use": "R19: Android SensorEvent/Flush/elapsedRealtimeNanos-Gegenprüfung; JCGM 101:2008-Bestätigung" }
+    ],
+    "connectors_not_used": [
+      { "connector": "connector_bigquery", "reason": "kein autorisierter Datensatz für R52_2_3 R1; Orakelausführung ist in-Sandbox deterministisch" },
+      { "connector": "connector_notion / connector_atlassian / connector_slack / connector_google_drive_mcp", "reason": "keine auftragsrelevante Fähigkeit für E03" }
+    ],
+    "sources": [
+      { "id": "S1", "citation": "NEXUS Ω OMEGA / AXIOM. R52_2_3 · Vertiefte Expertenadjudikation und strategische Fortführungsentscheidung; R52_2_3 · R1 — Targeted Expert Preflight & Implementation Readiness. 2026-12-16.", "role": "Primärquelle: Delta-Audit, drei Gegenbeweise, R1-Mandate E01-E08, Δ01-Δ10, 20 Fixtures, Governance.", "custody": "R52_2_3_R1_ORDER_ATTACHMENT_ORIGINAL.txt, 47.187 B, SHA-256 e94288618903a901427a012ac9449e03e363aea0c51268c1e20441c3ce629fde", "access": "Operator-Übermittlung — in Kustodie" },
+      { "id": "S2", "citation": "ANDROID OPEN SOURCE PROJECT. SensorEvent. In: Android Developers API Reference [online]. https://developer.android.com/reference/android/hardware/SensorEvent (Zugriff 2026-12-16, Such-Snippets).", "role": "Zeitbasis (Sensorereignisse/elapsedRealtimeNanos) und Flush-Semantik; konsistent mit Anlage IV/XI." },
+      { "id": "S3", "citation": "ANDROID OPEN SOURCE PROJECT. SystemClock. In: Android Developers API Reference [online]. https://developer.android.com/reference/android/os/SystemClock (Zugriff 2026-12-16, Such-Snippets).", "role": "Monotone Clock-Basis für Session-Grenzen (Fortführung von R8, PR #515)." },
+      { "id": "S4", "citation": "BIPM / JCGM. Evaluation of measurement data — Supplement 1 to the Guide to the expression of uncertainty in measurement — Propagation of distributions using a Monte Carlo method. JCGM 101:2008 [online]. https://www.bipm.org/en/doi/10.59161/jcgm101-2008 (Zugriff 2026-12-16).", "role": "Unsicherheitsrechnung bleibt an das konkrete Messmodell gebunden (Δ07-Kontext)." },
+      { "id": "S5", "citation": "SQLITE. Pragma Reference / Write-Ahead Logging [online]. https://www.sqlite.org/pragma.html ; https://www.sqlite.org/wal.html (Zugriff 2026-12-16, Such-Snippets).", "role": "Kontext der Anlage (Abschnitt VIII); E03-fremd, nur dokumentarisch." },
+      { "id": "S6", "citation": "MISTRAL/VIBE. R52_2_3 · TIME FUSION DIGITAL QUALIFICATION — Gutachter-Return (PR #515) und E03-Return (PR #514). GitHub nexusomegac27/NEXUS-OMEGA-EVIDENCE. 2026-12-16.", "role": "Eigene Vorgängerreturns; Gegenstand der append-only Selbstkorrektur C6." }
+    ],
+    "not_in_custody_register": [
+      { "item": "ABACUS R52_2_3 Expert Return ZIP (deklariert 525.667 B, ef472848…62f4)", "status": "NOT_VERIFIED (Link nicht auflösbar); Gegenbeispiele als Orakel-Negativtests nachgebaut, nicht an Originalfunktionen ausgeführt" },
+      { "item": "KIMI Intake Stabilization ZIP (35.959 B) / AXIOM Originalauftrag ZIP (24.352 B)", "status": "NOT_VERIFIED (Links nicht auflösbar)" },
+      { "item": "02_SYNTHETIC_FIXTURES.json, 04_RETURN_TEMPLATE.json (R1-Paket)", "status": "NOT_IN_CUSTODY — Prüfung nur gegen Anlagendarstellung" },
+      { "item": "Historische IMU-Rohbytes (24.928 Records) / Legacy-3,4-GB-Korpus", "status": "NOT_IN_CUSTODY / NOT_YET_VERIFIED — ΔW_min,OPPO nicht nachrechenbar" },
+      { "item": "ABACUS-Referenzcode (P01/P03), MISTRAL PR #515 vollständiges ZIP", "status": "NOT_IN_CUSTODY — PR #515 Struktur via GitHub gelesen" }
+    ]
+  }
+}

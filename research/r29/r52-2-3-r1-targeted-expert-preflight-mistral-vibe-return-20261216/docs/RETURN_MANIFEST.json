@@ -1,0 +1,57 @@
+{
+  "return_manifest": {
+    "schema": "nexus.return-manifest/0.2",
+    "object": "NEXUS_OMEGA_AXIOM_R52_2_3_R1_EXPERT_RETURN_MISTRAL_VIBE_R0",
+    "responds_to_order": "NEXUS_OMEGA_AXIOM R52_2_3 Expert Delta Audit -> R52_2_3 R1 TARGETED EXPERT PREFLIGHT (Mandat E03; Cursor-Dispatch bleibt AXIOM vorbehalten)",
+    "expert": {
+      "instance": "MISTRAL/VIBE",
+      "agent": "Vibe (externer Software-Engineering-Agent, Mistral AI)",
+      "underlying_model": "zai-glm-5-3-flash-vibe-free",
+      "operator": "Alexander"
+    },
+    "verdict_code": "PASS_C1_R52_2_3_R1_E03_ORACLE_STACK_ALL_PASS_5_OF_5_MUTATIONS_KILLED_WITH_C6_AND_DELTA04K",
+    "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+    "mandatory_return_contents_check": {
+      "exakte_modell_und_quellenbindung": "SOURCE_LEDGER.json + Auftragsanlage in Byte-Kustodie (e9428861…9fde)",
+      "minimaler_implementierungsvorschlag": "EXPERT_REPORT.md Abschnitt 5 + lab/e03_reorder_oracle.py",
+      "ausfuehrbarer_testcode": "lab/e03_reorder_oracle.py (rein Python, deterministisch, --write)",
+      "orakel_vor_ausfuehrung_definiert": "RESEARCH_LOG R14 (Fixierung vor Ausführung); Ergebnisse ORACLE_TEST_RESULTS.json",
+      "positive_und_negative_kontrollen": "T1-T9 inkl. Negativpfade und beidseitiger Grenztest T5",
+      "mutationstests": "5 Mutationen, 5/5 getötet, failende Tests dokumentiert",
+      "gate_impact_matrix": "MACHINE_VERDICT.json (gate_impact, P01-P08)",
+      "offene_blocker": "EXPERT_REPORT.md Abschnitt 4",
+      "minimaler_cursor_folgeauftrag": "EXPERT_REPORT.md Abschnitt 5"
+    },
+    "files": [
+      { "path": "R52_2_3_R1_ORDER_ATTACHMENT_ORIGINAL.txt", "bytes": 47187, "sha256": "e94288618903a901427a012ac9449e03e363aea0c51268c1e20441c3ce629fde" },
+      { "path": "README.md", "bytes": 3608, "sha256": "13695ae8a3025b47d04861dc5897131bba2f4135a355bdc65a9a2597d89b7be9" },
+      { "path": "docs/EXPERT_REPORT.md", "sha256": "35791905c6342bd9645770017b2b7ec1de62c5ab4c4ceddfa19bc857094ae558" },
+      { "path": "docs/PREFLIGHT_REVIEW.md", "sha256": "63e3ffcb02b5b3fd8a4495da039be6182b4f0453971eec44db84ffce9d132ed3" },
+      { "path": "docs/RESEARCH_LOG.md", "sha256": "8c4506c4f74dec42d19917cc705cba654f0f60ce47037911545effc68be7be1c" },
+      { "path": "docs/ORACLE_TEST_RESULTS.json", "sha256": "6582c6dbc8c36803f19a9b3af8c00afe4af2c4af8e5f0da77e3662585449ebd0" },
+      { "path": "docs/MACHINE_VERDICT.json", "sha256": "07009f73209a5bd37ae94fd76e4193aa414b0771bedc8c100dd5c321d19f8ac9" },
+      { "path": "docs/SOURCE_LEDGER.json", "sha256": "fcab531036faeb738bf98cea07f0cc217a14bdbf3f793913915d349fe20fb801" },
+      { "path": "lab/e03_reorder_oracle.py", "sha256": "900abedcf011d0f657891d00bd22e3196139f0842758d55a7851f51902cc267c" }
+    ],
+    "sealing": {
+      "zip": "NEXUS_OMEGA_AXIOM_R52_2_3_R1_EXPERT_RETURN_MISTRAL_VIBE_R0.zip",
+      "sidecars": ".zip.sha256 (SHA-256 des ZIP) + .zip.b64 (base64-Transport; Byteidentität via SHA-256 prüfen)",
+      "self_hash_rule": "SHA256SUMS.txt enthält sich selbst NICHT; ZIP enthält SHA256SUMS.txt, nicht sich selbst",
+      "binary_transport_rule": "GitHub-API-Transport ist für Bytes >= 0x80 nicht bytegetreu (UTF-8); ZIP daher zusätzlich als base64-Sidecar; Roundtrip-Receipt: Scratch-Branch vibe/scratch-binary-roundtrip-test"
+    },
+    "boundaries_acknowledged": {
+      "F2_HOLD": "PRESERVED", "TYPE_C": "LOCKED", "DEVICE_IO": false, "ADB": false,
+      "APK_BUILD": false, "APK_INSTALL": false, "CALIBRATION_ADOPT": false,
+      "NEW_RUNTIME_FRAGMENTS": false, "R53_OPERATIONAL": "NOT_AUTHORIZED",
+      "CLAIM_PROMOTION": false, "TRUTH_AUTHORITY": "NONE",
+      "CORPUS_MERGE": "PROHIBITED_WITHOUT_PROVENANCE"
+    },
+    "transport": {
+      "mode": "AUTHORIZED_TRANSFER_PATH_REUSED",
+      "canonical": "GitHub-API-Handshake: Commit -> SHA-256-Manifest -> PR -> Empfaengerquittung -> AXIOM-Adjudikation im Repo nexusomegac27/NEXUS-OMEGA-EVIDENCE",
+      "precedent": "R29 via PR #511; R52 via PR #512; R52 Final via PR #513; R52_2_2 E03 via PR #514; R52_2_3 via PR #515 (operator-directed)",
+      "no_self_merge": true,
+      "receiver": "NEXUS_OPERATOR_AXIOM"
+    }
+  }
+}

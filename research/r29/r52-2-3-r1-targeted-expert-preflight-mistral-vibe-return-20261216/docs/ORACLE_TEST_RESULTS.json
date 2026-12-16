@@ -1,0 +1,112 @@
+{
+  "oracle_test_results": {
+    "schema": "nexus.oracle-results/0.1",
+    "artifact": "NEXUS_OMEGA_AXIOM_R52_2_3_R1_E03_ORACLE_RESULTS_MISTRAL_VIBE",
+    "expert": "MISTRAL/VIBE",
+    "generated": "2026-12-16",
+    "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+    "execution_note": "Orakellogik in der Vibe-Sandbox (TypeScript) ausgefuehrt; identische Referenzimplementierung in lab/e03_reorder_oracle.py fuer unabhaengige Wiederholung. Deterministisch, keine Zufallskomponenten.",
+    "reference_suite": {
+      "total_tests": 10,
+      "passed": 10,
+      "verdict": "ALL_PASS",
+      "tests": {
+        "T1_late_event_drop": {
+          "input": "arrival (t0=100,s0,seq1), (200,s0,seq2), (50,s1,seq1); dW=10",
+          "expected": "Ausgabe 100,200; late_dropped=1 (AXIOM-Gegenbeispiel P03; Referenzfehler war 100->50->200)",
+          "observed": { "output": [100, 200], "counters": { "offered": 3, "committed": 2, "late_dropped": 1 } },
+          "pass": true
+        },
+        "T2_identity_conflict_reject": {
+          "input": "(t0=100,s0,seq1,digest=dA), (t0=101,s0,seq1,digest=dB)",
+          "expected": "conflict_rejected=1, committed=1 (SAME_ID_DIFFERENT_BYTES: CONFLICT_REJECT)",
+          "observed": { "counters": { "offered": 2, "committed": 1, "conflict_rejected": 1 } },
+          "pass": true
+        },
+        "T3_idempotent_duplicate": {
+          "input": "(t0=100,s0,seq1,dA) zweimal",
+          "expected": "duplicate_idempotent=1, committed=1 (SAME_ID_SAME_BYTES: IDEMPOTENT)",
+          "observed": { "counters": { "offered": 2, "committed": 1, "duplicate_idempotent": 1 } },
+          "pass": true
+        },
+        "T4_sealed_absorbing": {
+          "input": "open, stop_request, stop_execute, stop_request, offer, stop_execute",
+          "expected": "final SEALED; 2 Guard-Verwerfungen; offer verworfen (delta(SEALED,e)=SEALED)",
+          "observed": { "final_state": "SEALED", "counters": { "stop_requests": 2, "stop_executions": 2, "offers_rejected": 1, "sealed_guard_rejections": 2 } },
+          "pass": true
+        },
+        "T5_boundary_true_minimum": {
+          "input": "Permutation 1 des 5-Ereignis-Datensatzes; Kandidaten [50000,100000,150000,200000,250000]",
+          "observed": { "dw_star_ns": 150000, "below_candidate_ns": 100000, "drops_at_star": 0, "drops_below": 1 },
+          "pass": true
+        },
+        "T6_final_flush_balance": {
+          "expected": "pending_at_close=0; N_offered = N_committed + N_rejected + N_late_dropped + N_duplicates",
+          "observed": { "counters": { "offered": 5, "committed": 5, "pending_at_close": 0 } },
+          "pass": true
+        },
+        "T7_large_window_no_spurious_drops": {
+          "observed": { "counters": { "offered": 5, "committed": 5, "late_dropped": 0 } },
+          "pass": true
+        },
+        "T8a_tie_order_within_release_batch": {
+          "input": "(500,s1,seq1),(500,s0,seq1),(500,s0,seq2); dW=1000 (gemeinsame Batch)",
+          "expected": "0:1 -> 0:2 -> 1:1 (STREAM_THEN_SEQUENCE)",
+          "observed": { "emission_order": "0:1|0:2|1:1" },
+          "pass": true
+        },
+        "T8b_t0_based_late_guard_keeps_simultaneous_events": {
+          "input": "dgl. mit dW=0 (Sofortfreigabe in Ankunftsordnung)",
+          "expected": "late_dropped=0, committed=3 (Delta-04-K: Late-Guard vergleicht nur t0)",
+          "observed": { "emission_order": "1:1|0:1|0:2", "late_dropped": 0 },
+          "pass": true
+        },
+        "T9_inclusive_release_at_exact_watermark": {
+          "input": "(1000,s0,seq1),(1000,s1,seq1); dW=0",
+          "expected": "emitted_pre_flush=2 (LESS_THAN_OR_EQUAL: Emission im Streaming, nicht erst im Flush)",
+          "observed": { "emitted_pre_flush": 2, "emitted_at_flush": 0 },
+          "pass": true
+        }
+      }
+    },
+    "mutation_tests": [
+      { "mutation_id": "M_NO_LATE_GUARD", "description": "Late-Guard entfernt", "killed": true, "failing_tests": ["T1"] },
+      { "mutation_id": "M_SEAL_REOPEN", "description": "SEALED reaktivierbar durch wiederholten STOP-Request", "killed": true, "failing_tests": ["T4"] },
+      { "mutation_id": "M_SORTKEY_IDENTITIY", "description": "Sortierschluessel als Recordidentitaet (T0 in der ID)", "killed": true, "failing_tests": ["T2"] },
+      { "mutation_id": "M_EXCLUSIVE_RELEASE", "description": "Exklusive Freigabe (t0 < wm statt t0 <= wm)", "killed": true, "failing_tests": ["T9"] },
+      { "mutation_id": "M_NO_FLUSH", "description": "Final-Flush entfernt", "killed": true, "failing_tests": ["T1", "T2", "T6", "T7", "T8a"] }
+    ],
+    "mutation_summary": { "mutations": 5, "killed": 5, "falsification_capability": "PROVEN" },
+    "permutation_study": {
+      "n_permutations": 120,
+      "n_events": 5,
+      "candidate_thresholds_ns": [50000, 100000, 150000, 200000, 250000],
+      "monotone_arrival": 1,
+      "lmax_equals_true_minimum": 63,
+      "lmax_greater_than_minimum": 56,
+      "lmax_smaller_than_minimum": 0,
+      "zero_drop_set_monotone_in_dw": true,
+      "finding": "L_max (maximale Inversionsspanne) ist hinreichende, aber im Allgemeinen nicht minimale Obergrenze. Das exakte Null-Drop-Minimum ist nur simulationsgetrieben (Release-Semantik + kanonische Tie-Ordnung) bestimmbar. Selbstkorrektur C6 gegenueber PR #515 (R11).",
+      "relation_to_axiom": "Praezisiert AXIOM Abschnitt IV (Delta dW_min = L_max gilt nicht allgemein): die Abweichung ist einseitig (L_max >= Minimum). Der historische OPPO-Wert 1497686147 ns bleibt der simulationsgetriebene Minimalwert und wird nicht ersetzt."
+    },
+    "calibration_rank_verification": {
+      "method": "exakt/analytisch (Blockargument + ganzzahlige Determinante + Gauge-Argumente)",
+      "tetraedrische_4x4_determinante": 256,
+      "results": [
+        { "model": "vollstaendig bekannte Referenz", "parameters": 12, "rank": 12, "nullity": 0, "confirmed": true },
+        { "model": "+ unbekannte Gravitationsskala", "parameters": 13, "rank": 12, "nullity": 1, "gauge": "(M,s) ~ (M/lambda, lambda*s)", "confirmed": true },
+        { "model": "+ unbekannte globale Rotation", "parameters": 15, "rank": 12, "nullity": 3, "gauge": "R rechtsseitig in M absorbierbar (SO(3))", "confirmed": true },
+        { "model": "+ Skala und Rotation", "parameters": 16, "rank": 12, "nullity": 4, "confirmed": true }
+      ],
+      "three_poses": { "rank_design_submatrix": 3, "rank_X": 9, "identifiable": false },
+      "verdict": "CONFIRMS_AXIOM_RANK_TABLE"
+    },
+    "documentary_arithmetic_crosscheck": {
+      "archive_bytes_sum": { "computed": 585978, "declared": 585978, "match": true },
+      "abacus_balance": { "pass": 43, "blocked": 89, "total": 132, "pct_pass": 32.58, "pct_blocked": 67.42, "match": true },
+      "watermark_inclusive_exclusive_gap_1ns": true,
+      "dw_min_le_max_delay": { "dw_min_ns": 1497686147, "max_delay_ns": 1517664636, "consistent": true },
+      "kimi_role_bytes": { "expert_order": 41152, "transition": 13503, "sealed_zip": 24352 }
+    }
+  }
+}
