@@ -1,0 +1,34 @@
+{
+  "source_ledger": {
+    "schema": "nexus.source-ledger/0.3",
+    "object": "NEXUS_OMEGA_AXIOM_R52_2_3_GUTACHTER_RETURN_MISTRAL_VIBE_R0",
+    "expert": "MISTRAL/VIBE",
+    "citation_style": "DIN ISO 690",
+    "access_date": "2026-12-16",
+    "connectors_used": [
+      {"connector": "connector_web_search", "use": "R8 SystemClock-Monotonie; R9 ANDROID_ID/SSAID-Versionierung (Verifikation der GLM-Korrektur); R10 SQLite-WAL-Crash-Recovery"},
+      {"connector": "connector_github_app / gh CLI", "use": "Transport (Draft-PR); Vorgänger-PRs #511-#514 als Kontinuitätsreferenz"}
+    ],
+    "connectors_not_used": [
+      {"connector": "connector_bigquery", "reason": "kein autorisierter Datensatz für R52_2_3; keine Freigabe für private Daten; keine Aufgabenrelevanz (Watermark-Verifikation ist in-Sandbox)"},
+      {"connector": "connector_notion / connector_atlassian", "reason": "keine auftragsrelevante Fähigkeit"}
+    ],
+    "sources": [
+      {"id": "S1", "citation": "ANDROID OPEN SOURCE PROJECT. SystemClock. In: Android Developers API Reference [online]. https://developer.android.com/reference/android/os/SystemClock (Zugriff 2026-12-16, Such-Snippets).", "role": "P01: garantiert monotone Clock (elapsedRealtimeNanos, inkl. Deep Sleep)."},
+      {"id": "S2", "citation": "GOOGLE. Changes to Device Identifiers in Android O. In: Android Developers Blog [online]. 2017. https://android-developers.googleblog.com/2017/04/changes-to-device-identifiers-in.html (Zugriff 2026-12-16, Such-Snippets).", "role": "R9: ANDROID_ID/SSAID seit Android 8 pro App-Signing-Key+User — bestätigt AXIOMs GLM-Korrektur."},
+      {"id": "S3", "citation": "GOOGLE. Settings.Secure. In: Android Developers API Reference [online]. https://developer.android.com/reference/android/provider/Settings.Secure (Zugriff 2026-12-16, Such-Snippets).", "role": "R9 Ergänzung: 'Values of ANDROID_ID are scoped by signing key and user'."},
+      {"id": "S4", "citation": "SQLITE. Write-Ahead Logging [online]. https://www.sqlite.org/wal.html (Zugriff 2026-12-16, Such-Snippets).", "role": "P06: WAL-Crash-Recovery beim ersten neuen Connection-Open."},
+      {"id": "S5", "citation": "SQLITE. Atomic Commit In SQLite [online]. https://www.sqlite.org/atomiccommit.html (Zugriff 2026-12-16, Such-Snippets).", "role": "P06: Atomicity-Grundlage (bereits in R52_2_1-Auftrag referenziert)."},
+      {"id": "S6", "citation": "NEXUS Ω OMEGA / AXIOM. R52_2_2 Expertenadjudikation → R52_2_3 Implementierungsqualifikation (Auftragsanlage). 2026-12-16.", "role": "Primärquelle: P00-P08-Struktur, ΔW_min,OPPO = 1.497.686.147 ns, Expertenkorrekturen inkl. Einheitenkorrektur ×1.000.", "custody": "R52_2_3_ORDER_ATTACHMENT_ORIGINAL.txt, 13.503 B, SHA-256 babb3f45bcdfabc85ac871ff74ab79ab8145847375f5737a19d3d0ebe8827a56", "access": "Operator-Übermittlung — in Kustodie"},
+      {"id": "S7", "citation": "NEXUS Ω OMEGA / AXIOM. NEXUS_OMEGA_AXIOM_R52_2_3_TIME_FUSION_DIGITAL_QUALIFICATION_ORDER_20261216_R0.zip.", "role": "Versiegelter Cursor-Auftrag (00_CURSOR_ORDER.md … 07_GATE_DELTA_AND_RETURN_TEMPLATE.json).", "custody": "NOT_IN_CUSTODY; deklariert 24.352 B, SHA-256 04a46cd28a2576d6e564f5008150d602708b19592f983ad4571abf05e870c9c0", "access": "Sandbox-Link nicht auflösbar → NOT_VERIFIED"},
+      {"id": "S8", "citation": "NEXUS Ω OMEGA / AXIOM. NEXUS_OMEGA_AXIOM_R52_2_2_EXPERT_INTAKE_ADJUDICATION_20261216_R0.zip.", "role": "Adjudikationspaket inkl. Korrekturen an Expertenbefunden.", "custody": "NOT_IN_CUSTODY; deklariert 16.951 B, SHA-256 fcf01c015447fdcaa5b6bb7f7c8011e12d92bd0ee38cb6b9448c89b5f4010c24", "access": "Sandbox-Link nicht auflösbar → NOT_VERIFIED"}
+    ],
+    "not_in_custody_register": [
+      {"item": "R52_2_2 Adjudikationspaket (ZIP + Sidecar)", "status": "NOT_VERIFIED (Link nicht auflösbar)"},
+      {"item": "R52_2_3 Cursor-Auftragspaket (ZIP + Sidecar, 8 Dateien)", "status": "NOT_VERIFIED (Link nicht auflösbar); Struktur aus Auftragsanlage"},
+      {"item": "Historische IMU-Rohbytes (24.928 Records)", "status": "NOT_IN_CUSTODY — ΔW_min,OPPO nicht nachrechenbar"},
+      {"item": "VC27-Quellbaum / Legacy-3,4-GB-Korpus", "status": "NOT_IN_CUSTODY / NOT_YET_VERIFIED"},
+      {"item": "06_ORIGINAL_GATE_MATRIX.json, 07_GATE_DELTA_AND_RETURN_TEMPLATE.json", "status": "NOT_IN_CUSTODY — Gate-Delta nur strukturell bewertbar"}
+    ]
+  }
+}

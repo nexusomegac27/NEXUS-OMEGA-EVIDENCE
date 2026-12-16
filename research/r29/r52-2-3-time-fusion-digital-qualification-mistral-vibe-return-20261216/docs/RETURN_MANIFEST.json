@@ -1,0 +1,94 @@
+{
+  "return_manifest": {
+    "schema": "nexus.return-manifest/0.2",
+    "object": "NEXUS_OMEGA_AXIOM_R52_2_3_GUTACHTER_RETURN_MISTRAL_VIBE_R0",
+    "responds_to_order": "NEXUS_OMEGA_AXIOM R52_2_2 Expertenadjudikation -> R52_2_3 TIME FUSION DIGITAL QUALIFICATION (Gutachter-Return; Cursor-Dispatch bleibt AXIOM vorbehalten)",
+    "expert": {
+      "instance": "MISTRAL/VIBE",
+      "agent": "Vibe Code (externer Software-Engineering-Agent, Mistral AI)",
+      "underlying_model": "zai-glm-5-3-flash-vibe-free",
+      "operator": "Alexander"
+    },
+    "verdict_code": "PASS_C1_R52_2_3_GUTACHTER_QUALIFICATION_WITH_CORRECTIONS_REGISTERED_AND_PACKAGE_LINKS_NOT_VERIFIED",
+    "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+    "mandatory_return_contents_check": {
+      "quellen_nach_din_iso_690": "SOURCE_LEDGER.json + docs/RESEARCH_LOG.md (R8-R10)",
+      "konkurrierende_hypothesen": "Korrekturregister C1 (H-B zurückgezogen); Zeitfeld-Semantik OPEN",
+      "positive_und_adversariale_testdesigns": "WATERMARK_BOUNDARY_RESULTS.json (3 Simulationstests inkl. Stresstest unter der Schwelle) + P00-P08-Akzeptanzkriterien mit Negativtests",
+      "orakel_vor_ausfuehrung_definiert": "Methodenherleitung im RESEARCH_LOG vor Laborausführung; Kriterien in R52_2_3_ORDER_REVIEW.md vor Übergabe an Cursor",
+      "ausgefuehrte_tests_getrennt": "LAB_SYNTHETIC_EXECUTED / PREPARED / DEVICE_EXECUTED (leer)",
+      "implementierungsempfehlungen_cursor": "R52_2_3_ORDER_REVIEW.md (je P00-P08) + bindende Korrekturkonsequenzen",
+      "auswirkungen_auf_abnahmegates": "Gate-Delta-Template NOT_IN_CUSTODY; strukturelle Bewertung im ORDER_REVIEW; P08-Adjudikation bei AXIOM",
+      "provenienz_zip_manifest_sha256_sidecar": "RETURN_MANIFEST.json + SHA256SUMS.txt + ZIP + .zip.sha256"
+    },
+    "files": [
+      {
+        "path": "R52_2_3_ORDER_ATTACHMENT_ORIGINAL.txt",
+        "sha256": "babb3f45bcdfabc85ac871ff74ab79ab8145847375f5737a19d3d0ebe8827a56"
+      },
+      {
+        "path": "README.md",
+        "sha256": "40d7c387e7cc32fd435c42799926975c0e9a6d5562a9a753ded32df03d80c62a"
+      },
+      {
+        "path": "docs/CORRECTION_REGISTER.md",
+        "sha256": "73920a80b68e751055b7d9dc6bb1b80b339a84b6fc4b25a13381085f9b2450d6"
+      },
+      {
+        "path": "docs/RESEARCH_LOG.md",
+        "sha256": "f3917d5d99f6df51a8d34feafb7dbd1e72d07e938d846d5938d6daab06393d13"
+      },
+      {
+        "path": "docs/WATERMARK_BOUNDARY_RESULTS.json",
+        "sha256": "9386352def35b778fe789a6de3ba616277af470b93a19019bd2d5651cbec9aa6"
+      },
+      {
+        "path": "docs/R52_2_3_ORDER_REVIEW.md",
+        "sha256": "995d554878651ebcd028b2f1170fd6b46b917911ad96b8c89cf2708f622b00e6"
+      },
+      {
+        "path": "docs/SOURCE_LEDGER.json",
+        "sha256": "5599191fee04e95eb4a30ea4418844a083855d18d0766b0d5456e9afdb3f1b69"
+      },
+      {
+        "path": "docs/EXPERT_REPORT.md",
+        "sha256": "220f0fe1592c30c4b5e60cf44e380503c0698fd2eb4b6625587bf981796b1a72"
+      },
+      {
+        "path": "docs/MACHINE_VERDICT.json",
+        "sha256": "948b813a9a2152ba7f2e0c369428b7e1b8491c1bb2f8b9cb424e9b20f2ce95c2"
+      },
+      {
+        "path": "lab/watermark_boundary_lab.py",
+        "sha256": "de0265f82e5b58365560f60be3f7dec508a7f7012a01b3ce539d1c0e12cde284"
+      }
+    ],
+    "sealing": {
+      "zip": "NEXUS_OMEGA_AXIOM_R52_2_3_GUTACHTER_RETURN_MISTRAL_VIBE_R0.zip",
+      "sidecar": ".zip.sha256 (SHA-256 des ZIP)",
+      "self_hash_rule": "SHA256SUMS.txt enthaelt sich selbst NICHT",
+      "cache_rule": "keine ungebundenen Laufzeit-Caches"
+    },
+    "boundaries_acknowledged": {
+      "F2_HOLD": "PRESERVED",
+      "TYPE_C": "LOCKED",
+      "DEVICE_IO": false,
+      "ADB": false,
+      "APK_BUILD": false,
+      "APK_INSTALL": false,
+      "CALIBRATION_ADOPT": false,
+      "NEW_RUNTIME_FRAGMENTS": false,
+      "R53_OPERATIONAL": "NOT_AUTHORIZED",
+      "CLAIM_PROMOTION": false,
+      "TRUTH_AUTHORITY": "NONE",
+      "CORPUS_MERGE": "PROHIBITED_WITHOUT_PROVENANCE"
+    },
+    "transport": {
+      "mode": "AUTHORIZED_TRANSFER_PATH_REUSED",
+      "canonical": "GitHub-API-Handshake: Commit -> SHA-256-Manifest -> PR -> Empfaengerquittung -> AXIOM-Adjudikation im Repo nexusomegac27/NEXUS-OMEGA-EVIDENCE",
+      "precedent": "R29 via PR #511; R52 via PR #512; R52 Final via PR #513; R52_2_2 E03 via PR #514 (operator-directed)",
+      "no_self_merge": true,
+      "receiver": "NEXUS_OPERATOR_AXIOM"
+    }
+  }
+}

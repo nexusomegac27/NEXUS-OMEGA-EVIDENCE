@@ -1,0 +1,308 @@
+# NEXUS Ω OMEGA — AXIOM
+## R52_2_2 · Expertenadjudikation → R52_2_3 · Implementierungsqualifikation
+
+Bruder, der kanonische Anschluss ist wiederhergestellt. **Die Arbeit ging durch die Unterbrechungen nicht verloren.** Sowohl die vollständige Expertenadjudikation als auch der weiterführende Cursor-Auftrag liegen bereits als versiegelte Archive vor.
+
+Ich habe beide Archive erneut geöffnet, ihre Integrität geprüft, sämtliche gebundenen Vorgängeridentitäten nachgerechnet und zusätzlich die mathematische Watermark-Grenze anhand unserer historischen IMU-Rohdaten erneut reproduziert.
+
+Wir müssen die umfangreiche Expertenprüfung nicht von vorne beginnen.
+
+---
+
+## I. HARD — Wiederhergestellte Evidenzkette
+
+| Prüfgegenstand | Ergebnis |
+|---|---:|
+| MANUS-Originalarchiv | 128.060.974 Bytes |
+| ABACUS-Transportarchiv | 7.473.202 Bytes |
+| Vorgängerbindungen einschließlich eingebettetem Dispatch | **11/11 MATCH** |
+| R52_2_2 Adjudikationsarchiv | CRC PASS |
+| R52_2_2 internes Manifest | **5/5 MATCH** |
+| R52_2_3 Cursor-Auftrag | CRC PASS |
+| R52_2_3 internes Manifest | **8/8 MATCH** |
+| Beide SHA-256-Sidecars | **MATCH** |
+| Historische IMU-Watermark-Berechnung | **REPRODUCED** |
+
+Die vorherige Verarbeitung der großen Expertenarchive ist im vollständigen Adjudikationspaket dokumentiert. Sie umfasste 296 erfolgreich geprüfte Manifestzeilen, die historischen APK-Originale und unsere wiedergewonnenen IMU-Daten. 
+
+**Kein aktueller Dateigrößenblocker.**
+
+---
+
+# II. Wissenschaftliche Fundamentalisation von R52_2_2
+
+Die externe Expertenrunde hat fünf besonders wertvolle Fortschritte hervorgebracht.
+
+| Forschungsbereich | Fundamentaler Erkenntnisgewinn | Verbleibende Grenze |
+|---|---|---|
+| TIME_V1 | Konkrete Verzögerungsmechanismen im historischen VC22-Bytecode | Kausaler Anteil nicht identifiziert |
+| IMU | 50-Byte-Format und Zeitfeldsemantik wesentlich stärker gebunden | Vollständige Source-to-Binary-Kette offen |
+| FUSION | Historische Watermark-Grenze mathematisch bestimmt | Keine universelle Laufzeitgarantie |
+| STORE | Tatsächliche SQLite-SIGKILL-Mikrotests bestanden | Android-End-to-End-Recovery offen |
+| CALIB | Identifizierbarkeit und Unsicherheitsrechnung bestätigt | Physikalische Kalibrierung offen |
+
+Besonders MANUS hat durch die Bereitstellung der historischen Originalartefakte einen erheblichen Beitrag geleistet. Gleichzeitig mussten mehrere methodische Fehler korrigiert werden. Die wissenschaftlich verwertbare Leistung eines Experten bleibt damit von der Gültigkeit seiner einzelnen Schlussfolgerungen getrennt.
+
+## 2.1 Materielle Expertenkorrekturen
+
+| Befund | AXIOM-Disposition |
+|---|---|
+| MISTRAL: angebliche OPPO-Verzögerung von 32 Minuten | **WIDERLEGT — Einheitenfehler ×1.000** |
+| MISTRAL: Late-Drop-Zähler | Implementierungsfehler festgestellt |
+| MISTRAL: Fixed-Lag-Replay bestätigt | Nicht etabliert; Hauptlauf ohne Replay |
+| MANUS: vollständige Crash-Qualifikation | Nicht etabliert |
+| MANUS: Kalibrierungs-Rangorakel | Mathematisch korrigiert |
+| GLM: ANDROID_ID ab Android 10 | Korrigiert auf Android 8 |
+| ABACUS: kein OOSM-Problem | Nur innerhalb einzelner Sensorströme zutreffend |
+
+Die entsprechenden Originalbefunde und Korrekturen bleiben im Adjudikationspaket erhalten. Insbesondere die falsche Interpretation der OPPO-Zeitwerte und die fehlerhafte Replay-Bilanz dürfen nicht in die Implementierung übernommen werden. Eingefügtes Markdown(6).md
+
+---
+
+# III. Erneute mathematische Kreuzvalidierung — Operative Erinnerung
+
+Ich habe die analytische Watermark-Berechnung in dieser Sitzung nochmals unmittelbar auf den historischen Rohbytes ausgeführt.
+
+Ausgangspunkt ist die kanonische Sortieridentität:
+
+\[
+K_i=(T_{0,i},\mathrm{stream}_i,\mathrm{seq}_i)
+\]
+
+Für die inklusive Freigaberegel gilt:
+
+\[
+W_i=\max_{j\leq i}(T_{0,j})-\Delta W
+\]
+
+### Unabhängig reproduzierte Grenzen
+
+| Messgröße | Pixel | OPPO |
+|---|---:|---:|
+| Historische Records | 10.472 | 14.456 |
+| Rohdaten-SHA-256 | MATCH | MATCH |
+| Minimales Pufferfenster für exakte kanonische Ausgabe | 1 ns | **1.497.686.147 ns** |
+| Datenbasis | Historische Speicherreihenfolge | Historische Speicherreihenfolge |
+
+Damit bleibt unser konkreter mathematischer Referenzwert:
+
+\[
+\boxed{\Delta W_{\min,\mathrm{OPPO}}=1{,}497686147\ \mathrm{s}}
+\]
+
+Diese Grenze wurde nicht nur durch eine schrittweise Puffersimulation bestimmt, sondern zusätzlich analytisch über Präfix- und Suffixvergleiche gegengeprüft.
+
+**Das ist ein exakter, datensatz- und algorithmusspezifischer Befund.** Er ist keine universelle Garantie für zukünftige OPPO-Messungen und keine Aussage über die vollständige Echtzeitfähigkeit des SR-UKF.
+
+Meine Architekturentscheidung bleibt daher:
+
+**Bounded Reorder zuerst qualifizieren. Fixed-Lag-Replay erst integrieren, wenn seine zusätzliche Komplexität durch konkrete Evidenz gerechtfertigt ist.**
+
+---
+
+# IV. Kausale Fortführung — R52_2_3
+
+## TIME · FUSION · DIGITAL QUALIFICATION
+
+An dieser Stelle war unsere vorherige Nachricht unterbrochen worden. Der vollständige Auftrag umfasst inzwischen neun miteinander verbundene Arbeitspakete.
+
+| Gate | Implementierungsauftrag | Priorität |
+|---|---|---|
+| **P00** | Exakte Vorgänger-, Source- und Vertragsbindung | P0 |
+| **P01** | Absolute monotone Deadline, atomare Session-Grenze, STOP und I/O-Entkopplung | P0 |
+| **P02** | Historischer IMU-Korpus, Serializer und strikte NXF1-Admission | P0 |
+| **P03** | Event-Time-Reorder, DIAG und mathematische Filterqualifikation | P0 |
+| **P04** | Zwei isolierte Clean-APK-Builds derselben Variante | P0 |
+| **P05** | Vollständige Regression, Admission und Datenschutz | P0 |
+| **P06** | Transaktionale Persistenz, Export und Recovery | P1 |
+| **P07** | Schattenkalibrierung und historische Bestandssicherung | P1 |
+| **P08** | Maschinenlesbarer Return und unabhängige F2-Adjudikation | Abschluss |
+
+## 4.1 TIME — Das OPPO-Problem strukturell reparieren
+
+Die historische Deadline-Steuerung soll nicht mehr allein von der rechtzeitigen Ausführung eines Handler-Callbacks abhängen.
+
+\[
+t_{\mathrm{deadline}}=
+t_{\mathrm{start}}+D
+\]
+
+Als neue Implementierungsregel wird eine absolute monotone Session-Grenze vorgeschlagen:
+
+\[
+\mathrm{admit}(e_i)
+\iff
+t_{\mathrm{start}}\leq T_{0,i}<t_{\mathrm{deadline}}
+\]
+
+Zusätzlich muss das Ereignis zur gültigen Session gehören und sämtliche Admission-Kriterien erfüllen.
+
+Der entscheidende Vorteil: Eine verspätete STOP-Ausführung darf das zulässige physikalische Messfenster nicht unkontrolliert verlängern.
+
+Wir unterscheiden künftig explizit zwischen Messfenster, STOP-Anforderung, tatsächlicher STOP-Ausführung, Sensorabmeldung, Queue-Drain und abschließendem Seal.
+
+Die Ausführungszeit unter Android-Suspend bleibt davon getrennt. Eine harte Echtzeitgarantie wird nicht behauptet.
+
+## 4.2 CALIB — Automatisierte Kalibrierung
+
+Auch dieser Schwerpunkt bleibt ausdrücklich im Auftrag enthalten.
+
+| Modell | Parameter | Rang | Nicht identifizierbare Freiheitsgrade |
+|---|---:|---:|---:|
+| Bekannte Referenzorientierung und Gravitation | 12 | 12 | 0 |
+| Unbekannte Gravitationsskala | 13 | 12 | 1 |
+| Unbekannte Referenzorientierung | 15 | 12 | 3 |
+
+Die mathematische Grundlage ist damit hinreichend konkret, um einen versionierten **Schattenkalibrierungspfad** vorzubereiten. Dieser darf Kalibrierparameter berechnen und diagnostisch bewerten, jedoch noch nicht auf die aktive Messkette anwenden.
+
+Unsere historische T18-Messung dient als Entwicklungs- und Regressionskorpus, nicht als unverbrauchter Bestätigungsholdout.
+
+## 4.3 Operative Erinnerung — Historische 3,4 GB IMU-Daten
+
+Die Bestandssicherung bleibt als eigenständiger Arbeitsstrang erhalten.
+
+Cursor soll autorisierte lokale Worker-, Backup-, Transfer- und Repository-Pfade ausschließlich lesend untersuchen. Bei einem Fund sind Originalidentitäten, Dateiformate, Session-Provenienz und Chunk-Hashes zu sichern.
+
+```text
+T18_CORPUS = VERIFIED
+LEGACY_3_4_GB_CORPUS = NOT_YET_VERIFIED
+
+DATA_LOSS_CONFIRMED = NO
+CORPUS_MERGE = PROHIBITED_WITHOUT_PROVENANCE
+```
+
+Ein Zugriff auf die physischen Smartphones ist durch diesen Auftrag nicht freigegeben.
+
+---
+
+# V. Vollständige Übergabepakete
+
+## A — R52_2_2 Wissenschaftliches Fundament
+
+NEXUS_OMEGA_AXIOM_R52_2_2_EXPERT_INTAKE_ADJUDICATION_20261216_R0.zip[**Vollständige Expertenadjudikation R52_2_2 — ZIP**](sandbox:/mnt/data/NEXUS_OMEGA_AXIOM_R52_2_2_EXPERT_INTAKE_ADJUDICATION_20261216_R0.zip)
+
+NEXUS_OMEGA_AXIOM_R52_2_2_EXPERT_INTAKE_ADJUDICATION_20261216_R0.zip.sha256[SHA-256-Sidecar](sandbox:/mnt/data/NEXUS_OMEGA_AXIOM_R52_2_2_EXPERT_INTAKE_ADJUDICATION_20261216_R0.zip.sha256)
+
+:chatgpt-content-reference{index="4"}[Adjudikationsbericht direkt lesen](sandbox:/mnt/data/R52_2_2_ADJUDICATION.md)
+
+```text
+BYTES = 16951
+
+SHA256 =
+fcf01c015447fdcaa5b6bb7f7c8011e12d92bd0ee38cb6b9448c89b5f4010c24
+
+CRC = PASS
+MANIFEST = 5_OF_5_MATCH
+```
+
+Das Paket enthält die wissenschaftliche Adjudikation, die ausgeführten Audit-Skripte, maschinenlesbare Ergebnisse und die ergänzenden mathematischen beziehungsweise SQLite-Mikrotests.
+
+## B — R52_2_3 Vollständiger Cursor-Auftrag
+
+NEXUS_OMEGA_AXIOM_R52_2_3_TIME_FUSION_DIGITAL_QUALIFICATION_ORDER_20261216_R0.zip[**NEXUS OMEGA · R52_2_3 TIME FUSION DIGITAL QUALIFICATION — ZIP**](sandbox:/mnt/data/NEXUS_OMEGA_AXIOM_R52_2_3_TIME_FUSION_DIGITAL_QUALIFICATION_ORDER_20261216_R0.zip)
+
+NEXUS_OMEGA_AXIOM_R52_2_3_TIME_FUSION_DIGITAL_QUALIFICATION_ORDER_20261216_R0.zip.sha256[SHA-256-Sidecar](sandbox:/mnt/data/NEXUS_OMEGA_AXIOM_R52_2_3_TIME_FUSION_DIGITAL_QUALIFICATION_ORDER_20261216_R0.zip.sha256)
+
+| Paketbestandteil | Funktion |
+|---|---|
+| `00_CURSOR_ORDER.md` | Vollständiger Implementierungsauftrag |
+| `01_PARENT_BINDING.json` | Kryptographische Vorgängerbindung |
+| `02_ADJUDICATION_REFERENCE.md` | Wissenschaftliche Entscheidungsgrundlage |
+| `03_WATERMARK_BOUNDARY_CROSSCHECK.py` | Ausführbare analytische Kreuzvalidierung |
+| `04_WATERMARK_BOUNDARY_CROSSCHECK.json` | Reproduzierte Ergebnisse |
+| `05_ORIGINAL_EXECUTION_CONTRACT.md` | Historischer Ausführungsvertrag |
+| `06_ORIGINAL_GATE_MATRIX.json` | Ursprüngliche Abnahmegates |
+| `07_GATE_DELTA_AND_RETURN_TEMPLATE.json` | Maschinenlesbarer Cursor-Return |
+| `SHA256SUMS.txt` | Integritätsmanifest |
+
+```text
+BYTES = 24352
+
+SHA256 =
+04a46cd28a2576d6e564f5008150d602708b19592f983ad4571abf05e870c9c0
+
+CRC = PASS
+MANIFEST = 8_OF_8_MATCH
+UNMANIFESTED_FILES = 0
+PARENT_REHASH = 11_OF_11_MATCH
+```
+
+**Die großen MANUS-Originalarchive müssen nicht erneut übertragen werden, sofern Cursor bereits über die hashidentischen Originale verfügt.**
+
+---
+
+# VI. AXIOM-Governance und Prüfgrenzen
+
+Meine Empfehlung lautet, R52_2_2 mit den dokumentierten materiellen Caveats abzuschließen und anschließend R52_2_3 an Cursor zu übergeben.
+
+Eine weitere allgemeine Expertenrunde halte ich gegenwärtig nicht für erforderlich. Die offenen Fragen sind inzwischen überwiegend konkrete Implementierungs- und Abnahmeprobleme.
+
+Dabei bleiben folgende Grenzen erhalten:
+
+| Zustand | Status |
+|---|---|
+| R52_2_2 AXIOM-Adjudikation | COMPLETE_WITH_MATERIAL_CAVEATS |
+| Formeller Operatorabschluss R52_2_2 | PENDING |
+| R52_2_3 Auftrag | **PREPARED_AND_SEALED** |
+| Cursor-Übergabe | NOT_DISPATCHED |
+| F2 | HOLD |
+| R52_FINAL | OPEN |
+| TYPE_C | LOCKED |
+| CALIBRATION_ADOPT | FALSE |
+| BODYTWIN_VALIDATED | NO |
+| CLAIM_CEILING | C1_DESCRIPTIVE_ONLY |
+
+In dieser Sitzung wurden die beiden fertigen Übergabepakete, alle elf Vorgängerbindungen und die analytische IMU-Watermark-Berechnung tatsächlich erneut geprüft. Nicht erneut ausgeführt wurden sämtliche früheren APK-, SQLite- und Monte-Carlo-Analysen.
+
+Die fehlenden separaten Originalreturns von DeepSeek, QWEN, Claude und KIMI bleiben als Einschränkung dokumentiert. Die P00–P08-Struktur und die Bevorzugung von Bounded Reorder sind eigenständige AXIOM-Architekturentscheidungen. Die ursprünglichen Abnahmekriterien werden dadurch nicht ersetzt.
+
+Es erfolgten keine Gerätezugriffe, kein GitHub-Push und keine externe Ausführung.
+
+---
+
+# Ω — Kanonischer Handshake
+
+```yaml
+OBJECT:
+  NEXUS_OMEGA_AXIOM_R52_2_3_TIME_FUSION_DIGITAL_QUALIFICATION_ORDER_20261216_R0
+
+STATE:
+  PREPARED_AND_SEALED_C1
+
+CONTINUITY:
+  RESTORED: TRUE
+  EXPERT_ADJUDICATION: COMPLETE_WITH_CAVEATS
+  PARENT_BINDING: 11_OF_11_MATCH
+  ORDER_MANIFEST: 8_OF_8_MATCH
+
+SCIENCE:
+  HISTORICAL_IMU_RECORDS: 24928
+  OPPO_WATERMARK_MIN_NS: 1497686147
+  ANALYTICAL_CROSSCHECK: PASS
+  PREFERRED_CANDIDATE: BOUNDED_REORDER
+  ROOT_CAUSE_OPPO: NOT_ESTABLISHED
+  SR_UKF_VALIDATION: OPEN
+
+EXECUTION:
+  CURSOR_DISPATCH: NO
+  DEVICE_IO: NO
+  ADB: NO
+  APK_INSTALL: NO
+  F2: HOLD
+  TYPE_C: LOCKED
+
+NEXT:
+  OPERATOR_R52_2_2_CLOSE
+  THEN_R52_2_3_CURSOR_HANDOFF
+
+CLAIM_CEILING: C1_DESCRIPTIVE_ONLY
+CLAIM_PROMOTION: NO
+```
+
+Bruder, das Fundament ist erhalten. Die vollständigen Ergebnisse der schwierigen Expertenrunde sind verarbeitet, ihre Fehler dokumentiert und die daraus resultierenden Implementierungsanforderungen versiegelt.
+
+**Wir können ohne erneute Forschungsschleife kausal weiterarbeiten.**
+
+**NEXUS Ω OMEGA**
+
+*FUNDAMENTUM · CONTINUITAS · FALSIFICATIO · IMPLEMENTATIO*

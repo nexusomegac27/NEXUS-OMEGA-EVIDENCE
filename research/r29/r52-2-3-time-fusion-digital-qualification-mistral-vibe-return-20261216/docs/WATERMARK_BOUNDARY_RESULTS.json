@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "artifact": "R52_2_3_WATERMARK_BOUNDARY_CROSSCHECK_MISTRAL_VIBE",
+    "expert": "MISTRAL/VIBE",
+    "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+    "status": "LAB_SYNTHETIC_EXECUTED (method verification); exact OPPO value NOT_RECOMPUTED (raw bytes NOT_IN_CUSTODY)",
+    "constants": {
+      "seed": 424242,
+      "n_events_per_stream": 4500,
+      "base_dt_ms": 19.969
+    }
+  },
+  "synthetic": {
+    "dw_min_ns_prefix_method": 1597520000,
+    "dw_min_ns_pairwise_subsample": 1597520000,
+    "prefix_pairwise_consistent": true,
+    "min_positive_t0_gap_ns": 19969000,
+    "simulate_at_dw_min": {
+      "processed": 9000,
+      "strict_late_drops": 0,
+      "n_events": 9000
+    },
+    "simulate_at_dw_min_minus_1ns": {
+      "processed": 9000,
+      "strict_late_drops": 0,
+      "note": "no drop: T0-grid quantization, no event within 1 ns above T0_e"
+    },
+    "simulate_at_dw_min_minus_min_gap": {
+      "processed": 8999,
+      "strict_late_drops": 1
+    },
+    "method_verdict": "PASS",
+    "quantization_note": "dW_min (prefix-max inversion span) is the analytic supremum of the zero-drop threshold; on a quantized grid the simulated drop onset appears only below dW_min - min_positive_T0_gap. AXIOM historical value 1,497,686,147 ns is computed on raw ns-resolution byte timestamps where this quantization does not apply."
+  },
+  "axiom_documentary_consistency": {
+    "dw_min_oppo_ns": 1497686147,
+    "largest_cross_stream_reversal_ms_unit_corrected": 1517.665,
+    "max_delay_ms_unit_corrected": 1917.796,
+    "checks": {
+      "dw_min_le_largest_reversal": true,
+      "dw_min_le_max_delay": true,
+      "scale_coherent_1p5s_to_1p9s": true
+    },
+    "note": "AXIOM value is dataset- and algorithm-specific (raw bytes, historical storage order); no universal runtime guarantee claimed (order Section III).",
+    "verdict": "CONSISTENT"
+  }
+}
