@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nexus-omega.local/schemas/nexus.ccvm-0.1.json",
+  "title": "NEXUS CCVM — Causal Cryptographic Version Manifest (Schema-Kandidat 0.1)",
+  "description": "Forschungs-Schemakandidat gemäß NEXUS_OMEGA_AXIOM_VISUAL_INTELLIGENCE_AND_CCVM_R1_EXPERT_ORDER_20261216_R0, Abschnitt 5. Status: CANDIDATE_NOT_VALIDATED_AGAINST_REAL_ORIGINALE. Kein Runtime-Bestandteil. Manifestkern, Manifest-ID und Signatur sind getrennt: Die Manifest-ID ist SHA256(JCS(Kern)) nach RFC 8785; ID und Signatur liegen außerhalb des gehashten Kerninhalts.",
+  "type": "object",
+  "required": ["schema", "record_class", "product", "identity", "causal", "artifact", "source", "changes", "validation", "governance"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "nexus.ccvm/0.1",
+      "description": "Versionierte Schema-Kennung. Änderungen an der Struktur erfordern eine neue Kennung, niemals eine Mutation bestehender versiegelter Manifeste."
+    },
+    "record_class": {
+      "type": "string",
+      "enum": [
+        "DRAFT_NOT_ATTESTED",
+        "LAB_CANDIDATE",
+        "RESEARCH_EXAMPLE_SYNTHETIC_IDS",
+        "ATTESTED_PRODUCER",
+        "ATTESTED_INDEPENDENT_REVIEW",
+        "SUPERSEDED",
+        "REJECTED"
+      ],
+      "description": "Append-only Lebenszyklusklassse. Versiegelte Manifeste wechseln ihre Klasse niemals in place; Statusänderungen erfolgen ausschließlich durch neue, referenzierende Attestierungen."
+    },
+    "product": { "type": "string", "const": "NEXUS_APP" },
+    "identity": {
+      "type": "object",
+      "required": ["application_id", "version_code", "version_name", "research_line"],
+      "additionalProperties": false,
+      "properties": {
+        "application_id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$" },
+        "version_code": { "type": "integer", "minimum": 1, "description": "Android versionCode bleibt positive monotone Installationsgröße; wird niemals durch einen Hash ersetzt (Update-Reihenfolge, Downgrade-Schutz)." },
+        "version_name": { "type": "string", "minLength": 1 },
+        "research_line": { "type": "string", "minLength": 1 }
+      }
+    },
+    "causal": {
+      "type": "object",
+      "required": ["parent_manifest_ids", "parent_binding_status"],
+      "additionalProperties": false,
+      "properties": {
+        "parent_manifest_ids": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/manifest_id" },
+          "description": "Explizite Parent-Referenzen als vollständige 64-Zeichen-SHA-256-Digests. Leer = historischer Wurzelkandidat mit BINDING_STATUS=SOURCE_RECONCILIATION_REQUIRED. Mehr als ein Parent = Merge; ein Parent bei abweichender Research Line = Fork."
+        },
+        "parent_binding_status": {
+          "type": "string",
+          "enum": ["BOUND_VERIFIED", "SOURCE_RECONCILIATION_REQUIRED", "EXAMPLE_NOT_VERIFIABLE", "BROKEN"]
+        }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "required": ["name", "bytes", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": ["string", "null"] },
+        "bytes": { "type": "integer", "minimum": 0 },
+        "sha256": { "$ref": "#/$defs/sha256_or_null" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["commit", "binding_status"],
+      "additionalProperties": false,
+      "properties": {
+        "commit": { "type": ["string", "null"], "pattern": "^[0-9a-f]{40}$|^null$" },
+        "binding_status": { "type": "string", "enum": ["BOUND", "PARTIAL", "UNBOUND", "GAP_HISTORICAL"] }
+      }
+    },
+    "changes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "change_classes": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["VISUAL", "UX", "SENSOR", "CALIBRATION", "MODEL", "STORE", "TIME", "SECURITY", "NETWORK", "EVIDENCE", "MIGRATION", "GOVERNANCE"] },
+          "uniqueItems": true,
+          "description": "Änderungsklassifikation gemäß Order Abschnitt VII; bestimmt die Regressionstestauswahl."
+        },
+        "functional_calibration": { "type": "string", "enum": ["CANDIDATE", "ADOPTED", "REJECTED", "NOT_APPLICABLE"] },
+        "authoritative_store": { "type": "string", "enum": ["CANDIDATE", "PROMOTED", "REJECTED"] },
+        "new_runtime_fragments": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "required": ["jvm_xml_tests", "lint_errors", "rebuild_byte_identical", "dex_class_inventory_match", "dex_method_equivalence", "historical_raw_replay_t18", "physical_validation"],
+      "additionalProperties": false,
+      "properties": {
+        "jvm_xml_tests": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "total": { "type": "integer", "minimum": 0 },
+            "reported_pass": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "lint_errors": { "type": "integer", "minimum": 0 },
+        "rebuild_byte_identical": { "type": "boolean" },
+        "dex_class_inventory_match": { "type": "boolean" },
+        "dex_method_equivalence": { "type": "string", "enum": ["ESTABLISHED", "NOT_ESTABLISHED", "REFUTED"] },
+        "historical_raw_replay_t18": { "type": "string", "enum": ["PASS", "FAIL", "NOT_RUN"] },
+        "physical_validation": { "type": "string", "enum": ["PASS", "FAIL", "NOT_RUN"] }
+      }
+    },
+    "governance": {
+      "type": "object",
+      "required": ["claim_ceiling", "digital_acceptance", "physical_authorization", "calibration_adopt", "bodytwin_validated", "r53_operational_authorized"],
+      "additionalProperties": false,
+      "properties": {
+        "claim_ceiling": { "type": "string", "enum": ["C1_DESCRIPTIVE_ONLY"], "description": "Automatische Claim-Promotion ist ausdrücklich verboten (Order Abschnitt 5 und 10)." },
+        "digital_acceptance": { "type": "string", "enum": ["HOLD", "CONDITIONAL", "ACCEPTED", "REJECTED"] },
+        "physical_authorization": { "type": "boolean" },
+        "calibration_adopt": { "type": "boolean" },
+        "bodytwin_validated": { "type": "boolean" },
+        "r53_operational_authorized": { "type": "boolean" }
+      }
+    },
+    "attestations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/attestation_ref" },
+      "description": "Append-only Attestierungsreferenzen. Erstellen, Prüfen, Empfangen und spätere Statusereignisse werden als separate, referenzierende Objekte geführt (Order Abschnitt VIII)."
+    }
+  },
+  "$defs": {
+    "manifest_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Vollständiger SHA-256-Digest der JCS-kanonischen Form eines Manifestkerns. Zwölfstellige Kurzform (HASH12) ist ausschließlich Anzeige, nie Identität."
+    },
+    "sha256_or_null": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9a-f]{64}$|^null$"
+    },
+    "attestation_ref": {
+      "type": "object",
+      "required": ["type", "attestation_id", "created"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string", "enum": ["PRODUCER_BUILD_RECEIPT", "INDEPENDENT_REVIEW", "OPERATOR_AUTHORIZATION", "DEVICE_INSTALLATION_RECEIPT", "SCIENTIFIC_TEST_RECEIPT", "CLOSURE", "REJECTION", "SUPERSESSION"] },
+        "attestation_id": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "created": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}

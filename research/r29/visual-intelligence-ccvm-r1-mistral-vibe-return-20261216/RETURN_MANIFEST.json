@@ -1,0 +1,54 @@
+{
+  "return_manifest": {
+    "schema": "nexus.return-manifest/0.1",
+    "object": "NEXUS_OMEGA_AXIOM_VISUAL_INTELLIGENCE_AND_CCVM_R1_RETURN_MISTRAL_VIBE_R0",
+    "responds_to_order": "NEXUS_OMEGA_AXIOM_VISUAL_INTELLIGENCE_AND_CCVM_R1_EXPERT_ORDER_20261216_R0",
+    "order_state": "RESEARCH_PREPARATION_COMPLETE (Order-Kopf) bzw. PREPARED_NOT_DISPATCHED (Vorbereitungsdokument)",
+    "expert": {
+      "instance": "MISTRAL/VIBE",
+      "agent": "Vibe Code (externer Software-Engineering-Agent, Mistral AI)",
+      "underlying_model": "zai-glm-5-3-flash-vibe-free",
+      "operator": "Alexander"
+    },
+    "verdict_code": "PASS_C1_DESIGN_QUALIFICATION_WITH_MATERIAL_EVIDENCE_GAPS",
+    "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+    "transport": {
+      "mode": "TO_BE_DETERMINED_WITH_OPERATOR",
+      "canonical_transport_per_axiom_law": "GitHub-API-Handshake: Commit → SHA-256-Manifest → PR → Empfängerquittung → AXIOM-Adjudikation im Repo nexusomegac27/NEXUS-OMEGA-EVIDENCE",
+      "chat_or_local_copy_is_no_handover_evidence": true,
+      "operator_mediated_transfer_label_if_applicable": "OPERATOR_TO_AXIOM_TRANSFER_NOT_AGENT_GITHUB_SEND"
+    },
+    "contents": [
+      "EXPERT_REPORT.md",
+      "SOURCE_LEDGER.json",
+      "RESEARCH_LOG.md",
+      "COMPARATIVE_ANALYSIS.md",
+      "CCVM_SCHEMA_CANDIDATE.json",
+      "CCVM_EXAMPLE_MANIFESTS/EXAMPLE_01_VC25_DRAFT.json",
+      "CCVM_EXAMPLE_MANIFESTS/EXAMPLE_01_VC25_DRAFT.canonical.json",
+      "CCVM_EXAMPLE_MANIFESTS/EXAMPLE_02_VISUAL_BRANCH_FORK.json",
+      "CCVM_EXAMPLE_MANIFESTS/EXAMPLE_02_VISUAL_BRANCH_FORK.canonical.json",
+      "CAUSAL_LINEAGE_MODEL.md",
+      "SIGNATURE_AND_KEY_POLICY.md",
+      "HISTORICAL_BACKFILL_POLICY.md",
+      "UPDATE_THREAT_MODEL.md",
+      "VISUAL_VERSION_INTELLIGENCE.md",
+      "FALSIFICATION_MATRIX.json",
+      "IMPLEMENTATION_ROADMAP.md",
+      "MACHINE_VERDICT.json",
+      "SHA256SUMS.txt"
+    ],
+    "hash_reference": "SHA256SUMS.txt (Datei-Hashes); Manifest-Identitäten der Beispielmanifeste = SHA-256 über die JCS-Kanonform, siehe CAUSAL_LINEAGE_MODEL.md Abschnitt 3",
+    "sealing": {
+      "zip": "NEXUS_OMEGA_AXIOM_VI_CCVM_R1_RETURN_MISTRAL_VIBE_R0.zip",
+      "sidecar": "SHA256SUMS.txt + .sha256-Sidecar des ZIP",
+      "sealed_by": "MISTRAL/VIBE (Laborsiegel, nicht kryptographisch signiert — Signaturerzeugung war nicht autorisiert)"
+    },
+    "boundaries_acknowledged": {
+      "DEVICE_IO": false, "ADB": false, "APK_BUILD": false, "APK_INSTALL": false,
+      "NEW_RUNTIME_FRAGMENTS": false, "HOSTINGER_WRITE": false, "WWW_WRITE": false,
+      "R52_FINAL_PRIORITY": "PRESERVED", "R53_OPERATIONAL": "NOT_AUTHORIZED",
+      "CLAIM_PROMOTION": false, "TRUTH_AUTHORITY": "NONE"
+    }
+  }
+}

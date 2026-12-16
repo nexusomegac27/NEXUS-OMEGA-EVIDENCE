@@ -1,0 +1,75 @@
+{
+  "machine_verdict": {
+    "schema": "nexus.machine-verdict/0.1",
+    "object": "NEXUS_OMEGA_AXIOM_VISUAL_INTELLIGENCE_AND_CCVM_R1_RETURN_MISTRAL_VIBE_R0",
+    "responds_to_order": "NEXUS_OMEGA_AXIOM_VISUAL_INTELLIGENCE_AND_CCVM_R1_EXPERT_ORDER_20261216_R0",
+    "expert": {
+      "instance": "MISTRAL/VIBE",
+      "agent": "Vibe Code (externer Software-Engineering-Agent, Mistral AI)",
+      "underlying_model": "zai-glm-5-3-flash-vibe-free",
+      "role": "external_reviewer",
+      "not_producer": true,
+      "not_adjudicator": true
+    },
+    "verdict_code": "PASS_C1_DESIGN_QUALIFICATION_WITH_MATERIAL_EVIDENCE_GAPS",
+    "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+    "mandatory_results": {
+      "SOURCE_LEDGER.json": "DELIVERED",
+      "COMPARATIVE_ANALYSIS.md": "DELIVERED",
+      "CCVM_SCHEMA_CANDIDATE.json": "DELIVERED",
+      "CCVM_EXAMPLE_MANIFESTS/": "DELIVERED_4_FILES",
+      "CAUSAL_LINEAGE_MODEL.md": "DELIVERED",
+      "SIGNATURE_AND_KEY_POLICY.md": "DELIVERED",
+      "HISTORICAL_BACKFILL_POLICY.md": "DELIVERED",
+      "UPDATE_THREAT_MODEL.md": "DELIVERED",
+      "VISUAL_VERSION_INTELLIGENCE.md": "DELIVERED",
+      "FALSIFICATION_MATRIX.json": "DELIVERED",
+      "IMPLEMENTATION_ROADMAP.md": "DELIVERED",
+      "MACHINE_VERDICT.json": "DELIVERED",
+      "SHA256SUMS.txt": "DELIVERED_WITH_SEAL",
+      "additional": ["EXPERT_REPORT.md", "RESEARCH_LOG.md", "RETURN_MANIFEST.json"]
+    },
+    "research": {
+      "rounds_documented": 12,
+      "minimum_required": 10,
+      "primary_sources_verified": 12,
+      "fulltext_sources": 4,
+      "order_cited_works_verified": "4_OF_8",
+      "connectors_not_available": ["Sider Scholar/OpenAlex", "Hugging Face", "Exa", "PubMed"],
+      "private_data_transferred_to_external_services": false
+    },
+    "lab_executions": {
+      "jcs_subset_canonicalization": "EXECUTED_SYNTHETIC",
+      "sha256_example_manifest_01": "aff5c681dff7ec0b258f88e89b178d83986d664ccad00194fabb8af68ed3b49b",
+      "sha256_example_manifest_02": "7877c78c942403a1cafe3e429fe64607e61125ffc0bdbc87aae0dbee9ed4b563",
+      "C03_reorder_equivalence": "PASS_SYNTHETIC",
+      "C05_nonfinite_rejection": "PASS_SYNTHETIC",
+      "json_syntax_validation_all_results": "EXECUTED"
+    },
+    "not_executed": {
+      "original_archive_rehash": "ORIGINALS_NOT_AVAILABLE",
+      "visual_inspection_9_png_17_views": "ORIGINALS_NOT_AVAILABLE",
+      "C01_to_C24_against_real_originals": "PREPARED_NOT_EXECUTED",
+      "full_rfc8785_conformance": "NOT_EXECUTED",
+      "signature_or_key_creation": "NOT_AUTHORIZED_AND_NOT_DONE",
+      "browser_accessibility_network_mutation_tests": "NOT_EXECUTED"
+    },
+    "boundaries": {
+      "DEVICE_IO": false,
+      "ADB": false,
+      "APK_BUILD": false,
+      "APK_INSTALL": false,
+      "CALIBRATION_ADOPT": false,
+      "NEW_RUNTIME_FRAGMENTS": false,
+      "UNAUTHORIZED_GIT_WRITE": false,
+      "HOSTINGER_WRITE": false,
+      "WWW_WRITE": false,
+      "BODYTWIN_VALIDATED": false,
+      "R52_FINAL_PRIORITY": "PRESERVED",
+      "R53_OPERATIONAL": "NOT_AUTHORIZED",
+      "CLAIM_PROMOTION": false,
+      "TRUTH_AUTHORITY": "NONE"
+    },
+    "next": "AXIOM_ADJUDICATION_THEN_CROSS_VALIDATION_WITH_INDEPENDENT_EXPERT_RETURNS"
+  }
+}

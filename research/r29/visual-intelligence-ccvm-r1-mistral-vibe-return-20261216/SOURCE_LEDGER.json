@@ -1,0 +1,73 @@
+{
+  "source_ledger": {
+    "schema": "nexus.source-ledger/0.1",
+    "object": "NEXUS_OMEGA_AXIOM_VISUAL_INTELLIGENCE_AND_CCVM_R1_RETURN_MISTRAL_VIBE_R0",
+    "expert_self_identification": {
+      "instance": "MISTRAL/VIBE (externer Gutachter gemäß Mandatsliste, Order Abschnitt VI/XI)",
+      "agent": "Vibe Code — externer Software-Engineering-Agent von Mistral AI",
+      "underlying_model": "zai-glm-5-3-flash-vibe-free",
+      "operator": "Alexander (AXIOM-Operator)",
+      "independence_note": "Dieser Gutachter ist nicht Produzent des geprüften Materials (Cursor-Return) und nicht die Adjudikationsinstanz (AXIOM)."
+    },
+    "connector_disclosure": {
+      "used": [
+        {"connector": "Web-Suche (connector_web_search)", "purpose": "Primärquellen-Verifikation der Referenzstandards und der in der Order zitierten wissenschaftlichen Arbeiten", "access_depth": "Suchergebnis-Snippets plus Volltextabruf von 4 Primärquellen (RFC 8785, SLSA v1.2 Build-Provenance, TUF-Spec 1.0.37, Android APK Signature v3)"},
+        {"connector": "GitHub (Lesezugriff, für Return-Transport vorgesehen)", "purpose": "Transport gemäß Transportgesetz: Commit → SHA-256-Manifest → PR", "access_depth": "Transportebene; keine Recherche im fremden Code"}
+      ],
+      "not_used": [
+        {"connector": "Sider Scholar / OpenAlex", "reason": "In dieser Sandbox nicht verbunden; ersetzt durch direkte Primärquellen-Verifikation (arXiv, DOI, RFC-Editor, W3C, AOSP). Herkunfts-Defizit dokumentiert."},
+        {"connector": "Hugging Face", "reason": "Nicht verbunden; multimodale Benchmark-Recherche über Design2Code-Publikation (arXiv:2403.03163) geführt"},
+        {"connector": "Exa", "reason": "Nicht verbunden; ersetzt durch Web-Primärquellen"},
+        {"connector": "PubMed", "reason": "Nicht verbunden; Human-Factors-Beleg über Open-Access-Journal (Frontiers in Computer Science 2025) geführt"}
+      ]
+    },
+    "original_access": {
+      "visual_foundation_zip": {"bytes_declared": 949922, "sha256_declared": "2e9a32a9058e930775e7c6764431eae6e88efeb08ab1ffc1b27c6159417617c5", "original_present": false, "rehash": "NOT_EXECUTED"},
+      "visual_implementation_order": {"bytes_declared": 6387, "sha256_declared": "44d1cf4b4195d5b10b277a9480798f2ab8d7077bd30e3c2ec766730de3d88ae1", "original_present": false, "rehash": "NOT_EXECUTED"},
+      "cursor_return_zip": {"bytes_declared": 521944, "sha256_declared": "c7d9303880200f0e2a0c2c90dc4b9ac0111a6b81e7823e93ae64487bd8c40e48", "original_present": false, "rehash": "NOT_EXECUTED"},
+      "vc25_original_apk": {"sha256_declared": "624205a08cb6e5735615dcfe6fbd7db52f11e0ab15a50b62a528de884162869c", "original_present": false, "rehash": "NOT_EXECUTED"},
+      "implication": "Alle Originalwerte dieser Return sind KANDIDATEN aus der AXIOM-Order/Adjudikation, nicht eigenständig nachgerechnet. Der Evidenzwert dieser Return stützt sich auf (a) laborexekutierte Kanonisierungs-/Hash-Demonstrationen an synthetischen Manifesten und (b) verifizierte externe Primärquellen."
+    },
+    "primary_sources_verified": [
+      {"id": "S1", "name": "RFC 8785 — JSON Canonicalization Scheme (JCS)", "url": "https://www.rfc-editor.org/info/rfc8785/", "access": "FULLTEXT (datatracker.ietf.org/doc/html/rfc8785, 32.793 Zeichen)", "used_for": "Manifest-Kanonisierung, H_n = SHA256(JCS(M_n))"},
+      {"id": "S2", "name": "SLSA Specification v1.2 — Build: Provenance", "url": "https://slsa.dev/spec/v1.2/build-provenance", "access": "FULLTEXT (32.793 Zeichen)", "used_for": "Build-Provenance-Prädikat, Modell C"},
+      {"id": "S3", "name": "in-toto Attestation Specification (v1.0 statement layer)", "url": "https://github.com/in-toto/attestation/blob/main/spec/README.md", "access": "SNIPPET", "used_for": "Attestierungsschichten, Envelope/Statement-Trennung"},
+      {"id": "S4", "name": "The Update Framework Specification v1.0.37", "url": "https://theupdateframework.github.io/specification/latest/", "access": "FULLTEXT (32.793 Zeichen)", "used_for": "Schlüsselrollen, Freeze-/Rollback-Schutz, Modell D"},
+      {"id": "S5", "name": "W3C PROV-O — The PROV Ontology", "url": "https://www.w3.org/TR/prov-o/", "access": "SNIPPET", "used_for": "Entity/Activity/Agent-Projektion, Modell E"},
+      {"id": "S6", "name": "RO-Crate Metadata Specification 1.1 — Provenance", "url": "https://www.researchobject.org/ro-crate/specification/1.1/provenance.html", "access": "SNIPPET", "used_for": "Return-Verpackung, Modell E"},
+      {"id": "S7", "name": "Android APK Signature Scheme v3 (Proof-of-Rotation)", "url": "https://source.android.com/docs/security/features/apksigning/v3", "access": "FULLTEXT (9.898 Zeichen)", "used_for": "Key-Rotation, E7"},
+      {"id": "S8", "name": "RFC 3161 — Time-Stamp Protocol (TSP)", "url": "https://www.rfc-editor.org/info/rfc3161/", "access": "SNIPPET", "used_for": "Vertrauenswürdige Zeitstempel"},
+      {"id": "S9", "name": "IPFS Merkle-DAG / Content Addressing", "url": "https://docs.ipfs.tech/concepts/merkle-dag/", "access": "SNIPPET", "used_for": "Modell B"},
+      {"id": "S10", "name": "Software Heritage — Data Model (deduplicated Merkle DAG)", "url": "https://docs.softwareheritage.org/devel/swh-model/data-model.html", "access": "SNIPPET", "used_for": "Historische Source Gaps, Backfill-Politik"},
+      {"id": "S11", "name": "Design2Code: Benchmarking Multimodal Code Generation for Automated Front-End Engineering", "url": "https://arxiv.org/abs/2403.03163", "access": "SNIPPET", "used_for": "E1 Design-to-Code-Bewertungsmethodik"},
+      {"id": "S12", "name": "Trusting AI: does uncertainty visualization affect decision-making?", "url": "https://www.frontiersin.org/journals/computer-science/articles/10.3389/fcomp.2025.1464348/full", "access": "SNIPPET", "used_for": "E3 epistemische Ergonomie"}
+    ],
+    "order_cited_works_independently_verified": [
+      {"title": "Kettle: Attested Builds for Verifiable Software Provenance", "verified": true, "evidence": "arXiv:2605.08363"},
+      {"title": "GuixChain: Enforcing Reproducible Builds and Provenance Integrity for Secure Automotive OTA Pipelines", "verified": true, "evidence": "DOI 10.1145/3834755"},
+      {"title": "AiiDA 1.0 — scalable computational infrastructure for automated reproducible workflows and data provenance", "verified": true, "evidence": "Scientific Data (nature.com s41597-020-00638-4); arXiv:2003.12476"},
+      {"title": "Verifiable Provenance of Software Artifacts with Zero-Knowledge Compilation", "verified": true, "evidence": "arXiv:2602.11887"},
+      {"title": "Reproducibility is Not Enough: Artifact Verifiability in Decentralized-Build Package Ecosystems", "verified": false, "evidence": "NOT_FOUND_IN_THIS_ROUND — bleibt Kandidat aus der AXIOM-Recherche, NIC_VERIFIED"},
+      {"title": "Managing Software Provenance to Enhance Reproducibility in Computational Research", "verified": false, "evidence": "NOT_INDIVIDUALLY_RECHECKED_IN_THIS_ROUND"},
+      {"title": "Software Provenance Tracking at the Scale of Public Source Code", "verified": false, "evidence": "NOT_INDIVIDUALLY_RECHECKED_IN_THIS_ROUND"}
+    ],
+    "executed_checks": [
+      "12 Konnektor-Suchrunden zu Referenzstandards (Runde R1–R12, siehe RESEARCH_LOG.md)",
+      "4 Volltextabrufe von Primärquellen (S1, S2, S4, S7)",
+      "Unabhängige Verifikation von 4 der 8 in der Order zitierten wissenschaftlichen Arbeiten",
+      "JCS-Teilbereichskanonisierung laborexekutiert; SHA-256 zweier Beispielmanifeste berechnet",
+      "C03-Reorder-Äquivalenz und C05-Nichtendlich-Ablehnung laborexekutiert (synthetisch)",
+      "Strikte JSON-Syntaxvalidierung aller JSON-Resultate dieser Return"
+    ],
+    "not_executed_checks": [
+      "Rehash der drei gebundenen Originalarchive (Originale nicht im Original vorgelegen)",
+      "Visuelle Inspektion der 9 PNG-Renderings und der 17 Ansichten (Originale fehlen)",
+      "C01–C24 gegen reale NEXUS-Originale (alle PREPARED_NOT_EXECUTED)",
+      "Vollständige RFC-8785-Konformitätsprüfung (Exponentenform, Unicode-Normalisierung, Big Numbers)",
+      "Signaturerzeugung oder Schlüsselerzeugung jedweder Art",
+      "Browser-, Accessibility-, Netzwerk- und Mutantentests am Cursor-Stand",
+      "Volltextadjudikation sämtlicher zitierter wissenschaftlicher Arbeiten"
+    ],
+    "private_data_transfer": "Keine privaten Originaldaten wurden an externe Dienste übertragen. Recherchiert wurden ausschließlich öffentliche Standards und Literatur."
+  }
+}
