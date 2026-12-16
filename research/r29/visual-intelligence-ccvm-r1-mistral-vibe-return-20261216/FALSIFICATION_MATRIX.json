@@ -1,0 +1,41 @@
+{
+  "falsification_matrix": {
+    "schema": "nexus.falsification/0.1",
+    "object": "NEXUS_OMEGA_AXIOM_VISUAL_INTELLIGENCE_AND_CCVM_R1_RETURN_MISTRAL_VIBE_R0",
+    "order": "NEXUS_OMEGA_AXIOM_VISUAL_INTELLIGENCE_AND_CCVM_R1_EXPERT_ORDER_20261216_R0",
+    "status": "PREPARED_NOT_EXECUTED",
+    "execution_note": "Kein Prüfdesign wurde in dieser Runde gegen reale NEXUS-Originale ausgeführt. Die einzigen laborexekutierten Vorprüfungen sind unter 'lab_reference_checks' aufgeführt; sie benutzen ausschließlich synthetische Beispielmanifeste.",
+    "missing_data_policy": "Fehlende Daten werden als MISSING / NOT_VERIFIED ausgegeben, niemals als Null, PASS oder historische Gewissheit.",
+    "controls": [
+      {"id": "C01", "name": "APK-Byte verändert", "defect": "Ein einzelnes Byte der APK wird nach Manifest-Erstellung geändert.", "expected": "REJECT", "layer": "artifact-integrity", "method": "SHA-256-Rehash der APK und Vergleich mit artifact.sha256; Bytegrößenvergleich.", "status": "PREPARED_NOT_EXECUTED"},
+      {"id": "C02", "name": "Manifest-Byte verändert", "defect": "Byte im Manifestkern wird geändert, deklarierte ID bleibt.", "expected": "REJECT", "layer": "manifest-integrity", "method": "SHA256(JCS(Kern)) gegen deklarierte Manifest-ID rechnen.", "status": "PREPARED_NOT_EXECUTED"},
+      {"id": "C03", "name": "Semantisch gleiches, anders formatiertes JSON", "defect": "Schlüsselreihenfolge/Whitespace variieren.", "expected": "Gleiche kanonische Identität", "layer": "canonicalization", "method": "JCS beider Formen, Digestvergleich.", "status": "LAB_EXECUTED_SYNTHETIC_PASS"},
+      {"id": "C04", "name": "Doppelte JSON-Schlüssel", "defect": "Roh-JSON mit dupliziertem Schlüssel wird angeboten.", "expected": "REJECT", "layer": "parse", "method": "Striktes I-JSON-Parsing mit Duplikaterkennung auf Byte-Ebene.", "status": "PREPARED_NOT_EXECUTED"},
+      {"id": "C05", "name": "Nichtendliche Zahlenwerte", "defect": "Infinity/NaN/zu große Exponenten im Manifest.", "expected": "REJECT", "layer": "canonicalization", "method": "Kanonisierer verweigert nicht-endliche/nicht-ganzzahlige Werte außerhalb des deklarierten Subsets.", "status": "LAB_EXECUTED_SYNTHETIC_PASS"},
+      {"id": "C06", "name": "Fehlender Parent", "defect": "Parent-Manifest-ID nicht in Registry.", "expected": "HOLD", "layer": "lineage", "method": "Registry-Auflösung jeder Parent-Referenz.", "status": "PREPARED_NOT_EXECUTED"},
+      {"id": "C07", "name": "Manipulierter Parent-Hash", "defect": "Parent-Digest passt nicht zum registrierten Objekt.", "expected": "REJECT", "layer": "lineage", "method": "Unabhängiger Rehash SHA256(JCS(Parent-Kern)).", "status": "PREPARED_NOT_EXECUTED"},
+      {"id": "C08", "name": "Zyklische Abstammung", "defect": "Manifest referenziert sich (indirekt) selbst.", "expected": "REJECT", "layer": "lineage", "method": "Vorgänger-Closed-World-Prüfung (Ancestor-Menge).", "status": "PREPARED_NOT_EXECUTED"},
+      {"id": "C09", "name": "Unautorisierter Fork", "defect": "Neue Research Line ohne Fork-Autorisierungsattestierung.", "expected": "HOLD", "layer": "governance", "method": "Fork-Klassifikation plus Autorisierungsreferenzprüfung.", "status": "PREPARED_NOT_EXECUTED"},
+      {"id": "C10", "name": "Merge ohne Parent-Nachweise", "defect": "Mehrere Parents, nicht alle BOUND_VERIFIED.", "expected": "HOLD", "layer": "lineage", "method": "Individuelle Bindungsprüfung jeder Parent-Referenz.", "status": "PREPARED_NOT_EXECUTED"},
+      {"id": "C11", "name": "Wiederverwendete Freigabe für fremde APK", "defect": "Operator-Freigabe referenziert anderes Artefakt.", "expected": "REJECT", "layer": "authorization", "method": "Freigabe-Subject gegen artifact.sha256 binden.", "status": "PREPARED_NOT_EXECUTED"},
+      {"id": "C12", "name": "Ersetzter Signaturschlüssel", "defect": "Neuer Schlüssel ohne Rotation-Nachweis.", "expected": "REJECT ohne gültige Rotation", "layer": "signature", "method": "APK-v3-Proof-of-Rotation-Lineage bzw. CCVM-Rollenschwelle prüfen.", "status": "PREPARED_NOT_EXECUTED"},
+      {"id": "C13", "name": "Zurückgespielte alte Metadaten", "defect": "Replay einer älteren Registry-Version.", "expected": "REJECT gemäß Update-Policy", "layer": "update-policy", "method": "Monotonieprüfung versionCode/Manifest-Sequenz plus Zeitstempelalter.", "status": "PREPARED_NOT_EXECUTED"},
+      {"id": "C14", "name": "Veraltete Update-Information", "defect": "Metadaten überschreiten deklariertes Ablaufalter.", "expected": "HOLD beziehungsweise REJECT", "layer": "update-policy", "method": "RFC-3161-Zeitstempel gegen Policy-Fenster.", "status": "PREPARED_NOT_EXECUTED"},
+      {"id": "C15", "name": "Entfernte historische Negativbefunde", "defect": "Attestierungshistorie wurde gekürzt.", "expected": "INTEGRITY_CONFLICT", "layer": "evidence-history", "method": "Checkpoint-Vergleich unabhängiger Historienkopien.", "status": "PREPARED_NOT_EXECUTED"},
+      {"id": "C16", "name": "Fehlende Build-Provenienz", "defect": "SLSA-Provenance fehlt oder unvollständig.", "expected": "HOLD", "layer": "build-provenance", "method": "in-toto/SLSA-v1.2-Prädikatsprüfung.", "status": "PREPARED_NOT_EXECUTED"},
+      {"id": "C17", "name": "Ungebundener Dirty-Diff", "defect": "Änderungen ohne Commit-Identität.", "expected": "HOLD", "layer": "source", "method": "Git-Status/Commit-Bindungsprüfung (Source Ledger).", "status": "PREPARED_NOT_EXECUTED"},
+      {"id": "C18", "name": "Synthetischer Test als Gerätevalidierung", "defect": "JVM-Test wird als physische Validierung ausgegeben.", "expected": "REJECT", "layer": "validation", "method": "Testklassen-Trennung validation.physical_validation vs. jvm_xml_tests.", "status": "PREPARED_NOT_EXECUTED"},
+      {"id": "C19", "name": "Nicht autorisierte Kalibrierübernahme", "defect": "Kalibrierparameter ohne Operator-Attestierung übernommen.", "expected": "REJECT", "layer": "governance", "method": "governance.calibration_adopt plus Attestierungskette.", "status": "PREPARED_NOT_EXECUTED"},
+      {"id": "C20", "name": "Alte Forschung nachträglich umgeschrieben", "defect": "Historisches Forschungsdokument mutiert.", "expected": "REJECT", "layer": "evidence-history", "method": "Append-only-Prüfung über Hashhistorie.", "status": "PREPARED_NOT_EXECUTED"},
+      {"id": "C21", "name": "Private Evidenz in Public-Manifest", "defect": "Privater Inhalt im öffentlichen Bereich.", "expected": "REJECT", "layer": "evidence-visibility", "method": "Bereichstrennungsprüfung aller referenzierten Objekte.", "status": "PREPARED_NOT_EXECUTED"},
+      {"id": "C22", "name": "Identische Kurz-ID bei verschiedenen Vollhashes", "defect": "HASH12-Kollision.", "expected": "AMBIGUOUS", "layer": "identity", "method": "Kurz-ID-Registry mit Vollhash-Disambiguierung; Operation bei AMBIGUOUS verweigern.", "status": "PREPARED_NOT_EXECUTED"},
+      {"id": "C23", "name": "Gefälschter unabhängiger Prüferstatus", "defect": "Prüferattestierung vom Produzenten selbst signiert.", "expected": "REJECT", "layer": "authorization", "method": "Signaturschlüssel gegen Rollenverzeichnis (SIGNATURE_AND_KEY_POLICY.md) prüfen.", "status": "PREPARED_NOT_EXECUTED"},
+      {"id": "C24", "name": "Versionsanzeige suggeriert Installation ohne Receipt", "defect": "UI zeigt installierte Version ohne Device-Receipt.", "expected": "REJECT", "layer": "ui-governance", "method": "Anzeigepfad nur mit Device-Installation-Receipt freischalten.", "status": "PREPARED_NOT_EXECUTED"}
+    ],
+    "lab_reference_checks": [
+      {"check": "C03 (Reorder-Equivalence)", "input": "EXAMPLE_01_VC25_DRAFT in zwei Schlüsselreihenfolgen", "result": "PASS", "h_original": "aff5c681dff7ec0b258f88e89b178d83986d664ccad00194fabb8af68ed3b49b", "h_reordered": "aff5c681dff7ec0b258f88e89b178d83986d664ccad00194fabb8af68ed3b49b"},
+      {"check": "C05 (Non-finite rejection)", "input": "{'x': Infinity}", "result": "REJECTED_BY_CANONICALIZER"}
+    ],
+    "execution_boundary": "Alle C01–C24-Prüfungen gegen reale VC22/VC24/VC25-Originale erfordern Bytezugriff auf die Originale, der in dieser Runde nicht bestand (siehe SOURCE_LEDGER.json, ORIGINAL_ACCESS)."
+  }
+}
