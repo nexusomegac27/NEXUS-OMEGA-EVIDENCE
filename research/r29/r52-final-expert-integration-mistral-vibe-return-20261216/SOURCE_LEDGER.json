@@ -1,0 +1,38 @@
+{
+  "source_ledger": {
+    "schema": "nexus.source-ledger/0.2",
+    "object": "NEXUS_OMEGA_AXIOM_R52_FINAL_EXPERT_INTEGRATION_RETURN_MISTRAL_VIBE_R0",
+    "expert_self_identification": {
+      "instance": "MISTRAL/VIBE",
+      "mandate": "EX-AUTOMATION — Automatisierung, Recovery und transaktionale Verarbeitung (Closure Order Abschnitt III)",
+      "agent": "Vibe Code — externer Software-Engineering-Agent von Mistral AI",
+      "underlying_model": "zai-glm-5-3-flash-vibe-free",
+      "operator": "Alexander (AXIOM-Operator)"
+    },
+    "connector_disclosure": {
+      "used": [
+        {"connector": "GitHub (gh CLI + git)", "purpose": "Durable-Custody-Verifikation der beiden früheren Returns (Rehash aus origin-Branches von PR #511 und PR #512), PR-Statusabfrage (512 OPEN, MERGEABLE), Transport dieses Returns", "access_depth": "Byteebene (git show | sha256sum) und Metadatenebene"}
+      ],
+      "not_used": [
+        {"connector": "BigQuery", "reason": "Vom Nutzer aufgeführt, aber für dieses Mandat (lokale synthetische Automation/Recovery-Forschung, Git-Transport) gibt es keinen einschlägigen Datensatz und keine Autorisierung, private NEXUS-Materialien in externe Analysedienste zu übertragen. Ein Schein-Aufruf würde nur den Konnektornutzungsanschein erfüllen, keine Evidenz erzeugen."},
+        {"connector": "Web-Suche", "reason": "Keine neuen externen Standards erforderlich; alle verwendeten Verfahren (Content Addressing, K_task-Fingerprint, RFC 8785-Teilbereich, Zustandsmaschine) sind in früheren Returns dieser Kette bereits quellenverifiziert und werden hier ohne Wiederholung referenziert (Order Abschnitt VI: keine redundante allgemeine Forschungsrunde)."}
+      ]
+    },
+    "executed_checks": [
+      "SHA-256 aller drei Operatorschaftsanhänge im Eigenbestand (45.913 B, 32.257 B, 13.054 B)",
+      "Vergleich des 45.913-B-Anhangs gegen das AXIOM-deklarierte Präfix a7fc5e12: MATCH (erster unabhängiger Bytevergleich dieser Kette)",
+      "Durable-Custody-Verifikation: beide früheren Return-ZIPs aus origin-Branches gerehasht (be68c500… MATCH, 5b594788… MATCH)",
+      "GitHub-PR-Statusverifikation (#512 OPEN, MERGEABLE)",
+      "Synthetischer Laborprüfkörper: Work-conserving-Wellenlogik P0.1–P0.5, Recovery-Journal mit Crash-Szenario, K_task-Kausalbindung, Independent-Oracle-Entscheidung, Evidence-Delta, Transfer-ACK-Zustandsmaschine",
+      "Strikte JSON-Syntaxvalidierung aller JSON-Resultate"
+    ],
+    "not_executed_checks": [
+      "Rehash der vier Übergabearchive (Closure Order, Delta Order, R5 Return 22.553.108 B, F0/F1 Return 22.580.387 B) — nicht im Bytezugriff",
+      "Rehash des Dispatch Packs (26.524 B, a774acce…) — Verweis in Absender-Sandbox nicht auflösbar",
+      "Historisches T18-Rohdatenreplay (P0.4) — Custody fehlt, Zustand HOLD_PENDING_CUSTODY",
+      "Signatur-/Schlüsselwesen, APK-Bau, Gerätezugriff — durch Ordergrenzen ausgeschlossen",
+      "Physikalische Falsifikation (EX-PHYS/GROK-Mandat) — nicht dieses Mandat"
+    ],
+    "private_data_transfer": "Keine privaten Originaldaten wurden an externe Dienste übertragen."
+  }
+}

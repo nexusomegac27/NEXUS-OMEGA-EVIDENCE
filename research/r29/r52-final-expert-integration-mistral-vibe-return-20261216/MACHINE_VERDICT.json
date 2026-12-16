@@ -1,0 +1,53 @@
+{
+  "machine_verdict": {
+    "schema": "nexus.machine-verdict/0.2",
+    "object": "NEXUS_OMEGA_AXIOM_R52_FINAL_EXPERT_INTEGRATION_RETURN_MISTRAL_VIBE_R0",
+    "responds_to": "R52_FINAL Final Closure & Expert Integration (Closure Order 2026-12-16)",
+    "expert": {
+      "instance": "MISTRAL/VIBE",
+      "mandate": "EX-AUTOMATION (Automatisierung, Recovery, transaktionale Verarbeitung)",
+      "agent": "Vibe Code (externer Software-Engineering-Agent, Mistral AI)",
+      "underlying_model": "zai-glm-5-3-flash-vibe-free",
+      "role": "external_reviewer",
+      "not_producer_of_dispatch_pack": true,
+      "not_adjudicator": true
+    },
+    "verdict_code": "PASS_C1_EX_AUTOMATION_QUALIFICATION_WITH_CUSTODY_GAPS",
+    "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+    "work_cycle_binding": "Jeder Beitrag referenziert ein bestehendes R52_FINAL-Gate (Order Abschnitt IV); keine neue Forschungsrichtung eröffnet.",
+    "integrity": {
+      "self_possessed_rehashes": 3,
+      "declared_hash_comparison": {"artifact": "AXIOM Auftragsreferenz 45.913 B", "declared_prefix": "a7fc5e12", "computed": "a7fc5e12f870639c87304d9245b72a305044b8890c7f8fce8526da86b4e077de", "verdict": "MATCH"},
+      "github_origin_rehashes": {"pr_511_zip": "MATCH", "pr_512_zip": "MATCH"},
+      "pr_512_status": {"state": "OPEN", "mergeable": "MERGEABLE"},
+      "not_in_custody": ["Closure Order 7165 B", "Targeted Closure Delta Order 9307 B", "R5 Functional Calibration Return 22553108 B", "F0/F1 Digital Gap Closure Return 22580387 B", "Dispatch Pack 26524 B"],
+      "dispatch_pack_verdict": "NOT_VERIFIED_NO_BYTE_ACCESS (Produzentenbericht, kein ACK)"
+    },
+    "lab_executions": {
+      "work_conserving_p0_waves": "EXECUTED_SYNTHETIC (P0.4 einziger custodgebundener Blocker)",
+      "recovery_journal_crash_case": "EXECUTED_SYNTHETIC (gezielte Wiederholung, kein Doppelleffekt)",
+      "causal_binding_k_task": "EXECUTED_SYNTHETIC (Reorder=gleich, Policy-Änderung=neu)",
+      "independent_oracle_decision": "EXECUTED (NOT_VERIFIED ohne Bytezugriff)",
+      "evidence_delta": "EXECUTED_SYNTHETIC (0 B Nutzübertragung bei bestätigter Custody)",
+      "results_reference": "lab/final_closure_evidence/final_closure_lab_results.json"
+    },
+    "not_executed": {
+      "dispatch_pack_rehash": "NO_BYTE_ACCESS_SANDBOX_LINK_NOT_RESOLVABLE",
+      "parent_archive_rehashes": "NO_BYTE_ACCESS",
+      "t18_replay": "HOLD_PENDING_CUSTODY",
+      "signature_or_key_work": "EXCLUDED_BY_ORDER",
+      "physical_falsification": "EX_PHYS_MANDATE_NOT_THIS_EXPERT"
+    },
+    "boundaries": {
+      "R52_FINAL": "OPEN_PRIORITY_REQUIRED",
+      "F2": "HOLD_PENDING_DIGITAL_REPAIR",
+      "TYPE_C": "LOCKED",
+      "DEVICE_IO": false, "ADB": false, "APK_BUILD": false, "APK_INSTALL": false,
+      "CALIBRATION_ADOPT": false, "NEW_RUNTIME_FRAGMENTS": false,
+      "BODYTWIN_VALIDATED": false, "R53_OPERATIONAL": "NOT_AUTHORIZED",
+      "CLAIM_PROMOTION": false, "TRUTH_AUTHORITY": "NONE",
+      "CASCADE_RUNTIME": "NOT_AUTHORIZED_NOT_ACTIVATED"
+    },
+    "next": "AXIOM_F2_INDEPENDENT_ADJUDICATION_AFTER_CURSOR_DISPATCH_WITH_TRANSFERABLE_CHANNEL"
+  }
+}

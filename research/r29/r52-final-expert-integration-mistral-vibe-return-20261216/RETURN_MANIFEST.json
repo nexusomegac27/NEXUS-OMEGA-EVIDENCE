@@ -1,0 +1,48 @@
+{
+  "return_manifest": {
+    "schema": "nexus.return-manifest/0.2",
+    "object": "NEXUS_OMEGA_AXIOM_R52_FINAL_EXPERT_INTEGRATION_RETURN_MISTRAL_VIBE_R0",
+    "responds_to": "R52_FINAL · Final Closure & Expert Integration (Closure Order 2026-12-16)",
+    "mandate": "EX-AUTOMATION",
+    "expert": {
+      "instance": "MISTRAL/VIBE",
+      "agent": "Vibe Code (externer Software-Engineering-Agent, Mistral AI)",
+      "underlying_model": "zai-glm-5-3-flash-vibe-free",
+      "operator": "Alexander"
+    },
+    "verdict_code": "PASS_C1_EX_AUTOMATION_QUALIFICATION_WITH_CUSTODY_GAPS",
+    "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+    "transport": {
+      "mode": "AUTHORIZED_TRANSFER_PATH (EVIDENCE-Repo, Branch + Draft-PR)",
+      "precedents": ["PR #511 (R29 Return)", "PR #512 (R52 CCVM Cascade Return)"],
+      "receiver": "NEXUS_OPERATOR_AXIOM",
+      "no_self_merge": true
+    },
+    "contents": [
+      "README.md",
+      "EXPERT_REPORT.md",
+      "PARENT_INTEGRITY_CHECK.json",
+      "AUTOMATION_CLOSURE_CONTRACT.md",
+      "RECOVERY_AND_TRANSACTIONAL_MODEL.md",
+      "SOURCE_LEDGER.json",
+      "MACHINE_VERDICT.json",
+      "RETURN_MANIFEST.json",
+      "SHA256SUMS.txt",
+      "lab/final_closure_lab.py",
+      "lab/final_closure_evidence/final_closure_lab_results.json"
+    ],
+    "sealing": {
+      "zip": "NEXUS_OMEGA_AXIOM_R52_FINAL_EXPERT_INTEGRATION_RETURN_MISTRAL_VIBE_R0.zip",
+      "sidecar": ".zip.sha256",
+      "self_hash_rule": "SHA256SUMS.txt enthält sich selbst nicht",
+      "cache_rule": "keine ungebundenen Laufzeit-Caches (__pycache__ entfernt)"
+    },
+    "boundaries_acknowledged": {
+      "R52_FINAL": "OPEN_PRIORITY_REQUIRED", "F2": "HOLD_PENDING_DIGITAL_REPAIR",
+      "TYPE_C": "LOCKED", "DEVICE_IO": false, "ADB": false, "APK_BUILD": false,
+      "APK_INSTALL": false, "CALIBRATION_ADOPT": false, "NEW_RUNTIME_FRAGMENTS": false,
+      "BODYTWIN_VALIDATED": false, "R53_OPERATIONAL": "NOT_AUTHORIZED",
+      "CLAIM_PROMOTION": false, "TRUTH_AUTHORITY": "NONE"
+    }
+  }
+}

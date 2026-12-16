@@ -1,0 +1,60 @@
+{
+  "parent_integrity_check": {
+    "schema": "nexus.parent-integrity-check/0.1",
+    "object": "NEXUS_OMEGA_AXIOM_R52_FINAL_EXPERT_INTEGRATION_RETURN_MISTRAL_VIBE_R0",
+    "responds_to": "NEXUS_OMEGA_AXIOM_R52_FINAL_FINAL_CLOSURE_AND_EXPERT_INTEGRATION_20261216",
+    "principle": "Es werden ausschließlich Werte ausgewiesen, die diese Instanz tatsächlich selbst gerechnet hat. Produzenten-/AXIOM-Berichte ohne eigenen Bytezugriff bleiben Produzentenberichte (Independent Oracle).",
+    "self_possessed_originals_rehashed": [
+      {
+        "artifact": "AXIOM Auftragsreferenz (R29-Order-Anhang, NEXUS_~1.TXT)",
+        "bytes": 45913,
+        "axiom_declared_prefix": "a7fc5e12",
+        "this_expert_sha256": "a7fc5e12f870639c87304d9245b72a305044b8890c7f8fce8526da86b4e077de",
+        "verdict": "MATCH",
+        "note": "Erster unabhängiger Bytevergleich zwischen AXIOM-Deklaration und Experten-Eigenbestand in dieser Kette."
+      },
+      {
+        "artifact": "R52_FINAL CCVM Cascade Order (Operatoranhang, NEXUS_~1.TXT)",
+        "bytes": 32257,
+        "axiom_declared_prefix": null,
+        "this_expert_sha256": "199c4576497bdfae2ceea8317d5cd96f02f2baff4193130aa2730508f7a99fe3",
+        "verdict": "RECORDED_NO_DECLARED_REFERENCE"
+      },
+      {
+        "artifact": "R52_FINAL Final Closure & Expert Integration Order (Operatoranhang, R52_FI~1.TXT)",
+        "bytes": 13054,
+        "axiom_declared_prefix": null,
+        "this_expert_sha256": "a83e3fd3c16e439263ed017f85938d4776c563d0ac458e4f34b6c7b365ee28a5",
+        "verdict": "RECORDED_NO_DECLARED_REFERENCE"
+      }
+    ],
+    "not_in_custody_no_rehash": [
+      {"artifact": "R52_FINAL Closure Order", "bytes_declared": 7165, "rehash": "NOT_EXECUTED_NO_BYTE_ACCESS"},
+      {"artifact": "Targeted Closure Delta Order", "bytes_declared": 9307, "rehash": "NOT_EXECUTED_NO_BYTE_ACCESS"},
+      {"artifact": "R5 Functional Calibration Return", "bytes_declared": 22553108, "rehash": "NOT_EXECUTED_NO_BYTE_ACCESS"},
+      {"artifact": "F0/F1 Digital Gap Closure Return", "bytes_declared": 22580387, "rehash": "NOT_EXECUTED_NO_BYTE_ACCESS"},
+      {"artifact": "NEXUS_OMEGA_AXIOM_R52_FINAL_CURSOR_DISPATCH_PACK_20261216_R0.zip", "bytes_declared": 26524, "axiom_declared_sha256": "a774accec61c4f69103fb157aab4de7b26f1a2d5752121e96cfcaa953eb9e74a", "rehash": "NOT_EXECUTED_NO_BYTE_ACCESS", "note": "Verweis führt in die Absender-Sandbox (sandbox:/mnt/data/…), von dieser Instanz aus nicht auflösbar."}
+    ],
+    "durable_custody_verified_via_github": [
+      {
+        "artifact": "R29 Return ZIP (PR #511, Branch vibe/nexus-vi-ccvm-r1-return-3b2bdb)",
+        "expected_sha256": "be68c5006f0b69da21986f02fe29c003eb3ec2aec770b34fe6168e39371440b3",
+        "origin_rehash": "MATCH",
+        "method": "git show origin/<branch>:<path> | sha256sum nach git remote set-branches --add + fetch"
+      },
+      {
+        "artifact": "R52 CCVM Cascade Return ZIP (PR #512, Branch vibe/nexus-r52-ccvm-cascade-return-3b2bdb)",
+        "expected_sha256": "5b594788912938c7ef8a18d128918f756d31fdd0d226dfe7cb5c63b6e4d2e652",
+        "origin_rehash": "MATCH",
+        "method": "git show origin/<branch>:<path> | sha256sum"
+      }
+    ],
+    "summary": {
+      "rehashed_by_this_expert": 3,
+      "matches": "1_OF_1_COMPARABLE_DECLARED_HASH_MATCH",
+      "github_origin_rehashes": "2_OF_2_MATCH",
+      "not_in_custody": 5,
+      "implication": "Die AXIOM-Deklarationen zu den vier Übergabearchiven (23/23 Manifeste) bleiben Produzenten-/Prüferberichte aus Expertensicht; Wiederverwendungsregeln (Evidence Delta, 0-Byte-Redownload) setzen bestätigte Identitäten voraus."
+    }
+  }
+}
