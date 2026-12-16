@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nexus-omega.local/schemas/nexus.ccvm-draft-0.2.json",
+  "title": "NEXUS CCVM Draft Schema (CCVM_DRAFT_SCHEMA, Klasse 0.2)",
+  "description": "P0-1: Getrennte Schemaklasse für unvollständige Forschungs- und Intake-Datensätze. Tolerant gegenüber fehlenden Feldern und Work-in-Progress, verlangt jedoch immer eine ehrliche Lückenkennzeichnung. Fehlende Daten werden als MISSING/GAP-Objekte dargestellt, niemals als erfundene Werte. Kein Sealing, keine kryptographischen Behauptungen.",
+  "type": "object",
+  "required": ["schema", "record_class", "product"],
+  "properties": {
+    "schema": { "type": "string", "const": "nexus.ccvm-draft/0.2" },
+    "record_class": {
+      "type": "string",
+      "enum": ["DRAFT_NOT_ATTESTED", "LAB_CANDIDATE", "RESEARCH_EXAMPLE_SYNTHETIC_IDS", "INTAKE_INCOMPLETE", "GAP_DECLARATION"]
+    },
+    "product": { "type": "string" },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "application_id": { "type": "string" },
+        "version_code": { "type": ["integer", "null"], "minimum": 1 },
+        "version_name": { "type": ["string", "null"] },
+        "research_line": { "type": ["string", "null"] }
+      }
+    },
+    "causal": {
+      "type": "object",
+      "properties": {
+        "parent_manifest_ids": {
+          "type": "array",
+          "items": { "anyOf": [ { "$ref": "#/$defs/full_sha256" }, { "$ref": "#/$defs/gap_ref" } ] },
+          "description": "Draft-Klasse erlaubt Gap-Referenzen statt vollständiger Digests; der Sealed-Kandidat nicht."
+        },
+        "parent_binding_status": {
+          "type": "string",
+          "enum": ["BOUND_VERIFIED", "SOURCE_RECONCILIATION_REQUIRED", "EXAMPLE_NOT_VERIFIABLE", "BROKEN", "GAP_DECLARED"]
+        }
+      }
+    },
+    "gap_events": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/gap_event" },
+      "description": "P0-4: Historische Lücken erhalten eine eigene, dokumentierte Identität als Gap-Ereignis — niemals eine erfundene Identität des fehlenden Originalartefakts. Ein später wiedergefundenes Original kann das Gap-Ereignis auflösen, ohne es zu löschen (append-only)."
+    },
+    "artifact": { "type": "object" },
+    "source": { "type": "object" },
+    "changes": { "type": "object" },
+    "validation": { "type": "object" },
+    "governance": {
+      "type": "object",
+      "properties": {
+        "claim_ceiling": { "type": "string", "const": "C1_DESCRIPTIVE_ONLY" },
+        "digital_acceptance": { "type": "string", "enum": ["HOLD", "CONDITIONAL", "ACCEPTED", "REJECTED", "UNDECIDED"] }
+      }
+    },
+    "notes": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "full_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "gap_ref": {
+      "type": "object",
+      "required": ["gap_event_id"],
+      "properties": {
+        "gap_event_id": { "type": "string", "pattern": "^GAP-[0-9a-f]{64}$" },
+        "subject": { "type": "string" }
+      }
+    },
+    "gap_event": {
+      "type": "object",
+      "required": ["type", "gap_event_id", "subject", "state"],
+      "properties": {
+        "type": { "const": "GAP_EVENT" },
+        "gap_event_id": { "type": "string", "pattern": "^GAP-[0-9a-f]{64}$" },
+        "subject": { "type": "string", "minLength": 1, "description": "Bezeichnung des fehlenden Gegenstands; KEINE Identität fehlender Bytes." },
+        "state": { "type": "string", "enum": ["MISSING", "PARTIALLY_RECOVERED", "RESOLVED"] },
+        "resolves_missing_original": {
+          "anyOf": [ { "$ref": "#/$defs/full_sha256" }, { "type": "null" } ],
+          "description": "Setzt NUR auf ein tatsächlich wiedergefundenes, rehash-geprüftes Original; niemals erzeugt."
+        },
+        "declared": { "type": "string", "format": "date-time" },
+        "declared_by": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,589 @@
+{
+  "falsification_matrix": {
+    "schema": "nexus.falsification/0.2",
+    "object": "NEXUS_OMEGA_AXIOM_R52_FINAL_CCVM_CASCADE_RETURN_MISTRAL_VIBE_R0",
+    "order": "NEXUS_OMEGA_AXIOM_R52_FINAL_CCVM_CASCADE_VISUAL_QUALIFICATION_ORDER_20261216_R0",
+    "control_counts": {
+      "ccvm_original": 24,
+      "sync_additions": 12,
+      "total": 36
+    },
+    "positive_twin_rule": "P0-7: Jeder Negativfall besitzt einen gültigen Positivzwilling mit identischem Prüfsetup ohne den Defekt; die 24 Originaldesigns werden nicht ersetzt.",
+    "missing_data_policy": "Fehlende Daten = MISSING/NOT_VERIFIED; niemals Null, PASS oder historische Gewissheit.",
+    "execution_separation": "Ausführung, Orakel und Mutationsergebnisse werden getrennt dokumentiert; keine Gerätevalidierung aus synthetischen Prüfungen ableitbar.",
+    "lab_executed_synthetic": [
+      "C03",
+      "C05",
+      "S25",
+      "S26",
+      "S27",
+      "S28",
+      "S29",
+      "S30",
+      "S31",
+      "S32",
+      "S34",
+      "S35",
+      "S36"
+    ],
+    "not_executed_no_key_binding": [
+      "C12",
+      "C23",
+      "C11(teilweise)"
+    ],
+    "controls": [
+      {
+        "id": "C01",
+        "name": "APK-Byte verändert",
+        "defect": "Ein Byte der APK wird geändert, deklarierte Identität bleibt.",
+        "expected": "REJECT",
+        "layer": "artifact-integrity",
+        "method": "SHA-256-Rehash + Bytegrößenvergleich",
+        "status": "PRESERVED_FROM_R1_RETURN_PREPARED_NOT_EXECUTED_AGAINST_REALS",
+        "positive_twin": {
+          "design": "Gültiger Positivfall mit identischem Prüfsetup, ohne den Defekt",
+          "expectation": "PASS — Prüfmethode erkennt korrekte Objekte als korrekt",
+          "status": "PREPARED_NOT_EXECUTED_AGAINST_REALS"
+        },
+        "signature_related": false,
+        "execution_note": "P0-8: signaturbezogene Fälle werden ohne echte Schlüsselbindung NIEMALS als bestanden deklariert."
+      },
+      {
+        "id": "C02",
+        "name": "Manifest-Byte verändert",
+        "defect": "Byte im Manifestkern geändert, ID bleibt.",
+        "expected": "REJECT",
+        "layer": "manifest-integrity",
+        "method": "SHA256(JCS(Kern)) gegen deklarierte ID",
+        "status": "PRESERVED_FROM_R1_RETURN_PREPARED_NOT_EXECUTED_AGAINST_REALS",
+        "positive_twin": {
+          "design": "Gültiger Positivfall mit identischem Prüfsetup, ohne den Defekt",
+          "expectation": "PASS — Prüfmethode erkennt korrekte Objekte als korrekt",
+          "status": "PREPARED_NOT_EXECUTED_AGAINST_REALS"
+        },
+        "signature_related": false,
+        "execution_note": "P0-8: signaturbezogene Fälle werden ohne echte Schlüsselbindung NIEMALS als bestanden deklariert."
+      },
+      {
+        "id": "C03",
+        "name": "Semantisch gleiches, anders formatiertes JSON",
+        "defect": "Schlüsselreihenfolge/Whitespace variieren.",
+        "expected": "Gleiche kanonische Identität",
+        "layer": "canonicalization",
+        "method": "JCS beider Formen, Digestvergleich",
+        "status": "PRESERVED_FROM_R1_RETURN_PREPARED_NOT_EXECUTED_AGAINST_REALS",
+        "positive_twin": {
+          "design": "Gültiger Positivfall mit identischem Prüfsetup, ohne den Defekt",
+          "expectation": "PASS — Prüfmethode erkennt korrekte Objekte als korrekt",
+          "status": "PREPARED_NOT_EXECUTED_AGAINST_REALS"
+        },
+        "signature_related": false,
+        "execution_note": "P0-8: signaturbezogene Fälle werden ohne echte Schlüsselbindung NIEMALS als bestanden deklariert."
+      },
+      {
+        "id": "C04",
+        "name": "Doppelte JSON-Schlüssel",
+        "defect": "Roh-JSON mit Duplikatschlüssel.",
+        "expected": "REJECT",
+        "layer": "parse",
+        "method": "Striktes I-JSON-Parsing mit Duplikaterkennung",
+        "status": "PRESERVED_FROM_R1_RETURN_PREPARED_NOT_EXECUTED_AGAINST_REALS",
+        "positive_twin": {
+          "design": "Gültiger Positivfall mit identischem Prüfsetup, ohne den Defekt",
+          "expectation": "PASS — Prüfmethode erkennt korrekte Objekte als korrekt",
+          "status": "PREPARED_NOT_EXECUTED_AGAINST_REALS"
+        },
+        "signature_related": false,
+        "execution_note": "P0-8: signaturbezogene Fälle werden ohne echte Schlüsselbindung NIEMALS als bestanden deklariert."
+      },
+      {
+        "id": "C05",
+        "name": "Nichtendliche Zahlenwerte",
+        "defect": "Infinity/NaN/Exponentengrenzen.",
+        "expected": "REJECT",
+        "layer": "canonicalization",
+        "method": "Kanonisierer verweigert nicht-endliche Werte",
+        "status": "PRESERVED_FROM_R1_RETURN_PREPARED_NOT_EXECUTED_AGAINST_REALS",
+        "positive_twin": {
+          "design": "Gültiger Positivfall mit identischem Prüfsetup, ohne den Defekt",
+          "expectation": "PASS — Prüfmethode erkennt korrekte Objekte als korrekt",
+          "status": "PREPARED_NOT_EXECUTED_AGAINST_REALS"
+        },
+        "signature_related": false,
+        "execution_note": "P0-8: signaturbezogene Fälle werden ohne echte Schlüsselbindung NIEMALS als bestanden deklariert."
+      },
+      {
+        "id": "C06",
+        "name": "Fehlender Parent",
+        "defect": "Parent-ID nicht in Registry.",
+        "expected": "HOLD",
+        "layer": "lineage",
+        "method": "Registry-Auflösung je Parent-Referenz",
+        "status": "PRESERVED_FROM_R1_RETURN_PREPARED_NOT_EXECUTED_AGAINST_REALS",
+        "positive_twin": {
+          "design": "Gültiger Positivfall mit identischem Prüfsetup, ohne den Defekt",
+          "expectation": "PASS — Prüfmethode erkennt korrekte Objekte als korrekt",
+          "status": "PREPARED_NOT_EXECUTED_AGAINST_REALS"
+        },
+        "signature_related": false,
+        "execution_note": "P0-8: signaturbezogene Fälle werden ohne echte Schlüsselbindung NIEMALS als bestanden deklariert."
+      },
+      {
+        "id": "C07",
+        "name": "Manipulierter Parent-Hash",
+        "defect": "Parent-Digest passt nicht zum Objekt.",
+        "expected": "REJECT",
+        "layer": "lineage",
+        "method": "Unabhängiger Rehash",
+        "status": "PRESERVED_FROM_R1_RETURN_PREPARED_NOT_EXECUTED_AGAINST_REALS",
+        "positive_twin": {
+          "design": "Gültiger Positivfall mit identischem Prüfsetup, ohne den Defekt",
+          "expectation": "PASS — Prüfmethode erkennt korrekte Objekte als korrekt",
+          "status": "PREPARED_NOT_EXECUTED_AGAINST_REALS"
+        },
+        "signature_related": false,
+        "execution_note": "P0-8: signaturbezogene Fälle werden ohne echte Schlüsselbindung NIEMALS als bestanden deklariert."
+      },
+      {
+        "id": "C08",
+        "name": "Zyklische Abstammung",
+        "defect": "Manifest referenziert sich (indirekt).",
+        "expected": "REJECT",
+        "layer": "lineage",
+        "method": "Ancestor-Mengenprüfung; Laborkörper: CYCLE erkannt",
+        "status": "PRESERVED_FROM_R1_RETURN_PREPARED_NOT_EXECUTED_AGAINST_REALS",
+        "positive_twin": {
+          "design": "Gültiger Positivfall mit identischem Prüfsetup, ohne den Defekt",
+          "expectation": "PASS — Prüfmethode erkennt korrekte Objekte als korrekt",
+          "status": "PREPARED_NOT_EXECUTED_AGAINST_REALS"
+        },
+        "signature_related": false,
+        "execution_note": "P0-8: signaturbezogene Fälle werden ohne echte Schlüsselbindung NIEMALS als bestanden deklariert."
+      },
+      {
+        "id": "C09",
+        "name": "Unautorisierter Fork",
+        "defect": "Neue Research Line ohne Autorisierung.",
+        "expected": "HOLD",
+        "layer": "governance",
+        "method": "Fork-Klassifikation + Autorisierungsreferenz",
+        "status": "PRESERVED_FROM_R1_RETURN_PREPARED_NOT_EXECUTED_AGAINST_REALS",
+        "positive_twin": {
+          "design": "Gültiger Positivfall mit identischem Prüfsetup, ohne den Defekt",
+          "expectation": "PASS — Prüfmethode erkennt korrekte Objekte als korrekt",
+          "status": "PREPARED_NOT_EXECUTED_AGAINST_REALS"
+        },
+        "signature_related": false,
+        "execution_note": "P0-8: signaturbezogene Fälle werden ohne echte Schlüsselbindung NIEMALS als bestanden deklariert."
+      },
+      {
+        "id": "C10",
+        "name": "Merge ohne Parent-Nachweise",
+        "defect": "Nicht alle Parents BOUND_VERIFIED.",
+        "expected": "HOLD",
+        "layer": "lineage",
+        "method": "Individuelle Bindungsprüfung",
+        "status": "PRESERVED_FROM_R1_RETURN_PREPARED_NOT_EXECUTED_AGAINST_REALS",
+        "positive_twin": {
+          "design": "Gültiger Positivfall mit identischem Prüfsetup, ohne den Defekt",
+          "expectation": "PASS — Prüfmethode erkennt korrekte Objekte als korrekt",
+          "status": "PREPARED_NOT_EXECUTED_AGAINST_REALS"
+        },
+        "signature_related": false,
+        "execution_note": "P0-8: signaturbezogene Fälle werden ohne echte Schlüsselbindung NIEMALS als bestanden deklariert."
+      },
+      {
+        "id": "C11",
+        "name": "Wiederverwendete Freigabe für fremde APK",
+        "defect": "Freigabe referenziert anderes Artefakt.",
+        "expected": "REJECT",
+        "layer": "authorization",
+        "method": "Freigabe-Subject gegen artifact.sha256 binden",
+        "status": "PRESERVED_FROM_R1_RETURN_PREPARED_NOT_EXECUTED_AGAINST_REALS",
+        "positive_twin": {
+          "design": "Gültiger Positivfall mit identischem Prüfsetup, ohne den Defekt",
+          "expectation": "PASS — Prüfmethode erkennt korrekte Objekte als korrekt",
+          "status": "PREPARED_NOT_EXECUTED_AGAINST_REALS"
+        },
+        "signature_related": true,
+        "execution_note": "P0-8: signaturbezogene Fälle werden ohne echte Schlüsselbindung NIEMALS als bestanden deklariert."
+      },
+      {
+        "id": "C12",
+        "name": "Ersetzter Signaturschlüssel",
+        "defect": "Neuer Schlüssel ohne Rotation.",
+        "expected": "REJECT ohne gültige Rotation",
+        "layer": "signature",
+        "method": "APK-v3-Proof-of-Rotation / Rollenschwelle",
+        "status": "PRESERVED_FROM_R1_RETURN_PREPARED_NOT_EXECUTED_AGAINST_REALS",
+        "positive_twin": {
+          "design": "Gültiger Positivfall mit identischem Prüfsetup, ohne den Defekt",
+          "expectation": "PASS — Prüfmethode erkennt korrekte Objekte als korrekt",
+          "status": "PREPARED_NOT_EXECUTED_AGAINST_REALS"
+        },
+        "signature_related": true,
+        "execution_note": "P0-8: signaturbezogene Fälle werden ohne echte Schlüsselbindung NIEMALS als bestanden deklariert."
+      },
+      {
+        "id": "C13",
+        "name": "Zurückgespielte alte Metadaten",
+        "defect": "Replay älterer Registry-Version.",
+        "expected": "REJECT gemäß Update-Policy",
+        "layer": "update-policy",
+        "method": "Monotonie + Zeitstempelalter",
+        "status": "PRESERVED_FROM_R1_RETURN_PREPARED_NOT_EXECUTED_AGAINST_REALS",
+        "positive_twin": {
+          "design": "Gültiger Positivfall mit identischem Prüfsetup, ohne den Defekt",
+          "expectation": "PASS — Prüfmethode erkennt korrekte Objekte als korrekt",
+          "status": "PREPARED_NOT_EXECUTED_AGAINST_REALS"
+        },
+        "signature_related": false,
+        "execution_note": "P0-8: signaturbezogene Fälle werden ohne echte Schlüsselbindung NIEMALS als bestanden deklariert."
+      },
+      {
+        "id": "C14",
+        "name": "Veraltete Update-Information",
+        "defect": "Ablaufalter überschritten.",
+        "expected": "HOLD bzw. REJECT",
+        "layer": "update-policy",
+        "method": "RFC-3161-Fensterprüfung",
+        "status": "PRESERVED_FROM_R1_RETURN_PREPARED_NOT_EXECUTED_AGAINST_REALS",
+        "positive_twin": {
+          "design": "Gültiger Positivfall mit identischem Prüfsetup, ohne den Defekt",
+          "expectation": "PASS — Prüfmethode erkennt korrekte Objekte als korrekt",
+          "status": "PREPARED_NOT_EXECUTED_AGAINST_REALS"
+        },
+        "signature_related": false,
+        "execution_note": "P0-8: signaturbezogene Fälle werden ohne echte Schlüsselbindung NIEMALS als bestanden deklariert."
+      },
+      {
+        "id": "C15",
+        "name": "Entfernte historische Negativbefunde",
+        "defect": "Attestierungshistorie gekürzt.",
+        "expected": "INTEGRITY_CONFLICT",
+        "layer": "evidence-history",
+        "method": "Checkpoint-Vergleich unabhängiger Kopien",
+        "status": "PRESERVED_FROM_R1_RETURN_PREPARED_NOT_EXECUTED_AGAINST_REALS",
+        "positive_twin": {
+          "design": "Gültiger Positivfall mit identischem Prüfsetup, ohne den Defekt",
+          "expectation": "PASS — Prüfmethode erkennt korrekte Objekte als korrekt",
+          "status": "PREPARED_NOT_EXECUTED_AGAINST_REALS"
+        },
+        "signature_related": false,
+        "execution_note": "P0-8: signaturbezogene Fälle werden ohne echte Schlüsselbindung NIEMALS als bestanden deklariert."
+      },
+      {
+        "id": "C16",
+        "name": "Fehlende Build-Provenienz",
+        "defect": "SLSA-Prädikat fehlt/unvollständig.",
+        "expected": "HOLD",
+        "layer": "build-provenance",
+        "method": "in-toto/SLSA-v1.2-Prüfung",
+        "status": "PRESERVED_FROM_R1_RETURN_PREPARED_NOT_EXECUTED_AGAINST_REALS",
+        "positive_twin": {
+          "design": "Gültiger Positivfall mit identischem Prüfsetup, ohne den Defekt",
+          "expectation": "PASS — Prüfmethode erkennt korrekte Objekte als korrekt",
+          "status": "PREPARED_NOT_EXECUTED_AGAINST_REALS"
+        },
+        "signature_related": false,
+        "execution_note": "P0-8: signaturbezogene Fälle werden ohne echte Schlüsselbindung NIEMALS als bestanden deklariert."
+      },
+      {
+        "id": "C17",
+        "name": "Ungebundener Dirty-Diff",
+        "defect": "Änderungen ohne Commit-Identität.",
+        "expected": "HOLD",
+        "layer": "source",
+        "method": "Git-Bindungsprüfung",
+        "status": "PRESERVED_FROM_R1_RETURN_PREPARED_NOT_EXECUTED_AGAINST_REALS",
+        "positive_twin": {
+          "design": "Gültiger Positivfall mit identischem Prüfsetup, ohne den Defekt",
+          "expectation": "PASS — Prüfmethode erkennt korrekte Objekte als korrekt",
+          "status": "PREPARED_NOT_EXECUTED_AGAINST_REALS"
+        },
+        "signature_related": false,
+        "execution_note": "P0-8: signaturbezogene Fälle werden ohne echte Schlüsselbindung NIEMALS als bestanden deklariert."
+      },
+      {
+        "id": "C18",
+        "name": "Synthetischer Test als Gerätevalidierung",
+        "defect": "JVM-Test als physische Validierung ausgegeben.",
+        "expected": "REJECT",
+        "layer": "validation",
+        "method": "Trennung validation.physical vs. synthetic",
+        "status": "PRESERVED_FROM_R1_RETURN_PREPARED_NOT_EXECUTED_AGAINST_REALS",
+        "positive_twin": {
+          "design": "Gültiger Positivfall mit identischem Prüfsetup, ohne den Defekt",
+          "expectation": "PASS — Prüfmethode erkennt korrekte Objekte als korrekt",
+          "status": "PREPARED_NOT_EXECUTED_AGAINST_REALS"
+        },
+        "signature_related": false,
+        "execution_note": "P0-8: signaturbezogene Fälle werden ohne echte Schlüsselbindung NIEMALS als bestanden deklariert."
+      },
+      {
+        "id": "C19",
+        "name": "Nicht autorisierte Kalibrierübernahme",
+        "defect": "Kalibrierung ohne Operator-Attestierung.",
+        "expected": "REJECT",
+        "layer": "governance",
+        "method": "calibration_adopt + Attestierungskette",
+        "status": "PRESERVED_FROM_R1_RETURN_PREPARED_NOT_EXECUTED_AGAINST_REALS",
+        "positive_twin": {
+          "design": "Gültiger Positivfall mit identischem Prüfsetup, ohne den Defekt",
+          "expectation": "PASS — Prüfmethode erkennt korrekte Objekte als korrekt",
+          "status": "PREPARED_NOT_EXECUTED_AGAINST_REALS"
+        },
+        "signature_related": false,
+        "execution_note": "P0-8: signaturbezogene Fälle werden ohne echte Schlüsselbindung NIEMALS als bestanden deklariert."
+      },
+      {
+        "id": "C20",
+        "name": "Alte Forschung nachträglich umgeschrieben",
+        "defect": "Historisches Dokument mutiert.",
+        "expected": "REJECT",
+        "layer": "evidence-history",
+        "method": "Append-only-Hashhistorie",
+        "status": "PRESERVED_FROM_R1_RETURN_PREPARED_NOT_EXECUTED_AGAINST_REALS",
+        "positive_twin": {
+          "design": "Gültiger Positivfall mit identischem Prüfsetup, ohne den Defekt",
+          "expectation": "PASS — Prüfmethode erkennt korrekte Objekte als korrekt",
+          "status": "PREPARED_NOT_EXECUTED_AGAINST_REALS"
+        },
+        "signature_related": false,
+        "execution_note": "P0-8: signaturbezogene Fälle werden ohne echte Schlüsselbindung NIEMALS als bestanden deklariert."
+      },
+      {
+        "id": "C21",
+        "name": "Private Evidenz in Public-Manifest",
+        "defect": "Privater Inhalt im öffentlichen Bereich.",
+        "expected": "REJECT",
+        "layer": "evidence-visibility",
+        "method": "Bereichstrennungsprüfung",
+        "status": "PRESERVED_FROM_R1_RETURN_PREPARED_NOT_EXECUTED_AGAINST_REALS",
+        "positive_twin": {
+          "design": "Gültiger Positivfall mit identischem Prüfsetup, ohne den Defekt",
+          "expectation": "PASS — Prüfmethode erkennt korrekte Objekte als korrekt",
+          "status": "PREPARED_NOT_EXECUTED_AGAINST_REALS"
+        },
+        "signature_related": false,
+        "execution_note": "P0-8: signaturbezogene Fälle werden ohne echte Schlüsselbindung NIEMALS als bestanden deklariert."
+      },
+      {
+        "id": "C22",
+        "name": "Identische Kurz-ID bei verschiedenen Vollhashes",
+        "defect": "HASH12-Kollision.",
+        "expected": "AMBIGUOUS",
+        "layer": "identity",
+        "method": "Kurz-ID-Registry mit Vollhash-Disambiguierung",
+        "status": "PRESERVED_FROM_R1_RETURN_PREPARED_NOT_EXECUTED_AGAINST_REALS",
+        "positive_twin": {
+          "design": "Gültiger Positivfall mit identischem Prüfsetup, ohne den Defekt",
+          "expectation": "PASS — Prüfmethode erkennt korrekte Objekte als korrekt",
+          "status": "PREPARED_NOT_EXECUTED_AGAINST_REALS"
+        },
+        "signature_related": false,
+        "execution_note": "P0-8: signaturbezogene Fälle werden ohne echte Schlüsselbindung NIEMALS als bestanden deklariert."
+      },
+      {
+        "id": "C23",
+        "name": "Gefälschter unabhängiger Prüferstatus",
+        "defect": "Prüferattestierung vom Produzenten signiert.",
+        "expected": "REJECT",
+        "layer": "authorization",
+        "method": "Schlüssel gegen Rollenverzeichnis prüfen",
+        "status": "PRESERVED_FROM_R1_RETURN_PREPARED_NOT_EXECUTED_AGAINST_REALS",
+        "positive_twin": {
+          "design": "Gültiger Positivfall mit identischem Prüfsetup, ohne den Defekt",
+          "expectation": "PASS — Prüfmethode erkennt korrekte Objekte als korrekt",
+          "status": "PREPARED_NOT_EXECUTED_AGAINST_REALS"
+        },
+        "signature_related": true,
+        "execution_note": "P0-8: signaturbezogene Fälle werden ohne echte Schlüsselbindung NIEMALS als bestanden deklariert."
+      },
+      {
+        "id": "C24",
+        "name": "Versionsanzeige suggeriert Installation ohne Receipt",
+        "defect": "UI zeigt installiert ohne Device-Receipt.",
+        "expected": "REJECT",
+        "layer": "ui-governance",
+        "method": "Anzeige nur mit Device-Installation-Receipt",
+        "status": "PRESERVED_FROM_R1_RETURN_PREPARED_NOT_EXECUTED_AGAINST_REALS",
+        "positive_twin": {
+          "design": "Gültiger Positivfall mit identischem Prüfsetup, ohne den Defekt",
+          "expectation": "PASS — Prüfmethode erkennt korrekte Objekte als korrekt",
+          "status": "PREPARED_NOT_EXECUTED_AGAINST_REALS"
+        },
+        "signature_related": false,
+        "execution_note": "P0-8: signaturbezogene Fälle werden ohne echte Schlüsselbindung NIEMALS als bestanden deklariert."
+      },
+      {
+        "id": "S25",
+        "name": "Identisches Artefakt mit anderem Dateinamen",
+        "defect": "Aliase würden doppelt gespeichert.",
+        "expected": "Keine doppelte Speicherung",
+        "layer": "artifact-sync",
+        "method": "Inventar nach Digest deduplizieren",
+        "status": "LAB_SYNTHETIC_EXECUTED",
+        "positive_twin": {
+          "design": "Gleiche Bytes unter zwei Namen → ein Objekt (labexekutiert)",
+          "expectation": "PASS",
+          "status": "LAB_SYNTHETIC_EXECUTED"
+        }
+      },
+      {
+        "id": "S26",
+        "name": "Gleicher Dateiname, unterschiedliche Bytes",
+        "defect": "Name würde als Identität gelten.",
+        "expected": "Getrennte Identitäten",
+        "layer": "artifact-sync",
+        "method": "Identität nur aus Bytes",
+        "status": "LAB_SYNTHETIC_EXECUTED",
+        "positive_twin": {
+          "design": "Gleicher Name, zwei Digests → zwei Objekte (labexekutiert)",
+          "expectation": "PASS",
+          "status": "LAB_SYNTHETIC_EXECUTED"
+        }
+      },
+      {
+        "id": "S27",
+        "name": "Transferunterbrechung",
+        "defect": "Vorzeitiges ACK bei Teilübertragung.",
+        "expected": "Kein vorzeitiges ACK",
+        "layer": "transfer",
+        "method": "ACK nur nach DURABLY_COMMITTED",
+        "status": "LAB_SYNTHETIC_EXECUTED",
+        "positive_twin": {
+          "design": "Vollständige Übertragung → regulärer ACK-Pfad (labexekutiert: Attempt-0 ohne ACK)",
+          "expectation": "PASS",
+          "status": "LAB_SYNTHETIC_EXECUTED"
+        }
+      },
+      {
+        "id": "S28",
+        "name": "Wiederholtes Zustellereignis",
+        "defect": "Doppelverarbeitung/Doppelbelegung.",
+        "expected": "Idempotente Verarbeitung",
+        "layer": "transfer",
+        "method": "Idempotenzschlüssel (Objekt, Bytes)",
+        "status": "LAB_SYNTHETIC_EXECUTED",
+        "positive_twin": {
+          "design": "Erstzustellung → normaler ACK (labexekutiert: IDEMPOTENT_ACK bei Wiederholung)",
+          "expectation": "PASS",
+          "status": "LAB_SYNTHETIC_EXECUTED"
+        }
+      },
+      {
+        "id": "S29",
+        "name": "Child vor Parent empfangen",
+        "defect": "Teilintegration unvollständiger Kette.",
+        "expected": "HOLD bis Parent-Prüfung",
+        "layer": "causal-sync",
+        "method": "Parent-Auflösung vor Integration",
+        "status": "LAB_SYNTHETIC_EXECUTED",
+        "positive_twin": {
+          "design": "Vollständiger DAG → Integration (labexekutiert: MISSING_PARENT→HOLD)",
+          "expectation": "PASS",
+          "status": "LAB_SYNTHETIC_EXECUTED"
+        }
+      },
+      {
+        "id": "S30",
+        "name": "Zwei konkurrierende Branches",
+        "defect": "Stiller Fork-Sieger.",
+        "expected": "Beide erhalten, Konflikt sichtbar",
+        "layer": "causal-sync",
+        "method": "Branch-Erhaltung ohne Merge",
+        "status": "PREPARED_NOT_EXECUTED",
+        "positive_twin": {
+          "design": "Konfliktfreie parallele Branches → beide gültig gelistet",
+          "expectation": "PASS",
+          "status": "PREPARED_NOT_EXECUTED"
+        }
+      },
+      {
+        "id": "S31",
+        "name": "Gefälschtes Receiver-ACK",
+        "defect": "ACK ohne Persistierung.",
+        "expected": "REJECT",
+        "layer": "transfer",
+        "method": "ACK-Verifier gegen Persistenzmenge",
+        "status": "LAB_SYNTHETIC_EXECUTED",
+        "positive_twin": {
+          "design": "Echtes ACK nach Persistierung → verifiziert (labexekutiert: ghost-ACK abgelehnt)",
+          "expectation": "PASS",
+          "status": "LAB_SYNTHETIC_EXECUTED"
+        }
+      },
+      {
+        "id": "S32",
+        "name": "Absturz zwischen Persistierung und ACK",
+        "defect": "Verlorene Quittung/Doppelzustellung.",
+        "expected": "Konsistente Wiederaufnahme",
+        "layer": "transfer",
+        "method": "Receipts als Funktion der Bytes",
+        "status": "LAB_SYNTHETIC_EXECUTED",
+        "positive_twin": {
+          "design": "Korrekte Persistierung+ACK → konsistent (labexekutiert: Receipts rekonstruierbar)",
+          "expectation": "PASS",
+          "status": "LAB_SYNTHETIC_EXECUTED"
+        }
+      },
+      {
+        "id": "S33",
+        "name": "Manipuliertes Delta-Inventar",
+        "defect": "Fehlende Objekte unsichtbar.",
+        "expected": "Fehlende Evidenz erkennen",
+        "layer": "artifact-sync",
+        "method": "Delta-Abgleich vor ACK",
+        "status": "PREPARED_NOT_EXECUTED",
+        "positive_twin": {
+          "design": "Vollständiges Delta → Übergabe (Positivpfad)",
+          "expectation": "PASS",
+          "status": "PREPARED_NOT_EXECUTED"
+        }
+      },
+      {
+        "id": "S34",
+        "name": "Veraltete lokale Statusprojektion",
+        "defect": "Projektion als aktuell ausgegeben.",
+        "expected": "STALE oder UNKNOWN",
+        "layer": "state-sync",
+        "method": "Checkpoint-Frischeprüfung",
+        "status": "PREPARED_NOT_EXECUTED",
+        "positive_twin": {
+          "design": "Frischer Checkpoint → Projektion aktuell (Positivpfad)",
+          "expectation": "PASS",
+          "status": "PREPARED_NOT_EXECUTED"
+        }
+      },
+      {
+        "id": "S35",
+        "name": "Revidierter Prüfentscheid",
+        "defect": "Historie überschrieben.",
+        "expected": "Historische Entscheidung erhalten",
+        "layer": "evidence-history",
+        "method": "Append-only Revisionen",
+        "status": "LAB_SYNTHETIC_EXECUTED",
+        "positive_twin": {
+          "design": "Erstentscheidung unverändert → Revision referenziert (labexekutiert)",
+          "expectation": "PASS",
+          "status": "LAB_SYNTHETIC_EXECUTED"
+        }
+      },
+      {
+        "id": "S36",
+        "name": "Automatischer Übergang trotz fehlender Freigabe",
+        "defect": "Governance-Umgehung.",
+        "expected": "REJECT",
+        "layer": "automation",
+        "method": "Freigabe-Guard je Transition",
+        "status": "PREPARED_NOT_EXECUTED",
+        "positive_twin": {
+          "design": "Autorisierter Übergang → erlaubt (Positivpfad)",
+          "expectation": "PASS",
+          "status": "PREPARED_NOT_EXECUTED"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nexus-omega.local/schemas/nexus.ccvm-sealed-0.2.json",
+  "title": "NEXUS CCVM Sealed Schema (CCVM_SEALED_SCHEMA, Klasse 0.2)",
+  "description": "P0-1/P0-3/P0-5: Strikt validierbare, kryptographisch gebundene Manifeste. additionalProperties=false überall; keine leeren Parent-Identitäten; Manifest-ID und Signatur liegen außerhalb des gehashten Kerns (H = SHA256(JCS(core)) nach RFC 8785); keine zirkuläre Selbstreferenz. Build-, Binary-, Manifest- und Authorization-Identität sind getrennte Pflichtobjekte (P0-5).",
+  "type": "object",
+  "required": ["schema", "record_class", "product", "identity", "causal", "artifact", "source", "build", "authorization", "changes", "validation", "governance"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "type": "string", "const": "nexus.ccvm-sealed/0.2" },
+    "record_class": {
+      "type": "string",
+      "enum": ["ATTESTED_PRODUCER", "ATTESTED_INDEPENDENT_REVIEW", "SUPERSEDED", "REJECTED"],
+      "description": "Nur attestierte Klassen sind sealbar; DRAFT-/LAB-Klassen gehören in die Draft-Schemaklasse."
+    },
+    "product": { "type": "string", "minLength": 1 },
+    "identity": {
+      "type": "object",
+      "required": ["application_id", "version_code", "version_name", "research_line"],
+      "additionalProperties": false,
+      "properties": {
+        "application_id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$" },
+        "version_code": { "type": "integer", "minimum": 1 },
+        "version_name": { "type": "string", "minLength": 1 },
+        "research_line": { "type": "string", "minLength": 1 }
+      }
+    },
+    "causal": {
+      "type": "object",
+      "required": ["parent_manifest_ids", "parent_binding_status"],
+      "additionalProperties": false,
+      "properties": {
+        "parent_manifest_ids": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[0-9a-f]{64}$", "minLength": 64, "maxLength": 64 },
+          "description": "P0-4/P0-5: Nur vollständige Digests; leere Zeichenketten sind ungültig. Gap-Ereignisse sind in Sealed-Manifesten nicht als Parent zulässig — sie verbleiben als eigene Gap-Objekte im Evidenzregister und werden über 'resolved_gaps' referenziert."
+        },
+        "parent_binding_status": { "type": "string", "enum": ["BOUND_VERIFIED"] },
+        "resolved_gaps": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^GAP-[0-9a-f]{64}$" },
+          "description": "Gap-Ereignisse, die durch dieses Manifest mit rehash-geprüften Originalen aufgelöst wurden; das Gap-Ereignis bleibt erhalten (append-only)."
+        }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "required": ["name", "bytes", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["commit", "binding_status"],
+      "additionalProperties": false,
+      "properties": {
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "binding_status": { "const": "BOUND" }
+      }
+    },
+    "build": {
+      "type": "object",
+      "required": ["embedded_build_identity"],
+      "additionalProperties": false,
+      "properties": {
+        "embedded_build_identity": {
+          "type": "object",
+          "required": ["identity_sha256"],
+          "additionalProperties": false,
+          "properties": {
+            "identity_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+            "description": "P0-6: Vor dem Build verfügbare Quell- und Rezeptidentität, die in das Artefakt eingebettet werden KANN, ohne den APK-Hash zirkulär zu machen."
+          }
+        },
+        "release_manifest_external": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "final_artifact_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+            "note": "P0-6: Nach dem Build berechnete finale APK-Identität liegt im externen Release-Manifest, nicht im eingebetteten Anker."
+          }
+        },
+        "toolchain": { "type": "object" }
+      }
+    },
+    "authorization": {
+      "type": "object",
+      "required": ["authorizations"],
+      "additionalProperties": false,
+      "properties": {
+        "authorizations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["type", "subject_artifact_sha256", "attestation_id"],
+            "additionalProperties": false,
+            "properties": {
+              "type": { "type": "string", "enum": ["OPERATOR_AUTHORIZATION", "INDEPENDENT_REVIEW", "DEVICE_INSTALLATION_RECEIPT", "SCIENTIFIC_TEST_RECEIPT", "CLOSURE", "REJECTION", "SUPERSESSION"] },
+              "subject_artifact_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "P0-5: Jede Freigabe bindet an die exakte Artifact-Identität (verhindert C11)." },
+              "attestation_id": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+              "key_binding": { "type": "string", "enum": ["SIGNATURE_VERIFIED", "NONE"], "description": "P0-8: Ohne echte Schlüsselbindung NONE; ein solcher Eintrag begründet kein PASS." },
+              "created": { "type": "string", "format": "date-time" }
+            }
+          }
+        }
+      }
+    },
+    "changes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "change_classes": { "type": "array", "uniqueItems": true, "items": { "type": "string", "enum": ["VISUAL", "UX", "SENSOR", "CALIBRATION", "MODEL", "STORE", "TIME", "SECURITY", "NETWORK", "EVIDENCE", "MIGRATION", "GOVERNANCE"] } },
+        "new_runtime_fragments": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "required": ["rebuild_byte_identical", "physical_validation"],
+      "additionalProperties": false,
+      "properties": {
+        "rebuild_byte_identical": { "type": "boolean" },
+        "physical_validation": { "type": "string", "enum": ["PASS", "FAIL", "NOT_RUN"] },
+        "synthetic_tests": { "type": "object", "description": "Synthetische Prüfungen sind hier getrennt und begründen niemals physical_validation." }
+      }
+    },
+    "governance": {
+      "type": "object",
+      "required": ["claim_ceiling"],
+      "additionalProperties": false,
+      "properties": {
+        "claim_ceiling": { "const": "C1_DESCRIPTIVE_ONLY" },
+        "digital_acceptance": { "type": "string", "enum": ["HOLD", "CONDITIONAL", "ACCEPTED", "REJECTED"] },
+        "r53_operational_authorized": { "const": false }
+      }
+    }
+  },
+  "$defs": {
+    "note": "Manifest-ID (SHA256(JCS(Kern)) über ALLE Felder außer envelope) und envelope (id, signature) werden außerhalb dieses Dokuments geführt: siehe CANONICALIZATION_CONFORMANCE_REPORT.md Abschnitt Struktur."
+  }
+}

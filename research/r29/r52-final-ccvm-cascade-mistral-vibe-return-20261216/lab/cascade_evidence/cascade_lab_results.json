@@ -1,0 +1,134 @@
+{
+  "s1_content_addressed_inventory": {
+    "objects": 3,
+    "s25_same_bytes_different_name_single_object": true,
+    "delta_A_to_B_files": 1,
+    "delta_A_to_B_hashes": [
+      "170da4a7793596afa146f4a6d53fd708e533d8585a8251a78b60ad5aba1d3577"
+    ],
+    "delta_formula": "Delta_{A->B} = I_A \\ I_B"
+  },
+  "s26_same_name_different_bytes": {
+    "identities_differ": true
+  },
+  "crdt_gset_merge": {
+    "commutative": true,
+    "associative": true,
+    "idempotent": true
+  },
+  "governance_not_merged": {
+    "events_retained": [
+      {
+        "id": "e1",
+        "reviewer": "AXIOM",
+        "verdict": "REJECT"
+      },
+      {
+        "id": "e2",
+        "reviewer": "OTHER",
+        "verdict": "ACCEPT"
+      }
+    ],
+    "automatic_resolution": "FORBIDDEN",
+    "rule": "Both events preserved; authority adjudicated separately (Order Section VII)."
+  },
+  "s2_lamport_dag": {
+    "levels": {
+      "root": 1,
+      "a": 2,
+      "b": 2,
+      "m": 3
+    },
+    "cycle_detection": "CYCLE"
+  },
+  "s29_child_before_parent": {
+    "result": "HOLD",
+    "reason": "'MISSING_PARENT:missing-root'"
+  },
+  "k_task_fingerprint": {
+    "same_order_inputs_reordered": {
+      "k1": "a9d1a7efb158",
+      "k2": "a9d1a7efb158",
+      "dedup": true
+    },
+    "changed_scope_new_execution": {
+      "k3": "903e5f77e43b",
+      "reexecute": true
+    }
+  },
+  "outbox": {
+    "first_delivery": {
+      "result": "RECEIVER_ACK",
+      "attempt": 1
+    },
+    "repeat_delivery": {
+      "result": "IDEMPOTENT_ACK",
+      "attempt": 1
+    },
+    "no_premature_ack": true,
+    "persist_before_ack": true,
+    "log": [
+      {
+        "obj": "objA",
+        "state": "RETRY_AFTER_TRANSFER_INTERRUPTED",
+        "attempt": 0
+      },
+      {
+        "obj": "objA",
+        "state": "RECEIVER_ACK",
+        "attempt": 1
+      },
+      {
+        "obj": "objA",
+        "state": "RETRY_AFTER_TRANSFER_INTERRUPTED",
+        "attempt": 0
+      }
+    ]
+  },
+  "s32_crash_recovery": {
+    "scenario": "persisted=True, receipts empty -> rescan persisted set, re-emit receipts",
+    "resumed_receipts_consistent": true,
+    "method": "receipts are derived functions of persisted bytes; recompute on boot"
+  },
+  "s31_forged_ack": {
+    "forged": {
+      "obj": "ghost"
+    },
+    "verify": false
+  },
+  "gap_event_identity": {
+    "gap_id_stable": true,
+    "gap_event_preserved_after_resolution": true,
+    "never_invents_original_identity": "gap_id derives from subject name, not from missing bytes"
+  },
+  "s30_conflicting_branches": {
+    "branches": [
+      "b-a",
+      "b-b"
+    ],
+    "both_preserved": true,
+    "conflict_visible": true
+  },
+  "s34_stale_projection": {
+    "freshness": "UNKNOWN",
+    "rule": "no fresh checkpoint -> STALE/UNKNOWN, never silently current"
+  },
+  "s35_revised_decision": {
+    "history": [
+      {
+        "rev": 1,
+        "verdict": "HOLD"
+      },
+      {
+        "rev": 2,
+        "verdict": "PASS_C1"
+      }
+    ],
+    "revision_1_preserved": true,
+    "append_only": true
+  },
+  "s36_unauthorized_transition": {
+    "transition": "DURABLY_COMMITTED -> RECEIVER_ACK without receipt",
+    "result": "REJECT"
+  }
+}

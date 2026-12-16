@@ -1,0 +1,62 @@
+{
+  "automation_state_machine": {
+    "schema": "nexus.automation-state-machine/0.1",
+    "object": "NEXUS_OMEGA_AXIOM_R52_FINAL_CCVM_CASCADE_RETURN_MISTRAL_VIBE_R0",
+    "status": "DESIGN_ONLY_LAB_QUALIFIED_SYNTHETIC",
+    "invariant": "Die Automation erzeugt niemals die Empfangsbestätigung des Empfängers (P0-3; kein ACK ohne DURABLY_COMMITTED).",
+    "delivery_strategy": "REPEATABLE_DELIVERY_WITH_IDEMPOTENT_PROCESSING (keine unbelegte Exactly-once-Garantie)",
+    "implementation_pattern": "TRANSACTIONAL_OUTBOX_WITH_RETRY_AND_IDEMPOTENCY_KEYS",
+    "states": [
+      {"id": "DISCOVERED", "description": "Objekt/Event entdeckt", "terminal": false},
+      {"id": "TRANSFER_REQUESTED", "description": "Übertragung angefordert (Delta berechnet)", "terminal": false},
+      {"id": "RECEIVED_UNVERIFIED", "description": "Bytes empfangen, keine Prüfung", "terminal": false},
+      {"id": "BYTE_VERIFIED", "description": "SHA-256/Bytes geprüft", "terminal": false},
+      {"id": "MANIFEST_VERIFIED", "description": "Manifest/Parent-Bindung geprüft", "terminal": false},
+      {"id": "DURABLY_COMMITTED", "description": "Dauerhaft abgelegt (Persistierung vor ACK)", "terminal": false},
+      {"id": "RECEIVER_ACK", "description": "Quittung vom Empfänger erzeugt (nur nach DURABLY_COMMITTED)", "terminal": true},
+      {"id": "QUARANTINE", "description": "Signatur-/Integritätsfehler", "terminal": false},
+      {"id": "HOLD", "description": "Parent fehlt, Freigabe fehlt, Konflikt offen", "terminal": false},
+      {"id": "REJECT", "description": "Definitiv abgewiesen", "terminal": true}
+    ],
+    "transitions": [
+      {"from": "DISCOVERED", "to": "TRANSFER_REQUESTED", "guard": "delta_nonempty", "negative_control": "S25/S26/S33"},
+      {"from": "TRANSFER_REQUESTED", "to": "RECEIVED_UNVERIFIED", "guard": "bytes_arrived", "on_interrupt": "RETRY (S27)", "negative_control": "S27"},
+      {"from": "RECEIVED_UNVERIFIED", "to": "BYTE_VERIFIED", "guard": "sha256_matches && bytes_match", "on_fail": "QUARANTINE"},
+      {"from": "BYTE_VERIFIED", "to": "MANIFEST_VERIFIED", "guard": "schema_valid && parents_resolvable_or_gap_declared", "on_missing_parent": "HOLD (S29)", "negative_control": "S29"},
+      {"from": "MANIFEST_VERIFIED", "to": "DURABLY_COMMITTED", "guard": "content_address_assigned && fsync_policy_met", "on_fail": "HOLD"},
+      {"from": "DURABLY_COMMITTED", "to": "RECEIVER_ACK", "guard": "true", "note": "ACK wird hier vom EMPFÄNGER erzeugt; Automation schreibt ihn nur in die Outbox", "negative_control": "S31/S32"},
+      {"from": "RECEIVED_UNVERIFIED", "to": "QUARANTINE", "guard": "signature_invalid || bytes_corrupt"},
+      {"from": "MANIFEST_VERIFIED", "to": "HOLD", "guard": "unauthorized_fork || conflicting_branches", "negative_control": "S30"},
+      {"from": "HOLD", "to": "MANIFEST_VERIFIED", "guard": "operator_or_review_resolves", "note": "keine automatische Governance-Auflösung (S36 → REJECT bei Übergangsversuch ohne Freigabe)"}
+    ],
+    "idempotency": {
+      "task_fingerprint": "K_task = SHA256(JCS({order, inputs, policy, scope}))  [RFC 8785]",
+      "duplicate_event_handling": "IDEMPOTENT_ACK bei identischem (Objekt, Bytes)-Schlüssel",
+      "redundant_execution_rule": "identischer K_task => keine erneute Gesamtausführung; geänderte policy/scope/toolchain => legitime Neuausführung",
+      "lab_executed": true,
+      "lab_results_reference": "lab/cascade_evidence/cascade_lab_results.json#k_task_fingerprint"
+    },
+    "two_stage_app_version_identity": {
+      "P0_6_embedded_build_identity": {
+        "content": "Quell- und Rezeptidentität, die VOR dem Build feststeht",
+        "property": "kann ins Artefakt eingebettet werden, ohne den finalen APK-Hash zirkulär zu machen"
+      },
+      "P0_6_external_release_manifest": {
+        "content": "finale APK-Identität + Attestierungen, NACH dem Build berechnet",
+        "property": "verbindet den eingebetteten Anker mit dem erzeugten Artefakt; App zeigt nur den Anker an"
+      },
+      "self_reference_rule": "Manifest kann nicht gleichzeitig vollständigen APK-Hash enthalten und Bestandteil genau dieser APK sein"
+    },
+    "event_contract": [
+      {"event": "NEUES_ORIGINAL_EMPFANGEN", "action": "REHASH_UND_INTAKE"},
+      {"event": "BEKANNTER_HASH_ERNEUT", "action": "IDEMPOTENTES_ACK"},
+      {"event": "FEHLENDER_PARENT", "action": "ERNEUTE_KETTENPRUEFUNG (HOLD bis gelöst)"},
+      {"event": "SIGNATUR_UNGUELTIG", "action": "QUARANTAENE"},
+      {"event": "NEUE_TESTERGEBNISSE", "action": "PRUEFPROJEKTION_AKTUALISIEREN"},
+      {"event": "MATERIELLLER_FEHLER_BEHOBEN", "action": "GEZIELTE_REQUALIFIKATION"},
+      {"event": "KEIN_ZUSTANDSWECHSEL", "action": "KEINE_ERNEUTE_GESAMTAUSFUEHRUNG"},
+      {"event": "PHYSISCHER_BAU_ODER_FREIGABE", "action": "OPERATOR_GATE (keine Automation)"}
+    ],
+    "governance_guard": "Operator-Freigaben, Kalibrierentscheidungen und wissenschaftliche Widersprüche werden NIEMALS automatisch zusammengeführt (siehe CASCADE_SYNC_MODEL.md Abschnitt 3)."
+  }
+}

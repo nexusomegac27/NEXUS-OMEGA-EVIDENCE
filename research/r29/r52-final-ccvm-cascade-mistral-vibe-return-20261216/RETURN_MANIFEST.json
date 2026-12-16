@@ -1,0 +1,57 @@
+{
+  "return_manifest": {
+    "schema": "nexus.return-manifest/0.2",
+    "object": "NEXUS_OMEGA_AXIOM_R52_FINAL_CCVM_CASCADE_RETURN_MISTRAL_VIBE_R0",
+    "responds_to_order": "NEXUS_OMEGA_AXIOM_R52_FINAL_CCVM_CASCADE_VISUAL_QUALIFICATION_ORDER_20261216_R0",
+    "expert": {
+      "instance": "MISTRAL/VIBE",
+      "agent": "Vibe Code (externer Software-Engineering-Agent, Mistral AI)",
+      "underlying_model": "zai-glm-5-3-flash-vibe-free",
+      "operator": "Alexander"
+    },
+    "verdict_code": "PASS_C1_P0_QUALIFICATION_WITH_PENDING_CONFORMANCE_AND_SEAL_GAPS",
+    "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+    "transport": {
+      "mode": "AUTHORIZED_TRANSFER_PATH_REUSED",
+      "canonical": "GitHub-API-Handshake: Commit → SHA-256-Manifest → PR → Empfängerquittung → AXIOM-Adjudikation im Repo nexusomegac27/NEXUS-OMEGA-EVIDENCE",
+      "precedent": "R29-Return via PR #511 (operator-directed)",
+      "no_self_merge": true,
+      "receiver": "NEXUS_OPERATOR_AXIOM"
+    },
+    "mandatory_results": 12,
+    "contents": [
+      "EXPERT_REPORT.md",
+      "EXPERT_RECONCILIATION.json",
+      "CCVM_SCHEMA_DRAFT.json",
+      "CCVM_SCHEMA_SEALED.json",
+      "CANONICALIZATION_CONFORMANCE_REPORT.md",
+      "CASCADE_SYNC_MODEL.md",
+      "AUTOMATION_STATE_MACHINE.json",
+      "FALSIFICATION_MATRIX.json",
+      "VISUAL_FIDELITY_REPAIR_REGISTER.md",
+      "SOURCE_LEDGER.json",
+      "IMPLEMENTATION_SCOPE.md",
+      "MACHINE_VERDICT.json",
+      "RETURN_MANIFEST.json",
+      "SHA256SUMS.txt",
+      "README.md",
+      "lab/jcs_conformance.py",
+      "lab/cascade_lab.py",
+      "lab/cascade_evidence/cascade_lab_results.json"
+    ],
+    "sealing": {
+      "zip": "NEXUS_OMEGA_AXIOM_R52_CCVM_CASCADE_RETURN_MISTRAL_VIBE_R0.zip",
+      "sidecar": ".zip.sha256 (SHA-256 des ZIP)",
+      "self_hash_rule": "SHA256SUMS.txt enthält sich selbst NICHT (kein künstlicher Manifest-Selbsthash, ABACUS-Lektion)",
+      "cache_rule": "keine ungebundenen Laufzeit-Caches (__pycache__ entfernt); Laborskripte und Ergebnisdateien sind gebundene, nachprüfbare Evidenz"
+    },
+    "boundaries_acknowledged": {
+      "R52_FINAL": "OPEN", "F2_HOLD": "PRESERVED", "TYPE_C": "LOCKED",
+      "DEVICE_IO": false, "ADB": false, "APK_BUILD": false, "APK_INSTALL": false,
+      "CALIBRATION_ADOPT": false, "NEW_RUNTIME_FRAGMENTS": false,
+      "PRODUCTION_KEY_CREATION": false, "UNAUTHORIZED_GIT_WRITE": false,
+      "HOSTINGER_WRITE": false, "WWW_WRITE": false, "BODYTWIN_VALIDATED": false,
+      "R53_OPERATIONAL": "NOT_AUTHORIZED", "CLAIM_PROMOTION": false, "TRUTH_AUTHORITY": "NONE"
+    }
+  }
+}
