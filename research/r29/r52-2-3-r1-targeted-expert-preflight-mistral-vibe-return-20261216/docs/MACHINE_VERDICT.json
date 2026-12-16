@@ -1,0 +1,59 @@
+{
+  "machine_verdict": {
+    "schema": "nexus.machine-verdict/0.4",
+    "object": "NEXUS_OMEGA_AXIOM_R52_2_3_R1_EXPERT_RETURN_MISTRAL_VIBE_R0",
+    "generated_by": "MISTRAL/VIBE (Vibe agent, model zai-glm-5-3-flash-vibe-free)",
+    "timestamp": "2026-12-16",
+    "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+    "verdict_code": "PASS_C1_R52_2_3_R1_E03_ORACLE_STACK_ALL_PASS_5_OF_5_MUTATIONS_KILLED_WITH_C6_AND_DELTA04K",
+    "verdict_statement": "E03-Return zum R1 Targeted Expert Preflight: unabhaengiges Reorder-/Admissions-Orakel (10/10 PASS inkl. der drei AXIOM-Gegenbeispiele als verhinderte Fehler), 5/5 Mutationen getoetet (Falsifikationsfaehigkeit nachgewiesen), exakte 120-Permutationen-Studie mit Selbstkorrektur C6 (L_max ist hinreichende, nicht minimale Obergrenze: 56/120 Pufferueberhang, nie zu klein), Delta-04-Klaerung (t0-basierter Late-Guard), Kalibrier-Rangtabelle analytisch exakt bestaetigt. Keine Implementierung, keine Geraeteausfuehrung, F2 unveraendert HOLD.",
+    "execution_classes": {
+      "LAB_SYNTHETIC_EXECUTED": [
+        "Orakel-Referenzsuite T1-T9 (10/10 PASS; T1/T2/T4 binden die drei AXIOM-Gegenbeispiele als verhinderte Fehler)",
+        "Mutationstests M1-M5 (5/5 getoetet)",
+        "Exhaustive 120-Permutationen-Studie (63 identisch / 56 enger / 0 weiter; Null-Drop-Menge monoton in dW)",
+        "Exakte Kalibrierrangverifikation (Determinante 256; Gauge-Nullitaeten 1/3/4)",
+        "Dokumentarische Arithmetikpruefung der Anlage (alle konsistent)"
+      ],
+      "PREPARED_NOT_EXECUTED": [
+        "Nachrechnung dW_min,OPPO auf Rohbytes (NOT_IN_CUSTODY)",
+        "Ausfuehrung der 20 R1-Fixtures im Original (NOT_IN_CUSTODY)",
+        "Delta-06-Messung (Pufferalter vs. Wallclock-Haltezeit) in der Implementierung",
+        "SR-UKF-Gesamtvalidierung (erst nach exakter Modellbindung: Cursor -> Experten)"
+      ],
+      "DEVICE_EXECUTED": []
+    },
+    "self_corrections_registered": {
+      "C6_lmax_not_minimal": "append-only gegenueber PR #515 (R11): Gleichung dW_min = L_max widerlegt (56/120 Permutationen mit engerem wahren Minimum, einseitig); L_max bleibt OBERGRENZE. AXIOMs historischer OPPO-Wert 1497686147 ns bleibt simulationsgetriebenes Minimum."
+    },
+    "contract_clarifications": {
+      "DELTA04K": "Late-Guard vergleicht nur die Ereigniszeitkomponente (t0, strikt <); kanonischer Schluessel (t0,stream,seq) bleibt Batch-Ordnungskriterium. Vollschluesselbasierter Guard wuerde gleichzeitige Pixel-Tie-Ereignisse (10.472 Positionen) faelschlich verwerfen (T8b).",
+      "DELTA05_ADD": "dW-Konfiguration zweistufig: L_max (sicher, moeglicher Pufferueberhang) vs. dW* (tight, nur simulationsgetrieben)."
+    },
+    "gate_impact": {
+      "P01_TIME": "SUPPORTS (T4: terminale Session; Delta-04-K/Δ05-Konfiguration)",
+      "P03_FUSION_REORDER": "SUPPORTS_DIRECTLY (T1, T5, T6, T8a/b, T9; Mutationskorsett; dW-Zweistufigkeit)",
+      "P02_NXF1_ADMISSION": "NEUTRAL (E02-Schwerpunkt; Identitätstrennung Δ03 vorbereitet)",
+      "P04_APK": "NEUTRAL",
+      "P05_REGRESSION": "SUPPORTS (10 Tests + 5 Mutationen als additive Regression)",
+      "P06_STORE_RECOVERY": "NEUTRAL",
+      "P07_SHADOW_CALIB": "SUPPORTS (Rangtabelle analytisch bestätigt; CALIBRATION_ADOPT=FALSE unverändert)",
+      "P08_ADJUDICATION": "READY (maschinenlesbarer Return vollständig)"
+    },
+    "custody": {
+      "order_attachment": "IN_CUSTODY 47.187 B e94288618903a901427a012ac9449e03e363aea0c51268c1e20441c3ce629fde",
+      "abacus_return_zip": "NOT_IN_CUSTODY (deklariert 525.667 B, ef472848…62f4) -> NOT_VERIFIED",
+      "r1_fixtures_and_template": "NOT_IN_CUSTODY -> strukturell geprüft",
+      "historical_raw_bytes": "NOT_IN_CUSTODY — dW_min,OPPO nicht nachrechenbar"
+    },
+    "boundaries": {
+      "F2": "HOLD (unchanged)", "TYPE_C": "LOCKED", "DEVICE_IO": false, "ADB": false,
+      "APK_BUILD": false, "APK_INSTALL": false, "CALIBRATION_ADOPT": false,
+      "NEW_RUNTIME_FRAGMENTS": false, "R53_OPERATIONAL": "NOT_AUTHORIZED",
+      "TRUTH_AUTHORITY": "NONE", "CLAIM_PROMOTION": false,
+      "CORPUS_MERGE": "PROHIBITED_WITHOUT_PROVENANCE", "PHYSICAL_PHONE_ACCESS": "NOT_GRANTED"
+    },
+    "adjudication_requested": true,
+    "transport": "GitHub handshake: commit -> SHA-256 manifest -> draft PR -> receiver receipt -> AXIOM adjudication (repo nexusomegac27/NEXUS-OMEGA-EVIDENCE); no self-merge; receiver NEXUS_OPERATOR_AXIOM; ZIP als base64-Sidecar + SHA-256-Bindung (Binärtransport via API für Bytes >= 0x80 nicht bytegetreu, Roundtrip-Receipt im Scratch-Branch)"
+  }
+}

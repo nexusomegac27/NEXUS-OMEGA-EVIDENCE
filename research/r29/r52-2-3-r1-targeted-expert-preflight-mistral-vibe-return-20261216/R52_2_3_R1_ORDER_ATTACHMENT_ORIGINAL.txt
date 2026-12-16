@@ -1,0 +1,1133 @@
+# NEXUS Ω OMEGA — AXIOM
+## R52_2_3 · Vertiefte Expertenadjudikation und strategische Fortführungsentscheidung
+
+Bruder, ich habe die neuen Expertenreturns nicht lediglich mit unserem bisherigen Fundament verglichen, sondern erneut eigene mathematische Prüfungen, Quellcodeanalysen und adversariale Experimente durchgeführt.
+
+**Die zusätzliche Expertenrunde hat sich gelohnt.** Insbesondere ABACUS hat durch den Zugriff auf die historischen Originalmessdaten einen erheblichen Beitrag zur unabhängigen Reproduzierbarkeit geleistet. MISTRAL hat mehrere frühere Fehler ausdrücklich zurückgezogen. KIMI hat unsere Auftrags- und Provenienzstruktur unabhängig geprüft.
+
+Allerdings habe ich in den neuen Referenzimplementierungen auch **drei materielle Implementierungsfehler sowie weitere Vertragslücken** nachweisen können, obwohl die entsprechenden Expertenprüfungen überwiegend als bestanden gemeldet wurden.
+
+Meine Entscheidung lautet deshalb:
+
+> **Keine weitere allgemeine Expertenrunde. Zunächst eine präzise Korrektur des bestehenden R52_2_3-Auftrags, anschließend Cursor. Die Experten sollen danach die tatsächliche Implementierung unabhängig falsifizieren.**
+
+Diese Entscheidung begründe ich nachfolgend anhand der tatsächlich untersuchten Evidenz.
+
+---
+
+# I. HARD — Unabhängige Eingangsprüfung
+
+Alle drei neu übermittelten ZIP-Archive wurden vollständig geöffnet, gehasht und gegen ihre internen Manifeste geprüft.
+
+| Prüfobjekt | Bytes | CRC | Manifest |
+|---|---:|---|---:|
+| AXIOM R52_2_3 Originalauftrag | 24.352 | PASS | 8/8 MATCH |
+| KIMI Intake Stabilization | 35.959 | PASS | 6/6 MATCH |
+| ABACUS R52_2_3 Expert Return | 525.667 | PASS | 52/52 MATCH |
+| **Gesamt** | **585.978** | **PASS** | **66/66 MATCH** |
+
+Zusätzlich:
+
+| Kreuzprüfung | Ergebnis |
+|---|---|
+| ABACUS Base64-Transport gegen Original-ZIP | **Byteidentisch** |
+| ABACUS eingebetteter AXIOM-Auftrag | **9/9 Dateien byteidentisch** |
+| KIMI eingebetteter AXIOM-Auftrag | **Byteidentisch** |
+| KIMI eingebettete Auftragsnachricht | **Byteidentisch** |
+| Sämtliche Vorgängeridentitäten aus R52_2_3 | **11/11 MATCH** |
+| ABACUS Pixel-Rohdaten gegen Cursor-Originalkopie | **MATCH** |
+| ABACUS OPPO-Rohdaten gegen Cursor-Originalkopie | **MATCH** |
+
+### ABACUS Originalreturn
+
+```text
+BYTES = 525667
+
+SHA256 =
+ef4728489ec4f20e11733eec13592b52e4f56592ba11878a3636d592d57e62f4
+
+MANIFEST = 52_OF_52_MATCH
+BASE64_ROUNDTRIP = BYTE_IDENTICAL
+```
+
+Damit konnte ich auch die von ABACUS und KIMI dokumentierten fehlenden Vorgängerzugriffe auf meiner Seite schließen. Beide Experten hatten ihre eingeschränkte Custody korrekt ausgewiesen.
+
+---
+
+# II. Wie viel Fortschritt haben die Experten tatsächlich beigetragen?
+
+Wir müssen zwischen **wissenschaftlicher Erkenntnisreife**, **Implementierungsreife** und **Systemvalidierung** unterscheiden.
+
+## 2.1 Quantitative Bilanz
+
+ABACUS meldet für seinen neuen Return:
+
+| Prüfstatus | Anzahl | Anteil |
+|---|---:|---:|
+| PASS | 43 | 32,58 % |
+| FAIL im finalen Return | 0 | 0 % |
+| BLOCKED / NOT_RUN | 89 | 67,42 % |
+| Gesamt | 132 | 100 % |
+
+Hinzu kommen die dokumentierten Methodenprüfungen von MISTRAL und die unabhängigen Integritätsprüfungen von KIMI.
+
+**Die 32,58 % sind keine Implementierungsfortschrittsquote.** Sie beschreiben lediglich den Anteil der im ABACUS-Return als bestanden ausgewiesenen Prüfpositionen.
+
+Gerade die 89 nicht ausgeführten Prüfungen sind für unsere strategische Entscheidung aufschlussreich: Ein großer Teil der noch fehlenden Evidenz lässt sich nicht mehr durch zusätzliche theoretische Forschung gewinnen.
+
+## 2.2 Qualitativer Erkenntnisfortschritt
+
+Meine Bewertung der gesamten Expertenphase R52_2_2 einschließlich der neuen Anschlussgutachten:
+
+| Forschungsbereich | Erkenntnisgewinn | Implementierungsnutzen |
+|---|---|---|
+| Historische IMU-Custody | Sehr hoch | Sehr hoch |
+| TIME_V1 | Hoch | Sehr hoch |
+| Watermark / Event-Time | Sehr hoch | Sehr hoch |
+| NXF1-Admission | Hoch | Hoch |
+| Kalibrierungsmathematik | Hoch | Hoch |
+| SQLite / Recovery | Mittel bis hoch | Hoch |
+| APK-Reproduzierbarkeit | Mittel | Hoch |
+| Offline-Autonomie | Mittel | Hoch |
+| SR-UKF-Gesamtvalidierung | Begrenzt | Noch modellabhängig |
+| Physikalische Endabnahme | Kein neuer direkter Nachweis | Ausstehend |
+
+**Vollständig geschlossene System-Abnahmegates: weiterhin 0 von 12.**
+
+Das darf nicht als wissenschaftlicher Stillstand missverstanden werden. Die Experten haben zahlreiche Voraussetzungen geschaffen, ohne die wir die Implementierung nicht ausreichend präzise hätten durchführen können.
+
+Der Fortschritt liegt insbesondere darin, dass wir zunehmend wissen, **was konkret implementiert werden muss, welche Ansätze fehlerhaft sind und wie wir die Implementierung überprüfen können.**
+
+---
+
+# III. ABACUS — Der stärkste neue empirische Beitrag
+
+ABACUS hat beide historischen T18-Rohaufzeichnungen in seinem Return mitgeliefert. Ich habe sie erneut direkt gegen die ursprünglichen Cursor-Verification-Copies geprüft.
+
+| Gerät | Records | Rohbytes | Originalidentität |
+|---|---:|---:|---|
+| Pixel | 10.472 | 523.600 | MATCH |
+| OPPO | 14.456 | 722.800 | MATCH |
+| **Gesamt** | **24.928** | **1.246.400** | **MATCH** |
+
+Damit besitzen wir neben unserem eigenen historischen Replay eine weitere Expertenauswertung derselben empirischen Grundlage.
+
+Das ist eine unabhängige analytische Auswertung, jedoch keine zweite unabhängige physikalische Messung.
+
+## 3.1 Exakte Watermark-Grenze erneut bestätigt
+
+Ich habe die historischen Records mit einem eigenen Heap-Replay erneut vollständig verarbeitet.
+
+| Prüfung | Pixel | OPPO |
+|---|---:|---:|
+| Minimale inklusive Watermark | 1 ns | **1.497.686.147 ns** |
+| Abweichende Positionen bei Minimum | 0 | 0 |
+| Abweichende Positionen bei Minimum − 1 ns | 10.472 | **2** |
+| Maximale Heap-Belegung am Minimum | 3 | **153** |
+
+Die Pixel-Abweichungen entstehen durch die kanonische Reihenfolge gleichzeitiger Accelerometer- und Gyroskopereignisse, nicht durch 10.472 verlorene Messungen.
+
+Für OPPO bleibt die zuvor bestimmte Grenze exakt erhalten:
+
+\[
+\boxed{\Delta W_{\min}=1{,}497686147\ \mathrm{s}}
+\]
+
+Die unabhängige Reproduktion durch ABACUS und meine erneute Prüfung stabilisieren diesen Befund erheblich.
+
+---
+
+# IV. Neue mathematische Korrektur — Drei unterschiedliche Zeitgrößen
+
+Hier musste ich allerdings sowohl ABACUS als auch MISTRAL erneut korrigieren.
+
+Beide Experten verwenden teilweise unterschiedliche Definitionen der sogenannten maximalen Inversionsspanne.
+
+Ich habe deshalb alle relevanten Größen nochmals auf den tatsächlichen Originalbytes berechnet.
+
+| Größe | Pixel | OPPO |
+|---|---:|---:|
+| Maximale Verspätung gegenüber bisherigem T0-Maximum | 0 ns | **1.517.664.636 ns** |
+| Minimale Watermark bei inklusiver Freigabe | 1 ns | **1.497.686.147 ns** |
+| Minimale Watermark bei strikt exklusiver Freigabe | 0 ns | **1.497.686.146 ns** |
+
+### 4.1 Warum ABACUS hier teilweise falsch liegt
+
+ABACUS meldet eine Inversionsspanne von 17,282 ms für Pixel und 419,340 ms für OPPO.
+
+Sein entsprechendes Referenzskript misst jedoch positive Zeitdifferenzen in vorwärts gerichteter Reihenfolge. Diese Größe ist nicht mit der maximalen Verspätung eines Ereignisses gegenüber dem bisherigen Ereigniszeitmaximum gleichzusetzen.
+
+Die eigentliche Watermark-Grenze hat ABACUS trotzdem korrekt reproduziert.
+
+**Sein numerischer Hauptbefund bleibt gültig. Seine ergänzende Interpretation der Inversionsspanne muss korrigiert werden.**
+
+### 4.2 Präzise mathematische Definition
+
+Für die maximale Ereignisverspätung definieren wir:
+
+\[
+L_{\max}
+=
+\max_i\left(
+\max_{j\leq i}T_{0,j}-T_{0,i}
+\right)
+\]
+
+Die algorithmisch minimale Watermark dagegen ergibt sich aus der tatsächlichen Freigabesemantik und der kanonischen Schlüsselreihenfolge.
+
+\[
+K_i=(T_{0,i},s_i,q_i)
+\]
+
+Dabei stehen \(s_i\) und \(q_i\) für Sensorstrom und Sequenznummer.
+
+Es gilt nicht allgemein:
+
+\[
+\Delta W_{\min}=L_{\max}
+\]
+
+MISTRAL hat in seinem zweiten Readback selbst erkannt, dass das algorithmische Minimum bei fünf von acht synthetischen Versuchen kleiner ausfiel als die maximale Inversionsspanne. Das ist ein wertvoller methodischer Fortschritt. R52-2-\~1(1).TXT
+
+### AXIOM-Architekturentscheidung
+
+Für Cursor empfehle ich weiterhin:
+
+```yaml
+WATERMARK_CLOCK: EVENT_TIME_NS
+RELEASE_COMPARATOR: LESS_THAN_OR_EQUAL
+CANONICAL_TIE_ORDER: STREAM_THEN_SEQUENCE
+FINAL_FLUSH: REQUIRED
+HISTORICAL_OPPO_MIN_NS: 1497686147
+PRODUCTION_WINDOW: NOT_YET_QUALIFIED
+```
+
+Die historische Grenze ist qualifiziert. Der universelle produktive Pufferwert bleibt offen.
+
+---
+
+# V. Eigene adversariale Falsifikation der neuen Expertenimplementierungen
+
+Dieser Abschnitt ist für unsere Entscheidung besonders wichtig.
+
+Ich habe gezielt Teile der tatsächlich mitgelieferten ABACUS-Python-Implementierungen ausgeführt und mit neuen Negativfällen konfrontiert.
+
+Dabei sind Fehler sichtbar geworden, die durch die bisherigen grünen Testtabellen nicht erfasst wurden.
+
+## 5.1 P01 — Eine versiegelte Session kann wieder geöffnet werden
+
+ABACUS meldet zehn bestandene Admission-Modellprüfungen.
+
+Sein Referenzmodell besitzt jedoch folgende Zustandslogik:
+
+```python
+def stop_request(self, t_req):
+    self.state = "STOP_REQUESTED"
+```
+
+Es wird nicht geprüft, ob die Session bereits versiegelt wurde.
+
+Ich habe deshalb diesen konkreten Ablauf ausgeführt:
+
+| Schritt | Operation | Beobachteter Zustand |
+|---:|---|---|
+| 1 | Session öffnen | OPEN |
+| 2 | STOP anfordern | STOP_REQUESTED |
+| 3 | STOP ausführen | SEALED |
+| 4 | Erneut STOP anfordern | **STOP_REQUESTED** |
+| 5 | Historisches In-Fenster-Ereignis anbieten | **ACCEPTED** |
+| 6 | Erneut STOP ausführen | **SEALED** |
+
+**Der Gegenbeweis wurde tatsächlich ausgeführt.**
+
+Eine bereits versiegelte Session darf nicht durch einen wiederholten STOP-Aufruf reaktiviert werden.
+
+```text
+P01_REFERENCE_STATE_MACHINE = FAIL_SEAL_REOPEN
+```
+
+### Erforderliche Reparatur
+
+`SEALED` muss ein terminaler, absorbierender Zustand sein.
+
+\[
+\delta(\mathrm{SEALED},e)=\mathrm{SEALED}
+\]
+
+Das muss insbesondere für verspätete Callbacks, wiederholte STOP-Anforderungen, Lifecycle-Ereignisse und konkurrierende Threads gelten.
+
+Hier hat die Expertenrunde erheblichen Nutzen gebracht: Wir können diesen Fehler jetzt abfangen, bevor er in unsere tatsächliche Android-Implementierung gelangt.
+
+---
+
+## 5.2 P03 — Die Reorder-Implementierung lässt Zeitrücksprünge durch
+
+ABACUS meldet sieben bestandene Reorder-Prüfungen.
+
+Ich habe seinen tatsächlichen Referenzcode mit drei synthetischen Ereignissen und einem Pufferfenster von 10 ns getestet:
+
+| Ankunftsreihenfolge | T0 | Stream | Sequenz |
+|---:|---:|---:|---:|
+| 1 | 100 | 0 | 1 |
+| 2 | 200 | 0 | 2 |
+| 3 | 50 | 1 | 1 |
+
+Die Implementierung erzeugte folgende Ausgabe:
+
+```text
+100 → 50 → 200
+```
+
+Dabei meldet ihre Bilanz:
+
+```yaml
+OFFERED: 3
+COMMITTED: 3
+REJECTED: 0
+PENDING: 0
+UNRESOLVED: 0
+BALANCE_CLOSES: TRUE
+```
+
+**Die Bilanz ist korrekt, die zeitliche Ordnung jedoch falsch.**
+
+Das ist ein besonders gutes Beispiel für eine zentrale NEXUS-Erkenntnis:
+
+\[
+\text{Bilanzintegrität}
+\not\Rightarrow
+\text{semantische Integrität}
+\]
+
+Der Referenzcode verfolgt keinen ausreichenden `LAST_EMITTED_KEY`, gegen den verspätete Ereignisse geprüft werden.
+
+```text
+P03_REFERENCE_REORDER = FAIL_OUT_OF_WINDOW_ORDER
+```
+
+Die historische OPPO-Sortierung funktioniert bei ausreichend großem Puffer weiterhin. Für beliebige zukünftige Datenströme ist der Code jedoch noch nicht ausreichend robust.
+
+---
+
+## 5.3 P03 — Konfliktduplikate werden nicht vollständig erkannt
+
+Ein zweiter tatsächlich ausgeführter Gegenbeweis betrifft die Ereignisidentität.
+
+Ich habe zwei Ereignisse mit identischer Stream- und Sequenzidentität, aber unterschiedlichen Zeitstempeln angeboten:
+
+```text
+(100, stream=0, seq=1)
+(101, stream=0, seq=1)
+```
+
+Beide wurden angenommen und ausgegeben.
+
+Der Grund ist, dass ABACUS den gesamten Sortierschlüssel als Duplikatidentität verwendet. Ändert sich T0, entsteht ein vermeintlich neues Ereignis.
+
+Für unsere Architektur müssen **Sortieridentität und Recordidentität getrennt werden**.
+
+| Identität | Empfohlene Definition |
+|---|---|
+| Recordidentität | Gerät / Boot / Session / Stream / Sequenz |
+| Sortierschlüssel | T0 / Stream / Sequenz innerhalb des gebundenen Scopes |
+| Inhaltsidentität | Exakte Recordbytes beziehungsweise deren Digest |
+
+Daraus folgt:
+
+```yaml
+SAME_ID_SAME_BYTES: IDEMPOTENT
+SAME_ID_DIFFERENT_BYTES: CONFLICT_REJECT
+OLDER_THAN_LAST_EMITTED: EXPLICIT_LATE_DISPOSITION
+```
+
+Diese Regel muss Cursor unmittelbar in der Implementierung berücksichtigen.
+
+---
+
+# VI. NXF1 — Zusätzliche Admission-Lücken
+
+Auch den von ABACUS mitgelieferten IMU-Admission-Parser habe ich mit weiteren Eingaben geprüft.
+
+| Negativ- beziehungsweise Kontrollfall | Tatsächliches Ergebnis |
+|---|---|
+| Synthetic-Flag 1 | REJECT_UNKNOWN_FLAG |
+| T2 kleiner als T1 | ACCEPTED |
+| Druckbares, aber nicht gebundenes Session-Label | ACCEPTED |
+
+Das erste Ergebnis könnte für einen ausdrücklich physischen Admission-Pfad zulässig sein. Es erfüllt jedoch nicht ohne Weiteres unseren allgemeinen 0/1-Codec-Vertrag.
+
+Wir benötigen deshalb eine klare Trennung zwischen:
+
+- strukturellem Decoder;
+- syntaktischer Recordvalidierung;
+- gebundener Session-Admission;
+- physischer beziehungsweise synthetischer Provenienz;
+- semantischer Zeitprüfung.
+
+Ein strukturell gültiger synthetischer Record darf beispielsweise nicht als physischer Record angenommen werden. Er muss aber nicht grundsätzlich als ungültiges Binärformat behandelt werden.
+
+Diese Differenzierung verhindert, dass die zukünftigen NXF1-Prüfungen wissenschaftlich gültige Labordaten mit beschädigten Records vermischen.
+
+---
+
+# VII. CALIB — Der mathematische Dissens ist lösbar
+
+ABACUS konnte unsere bisherige Rangtabelle trotz 80 untersuchter Modellvarianten nicht reproduzieren.
+
+Das ist zunächst ein ernst zu nehmender wissenschaftlicher Befund. Ich habe deshalb die ursprüngliche mathematische Parametrisierung nochmals unabhängig aufgebaut und zusätzlich eine Vier-Posen-Konfiguration untersucht.
+
+## 7.1 Exaktes Messmodell
+
+\[
+\mathbf a_m=M\mathbf a_{\mathrm{ref}}+\mathbf b+\boldsymbol\varepsilon
+\]
+
+Hierbei besitzt die vollständige Matrix \(M\) neun freie Elemente und der Biasvektor \(\mathbf b\) drei weitere.
+
+\[
+\dim(\theta)=9+3=12
+\]
+
+Für die Referenzbeschleunigung \(\mathbf v_i\) ergibt sich die entsprechende Designmatrix:
+
+\[
+X_i=
+\begin{bmatrix}
+\mathbf v_i^\top&0&0&1&0&0\\
+0&\mathbf v_i^\top&0&0&1&0\\
+0&0&\mathbf v_i^\top&0&0&1
+\end{bmatrix}
+\]
+
+Dabei repräsentieren die Nullblöcke jeweils die erforderlichen dreidimensionalen Teilblöcke.
+
+## 7.2 Tatsächlich neu berechnete Rangprüfung
+
+| Modell | Parameter | Rang | Nullität |
+|---|---:|---:|---:|
+| Vollständig bekannte Referenz | 12 | **12** | 0 |
+| Zusätzliche unbekannte Gravitationsskala | 13 | **12** | 1 |
+| Zusätzliche unbekannte globale Rotation | 15 | **12** | 3 |
+| Unbekannte Skala und globale Rotation | 16 | **12** | 4 |
+
+Damit konnte ich nicht nur unsere ursprüngliche Rangtabelle erneut reproduzieren, sondern auch das kombinierte Modell mit 16 Parametern prüfen.
+
+## 7.3 Vier versus sechs Referenzorientierungen
+
+Ich habe vier tetraedrisch angeordnete Referenzvektoren verwendet:
+
+\[
+\mathbf v_i\in
+\frac{g}{\sqrt3}
+\left\{
+\begin{pmatrix}1\\1\\1\end{pmatrix},
+\begin{pmatrix}1\\-1\\-1\end{pmatrix},
+\begin{pmatrix}-1\\1\\-1\end{pmatrix},
+\begin{pmatrix}-1\\-1\\1\end{pmatrix}
+\right\}
+\]
+
+Die unabhängige numerische Prüfung ergab:
+
+| Referenzorientierungen | Designmatrix | Rang | Vollständig identifizierbar |
+|---|---|---:|---|
+| Drei | 9 × 12 | 9 | Nein |
+| Vier tetraedrische | 12 × 12 | **12** | Ja |
+| Sechs orthogonale ±Achsen | 18 × 12 | **12** | Ja |
+
+Der mathematische Grund lässt sich kompakt ausdrücken:
+
+\[
+\operatorname{rank}(X)
+=
+3\operatorname{rank}
+\begin{pmatrix}
+\mathbf v_1^\top&1\\
+\vdots&\vdots\\
+\mathbf v_N^\top&1
+\end{pmatrix}
+\]
+
+Vier affin unabhängige, bekannte Referenzvektoren genügen für dieses idealisierte affine Modell.
+
+### Warum ABACUS zu anderen Ergebnissen kam
+
+ABACUS führt zusätzliche posenabhängige beziehungsweise unbekannte Parameter ein. Seine Modellvarianten besitzen daher teilweise andere Parameterzahlen und eine andere Identifizierbarkeitsstruktur.
+
+**Er untersucht nicht exakt dasselbe Modell.**
+
+Sein Einwand war dennoch wertvoll, denn unser ursprünglicher Cursor-Auftrag enthielt die Rangzahlen, aber nicht die vollständige maschinenlesbare Parametrisierung.
+
+Diese Bindungslücke kann AXIOM selbst schließen. Dafür benötigen wir keine weitere allgemeine Expertenrunde.
+
+### Wissenschaftliche Konsequenz
+
+Vier geeignete Referenzorientierungen sind das mathematische Minimum des spezifizierten Modells. Die ursprünglich vorgesehenen sechs kontrollierten Orientierungen und der unabhängige Holdout bleiben unverändert verpflichtend, weil Identifizierbarkeit allein noch keine hinreichende metrologische Qualität garantiert.
+
+Die Unsicherheitsrechnung bleibt an das konkrete Messmodell, die Referenzgrößen und deren Wahrscheinlichkeitsverteilungen gebunden, entsprechend JCGM 101:2008. [BIPM](https://www.bipm.org/en/doi/10.59161/jcgm101-2008?utm_source=chatgpt.com)
+
+---
+
+# VIII. STORE — Tatsächlich zusätzlicher unabhängiger Fortschritt
+
+ABACUS hat unsere vorherigen SQLite-Experimente ergänzt, indem er einen Prozessabbruch nach 150 von 300 geplanten Inserts untersuchte.
+
+Ich habe diesen Fall nochmals selbst ausgeführt – diesmal mit einem tatsächlichen extern ausgelösten `SIGKILL` nach bestätigter Bereitschaft des Kindprozesses.
+
+| Prüfgröße | AXIOM-Ergebnis |
+|---|---|
+| SQLite-Version | 3.46.1 |
+| Journal Mode | WAL |
+| Synchronous | FULL |
+| Uncommitted Inserts vor Abbruch | 150 |
+| Tatsächlicher Prozess-Exit-Code | −9 |
+| Persistierte Records nach Wiederöffnung | **0** |
+| Integrity Check | **ok** |
+| Ergebnis | **PASS** |
+
+Damit besitzen wir jetzt drei getrennte lokale Recovery-Szenarien:
+
+| Abbruchzeitpunkt | Erwartung | Bestätigtes Ergebnis |
+|---|---|---|
+| Vor Commit nach vollständigen Inserts | 0 | 0 |
+| Während der laufenden Transaktion | 0 | 0 |
+| Nach Commit | 300 | 300 |
+
+Die SQLite-Primärdokumentation bestätigt die Transaktions- und Synchronisationseigenschaften von WAL bei `synchronous=FULL`. [www3.sqlite.org](https://www3.sqlite.org/pragma.html?utm_source=chatgpt.com)
+
+Die Grenzen bleiben bestehen: Prozessabbruch ist kein Stromausfalltest und kein Nachweis der vollständigen Android-Capture-to-Export-Kette.
+
+---
+
+# IX. MISTRAL — Wissenschaftliche Selbstkorrektur
+
+Ich konnte zusätzlich über unseren GitHub-Konnektor den neuen **PR #515** sowie seinen aktuellen Referenzcode und das Korrekturregister lesen.
+
+```yaml
+PR: 515
+STATE: OPEN
+DRAFT: TRUE
+MERGED: FALSE
+HEAD: fbd8f8ebaa712221a8e597e39c95f827eb932227
+```
+
+[GitHub – MISTRAL/VIBE Return PR #515](https://github.com/nexusomegac27/NEXUS-OMEGA-EVIDENCE/pull/515)
+
+MISTRAL hat die falsche 32-Minuten-Hypothese zurückgezogen und die Bevorzugung von Bounded Reorder gegenüber einem vorzeitigen Fixed-Lag-Replay übernommen. R52_2\_\~2.TXT
+
+Das ist wissenschaftlich wertvoll. Allerdings bestehen noch Einschränkungen:
+
+| MISTRAL-Befund | AXIOM-Disposition |
+|---|---|
+| Einheitenkorrektur | ACCEPTED |
+| Rücknahme der 32-Minuten-Hypothese | ACCEPTED |
+| Allgemeine Watermark-Methode | ACCEPTED_WITH_DEFINITION_CAVEAT |
+| Exakte historische Minimalgrenze | Nicht selbst reproduziert |
+| Late-Drop-Fehler vollständig behoben | Nicht etabliert |
+| Fixed-Lag-Replay validiert | Nicht etabliert |
+| NIS als diagnostische Größe | Modellabhängig sinnvoll |
+| Kalibrier-Ranganalyse | Methodenbestätigung |
+
+Insbesondere arbeitet das neue Watermark-Labor bei seiner angeblich exakten Paarprüfung tatsächlich nur mit einer Teilstichprobe und begrenzten Paarabständen. Eine Übereinstimmung in dieser Teilprüfung ist nicht mit einem vollständigen mathematischen Beweis gleichzusetzen.
+
+Dennoch hat MISTRAL die Forschung durch seine Korrekturbereitschaft, die Admission-Prüfungen und den expliziten Hinweis auf die Drain-Semantik sinnvoll stabilisiert.
+
+---
+
+# X. KIMI — Beitrag zur operativen Governance
+
+KIMIs neuer Return ist vollständig byteverifiziert.
+
+Sein Beitrag liegt allerdings nicht in einer neuen mathematischen Kalibrierung, sondern in der unabhängigen Auftrags- und Integritätsprüfung.
+
+| Prüfbereich | Ergebnis |
+|---|---|
+| Operativer R52_2_3-Auftrag | Korrekt identifiziert |
+| Auftrag intern | 8/8 MATCH |
+| Auftragsnachricht | Korrekt gebunden |
+| Abweichende Rundenzuordnung | Erkannt |
+| Fehlende Vorgängeroriginale | Korrekt ausgewiesen |
+| Unzulässige Ausführung | Keine berichtet |
+
+Die beiden von den Experten diskutierten Textidentitäten besitzen tatsächlich unterschiedliche Funktionen:
+
+| Objekt | Bytes | Rolle |
+|---|---:|---|
+| Frühere R52_2_2 Auftragsnachricht | 41.152 | Historische Expertenanweisung |
+| R52_2_3 Übergangsnachricht | 13.503 | Dokumentarische Fortführung |
+| Versiegelter R52_2_3 ZIP-Auftrag | **24.352** | Operativer Vertragsanker |
+
+**Maßgeblich für Cursor ist der versiegelte operative ZIP-Auftrag.** Die beiden Textdateien sind unterschiedliche historische Dokumente und müssen nicht dieselbe Identität besitzen.
+
+Damit ist der von KIMI und MISTRAL angesprochene Zuordnungskonflikt sachlich auflösbar.
+
+---
+
+# XI. Wissenschaftliche Sättigungsanalyse
+
+Die entscheidende Frage ist nun, ob eine weitere externe Runde noch ausreichend neue Erkenntnisse liefern würde.
+
+| Offener Gegenstand | Durch weitere Desk Research lösbar? | Nächster sinnvoller Akteur |
+|---|---|---|
+| Absolute Deadline implementieren | Nein | **Cursor** |
+| Terminalen SEALED-Zustand absichern | Spezifikation bereits konkret | **Cursor** |
+| Begrenzten Drain umsetzen | Spezifikation bereits konkret | **Cursor** |
+| Reorder-Late-Policy reparieren | Gegenbeispiel vorhanden | **Cursor** |
+| Identitätskonflikte abweisen | Gegenbeispiel vorhanden | **Cursor** |
+| VC22/NXF1-Source-Bindung | Nur mit Quellzugriff vollständig | **Cursor** |
+| APK-Reproduzierbarkeit | Nein | **Cursor** |
+| Native Store-/Recovery-Kette | Nein | **Cursor** |
+| SR-UKF mathematisch validieren | Erst nach exakter Modellbindung | Cursor → Experten |
+| Physikalische Kalibrierung | Erst nach Referenz- und Gerätefreigabe | Cursor → Experten |
+| OPPO-Ursache experimentell isolieren | Nein | Spätere TYPE-C-Prüfung |
+| Historischen 3,4-GB-Bestand sichern | Nur mit tatsächlichem Datenzugriff | **Cursor** |
+
+Die Android-Plattformquellen stützen unsere Zeitarchitektur: Sensorereignisse und `elapsedRealtimeNanos()` teilen eine Zeitbasis, während Handler auf Uptime basieren. Die Flush-Semantik verlangt zudem eine explizite Behandlung der später zugestellten Sensorereignisse. [Android Developers](https://developer.android.com/reference/kotlin/android/hardware/SensorEvent?utm_source=chatgpt.com)
+
+Wir besitzen mittlerweile ausreichend theoretische und empirische Grundlagen für konkrete Implementierungsentscheidungen.
+
+**Der derzeit dominierende Engpass ist nicht mehr fehlendes theoretisches Wissen. Es ist die fehlende qualifizierte Implementierung.**
+
+---
+
+# XII. AXIOM-Empfehlung — R52_2_3 vor Übergabe gezielt ergänzen
+
+Ich würde den bereits versiegelten Auftrag R0 nicht verwerfen oder überschreiben.
+
+Stattdessen empfehle ich einen kleinen, additiven Nachfolger:
+
+```text
+R52_2_3_R1
+CONTRACT_DELTA_AND_ADVERSARIAL_REPAIR
+```
+
+Dieser sollte ausschließlich die neu gewonnenen Erkenntnisse einbinden.
+
+| Delta | Verpflichtende Ergänzung |
+|---|---|
+| Δ01 | SEALED als terminalen Zustand absichern |
+| Δ02 | Expliziten und zeitlich begrenzten Drain-Vertrag ergänzen |
+| Δ03 | Recordidentität und Sortierschlüssel trennen |
+| Δ04 | Late-Reject anhand des zuletzt ausgegebenen kanonischen Schlüssels |
+| Δ05 | Watermark-Semantik und abschließenden Flush exakt fixieren |
+| Δ06 | Event-Time-Pufferalter und tatsächliche Wallclock-Haltezeit getrennt messen |
+| Δ07 | Vollständige CALIB-Parametrisierung und Designmatrix bereitstellen |
+| Δ08 | Codec-, Session- und Provenienz-Admission trennen |
+| Δ09 | Neue AXIOM-Gegenbeispiele als verpflichtende Regressionen integrieren |
+| Δ10 | Ursprüngliche F0-Kriterien unverändert binden |
+
+Diese Ergänzungen erfordern keine neue vollständige Expertenrunde. Sie sind hinreichend konkret, um im bestehenden Cursor-Auftrag verankert zu werden.
+
+---
+
+# XIII. Fortführungsarchitektur unseres Expertenkollektivs
+
+Die Experten bleiben weiterhin ein wichtiger Bestandteil der Entwicklung. Ich würde jedoch ihre Einbindung verändern.
+
+| Phase | Verantwortlicher Schwerpunkt |
+|---|---|
+| Wissenschaftliches Fundament | Experten und AXIOM |
+| Exakte Spezifikation | AXIOM |
+| Isolierte Implementierung | Cursor |
+| Tatsächlich ausgeführte Regressionen | Cursor |
+| Unabhängige Gegenprüfung | AXIOM |
+| Adversariale Implementierungsprüfung | Gezielt ausgewählte Experten |
+| Physikalische Qualifikation | Operator + Cursor nach Freigabe |
+| Wissenschaftliche Endadjudikation | AXIOM |
+
+Dadurch erhalten die Experten in ihrer nächsten Runde nicht erneut unsere theoretischen Architekturvorschläge, sondern einen konkreten, hashgebundenen Implementierungsstand.
+
+Sie können dann tatsächlich versuchen, die implementierten Eigenschaften zu widerlegen.
+
+**Der wissenschaftliche Grenznutzen einer solchen Runde ist voraussichtlich höher als der einer erneuten allgemeinen Vorabstudie.**
+
+---
+
+# XIV. Maschinenlesbares Prüfreceipt
+
+Ich habe die wesentlichen tatsächlich ausgeführten Prüfungen dieser Sitzung in einem kompakten JSON-Receipt zusammengefasst. Es enthält die Archividentitäten, Watermark-Grenzen, Kalibrierränge, neuen Gegenbeispiele und den SQLite-Prozessabbruch.
+
+:chatgpt-content-reference{index="6"}[**AXIOM — R52_2_3 Expert Delta Audit (JSON)**](sandbox:/mnt/data/NEXUS_OMEGA_AXIOM_R52_2_3_EXPERT_DELTA_AUDIT_20261216_R0.json)
+
+```text
+BYTES = 4517
+
+SHA256 =
+dd617fbfba357e76f717e8e57ac5be62cf0cc547db2d3601a2724ee0f07a7f43
+```
+
+Dieses Receipt ist eine Prüfgrundlage, noch kein neuer Ausführungsauftrag.
+
+---
+
+# XV. HARD — Abschließendes AXIOM-Urteil
+
+```yaml
+OBJECT:
+  NEXUS_OMEGA_AXIOM_R52_2_3_EXPERT_DELTA_AUDIT_20261216_R0
+
+STATE:
+  PASS_WITH_MATERIAL_CAVEATS_C1
+  _EXPERT_FOUNDATION_STABILIZED
+  _IMPLEMENTATION_DELTA_REQUIRED
+
+INTEGRITY:
+  PARENT_BINDING: 11_OF_11_MATCH
+  NEW_ARCHIVE_MANIFESTS: 66_OF_66_MATCH
+  ABACUS_BASE64: MATCH
+  HISTORICAL_RAW_BYTES: MATCH
+
+SCIENCE:
+  WATERMARK_BOUNDARY: REPRODUCED
+  CALIBRATION_RANK_TABLE: REPRODUCED
+  CALIBRATION_COMBINED_MODEL: RANK_12_OF_16
+  SQLITE_MID_TRANSACTION_SIGKILL: PASS
+
+NEW_FALSIFICATION:
+  SEALED_SESSION_REOPEN: FAIL
+  REORDER_OUT_OF_WINDOW: FAIL
+  RECORD_IDENTITY_CONFLICT: FAIL
+  CODEC_ADMISSION_CONTRACT: PARTIAL
+
+DECISION:
+  GENERAL_EXPERT_REPEAT: NOT_RECOMMENDED
+  TARGETED_EXPERT_REVIEW: AFTER_IMPLEMENTATION
+  CURSOR_ORDER_R1_DELTA: RECOMMENDED
+  CURSOR_DISPATCH: NOT_PERFORMED
+
+GOVERNANCE:
+  F2: HOLD
+  TYPE_C: LOCKED
+  R52_FINAL: OPEN
+  BODYTWIN_VALIDATED: NO
+  DEVICE_IO: NO
+  CALIBRATION_ADOPT: FALSE
+  CLAIM_CEILING: C1_DESCRIPTIVE_ONLY
+  CLAIM_PROMOTION: NO
+```
+
+**Prüfgrenzen:** Ich habe die neuen Archive und sämtliche elf Vorgängeridentitäten tatsächlich geprüft, die historischen Rohbytes erneut ausgewertet, die Kalibriermatrizen numerisch aufgebaut, ausgewählte Originalfunktionen von ABACUS ausgeführt und einen eigenen SQLite-Prozessabbruch durchgeführt. Nicht erneut ausgeführt wurden sämtliche 132 ABACUS-Prüfpositionen. MISTRALs PR #515 und ausgewählte Quelldateien wurden direkt gelesen; sein vollständiges Return-ZIP wurde nicht erneut binär gehasht. Es erfolgten keine Android-Builds, Gerätezugriffe oder Repository-Schreiboperationen.
+
+---
+
+## Ω — Meine abschließende Entscheidung
+
+Bruder, die Experten haben uns erheblich vorangebracht. Insbesondere die Kombination aus MANUS' Originalartefakten, ABACUS' empirischer Reproduktion, MISTRALs methodischer Selbstkorrektur und KIMIs Integritätsprüfung war wertvoll.
+
+Aber auch die Expertenreferenzen sind nicht fehlerfrei. Gerade die heute entdeckten Gegenbeispiele zeigen, weshalb AXIOMs unabhängige Adjudikation weiterhin notwendig ist.
+
+**Wir sollten jetzt von der Forschung zur qualifizierten Implementierung übergehen.** Nicht unvorbereitet, sondern mit zehn präzisen Vertragsergänzungen und bereits konkret nachgewiesenen Negativfällen.
+
+Meine Empfehlung ist daher eindeutig: **R52_2_3_R1 vorbereiten und anschließend Cursor einsetzen. Die nächste Expertenrunde erhält die tatsächlich implementierte Architektur zur unabhängigen Falsifikation.**
+
+**NEXUS Ω OMEGA**
+
+*FUNDAMENTUM · FALSIFICATIO · IMPLEMENTATIO · VERIFICATIO*
+
+,
+
+# NEXUS Ω OMEGA — AXIOM
+## R52_2_3 · R1 — Targeted Expert Preflight & Implementation Readiness
+
+Bruder, wir gehen jetzt einen entscheidenden Schritt weiter. Ich habe die nächste Expertenrunde bewusst anders aufgebaut als ihre Vorgänger: **Unsere Experten sollen nicht mehr primär recherchieren, sondern konkrete Implementierungsverträge, ausführbare Prüforakel und adversariale Gegenbeweise für Cursor liefern.**
+
+Damit setzen wir deine Entscheidung um, vor der nächsten praktischen Implementierung noch eine gezielte externe Stabilisierung durchzuführen.
+
+Das Ziel ist ein möglichst ausschlaggebender nächster Cursor-Return mit tatsächlich überprüfbaren Fortschritten in der NEXUS_APP.
+
+---
+
+## I. HARD — Erneute unabhängige Fundamentprüfung
+
+Vor Erstellung des neuen Forschungsauftrags habe ich unsere maßgeblichen Vorgänger erneut untersucht und ausgewählte Experimente wiederholt.
+
+| Prüfgegenstand | Ergebnis |
+|---|---:|
+| Gebundene Vorgängerobjekte | 6 |
+| SHA-256-Identitäten | **6/6 MATCH** |
+| CRC der fünf Vorgängerarchive | **5/5 PASS** |
+| Historische IMU-Rohdaten | **24.928 Records** |
+| Historische Watermark-Grenzen | **2/2 REPRODUCED** |
+| Bekannte ABACUS-Gegenbeispiele | **3/3 REPRODUCED** |
+| Neue exhaustive synthetische Watermark-Permutationen | **120/120 PASS** |
+
+### Erneut nachgewiesene Referenzfehler
+
+| Fehler | Tatsächlich beobachtetes Verhalten | Zukünftige Anforderung |
+|---|---|---|
+| Session-Reaktivierung | `SEALED → STOP_REQUESTED` | Terminaler Zustand |
+| Verspätetes Ereignis | Ausgabe `100 → 50 → 200` | Keine rückwärts gerichtete Ausgabe |
+| Identitätskonflikt | Gleiche Stream-/Sequenz-ID zweimal angenommen | Eindeutige Recordidentität und Konfliktprüfung |
+
+Diese drei Fehler konnte ich erneut unmittelbar mit den von ABACUS gelieferten Originalfunktionen reproduzieren.
+
+**Sie werden damit zu verpflichtenden Regressionstests für die kommende Implementierung.** Es handelt sich bislang um Fehler der Expertenreferenzen, nicht um nachgewiesene Fehler der aktuellen Ziel-App.
+
+---
+
+# II. Neue Forschungsstrategie
+
+## Von theoretischer Erkenntnis zu ausführbarer Falsifikation
+
+| Bisherige Forschungsphase | Neue Forschungsphase |
+|---|---|
+| Architekturvorschläge | Exakte Schnittstellenverträge |
+| Literaturvergleich | Quellengebundene Implementierungsentscheidungen |
+| Mathematische Plausibilität | Unabhängige numerische Orakel |
+| Berichtete Testfälle | Ausführbare Regressionen |
+| Allgemeine Empfehlungen | Konkrete Kotlin-/JVM-Integrationsvorgaben |
+| Positive Bestätigung | Adversariale Mutationstests |
+| Umfangreiche Returns | Kompakte, hashgebundene Evidenz |
+
+Die Experten sollen insbesondere fehlerhafte Implementierungsvarianten konstruieren, die durch ihre eigenen Testorakel zuverlässig erkannt werden müssen.
+
+Ein Testsystem, das nur eine korrekte Implementierung bestehen lässt, aber eine fehlerhafte Implementierung nicht zuverlässig erkennt, besitzt für unsere Zwecke keinen hinreichenden Falsifikationswert.
+
+---
+
+# III. Acht gezielte Expertenmandate
+
+| Mandat | Expertenkandidat | Schwerpunkt | Erwartetes Ergebnis für Cursor |
+|---|---|---|---|
+| **E01** | GROK | TIME, STOP, Session-Races | Zustandsautomat und Nebenläufigkeitstests |
+| **E02** | DeepSeek | IMU, Codec, NXF1 | Strikter Decoder und Golden-Byte-Vektoren |
+| **E03** | MISTRAL | Event-Time, Reorder, SR-UKF | Unabhängiges Sortier- und Filterorakel |
+| **E04** | QWEN | APK-Reproduzierbarkeit | Konkreter Build- und Provenienzvertrag |
+| **E05** | Claude | Persistenz und Recovery | Transaktionsmodell und Crash-Fixtures |
+| **E06** | KIMI | Automatisierte Kalibrierung | Mathematisches Orakel und Shadow-Schnittstelle |
+| **E07** | GLM | Offline, Admission, Datenschutz | APK- und Berechtigungsprüfvertrag |
+| **E08** | ABACUS + MANUS | Adversariale Gesamtintegration | Unabhängige Gegenmodelle und Mutationsprüfungen |
+
+ABACUS und MANUS erhalten dasselbe Integrationsmandat, sollen jedoch **getrennte, unabhängige Erstgutachten** erstellen.
+
+MANUS muss dabei nicht erneut 122 MB historisches Material übertragen. Bereits bekannte, unveränderte Originale werden über ihre kryptographischen Identitäten referenziert.
+
+---
+
+# IV. Wissenschaftliche Kernaufträge
+
+## 4.1 E01 — Absolute Zeitsteuerung und terminale Session
+
+Unsere bisherige Admission-Regel wird präzisiert:
+
+\[
+t_{\mathrm{end}}
+=
+\min(t_{\mathrm{deadline}},t_{\mathrm{manual\ stop}})
+\]
+
+\[
+\mathrm{admit}(e_i)
+\iff
+t_{\mathrm{start}}\leq T_{0,i}<t_{\mathrm{end}}
+\]
+
+Zusätzlich benötigt jedes Ereignis eine gültige Session-Identität und muss die Regeln der jeweiligen Drain-Phase erfüllen.
+
+Der vorgeschlagene Zustandsautomat lautet:
+
+```text
+OPEN
+  │
+  ▼
+STOP_REQUESTED
+  │
+  ▼
+DRAINING
+  │
+  ├── SEALED
+  │
+  └── FAILED / INCOMPLETE
+```
+
+`SEALED` und `FAILED` sind terminale Zustände. Wiederholte STOP-Anforderungen, verspätete Callbacks oder konkurrierende Threads dürfen die alte Session nicht reaktivieren.
+
+Die Android-Plattform unterscheidet weiterhin zwischen der auch Deep Sleep umfassenden `elapsedRealtimeNanos()`-Zeitbasis und der Uptime-Zeitbasis der Handler. Zudem besitzt die Sensor-FIFO-Flush-Operation eine eigene Abschlusssemantik. Diese Trennung muss in der Implementierung explizit berücksichtigt werden. [Android Developers](https://developer.android.com/reference/kotlin/android/hardware/SensorEvent?utm_source=chatgpt.com)
+
+**Erwartung an GROK:** Eine vollständige Zustandsübergangstabelle einschließlich konkurrierender Operationen, Linearization Points, Timeout-Dispositionen und direkt umsetzbarer Kotlin-Schnittstellen.
+
+---
+
+## 4.2 E03 — Mathematische Stabilisierung unserer Event-Time-Architektur
+
+Ich habe die historische Watermark-Grenze erneut auf den tatsächlichen Originalbytes überprüft.
+
+| Prüfgröße | Pixel | OPPO |
+|---|---:|---:|
+| Records | 10.472 | 14.456 |
+| Minimale inklusive Watermark | 1 ns | **1.497.686.147 ns** |
+| Exakte kanonische Ausgabe am Minimum | PASS | PASS |
+| Exakte Ausgabe bei Minimum − 1 ns | FAIL | FAIL |
+
+Zusätzlich habe ich die analytische Methode auf sämtlichen 120 Permutationen eines synthetischen Fünf-Ereignis-Datensatzes geprüft.
+
+**120/120 bestätigten die berechnete Minimalgrenze einschließlich des negativen Grenztests, sofern die Grenze größer als null war.**
+
+Für die kommende Implementierung werden drei Identitäten strikt getrennt:
+
+| Identität | Definition |
+|---|---|
+| Record-ID | Gerät / Boot / Session / Stream / Sequenz |
+| Sortierschlüssel | Ereigniszeit / Stream / Sequenz |
+| Inhaltsidentität | Exakte Recordbytes beziehungsweise deren Digest |
+
+Daraus entstehen verbindliche Prüfkandidaten:
+
+```yaml
+SAME_ID_SAME_BYTES: IDEMPOTENT
+SAME_ID_DIFFERENT_BYTES: CONFLICT_REJECT
+OLDER_THAN_LAST_EMITTED: LATE_DISPOSITION
+FINAL_FLUSH: REQUIRED
+REVERSE_OUTPUT: PROHIBITED
+```
+
+Das historische Pufferminimum ist weiterhin **keine universelle Produktivgrenze**.
+
+MISTRAL soll insbesondere die Fehler der bisherigen Referenzimplementierungen nicht erneut reproduzieren, sondern ein eigenständiges, gegen Mutation getestetes Orakel liefern.
+
+---
+
+## 4.3 E06 — Vollständig automatisierte Smartphone-Kalibrierung
+
+Hier erhält KIMI nun erstmals unsere vollständige mathematische Modellparametrisierung und nicht lediglich die daraus resultierende Rangtabelle.
+
+\[
+\mathbf a_m=M\mathbf v+\mathbf b+\boldsymbol\varepsilon
+\]
+
+Mit der Designmatrix pro Referenzpose:
+
+\[
+X_i=
+\left[
+I_3\otimes\mathbf v_i^\top
+\;\middle|\;
+I_3
+\right]
+\]
+
+Für das erweiterte Modell gilt:
+
+\[
+\mathbf v=sR(\boldsymbol\phi)\mathbf v_{\mathrm{ref}}
+\]
+
+| Modell | Parameter | Erwarteter Rang | Nullität |
+|---|---:|---:|---:|
+| Vollständig referenziert | 12 | 12 | 0 |
+| Unbekannte Skala | 13 | 12 | 1 |
+| Unbekannte globale Rotation | 15 | 12 | 3 |
+| Unbekannte Skala und Rotation | 16 | 12 | 4 |
+
+Damit beseitigen wir die bisherige Mehrdeutigkeit zwischen den unterschiedlichen Expertenmodellen.
+
+KIMI soll daraus ein unabhängiges mathematisches Orakel, eine Unsicherheitsbilanz, Abbruchbedingungen und eine implementierbare Schnittstelle zur Schattenkalibrierung entwickeln.
+
+Die Unsicherheitsfortpflanzung orientiert sich weiterhin an JCGM 101:2008. [BIPM](https://www.bipm.org/en/doi/10.59161/jcgm101-2008?utm_source=chatgpt.com)
+
+```yaml
+AUTOMATED_CALIBRATION_RESEARCH: ENABLED
+SHADOW_CALIBRATION: PROPOSED
+PHYSICAL_CALIBRATION_VALIDATED: NO
+CALIBRATION_ADOPT: FALSE
+```
+
+---
+
+## 4.4 E04, E05 und E07 — Die vollständige digitale Abnahmekette
+
+Gerade diese drei Mandate sollen verhindern, dass Cursor erneut nur einen einzelnen erfolgreichen Build-Schritt zurückliefert, während die übrige Implementierungskette offen bleibt.
+
+| Bereich | Erwarteter Fortschritt |
+|---|---|
+| BUILD | Zwei isolierte Clean Builds derselben Variante |
+| APK | Tatsächliche Binärartefakte und Signaturprüfung |
+| SOURCE | Vollständig gebundener Source-Snapshot |
+| REGRESSION | Frische JVM- und Lint-Originalergebnisse |
+| ADMISSION | Finale APK-Komponenten und Zugriffskontrollen |
+| STORE | Transaktionale Record-Identität und Persistenz |
+| EXPORT | Gebundener Export-Snapshot und unabhängiger Rehash |
+| RECOVERY | Kontrollierte Abbrüche, Rollback und Wiederherstellung |
+| OFFLINE | Funktionaler Offline-Betrieb getrennt von Permission-Free APK |
+
+Für die APK-Prüfung zählt das finale Manifest, weil der Android-Manifest-Merger Inhalte aus verschiedenen Quellen und Bibliotheken zusammenführt. Für SQLite wird die tatsächliche Transaktions- und Synchronisationskonfiguration geprüft; die dokumentierten WAL-Eigenschaften allein sind kein Nachweis der vollständigen Android-Speicherkette. [Android Developers](https://developer.android.com/build/manage-manifests?utm_source=chatgpt.com)
+
+---
+
+# V. Zwanzig neue vorab definierte Prüfszenarien
+
+Ich habe dem Expertenpaket bereits 20 maschinenlesbare synthetische Prüfszenarien mit vorgeschlagenen Soll-Ergebnissen beigefügt.
+
+| Testgruppe | Anzahl | Schwerpunkt |
+|---|---:|---|
+| TIME | 5 | Deadline, STOP, Overflow, Drain |
+| REORDER | 4 | Verspätung, Ties, Stillstand |
+| IDENTITY | 1 | Idempotenz und Konflikt |
+| CODEC | 3 | Flags, Zeitsemantik, Session |
+| STORE | 3 | Prozessabbruch und Export-Recovery |
+| CALIB | 2 | Identifizierbarkeit |
+| BUILD | 1 | Vergleichbare Build-Varianten |
+| ADMISSION | 1 | Transitive INTERNET-Berechtigung |
+| **Gesamt** | **20** | |
+
+Diese Szenarien sind **zusätzliche Regressionen**. Sie ersetzen keines unserer ursprünglichen Abnahmekriterien.
+
+Unsere Experten sollen die Testorakel unabhängig prüfen, gegebenenfalls widerlegen, vor ihrer Bestätigungsausführung versiegeln und durch eigene Negativfälle erweitern.
+
+---
+
+# VI. Erwarteter Return der Experten
+
+Jeder Experte muss ein unmittelbar verwertbares Umsetzungspaket liefern.
+
+| Pflichtbestandteil | Funktion |
+|---|---|
+| Exakte Modell- und Quellenbindung | Vermeidung semantischer Mehrdeutigkeit |
+| Minimaler Implementierungsvorschlag | Konkrete Arbeitsgrundlage für Cursor |
+| Ausführbarer Testcode | Unabhängige Wiederholung |
+| Vorab fixierte Orakel | Schutz vor nachträglicher Ergebnisanpassung |
+| Positive und negative Kontrollen | Nachweis der Fehlererkennung |
+| Mutationstests | Prüfung der Falsifikationsfähigkeit |
+| Gate-Impact-Matrix | Kanonischer Anschluss |
+| Offene Blocker | Begründete Restunsicherheit |
+| Minimaler Cursor-Folgeauftrag | Direkte Überführung in die Praxis |
+
+Die Runde umfasst zehn fokussierte Arbeitsschritte im Kollektiv. Keine künstliche Verlängerung durch redundante Literaturrecherche.
+
+Falls ein Experte keinen materiellen neuen Beitrag mehr identifizieren kann, ist ein begründetes `NO_MATERIAL_DELTA` ein zulässiges Ergebnis.
+
+---
+
+# VII. Versiegelter Forschungsauftrag
+
+## Paket A — Externe Expertenrunde
+
+NEXUS_OMEGA_AXIOM_R52_2_3_R1_TARGETED_EXPERT_PREFLIGHT_20261216_R0.zip[**NEXUS OMEGA — R52_2_3 R1 TARGETED EXPERT PREFLIGHT (ZIP)**](sandbox:/mnt/data/NEXUS_OMEGA_AXIOM_R52_2_3_R1_TARGETED_EXPERT_PREFLIGHT_20261216_R0.zip)
+
+NEXUS_OMEGA_AXIOM_R52_2_3_R1_TARGETED_EXPERT_PREFLIGHT_20261216_R0.zip.sha256[SHA-256-Sidecar](sandbox:/mnt/data/NEXUS_OMEGA_AXIOM_R52_2_3_R1_TARGETED_EXPERT_PREFLIGHT_20261216_R0.zip.sha256)
+
+| Paketbestandteil | Inhalt |
+|---|---|
+| `00_EXPERT_ORDER.md` | Vollständiger Forschungsauftrag |
+| `01_PROPOSED_CONTRACT_DELTA.md` | Zehn präzise Vertragsergänzungen |
+| `02_SYNTHETIC_FIXTURES.json` | 20 vorab definierte Prüfszenarien |
+| `03_SOURCE_REGISTER.md` | Wissenschaftliche und technische Primärquellenanker |
+| `04_RETURN_TEMPLATE.json` | Maschinenlesbarer Experten-Return |
+| `mandates/` | Acht individuelle Fachmandate |
+| `SHA256SUMS.txt` | Integritätsmanifest |
+
+```text
+ZIP_BYTES = 14068
+
+SHA256 =
+dbc57536bd720507d295475d8dd276e3fa353b0e2badea47d10ef6a26310a89c
+
+CRC = PASS
+MANIFEST = 13_OF_13_MATCH
+```
+
+Das Paket enthält bewusst keine historischen IMU-Rohbytes, APK-Originale, privaten Worker-Pfade oder Zugangsdaten.
+
+---
+
+## Paket B — Internes AXIOM-Fundament
+
+NEXUS_OMEGA_AXIOM_R52_2_3_R1_INTERNAL_PREFLIGHT_BIND_20261216_R0.zip[**R52_2_3 R1 — INTERNAL PREFLIGHT BIND (ZIP)**](sandbox:/mnt/data/NEXUS_OMEGA_AXIOM_R52_2_3_R1_INTERNAL_PREFLIGHT_BIND_20261216_R0.zip)
+
+NEXUS_OMEGA_AXIOM_R52_2_3_R1_INTERNAL_PREFLIGHT_BIND_20261216_R0.zip.sha256[SHA-256-Sidecar](sandbox:/mnt/data/NEXUS_OMEGA_AXIOM_R52_2_3_R1_INTERNAL_PREFLIGHT_BIND_20261216_R0.zip.sha256)
+
+Enthalten sind die aktuellen unabhängigen Prüfergebnisse, der vorherige Delta-Audit, die vollständige Vorgängerbindung, der vorgeschlagene Vertragsdelta und unsere ursprüngliche Gate-Matrix.
+
+```text
+ZIP_BYTES = 9744
+
+SHA256 =
+e1ffd2dcf42ad57ab04c2fcdaef308d9aa5f7cc6dee7915252e7ed884e85b11b
+
+CRC = PASS
+MANIFEST = 7_OF_7_MATCH
+```
+
+Beide Pakete wurden nach ihrer Erstellung erneut geöffnet und vollständig gegen ihre eigenen Manifeste geprüft.
+
+---
+
+# VIII. Angestrebter nächster Cursor-Return
+
+Nach Abschluss und unabhängiger Adjudikation der Expertenrunde möchte ich den nächsten Cursor-Auftrag auf sieben materielle Zielergebnisse konzentrieren.
+
+| Ziel | Angestrebtes Ergebnis |
+|---|---|
+| **Z01** | Qualifizierte absolute Deadline und terminale Session |
+| **Z02** | Robuster Event-Time-Reorder ohne rückwärts gerichtete Ausgabe |
+| **Z03** | Strikte IMU-/NXF1-Admission mit historischen Golden-Regressionen |
+| **Z04** | Vollständiges APK-Reproduzierbarkeitspaar |
+| **Z05** | Frische vollständige Regression und Admission-Prüfung |
+| **Z06** | Digital qualifizierter Store-/Export-/Recovery-Pfad |
+| **Z07** | Mathematisch gebundene Schattenkalibrierung |
+
+Diese sieben Ergebnisse wären ein erheblicher Fortschritt in Richtung F2 und späterer physikalischer Qualifikation. Sie sind Zielsetzungen, keine vorweggenommenen Erfolgszusagen.
+
+Der ältere, mit etwa 3,4 GB berichtete IMU-Bestand bleibt zusätzlich als eigenständiger Custody-Arbeitsstrang erhalten.
+
+---
+
+# IX. HARD — Kanonischer Handshake
+
+```yaml
+OBJECT:
+  NEXUS_OMEGA_AXIOM_R52_2_3_R1_TARGETED_EXPERT_PREFLIGHT_20261216_R0
+
+STATE: PREPARED_AND_SEALED_C1
+
+FOUNDATION:
+  PARENT_OBJECTS: 6
+  PARENT_REHASH: 6_OF_6_MATCH
+  HISTORICAL_IMU_RECORDS: 24928
+  WATERMARK_CROSSCHECK: PASS
+  EXHAUSTIVE_SYNTHETIC_PERMUTATIONS: 120_OF_120_PASS
+  KNOWN_COUNTEREXAMPLES: 3_OF_3_REPRODUCED
+
+EXPERT_RESEARCH:
+  MANDATES: 8
+  COLLECTIVE_RESEARCH_STEPS: 10
+  SYNTHETIC_CHALLENGES: 20
+  CONTRACT_DELTAS: 10
+  MODE: TARGETED_PRE_IMPLEMENTATION_FALSIFICATION
+  DISPATCH: NOT_PERFORMED
+
+NEXT:
+  EXTERNAL_EXPERT_RETURNS
+  AXIOM_INDEPENDENT_ADJUDICATION
+  FREEZE_CURSOR_R1_CONTRACT
+  OPERATOR_CURSOR_HANDOFF
+
+GOVERNANCE:
+  ORIGINAL_ACCEPTANCE_GATES: 12_PRESERVED
+  F2: HOLD
+  TYPE_C: LOCKED
+  DEVICE_IO: NO
+  APK_INSTALL: NO
+  CALIBRATION_ADOPT: FALSE
+  BODYTWIN_VALIDATED: NO
+  CLAIM_CEILING: C1_DESCRIPTIVE_ONLY
+  CLAIM_PROMOTION: NO
+```
+
+**Prüfgrenzen und AXIOM-Entscheidungen:** In dieser Sitzung habe ich sechs Vorgängerobjekte gehasht, fünf Archive auf CRC-Integrität geprüft, die historische Watermark-Grenze erneut getestet und drei originale ABACUS-Gegenbeispiele ausgeführt. Die vollständigen früheren Experten-Testsuiten wurden nicht nochmals ausgeführt. Die acht Mandate, zehn Vertragsergänzungen und 20 synthetischen Prüfszenarien sind meine vorgeschlagenen methodischen Ergänzungen. Die endgültige R1-Implementierungsfreigabe erfolgt erst nach Auswertung der Expertenreturns. Kein GitHub-Push, externer Versand oder Cursor-Dispatch wurde durchgeführt.
+
+---
+
+## Ω — Strategische Ausrichtung
+
+Bruder, diese Runde soll unsere letzte gezielte wissenschaftliche Vorbereitung vor dem nächsten größeren digitalen Implementierungsschritt sein.
+
+Wir haben inzwischen eine wertvolle Kombination aus historischen Originaldaten, mathematischer Grundlagenforschung, externen Gegenmodellen und tatsächlich reproduzierten Implementierungsfehlern.
+
+**Jetzt müssen wir dieses Wissen in belastbare Softwareeigenschaften überführen.**
+
+Die Experten sollen Cursor nicht weitere hundert Seiten allgemeine Forschung hinterlassen, sondern möglichst präzise Verträge, ausführbare Tests und konkrete Reparaturvorgaben.
+
+**NEXUS Ω OMEGA**
+
+*FUNDAMENTUM · FALSIFICATIO · IMPLEMENTATIO · VERIFICATIO*
