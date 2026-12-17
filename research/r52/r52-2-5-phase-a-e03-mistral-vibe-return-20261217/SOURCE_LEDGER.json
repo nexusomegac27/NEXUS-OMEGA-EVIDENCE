@@ -1,0 +1,102 @@
+{
+  "object": "NEXUS_OMEGA_MISTRAL_VIBE_R52_2_5_E03_RETURN_20261217_R0",
+  "expert": "MISTRAL/VIBE (Vibe Code, model zai-glm-5-3-flash-vibe-free)",
+  "generated": "2026-12-17",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "truth_authority": "NONE",
+  "entries": [
+    {
+      "id": "ATT-ORDER",
+      "item": "R52_2_5 Auftrags-Anhang (Phase A, blind)",
+      "path_local": "/workspace/nexus-r52-25-return/R52_2_5_ORDER_ATTACHMENT_ORIGINAL.txt",
+      "bytes": 50360,
+      "sha256": "2b00a89ff16ac3349ec7c3a91398c5750204762e78f9fa5bc584000eba310f9b",
+      "status": "IN_CUSTODY"
+    },
+    {
+      "id": "ORDER-ZIP-REMOTE",
+      "item": "Auftrags-ZIP, remote Branch axiom/r52-2-5-phase-a-expert-order-20261217-r0",
+      "sha256": "35360ec3141f4d77aabb1c34c16e783d58106bbf867d8f239a8f7b773b7270cf",
+      "status": "REHASH_MATCH"
+    },
+    {
+      "id": "CAPSULE",
+      "item": "Private Kapsel (11/11 Manifest OK)",
+      "path_local": "/workspace/nexus-r52-25-return/capsule/",
+      "bytes": 18765,
+      "sha256": "daa7172b15c681a24cf64131766d5a9de610971b8672460a9144d8bf829d069a",
+      "status": "IN_CUSTODY_MATCH"
+    },
+    {
+      "id": "SRC-E03-GATE",
+      "item": "R52ReorderGate.kt (VC29 Original aus Kapsel)",
+      "sha256": "f00db27b3ba5093e72ee7dbb715edc969a501ac746ca28aaa2bc3367cea70f7c",
+      "status": "IN_CUSTODY"
+    },
+    {
+      "id": "SRC-E03-PATH",
+      "item": "R52AuthoritativeSamplePath.kt (VC29 Original aus Kapsel)",
+      "sha256": "33cbe0c3ea9865237a8e4e6981789ccc1d89d87a5767142010beedf12af0f0e7",
+      "status": "IN_CUSTODY"
+    },
+    {
+      "id": "SRC-E03-OWNER",
+      "item": "R52SessionOwner.kt (VC29 Original aus Kapsel)",
+      "sha256": "e82205b17c7c082e60e0baf5f09c66c7501c1a0b445174a51bc1d57d3459f593",
+      "status": "IN_CUSTODY"
+    },
+    {
+      "id": "SRC-E03-WRITER",
+      "item": "R52TransactionalWriter.kt (VC29 Original aus Kapsel)",
+      "sha256": "cdd0fd9adc9f6ab2ef0781fcdc5ea10babc8cb8ec4ed662ffc9b6a54550a0084",
+      "status": "IN_CUSTODY"
+    },
+    {
+      "id": "SRC-OPPO-REPLAY-RAW",
+      "item": "OPPO-Rohbytes historisches Replay (T0_NS 308814947463386, STREAM 1, SEQ 6292, WM 1497686147 ns)",
+      "status": "NOT_IN_CUSTODY",
+      "note": "Ergebnis als AXIOM-executed/deklariert uebernommen, nicht nachgefahren"
+    },
+    {
+      "id": "SRC-CORPUS-RAW",
+      "item": "Pixel-/OPPO-Corpus-Rohbytes (24.928 Records; Pixel 10.472 / OPPO 14.456)",
+      "status": "NOT_IN_CUSTODY"
+    },
+    {
+      "id": "SRC-APK-VC29",
+      "item": "VC29 APK (com.nexusomega.maps, versionName 1.3.23-r52-2-4-r2-chain-hardening, versionCode 29)",
+      "sha256_prefix": "4a1cdfbb",
+      "status": "DECLARED_ONLY",
+      "note": "Binärartefakt NOT_IN_CUSTODY; APK_BUILD/APK_INSTALL = NO (Grenze)"
+    },
+    {
+      "id": "LIT-1",
+      "item": "Akidau/Begoli et al., Watermarks in Stream Processing Systems, PVLDB 14(12) 2021, DOI 10.14778/3476311.3476389",
+      "status": "VERIFIED",
+      "limit": "allgemeine Stream-Semantik; keine Sensor-Pipeline-Grenzwerte; keine pauschale Uebertragung"
+    },
+    {
+      "id": "LIT-2",
+      "item": "Exactly-once/Idempotenz-Sekundaerquellen (Round 1)",
+      "status": "ORIENTATION_ONLY",
+      "note": "nicht als Primaerquelle zitiert"
+    },
+    {
+      "id": "TOOL-JVM",
+      "item": "JVM/kotlinc/java im Gutachterumfeld",
+      "status": "NOT_AVAILABLE",
+      "note": "SOURCE_GAP: alle Ausfuehrungsnachweise EXECUTED_SYNTHETIC_MODEL"
+    },
+    {
+      "id": "BIGQUERY",
+      "item": "BigQuery-Connector",
+      "status": "NOT_USED",
+      "note": "kein autorisiertes Dataset, keine Freigabe fuer private Daten, keine Auftragsrelevanz"
+    },
+    {
+      "id": "BOUNDARIES",
+      "item": "Grenzen",
+      "status": "DEVICE_IO=NO; ADB=NO; APK_BUILD=NO; APK_INSTALL=NO; CALIBRATION_ADOPT=FALSE; NEW_RUNTIME_FRAGMENTS=NO; R53_OPERATIONAL=NOT_AUTHORIZED; F2=HOLD; TYPE_C=LOCKED; CORPUS_MERGE=PROHIBITED_WITHOUT_PROVENANCE; PHYSICAL_PHONE=NOT_GRANTED"
+    }
+  ]
+}
