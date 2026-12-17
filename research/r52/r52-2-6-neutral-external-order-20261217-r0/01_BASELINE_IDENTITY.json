@@ -1,0 +1,31 @@
+{
+  "VC29_RETURN": {
+    "filename": "NEXUS_OMEGA_CURSOR_R52_2_4_R2_CHAIN_HARDENING_RETURN_20261217_R0.zip",
+    "bytes": 22738585,
+    "sha256": "5402a172d03f7bdd4056bd2438050cf00e8e40fe9796722dc5372b476db179d6",
+    "manifest": 86,
+    "crc": "PASS"
+  },
+  "R5_ADJUDICATION": {
+    "filename": "NEXUS_OMEGA_AXIOM_R52_2_5_IMPLEMENTATION_READINESS_ADJUDICATION_20261217_R0.zip",
+    "bytes": 14708,
+    "sha256": "192de2239ebb5f0aebf003f9d0577bc29ccf7389526be8f84421c0c9a323aba0",
+    "manifest": 20,
+    "crc": "PASS"
+  },
+  "private_evidence": {
+    "filename": "NEXUS_OMEGA_AXIOM_R52_2_6_PRIVATE_EVIDENCE_20261217_R0.zip",
+    "bytes": 34321,
+    "sha256": "8de8a8edec1d39978b5241bbcb27553fa904e24b94f29bc5f35174f415c39c4c",
+    "manifest": 14,
+    "crc": "PASS"
+  },
+  "source_capsule": {
+    "filename": "NEXUS_OMEGA_AXIOM_R52_2_5_A_PRIVATE_SOURCE_CAPSULE_20261217_R0.zip",
+    "bytes": 18765,
+    "sha256": "daa7172b15c681a24cf64131766d5a9de610971b8672460a9144d8bf829d069a",
+    "manifest": 11,
+    "crc": "PASS"
+  },
+  "scope": "same full-scope contract for every authorized agent; no roles"
+}

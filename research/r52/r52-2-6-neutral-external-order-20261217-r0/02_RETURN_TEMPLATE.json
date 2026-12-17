@@ -1,0 +1,40 @@
+{
+  "object": null,
+  "expert_self_id": null,
+  "model_if_known": null,
+  "date": null,
+  "toolchain": null,
+  "full_scope": "A-G",
+  "independence_and_exposure": null,
+  "order_sha256": null,
+  "private_evidence_sha256": null,
+  "sources": [],
+  "candidate_version": null,
+  "parent_sha256": null,
+  "coverage": {
+    "A": null,
+    "B": null,
+    "C": null,
+    "D": null,
+    "E": null,
+    "F": null,
+    "G": null
+  },
+  "findings": [],
+  "test_receipts": [],
+  "challenge_dispositions": {},
+  "IR": {
+    "IR0": null,
+    "IR1": null,
+    "IR2": null,
+    "IR3": null,
+    "IR4": null,
+    "IR5": null,
+    "IR6": null
+  },
+  "source_gaps": [],
+  "integration_rollback": null,
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "cursor_action": "NONE",
+  "next": "AXIOM_INDEPENDENT_FULL_VERSION_INTAKE"
+}
