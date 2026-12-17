@@ -1,0 +1,63 @@
+{
+  "object": "NEXUS_OMEGA_MISTRAL_VIBE_R52_2_5_E03_RETURN_20261217_R0",
+  "expert": "MISTRAL/VIBE (Vibe Code, model zai-glm-5-3-flash-vibe-free)",
+  "generated": "2026-12-17",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "excluded_from_public_stack": [
+    "e03_r52_25_confidential_minimal_diff.md (CONFIDENTIAL: nur Privatkustody, Issue #141)",
+    "R52_2_5_ORDER_ATTACHMENT_ORIGINAL.txt (Custody-Artefakt, bleibt im Gutachter-Arbeitsverzeichnis)",
+    "capsule*/ , order_readback/ (Private-Custody-Artefakte)"
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3366,
+      "sha256": "966c8c34b86ab19b636e10fb65406fc5899147c18a073e6e94ec2299fe46cf7f"
+    },
+    {
+      "path": "EXPERT_REPORT.md",
+      "bytes": 7246,
+      "sha256": "b22c45395109c25259d9ce8b193346b299ff4bd5d8f92f63d78bc261f53263da"
+    },
+    {
+      "path": "RESEARCH_LOG.md",
+      "bytes": 5550,
+      "sha256": "6880ff9ae4c2e8b67742594dd9362193ac4ac61b9dcc54b069e7447a51a5d97f"
+    },
+    {
+      "path": "RETURN_R52_2_5_E03.json",
+      "bytes": 20580,
+      "sha256": "08fea4fefe54dd09379a7da066c79e7c053809346084b55d465c95f0014b54e3"
+    },
+    {
+      "path": "SOURCE_LEDGER.json",
+      "bytes": 3976,
+      "sha256": "282525804c715530fabdec8a8f291fd3a247bdac2ebf1a65b04b091a33c77854"
+    },
+    {
+      "path": "e03_r52_25_original_model.py",
+      "bytes": 13130,
+      "sha256": "b8401bc689e906da625be81f72ef86e208a44e4ade71353082250db6c5053b72"
+    },
+    {
+      "path": "e03_r52_25_contract_oracle.py",
+      "bytes": 8256,
+      "sha256": "8486361c4d68405a55262736091c4da22a03a9a8aca70033be0019c26289d235"
+    },
+    {
+      "path": "e03_r52_25_tests.py",
+      "bytes": 26211,
+      "sha256": "67e5113345b7be470b2af969d9df6ecc5fa30689e6093490ca7ea41c527e9e68"
+    },
+    {
+      "path": "e03_r52_25_results.json",
+      "bytes": 2361,
+      "sha256": "b9843b8a9f1b4d99a8eb2c9085e80500bfee26278bb6122104d564ae57053f88"
+    },
+    {
+      "path": "e03_r52_25_repair_spec.md",
+      "bytes": 7052,
+      "sha256": "70deceed7d8035ed6caf86cb7cd8cff10a618c44667d02fdacd4752db1fb319a"
+    }
+  ]
+}
