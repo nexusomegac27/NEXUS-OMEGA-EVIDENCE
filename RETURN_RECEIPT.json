@@ -1,0 +1,40 @@
+{
+  "object": "NEXUS_OMEGA_R52_2_8_EXPERT_RETURN",
+  "self_id": "GLM",
+  "model": "GLM (Z.ai), Linux sandbox container",
+  "revision": "R0",
+  "order_sha256": "1d7df93a8601f82e36d1b381bc019ea5f13036d46f6102765ef681389aaee2f6",
+  "scope": "FULL_A_G",
+  "private_evidence_receipt": "SOURCE_GAP",
+  "candidate_commit": "sealed ZIP (see RETURN_SHA256); source manifest sha256 874864b1316c862ae85428a5ee9f60c455ba1c777ff93a4db6bad540e9fc70d9",
+  "candidate_source_sha256": "874864b1316c862ae85428a5ee9f60c455ba1c777ff93a4db6bad540e9fc70d9",
+  "candidate_build_jar_sha256": "26d4226f7062259d901a6579b5352209bb6a7afbedde12d16183235ac23fb865",
+  "toolchain": "kotlinc-jvm 2.0.21; OpenJDK 21.0.13.1; sqlite-jdbc 3.46.1.3 (SQLite 3.46.1); Python 3.12.16 oracle (libsqlite3 3.54.1)",
+  "exposure": "Own version sealed before cross-review; no other R8 return read. R52_2_7 sealed adjudication + order package ingested as disclosed inputs; fixtures, seeds, dispositions, tolerances pre-registered before the official run.",
+  "blockers": [
+    "T18 raw corpus at AXIOM custody (NOT_RUN_BY_EXPERT; adapter + replay command provided)",
+    "VC29 original app sources at operator custody (typed SOURCE_GAP adapters; no app-level IR2 PASS claim)",
+    "NXF1 codec specification not in custody (typed adapter refuses)",
+    "No Android Gradle toolchain in environment; no device; no physical holdout"
+  ],
+  "tests": {
+    "R8_D01_D32": "31 PASS / 1 NOT_RUN (D28) / 0 FAIL",
+    "R7_C01_C24": "24 PASS / 0 FAIL",
+    "mutations": "10/10 SOURCE_MUTATION killed, 0 compile failures",
+    "engine_cross_check": "libsqlite3 3.54.1: COMMIT-BUSY leaves tx ACTIVE; hot journal blocks fresh connections until writer rollback; statement ABORT != tx rollback",
+    "ledger": "COVERAGE_LEDGER.json (B01-B30, R1_SYNTH_T01-T20, X01-X18 dispositioned SOURCE_GAP with material mapping)"
+  },
+  "gates": {
+    "IR0": "PARTIAL",
+    "IR1": "MATERIAL_PROGRESS",
+    "IR2": "PARTIAL",
+    "IR3": "PARTIAL",
+    "IR4": "PARTIAL",
+    "IR5": "PARTIAL",
+    "IR6": "NOT_ASSESSED"
+  },
+  "original_system_gates": "OPEN (12 gates; F0 criterion refs null/SOURCE_GAP, no invented thresholds)",
+  "T18": "NOT_RUN_BY_EXPERT",
+  "cursor_action": "NONE",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY"
+}
