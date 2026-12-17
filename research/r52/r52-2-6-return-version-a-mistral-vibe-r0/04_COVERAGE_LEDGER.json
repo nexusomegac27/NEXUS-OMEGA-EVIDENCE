@@ -1,0 +1,77 @@
+{
+  "object": "NEXUS_OMEGA_AXIOM_R52_2_6_VERSION_A_MISTRAL_VIBE_SEALED_RETURN_20261217_R0",
+  "areas": {
+    "A": {
+      "title": "TIME & SESSION",
+      "contract_reconstructed": true,
+      "new_findings": ["A-N1", "A-N2", "A-N3", "A-N4", "A-N5", "A-N6"],
+      "test_designs": ["T-A1", "T-A2", "T-A3", "T-A4", "T-A5", "T-A6", "T-A7", "T-A8"],
+      "evidence_class": "static_descriptive",
+      "executed": false
+    },
+    "B": {
+      "title": "IDENTITY / IMU / NXF1",
+      "contract_reconstructed": true,
+      "new_findings": ["B-N1", "B-N2", "B-N3", "B-N4", "B-N5"],
+      "test_designs": ["T-B1", "T-B2", "T-B3", "T-B4", "T-B5", "T-B6", "T-B7"],
+      "evidence_class": "static_descriptive",
+      "executed": false
+    },
+    "C": {
+      "title": "REORDER / FUSION",
+      "contract_reconstructed": true,
+      "determinism_theorem": "PartitionDeterminismus (report §6.1)",
+      "new_findings": ["C-N1", "C-N2", "C-N3", "C-N4"],
+      "test_designs": ["T-C1", "T-C2", "T-C3", "T-C4", "T-C5", "T-C6"],
+      "evidence_class": "static_descriptive",
+      "executed": false
+    },
+    "D": {
+      "title": "STORE / EXPORT / RECOVERY",
+      "contract_reconstructed": true,
+      "new_findings": ["D-N1", "D-N2", "D-N3", "D-N4", "D-N5", "D-N6"],
+      "test_designs": ["T-D1", "T-D2", "T-D3", "T-D4", "T-D5", "T-D6", "T-D7", "T-D8"],
+      "evidence_class": "static_descriptive",
+      "executed": false
+    },
+    "E": {
+      "title": "CALIBRATION",
+      "contract_reconstructed": true,
+      "new_findings": ["E-N1", "E-N2", "E-N3", "E-N4"],
+      "test_designs": ["T-E1", "T-E2", "T-E3", "T-E4", "T-E5", "T-E6"],
+      "evidence_class": "static_descriptive",
+      "executed": false
+    },
+    "F": {
+      "title": "BUILD / F0 / ADMISSION",
+      "contract_reconstructed": true,
+      "new_findings": ["F-N1", "F-N2", "F-N3"],
+      "test_designs": ["T-F1", "T-F2", "T-F3"],
+      "evidence_class": "static_descriptive",
+      "executed": false
+    },
+    "G": {
+      "title": "INTEGRATED SYSTEM",
+      "contract_reconstructed": true,
+      "new_findings": ["G-N1"],
+      "integration_plan": "08_INTEGRATION_ROLLBACK_PLAN.md",
+      "evidence_class": "static_descriptive",
+      "executed": false
+    }
+  },
+  "original_gates": {
+    "BUILD": "OPEN / criterion_ref null / F0_BLOCKED",
+    "APK": "OPEN / criterion_ref null / F0_BLOCKED",
+    "PIXEL": "OPEN / criterion_ref null / F0_BLOCKED",
+    "OPPO": "OPEN / criterion_ref null / F0_BLOCKED",
+    "IMU": "OPEN / criterion_ref null / F0_BLOCKED",
+    "CALIB": "OPEN / criterion_ref null / F0_BLOCKED",
+    "TIME": "OPEN / criterion_ref null / F0_BLOCKED",
+    "DIAG": "OPEN / criterion_ref null / F0_BLOCKED",
+    "STORE": "OPEN / criterion_ref null / F0_BLOCKED",
+    "EXPORT": "OPEN / criterion_ref null / F0_BLOCKED",
+    "OFFLINE": "OPEN / criterion_ref null / F0_BLOCKED",
+    "RECOVERY": "OPEN / criterion_ref null / F0_BLOCKED"
+  },
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY"
+}

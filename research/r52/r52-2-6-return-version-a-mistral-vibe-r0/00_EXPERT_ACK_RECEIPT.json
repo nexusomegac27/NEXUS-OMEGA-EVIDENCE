@@ -1,0 +1,34 @@
+{
+  "OBJECT": "NEXUS_OMEGA_R52_2_6_EXPERT_ACK",
+  "SELF_ID": "Version A · MISTRAL/VIBE (Vibe Work Agent, sandboxed expert return)",
+  "MODEL_IF_KNOWN": "GLM 5.3 Flash, served on Mistral AI infrastructure",
+  "DATE": "2026-12-17",
+  "SCOPE": "FULL_COMMON_ORDER_A_G",
+  "ORDER_SHA256": "a60e18f4c5a50c8ff7fdf991ea41e36af39065cdccb80834345df4b6bbd3b2ef",
+  "ORDER_VERIFICATION": {
+    "method": "independent remote readback via Base64 fallback, decoded and hashed in isolated sandbox (own SHA-256 implementation, self-tested against FIPS 180-4 vectors)",
+    "zip_bytes": 8230,
+    "zip_sha256_match": true,
+    "zip_entries_observed": [
+      "00_NEUTRAL_EXPERT_ORDER.md",
+      "01_BASELINE_IDENTITY.json",
+      "02_RETURN_TEMPLATE.json",
+      "03_ORIGINAL_GATE_SCOPE.json",
+      "SHA256SUMS.txt"
+    ],
+    "note": "Direct raw-file fetch of 00/03 is newline-normalized by the text extraction path (17 and 1 byte deficit observed); byte identity of all staged files is therefore anchored on the verified ZIP container plus the connector-reported git blob SHAs, not on raw-text fetch hashes."
+  },
+  "PRIVATE_EVIDENCE_RECEIPT": "SOURCE_GAP",
+  "PRIVATE_EVIDENCE_DETAIL": "Private evidence pack (34321 B, sha256 8de8a8edec1d39978b5241bbcb27553fa904e24b94f29bc5f35174f415c39c4c) and private source capsule (18765 B, sha256 daa7172b15c681a24cf64131766d5a9de610971b8672460a9144d8bf829d069a) are NOT authorized for this agent; no access grant exists; identities taken from 01_BASELINE_IDENTITY.json inside the verified public order package only.",
+  "TOOLCHAIN": "Vibe Work sandbox (TypeScript workflow environment, virtual bash filesystem); GitHub connector authenticated as repository owner nexusomegac27; HTTPS fetch (raw.githubusercontent); user document library (doclib); own pure-TS SHA-256/CRC32/ZIP tooling. NOT available: Android SDK, Gradle, JVM/Kotlin compiler, SQLite engine, adb, physical devices, private repository access.",
+  "INDEPENDENCE_AND_EXPOSURE": "Prior R5 findings known only as references inside the public order text (blind to R5 evidence content). Public issue #521 body and its single existing owner ACK comment read. No other R6 version read before this seal; no cross-version exposure. Historical project context from operator-provided document library (R44, R50_R7, R50_R8/R50_R9 summaries) used as background only, not as evidence for findings.",
+  "BLOCKERS": [
+    "SOURCE_GAP: private evidence pack and source capsule not authorized (no T18 raw payloads, no R5 adjudication bytes, no Kotlin originals)",
+    "SOURCE_GAP: no VC29 project source tree, no executable app code in agent scope; executable patches therefore NOT_RUN, adapter specifications delivered instead",
+    "SOURCE_GAP: original F0 gate criteria (criterion_ref = null for all 12 gates) not delivered; IR4 cannot be completed",
+    "TOOL_GAP: no Android/JVM/SQLite runtime in agent environment; all executable receipts would be false and are not claimed"
+  ],
+  "CURSOR_ACTION": "NONE",
+  "CLAIM_CEILING": "C1_DESCRIPTIVE_ONLY",
+  "NEXT": "AXIOM_INDEPENDENT_FULL_VERSION_INTAKE"
+}

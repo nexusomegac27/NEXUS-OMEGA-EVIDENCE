@@ -1,0 +1,54 @@
+{
+  "object": "NEXUS_OMEGA_AXIOM_R52_2_6_VERSION_A_MISTRAL_VIBE_SEALED_RETURN_20261217_R0",
+  "expert_self_id": "Version A · MISTRAL/VIBE (Vibe Work Agent)",
+  "model_if_known": "GLM 5.3 Flash on Mistral AI infrastructure",
+  "date": "2026-12-17",
+  "toolchain": "Vibe Work sandbox (TypeScript + virtual bash FS), GitHub connector (owner-authenticated), HTTPS fetch, own pure-TS SHA-256/CRC32/ZIP implementations; no Android/JVM/SQLite/device runtime",
+  "full_scope": "A-G",
+  "independence_and_exposure": "Independent full-scope development. Exposure limited to: public issue #521 (body + existing owner ACK), public sealed order package (independently hash-verified), operator document library historical summaries (R44/R50_R7-R9, background only). No private evidence, no other R6 version, no R5 evidence bytes.",
+  "order_sha256": "a60e18f4c5a50c8ff7fdf991ea41e36af39065cdccb80834345df4b6bbd3b2ef",
+  "private_evidence_sha256": "8de8a8edec1d39978b5241bbcb27553fa904e24b94f29bc5f35174f415c39c4c (identity only, from 01_BASELINE_IDENTITY.json; bytes NOT accessed)",
+  "sources": [
+    "https://github.com/nexusomegac27/NEXUS-OMEGA-EVIDENCE/issues/521 (pinned commit 9d546c19de5c46608889d9dc10024efa87cadfd6)",
+    "research/r52/r52-2-6-neutral-external-order-20261217-r0/00_NEUTRAL_EXPERT_ORDER.md",
+    "research/r52/r52-2-6-neutral-external-order-20261217-r0/01_BASELINE_IDENTITY.json",
+    "research/r52/r52-2-6-neutral-external-order-20261217-r0/02_RETURN_TEMPLATE.json",
+    "research/r52/r52-2-6-neutral-external-order-20261217-r0/03_ORIGINAL_GATE_SCOPE.json",
+    "research/r52/r52-2-6-neutral-external-order-20261217-r0/NEXUS_OMEGA_AXIOM_R52_2_6_NEUTRAL_EXTERNAL_REPAIR_ORDER_20261217_R0.zip (verified a60e18f4...)",
+    "doclib://01a21391-1296-76bb-bcb7-71dc9a4da148 (operator library, historical background)"
+  ],
+  "candidate_version": "NONE_SOURCE_GAP: no VC29 source tree or private evidence in agent scope; this return delivers the independently derived contract/invariant system, falsification designs, adapter specifications and integration plan. Executable patches are NOT_RUN by explicit order rule (missing source = precise SOURCE_GAP, continue admissible work).",
+  "parent_sha256": null,
+  "coverage": {
+    "A": "CONTRACT_COMPLETE_DESCRIPTIVE: TIME/session lifecycle contract formalized (6 sub-contracts, 8 falsification designs); no executable receipts (source gap)",
+    "B": "CONTRACT_COMPLETE_DESCRIPTIVE: identity/conflict/NXF1 admission contract formalized (7 falsification designs); no executable receipts (source gap)",
+    "C": "CONTRACT_COMPLETE_DESCRIPTIVE: watermark/reorder determinism theorem + counterexample set; SR-UKF binding specified as adapter; no executable receipts (source gap)",
+    "D": "CONTRACT_COMPLETE_DESCRIPTIVE: commit-outcome trichotomy, receipt atomicity, terminal fencing, export derivation rules; 8 falsification designs; no executable receipts (source gap)",
+    "E": "CONTRACT_COMPLETE_DESCRIPTIVE: QR calibration robustness/identifiability contract; 6 falsification designs; no executable receipts (source gap)",
+    "F": "CONTRACT_COMPLETE_DESCRIPTIVE: F0 crosswalk blocker quantified (12/12 criterion_ref null), two-build comparability protocol, manifest admission checklist; no executable receipts (source gap)",
+    "G": "PLAN_COMPLETE_DESCRIPTIVE: coherent integration/migration/rollback plan across A-F; historical regression set mapping table (B01-B30, R1_SYNTH_T01-T20, X01-X18) as disposition template; no executable receipts (source gap)"
+  },
+  "findings": "see 05_FINDINGS.json (structured, evidence-classed)",
+  "test_receipts": [],
+  "test_receipts_note": "Deliberately empty: no test was executed; claiming receipts without a runtime would violate the order's honesty rules. Falsification designs with exact oracles and commands are delivered in 06_TEST_DESIGNS.md for execution once source access is granted.",
+  "challenge_dispositions": {
+    "B01-B30": "MAPPING_TEMPLATE_ONLY (historical regression set referenced by order; originals not in agent scope)",
+    "R1_SYNTH_T01-T20": "MAPPING_TEMPLATE_ONLY",
+    "X01-X18": "MAPPING_TEMPLATE_ONLY",
+    "adversarial_scenarios_30": "NOT_DELIVERED: the 30 per-agent adversarial scenarios reside in the private evidence pack; SOURCE_GAP recorded"
+  },
+  "IR": {
+    "IR0": "PARTIAL: public order package identities independently verified (ZIP SHA-256 MATCH, 8230 B, 5 entries observed); baseline artifact identities recorded from 01_BASELINE_IDENTITY.json; private evidence/source capsule/APK/Return/R5-adjudication bytes NOT accessed (authorization gap)",
+    "IR1": "NOT_RUN: defect reproduction requires private evidence (T18 raw payloads, R5 adjudication) and VC29 source; neither authorized",
+    "IR2": "NOT_RUN: no original-fail/patched-pass/mutation receipts possible without source and runtime",
+    "IR3": "NOT_RUN: coherent integrated candidate code impossible without source; interface contract system delivered instead",
+    "IR4": "BLOCKED: all 12 original gates OPEN with criterion_ref=null; F0 crosswalk precondition not met by any agent until operator supplies original criteria",
+    "IR5": "NOT_RUN: integration/migration/rollback plan delivered (08); executable modular patches not possible",
+    "IR6": "NOT_RUN: AXIOM independent execution pending; T18 raw payload/identity replay impossible for this agent (no bytes)"
+  },
+  "source_gaps": "see 09_SOURCE_GAPS.md (12 precise gaps with required next sources)",
+  "integration_rollback": "see 08_INTEGRATION_ROLLBACK_PLAN.md",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "cursor_action": "NONE",
+  "next": "AXIOM_INDEPENDENT_FULL_VERSION_INTAKE"
+}
