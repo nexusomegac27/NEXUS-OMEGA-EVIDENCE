@@ -1,0 +1,4 @@
+id=R8-D01
+expected=clean checkout; build twice with locked toolchain; restore checkpoint after simulated workspace loss; source+build identity
+observed=PASS: two clean builds byte-identical class set (ed0a96b3fc42fff0...); workspace-loss checkpoint restore -> identical rebuild; VC29 original sources remain SOURCE_GAP (private custody)
+verdict=PASS

@@ -1,0 +1,4 @@
+id=R8-D07
+expected=1+7+2 variable commits, empty batch refused without receipt, retry identical batch refused: 10 unique rows, no spurious success
+observed=PASS: 10 unique rows (1+7+2), empty batch refused without receipt, identical retry refused, stable batch ids
+verdict=PASS

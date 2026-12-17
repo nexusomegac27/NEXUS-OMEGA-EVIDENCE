@@ -1,0 +1,4 @@
+id=R7-C06
+expected=open, commit t0=200, first STOP=150: retain original bytes; never successful terminal seal with out-of-window committed record
+observed=PASS: no successful seal with out-of-window committed record (reason=COMMITTED_EVENT_OUT_OF_WINDOW:1); original bytes retained
+verdict=PASS

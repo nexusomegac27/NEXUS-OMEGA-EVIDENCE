@@ -1,0 +1,4 @@
+id=R8-D17
+expected=after successful seal: reopen identical receipt; repeat seal/insert/update/delete blocked on allowed paths
+observed=PASS: terminal receipt immutable across repeat seal and reopen (508bbb64658b66ea...)
+verdict=PASS

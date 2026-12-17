@@ -1,0 +1,4 @@
+id=R7-C04
+expected=first ID, changed digest conflict, retry original, another conflict: unique first count 1, attempts 4, disjoint U
+observed=PASS: uSize=1 attempts=4 sticky=1 disjoint
+verdict=PASS

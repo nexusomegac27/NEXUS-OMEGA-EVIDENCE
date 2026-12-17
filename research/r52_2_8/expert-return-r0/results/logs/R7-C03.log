@@ -1,0 +1,4 @@
+id=R7-C03
+expected=offer mutable byte array, mutate caller buffer after queue; retry original: owned immutable first bytes persisted, retry idempotent
+observed=PASS: owned first bytes immutable after caller-buffer mutation; original-bytes retry idempotent (full pre/post-commit scenario: R8-D03)
+verdict=PASS

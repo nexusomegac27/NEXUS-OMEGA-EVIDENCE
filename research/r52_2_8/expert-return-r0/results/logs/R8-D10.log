@@ -1,0 +1,4 @@
+id=R8-D10
+expected=DELETE journal reader lock: writer INSERT then COMMIT BUSY keeps transaction active; release reader -> COMMIT retry succeeds; exactly one row
+observed=PASS: COMMIT-BUSY -> tx active (verified), bounded retry after reader release commits exactly one row
+verdict=PASS

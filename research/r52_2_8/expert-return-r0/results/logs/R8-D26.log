@@ -1,0 +1,4 @@
+id=R8-D26
+expected=arrival [100,300,50], W=100, partitions 1/2/3 + commit schedules: emit 100,300; reject 50; disposition invariant
+observed=PASS: part=[1]:[ADM, ADM, LATE]:[100, 300] | part=[2]:[ADM, ADM, LATE]:[100, 300] | part=[3]:[ADM, ADM, LATE]:[100, 300] - invariant across partitions and commit schedules
+verdict=PASS

@@ -1,0 +1,57 @@
+{
+  "object": "NEXUS_OMEGA_R52_2_8_EXPERT_RETURN",
+  "self_id": "Vibe Code — async software-engineering agent (Mistral AI), operating as external expert/reviewer",
+  "model": "zai-glm-5-3-flash-vibe-free",
+  "revision": "r0",
+  "order_sha256": "1d7df93a8601f82e36d1b381bc019ea5f13036d46f6102765ef681389aaee2f6",
+  "order_source": "github.com/nexusomegac27/NEXUS-OMEGA-EVIDENCE, Issue #523, pinned commit cc6b5497e3136556457ed38aaef93883eadb465e; manifest 7/7 OK, CRC PASS",
+  "canonical_predecessor": "Issue #522, commit 728080d2491e7cd30bd2b9ef09ae6f93e4aac3e6, R7-ZIP sha256 d8f190fe4e4670ed52140194148282d999c4e267e147fd95ba6c342e85390185 (fetched, 18501 B)",
+  "scope": "FULL_A_G",
+  "private_evidence_receipt": "SOURCE_GAP",
+  "candidate_commit": "delivered as immutable branch expert/r52-2-8/mistral-vibe/r0 (commit hash recorded in SOURCE_IDENTITY.md and Issue-ACK metadata); no merge, no rights expansion",
+  "candidate_source_sha256": "2626d9b4a610322e5789c5fa2996f68c5839cb5fac76b207927101f01ee9358b",
+  "candidate_source_identity_rule": "SHA-256 over the concatenation of the per-file SHA-256 hex strings of all 12 Kotlin sources in sorted path order (see 02_SOURCE_IDENTITY.md)",
+  "toolchain": {
+    "jdk": "OpenJDK 21 (host sandbox)",
+    "kotlin": "Kotlin compiler 2.0.21 (pinned, /opt/kotlinc)",
+    "sqlite": "org.xerial:sqlite-jdbc:3.46.1.3 (pinned, jar sha256 4a4832720a65eaf7f4d6fd7ede52087b994dc5633c076f9e994dc0c8b4b0b4fa)",
+    "gradle": "not used (plain kotlinc/javac build, no project originale vorhanden — App-Toolchain SOURCE_GAP)",
+    "build_command": "kotlinc src -cp libs/sqlite-jdbc-3.46.1.3.jar -d classes",
+    "run_command": "java -cp classes:<kotlin-stdlib.jar>:libs/sqlite-jdbc-3.46.1.3.jar nexus.r8.TestSuiteKt <results-dir>"
+  },
+  "exposure": {
+    "utc_start": "recorded in EXECUTIVE (session clock, UTC)",
+    "environment": "isolated Linux sandbox, no device, no Android runtime, no production access, no cursor access",
+    "cross_exposure": "no foreign R8 candidate read before seal of this revision; only order package + canonical R7 predecessor package + public evidence repository",
+    "rights": "public repository read + authorized private expert branch write; no merge rights"
+  },
+  "blockers": [
+    "VC29 original Android sources, B01-B30 / R1_SYNTH_T01-T20 / X01-X18 exact specifications, F0 locators and T18 raw corpus: not transmitted, private AXIOM custody -> SOURCE_GAP (68 IDs NOT_RUN, disposed individually, no reconstruction attempted)",
+    "T18 historical replay: corpus remains with AXIOM; corpus adapter + reproducible replay command delivered; executed only by AXIOM (NOT_RUN_BY_EXPERT)",
+    "Android-bound portions (SensorManager flush-ACK listener thread, device paths) not executable on host; host analogs executed, device portion NOT_RUN",
+    "SIGKILL process-kill probes are not power-loss tests (P0 limitation)"
+  ],
+  "tests": {
+    "ledger_total": 124,
+    "pass": 55,
+    "fail": 0,
+    "not_run": 69,
+    "not_run_breakdown": "68 SOURCE_GAP (B01-B30, R1_SYNTH_T01-T20, X01-X18) + 1 NOT_RUN_BY_EXPERT (R8-D28/T18)",
+    "runs": "two consecutive stable full runs of the final suite; earlier exploratory runs documented in EXECUTIVE",
+    "mutation_testing": "12 real source mutants M1-M12, each one semantic change, compiled and executed against the full suite; 12/12 killed (see 04_MUTATION_DIFFS.md, MUTATION_RESULTS.json)",
+    "evidence_classes": "ACTUAL_EXECUTION for all PASS entries; SOURCE_GAP for NOT_RUN entries; SOURCE_MUTATION for mutants"
+  },
+  "gates": {
+    "IR0": "PASS (expert self-assessment: order hash verified, source/commit pinned, CRC+manifest OK, custody gaps declared)",
+    "IR1": "PASS (expert self-assessment: reproduced causes for all integration defects found, with counterexample, root cause, fix, comparison)",
+    "IR2": "PARTIAL (single executable source-bound Kotlin/JVM candidate complete for the transmitted scope; App-level IR2 remains HOLD because VC29 originals are SOURCE_GAP)",
+    "IR3": "PARTIAL (coherent chain admission->reorder->reserve->batch->commit/reconcile->STOP/drain->readback->terminal executed end-to-end with mutation kills; material integration defects: none open in transmitted scope; App-level chain remains HOLD)",
+    "IR4": "OPEN (F0 crosswalk: all 12 original system gates remain OPEN, locators null/SOURCE_GAP — see 05_F0_CROSSWALK.md)",
+    "IR5": "PARTIAL (executable integration incl. migration V1->V2 + backup rollback on copies demonstrated; production migration not executable — no production access)",
+    "IR6": "NOT_ASSESSED"
+  },
+  "original_system_gates": "OPEN",
+  "T18": "AXIOM_PENDING_OR_EXPLICITLY_AUTHORIZED",
+  "cursor_action": "NONE",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY"
+}

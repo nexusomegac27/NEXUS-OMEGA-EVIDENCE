@@ -1,0 +1,4 @@
+id=R7-C11
+expected=offer vs STOP, drain/flush vs final seal, retry vs commit ack: history consistent with explicit sequential spec; final invariants; no deadlock
+observed=PASS: staged concurrent operations (offer -> flush/STOP -> drain -> commit/retry -> seal) linearizable to sequential spec, invariants hold, no deadlock (stress: R8-D25)
+verdict=PASS

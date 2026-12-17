@@ -1,0 +1,4 @@
+id=R7-C22
+expected=X=[[10,0],[0,2],[10,0],[0,2]], y=[10,4,10,4], sigma=1: theta=[1,2], cov diag=[.005,.125]; correlated 3-column scaling fixture matches analytic reference
+observed=PASS: analytic theta/cov exact; correlated scaling backtransform matches direct solve (tErr=8.881784197001252E-16, cErr=1.0658141036401503E-13)
+verdict=PASS

@@ -1,0 +1,4 @@
+id=R8-D09
+expected=held writer lock: candidate BEGIN IMMEDIATE -> BUSY, transaction inactive, no active-retry claim
+observed=PASS: BEGIN-BUSY -> txActiveVerified=false; classified inactive (DEFINITELY_FAILED/retryable-begin), never ACTIVE_RETRYABLE
+verdict=PASS

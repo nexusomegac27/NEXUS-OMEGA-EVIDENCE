@@ -1,0 +1,4 @@
+id=R8-D23
+expected=retroactive cutoff: previously committed event outside window -> no success, rows preserved, deadline independent
+observed=PASS: no success with retroactively out-of-window committed event; rows preserved; deadline path independent (see R7-C10)
+verdict=PASS

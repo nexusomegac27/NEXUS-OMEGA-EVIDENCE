@@ -1,0 +1,4 @@
+id=R7-C23
+expected=finite 1e308 input, NaN/Inf, rank deficiency, near-collinearity, two Golden + Noisy: finite valid theta/SSE/cov PSD or typed reject; no false success
+observed=PASS: golden/noisy finite PSD symmetric covariance (estimated sigma separate from known sigma); extreme scale -> typed:NUMERIC_LIMIT; diagnostics active
+verdict=PASS

@@ -1,0 +1,4 @@
+id=R7-C17
+expected=actual COMMIT succeeds, exception before ACK observed, then re-open/readback and retry identical or changed bytes: UNKNOWN_OUTCOME, read actual bytes/digest first, no double insert, conflict explicit
+observed=PASS: UNKNOWN_OUTCOME typed; reconcile via actual BLOB bytes; no double insert; changed retry sticky conflict
+verdict=PASS

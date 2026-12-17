@@ -1,0 +1,4 @@
+id=R7-C10
+expected=no sensor event; elapsed reaches deadline despite stalled callback: watchdog binds stop; no green seal before drain
+observed=PASS: watchdog binds stop independently of event/callback path; seal refused without drain+ACK proofs
+verdict=PASS

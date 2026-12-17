@@ -1,0 +1,4 @@
+id=R8-D19
+expected=SIGKILL before final terminal commit after earlier committed batches: prior batches preserved, no terminal receipt/fence
+observed=PASS: 2 committed rows preserved, no terminal receipt/fence, integrity ok (SIGKILL != power loss)
+verdict=PASS

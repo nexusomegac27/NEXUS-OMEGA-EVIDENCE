@@ -1,0 +1,4 @@
+id=R7-C13
+expected=equal T0 with stream=0 then stream=1; W=0: second canonical key accepted; retry never emitted twice; true backward key rejected
+observed=PASS: both equal-T0 canonical keys accepted in order, retry not re-emitted, backward key rejected
+verdict=PASS

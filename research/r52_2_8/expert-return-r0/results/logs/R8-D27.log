@@ -1,0 +1,4 @@
+id=R8-D27
+expected=synthetic bit-exact 50-byte records, both streams, partitions 1/7/128/full, variable commit schedules, fresh readback: exact ID/order/bytes
+observed=PASS: part=1:ok | part=7:ok | part=128:ok | part=300:ok; canonical payload digest stable across partitions (b4b17f6cc0112c37...)
+verdict=PASS

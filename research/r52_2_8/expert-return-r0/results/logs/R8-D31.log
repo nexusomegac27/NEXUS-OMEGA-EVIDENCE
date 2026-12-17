@@ -1,0 +1,4 @@
+id=R8-D31
+expected=ENOSPC/rollback failure with earlier committed batch: typed outcome, old data byte-exact, recover or explicit unresolved; migration+rollback on copies
+observed=PASS: ENOSPC typed DEFINITELY_FAILED (prior batch byte-exact), reconcile+retry recovery, V1->V2 migration on copy data-preserving, backup rollback verified
+verdict=PASS

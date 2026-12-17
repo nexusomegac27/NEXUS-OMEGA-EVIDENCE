@@ -1,0 +1,4 @@
+id=R8-D15
+expected=seal with no real mirror / test-only mirror: no durable success, in-memory status never a durable claim
+observed=PASS: seal without durable SQLite mirror -> NOT_VERIFIED; no durable success claim
+verdict=PASS

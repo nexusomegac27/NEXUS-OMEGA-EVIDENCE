@@ -1,0 +1,4 @@
+id=R8-D21
+expected=pre-request ACK, duplicate, stale generation, unexpected sensor insufficient; exact post-request required set + barrier needed
+observed=PASS: not counted: [STALE_GENERATION, UNEXPECTED_SENSOR, COUNTED, DUPLICATE]; exact required set + barrier -> success
+verdict=PASS

@@ -1,0 +1,4 @@
+id=R8-D05
+expected=set-based disjoint validator rejects overlap even with balanced counts; count-only validator demonstrably blind
+observed=PASS: balanced-count overlap detected by set validator ([OVERLAP: RecordIdentity(device=DEV1, boot=BOOT1, session=SES1, generation=1, stream=0, seq=1) in R and P, U_MEMBER_WITHOUT_CLASS: RecordIdentity(device=DEV1, boot=BOOT1, session=SES1, generation=1, stream=0, seq=2)]); count-only validator passed despite overlap -> demonstrably insufficient
+verdict=PASS

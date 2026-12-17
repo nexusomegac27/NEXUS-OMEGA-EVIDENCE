@@ -1,0 +1,4 @@
+id=R7-C18
+expected=seal with no real mirror / host test-only mirror: test-only status is not a durable claim; true success only with persisted final receipt and bytes
+observed=PASS: durable success backed by persisted receipt+fence and verified bytes; test-only mirrors are not accepted as durable (see R8-D15)
+verdict=PASS

@@ -1,0 +1,4 @@
+id=R7-C01
+expected=same I/t0/seq; +0/-0 and other IEEE754 bit changes conflict sticky; original retry separate and idempotent
+observed=PASS: +/-0.0 raw-bit difference conflicts (sticky), other payload changes conflict, original retry idempotent
+verdict=PASS

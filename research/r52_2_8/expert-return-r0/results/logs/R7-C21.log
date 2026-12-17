@@ -1,0 +1,4 @@
+id=R7-C21
+expected=queue full, rejected submit after shutdown with nonthrowing handler, awaitTermination, worker exception: no false submit success, no hidden task/drop, bounded resources, no callback block
+observed=PASS: bounded queue (capacity 1), explicit REJECTED_FULL + REJECTED_SHUTDOWN (nonthrowing Java handler counterexample in R8-D24), no false submit success, no hidden drop, barrier + termination proven, no callback block; Android SensorManager flush-ACK listener thread not executable on host -> device-bound portion NOT_RUN (host limitation, see EXECUTIVE)
+verdict=PASS

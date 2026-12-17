@@ -1,0 +1,4 @@
+id=R8-D25
+expected=offer vs STOP, drain vs seal, reconcile vs retry, deterministic barriers + stress: histories consistent with sequential spec, no false success
+observed=PASS: 25 interleaved runs, histories=(offer1=AdmittedReserved;stop;offer2=RejectedOutOfWindow;offer1=AdmittedReserved;stop;offer...), sequential-spec consistent (post-STOP offer out-of-window -> R), no false success, no deadlock
+verdict=PASS

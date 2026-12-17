@@ -1,0 +1,4 @@
+id=R8-D13
+expected=two scopes same stream/seq isolated; reopen with changed header refused, stored header preserved, no cross-scope pollution
+observed=PASS: scope isolation 1/1 rows; changed-header reopen refused; original header preserved
+verdict=PASS

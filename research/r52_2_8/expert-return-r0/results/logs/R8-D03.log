@@ -1,0 +1,4 @@
+id=R8-D03
+expected=same I changed payload -> sticky CONFLICT pre+post commit; owned bytes; caller buffer mutation isolated; retry idempotent
+observed=PASS: owned 50B preserved byte-exact, caller mutation isolated, sticky conflict pre+post commit, retry idempotent
+verdict=PASS

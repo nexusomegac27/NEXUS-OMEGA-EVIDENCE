@@ -1,0 +1,4 @@
+id=R8-D20
+expected=SIGKILL after actual terminal commit before response: reopen shows same terminal receipt+bytes, idempotent reconciliation
+observed=PASS: identical terminal receipt after SIGKILL (15d779cb84c39a8d...), idempotent reopen+seal
+verdict=PASS

@@ -1,0 +1,202 @@
+{
+ "baseline": {
+  "command": "kotlinc build + full harness, toolchain pinned (JDK 21, Kotlin 2.0.21, sqlite-jdbc 3.46.1.3)",
+  "summary": "pass=50 fail=0 not_run=7 (2 consecutive runs)",
+  "results": []
+ },
+ "mutants": [
+  {
+   "id": "M1",
+   "claim": "P0.2: transaction/batch counters are never used as a record offset or index",
+   "expected_killer": "R8-D08",
+   "files": [
+    "nexus/r8/Store.kt"
+   ],
+   "verdict": "MUTANT_KILLED",
+   "killed_by": [
+    "R8-D06",
+    "R8-D08",
+    "R8-D27",
+    "R7-C24"
+   ],
+   "summary": "SUMMARY pass=46 fail=4 not_run=7 total=57",
+   "duration_s": 68.8
+  },
+  {
+   "id": "M2",
+   "claim": "P0.3-P0.5: terminal receipt/fence is written only after all seal preconditions are jointly proven",
+   "expected_killer": "R8-D14",
+   "files": [
+    "nexus/r8/Session.kt"
+   ],
+   "verdict": "MUTANT_KILLED",
+   "killed_by": [
+    "R8-D14",
+    "R8-D16",
+    "R8-D17",
+    "R8-D18",
+    "R7-C06",
+    "R7-C07",
+    "R8-D20",
+    "R8-D21",
+    "R8-D23",
+    "R8-D25",
+    "R7-C10",
+    "R8-D32"
+   ],
+   "summary": "SUMMARY pass=43 fail=12 not_run=69 total=124",
+   "duration_s": 108.9
+  },
+  {
+   "id": "M3",
+   "claim": "P0.8: readback trusts recomputed digest of actual BLOB bytes, never the stored digest column",
+   "expected_killer": "R8-D12",
+   "files": [
+    "nexus/r8/Store.kt"
+   ],
+   "verdict": "MUTANT_KILLED",
+   "killed_by": [
+    "R8-D12",
+    "R7-C20"
+   ],
+   "summary": "SUMMARY pass=53 fail=2 not_run=69 total=124",
+   "duration_s": 72.0
+  },
+  {
+   "id": "M4",
+   "claim": "P1.E: covariance backtransform Sigma = D * Sigma_s * D^T is applied exactly, including off-diagonals",
+   "expected_killer": "R8-D29",
+   "files": [
+    "nexus/r8/Calib.kt"
+   ],
+   "verdict": "MUTANT_KILLED",
+   "killed_by": [
+    "R8-D29",
+    "R7-C22"
+   ],
+   "summary": "SUMMARY pass=53 fail=2 not_run=69 total=124",
+   "duration_s": 71.7
+  },
+  {
+   "id": "M5",
+   "claim": "P1.E: sigma^2 underflow to zero is a typed NUMERIC_LIMIT reject, never a zero-uncertainty success",
+   "expected_killer": "R8-D30",
+   "files": [
+    "nexus/r8/Calib.kt",
+    "nexus/r8/Calib.kt"
+   ],
+   "verdict": "MUTANT_KILLED",
+   "killed_by": [
+    "R8-D30"
+   ],
+   "summary": "SUMMARY pass=54 fail=1 not_run=69 total=124",
+   "duration_s": 71.5
+  },
+  {
+   "id": "M6",
+   "claim": "P0.7: ledger invariant validator is set-based (pairwise disjoint classes), not count-based",
+   "expected_killer": "R8-D05",
+   "files": [
+    "nexus/r8/Reorder.kt"
+   ],
+   "verdict": "MUTANT_KILLED",
+   "killed_by": [
+    "R8-D05"
+   ],
+   "summary": "SUMMARY pass=54 fail=1 not_run=69 total=124",
+   "duration_s": 67.5
+  },
+  {
+   "id": "M7",
+   "claim": "P0.6: COMMIT-SQLITE_BUSY leaves the transaction active and retryable (DEFINITELY_FAILED would be a false claim)",
+   "expected_killer": "R8-D10",
+   "files": [
+    "nexus/r8/Store.kt"
+   ],
+   "verdict": "MUTANT_KILLED",
+   "killed_by": [
+    "R8-D10",
+    "R7-C16"
+   ],
+   "summary": "SUMMARY pass=53 fail=2 not_run=69 total=124",
+   "duration_s": 72.8
+  },
+  {
+   "id": "M8",
+   "claim": "P0.7: offered bytes are owned (copied); caller buffer mutation cannot alter stored records",
+   "expected_killer": "R8-D03",
+   "files": [
+    "nexus/r8/Session.kt"
+   ],
+   "verdict": "MUTANT_KILLED",
+   "killed_by": [
+    "R8-D03",
+    "R7-C03"
+   ],
+   "summary": "SUMMARY pass=53 fail=2 not_run=69 total=124",
+   "duration_s": 70.1
+  },
+  {
+   "id": "M9",
+   "claim": "P0.8: integrity digest covers the full record bytes, not a subset",
+   "expected_killer": "R8-D12",
+   "files": [
+    "nexus/r8/Core.kt",
+    "nexus/r8/Store.kt"
+   ],
+   "verdict": "MUTANT_KILLED",
+   "killed_by": [
+    "R8-D03",
+    "R7-C01",
+    "R7-C03",
+    "R8-D12",
+    "R7-C20",
+    "R7-C13"
+   ],
+   "summary": "SUMMARY pass=49 fail=6 not_run=69 total=124",
+   "duration_s": 70.4
+  },
+  {
+   "id": "M10",
+   "claim": "P0.7: per-event admission performs full typed syntax validation before ledger admission",
+   "expected_killer": "R8-D02",
+   "files": [
+    "nexus/r8/Core.kt"
+   ],
+   "verdict": "MUTANT_KILLED",
+   "killed_by": [
+    "R8-D02"
+   ],
+   "summary": "SUMMARY pass=54 fail=1 not_run=69 total=124",
+   "duration_s": 73.9
+  },
+  {
+   "id": "M11",
+   "claim": "P0.4: final terminal transaction is guarded against TOCTOU by snapshot-version re-verification inside the transaction",
+   "expected_killer": "R8-D18",
+   "files": [
+    "nexus/r8/Session.kt"
+   ],
+   "verdict": "MUTANT_KILLED",
+   "killed_by": [
+    "R8-D18"
+   ],
+   "summary": "SUMMARY pass=54 fail=1 not_run=69 total=124",
+   "duration_s": 71.4
+  },
+  {
+   "id": "M12",
+   "claim": "P0.6: failed BEGIN IMMEDIATE leaves no active transaction; tx-activity is verified, never claimed from the error path",
+   "expected_killer": "R8-D09",
+   "files": [
+    "nexus/r8/Store.kt"
+   ],
+   "verdict": "MUTANT_KILLED",
+   "killed_by": [
+    "R8-D09"
+   ],
+   "summary": "SUMMARY pass=54 fail=1 not_run=69 total=124",
+   "duration_s": 71.2
+  }
+ ]
+}

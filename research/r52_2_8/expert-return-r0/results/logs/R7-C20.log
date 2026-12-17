@@ -1,0 +1,4 @@
+id=R7-C20
+expected=mutate one byte of same-length BLOB in temporary DB, leave stored digest; integrity_check ok: fresh BLOB recompute detects mismatch despite SQLite integrity ok
+observed=PASS: integrity_check=ok, independent rehash of actual BLOB bytes detected corruption (1 mismatch)
+verdict=PASS

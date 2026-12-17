@@ -1,0 +1,4 @@
+id=R7-C14
+expected=five synthetic keys, all 120 permutations, W=1000, enough capacity, partitions 1/2/5: identical canonical ordering in all pairwise permutation comparisons
+observed=PASS: 120 permutations x 3 partitions = 360 runs, all equal canonical order [10, 200, 400, 700, 900]; 7140 pairwise permutation comparisons; bounded-W rejection defined separately (R8-D26)
+verdict=PASS
