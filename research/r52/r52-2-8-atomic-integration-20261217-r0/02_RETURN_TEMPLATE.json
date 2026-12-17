@@ -1,0 +1,28 @@
+{
+  "object": "NEXUS_OMEGA_R52_2_8_EXPERT_RETURN",
+  "self_id": null,
+  "model": null,
+  "revision": null,
+  "order_sha256": null,
+  "scope": "FULL_A_G",
+  "private_evidence_receipt": "MATCH|SOURCE_GAP|NOT_AUTHORIZED",
+  "candidate_commit": null,
+  "candidate_source_sha256": null,
+  "toolchain": null,
+  "exposure": null,
+  "blockers": [],
+  "tests": [],
+  "gates": {
+    "IR0": "NOT_ASSESSED",
+    "IR1": "NOT_ASSESSED",
+    "IR2": "NOT_ASSESSED",
+    "IR3": "NOT_ASSESSED",
+    "IR4": "NOT_ASSESSED",
+    "IR5": "NOT_ASSESSED",
+    "IR6": "NOT_ASSESSED"
+  },
+  "original_system_gates": "OPEN",
+  "T18": "AXIOM_PENDING_OR_EXPLICITLY_AUTHORIZED",
+  "cursor_action": "NONE",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY"
+}

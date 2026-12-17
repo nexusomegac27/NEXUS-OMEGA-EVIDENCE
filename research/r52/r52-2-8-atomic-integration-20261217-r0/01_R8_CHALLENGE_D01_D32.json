@@ -1,0 +1,261 @@
+{
+  "scope": "SUPPLEMENTAL_SYNTHETIC_DESIGN_NOT_EXECUTED",
+  "tests": [
+    {
+      "id": "R8-D01",
+      "area": "source",
+      "stimulus": "Clean checkout; build twice with locked toolchain; restore checkpoint after simulated workspace loss",
+      "expected": "source and build identity; genuine compile logs; missing originals SOURCE_GAP",
+      "mutation_design": "omit original file or replace with noncompilable reconstruction",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-D02",
+      "area": "admission",
+      "stimulus": "seq=0, negative/overflow seq; T0>T1 or T1>T2; flag/stream invalid",
+      "expected": "typed rejects; no admitted ledger/heap pollution",
+      "mutation_design": "disable seq/time validation",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-D03",
+      "area": "identity",
+      "stimulus": "same I changed payload before and after commit; retries of original; caller mutates buffer",
+      "expected": "sticky conflict, owned bytes, exactly one first identity",
+      "mutation_design": "overwrite original digest or alias input",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-D04",
+      "area": "ledger",
+      "stimulus": "late record after frontier; valid later offer; repeat late record",
+      "expected": "late I only rejected, no pending/unresolved overlap; retry separate",
+      "mutation_design": "keep rejected I pending",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-D05",
+      "area": "ledger",
+      "stimulus": "derive disjoint actual ID sets after every transition; inject overlap with balanced counts",
+      "expected": "reject overlap even when totals match",
+      "mutation_design": "count-only validator",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-D06",
+      "area": "multibatch",
+      "stimulus": "commit 2 records then 1 new record then 4 new records",
+      "expected": "7 exact unique rows, independent readback, three batches",
+      "mutation_design": "use transaction count as record offset",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-D07",
+      "area": "multibatch",
+      "stimulus": "1+7+2 variable commits, empty batch, retry identical batch",
+      "expected": "10 unique rows, stable batch identity; no spurious success",
+      "mutation_design": "advance frontier by batch count",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-D08",
+      "area": "multibatch",
+      "stimulus": "commit 2; second batch fails; third offered; retry exact unresolved set",
+      "expected": "earlier rows retained; no missing/double rows; explicit unresolved",
+      "mutation_design": "drop reserved rows on failure",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-D09",
+      "area": "busy",
+      "stimulus": "hold writer lock, BEGIN IMMEDIATE BUSY",
+      "expected": "inactive transaction; no active-retry claim",
+      "mutation_design": "map all BUSY active",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-D10",
+      "area": "busy",
+      "stimulus": "DELETE journal reader lock, writer insert then COMMIT BUSY; release reader",
+      "expected": "active transaction if engine so reports; bounded retry/rollback; one row",
+      "mutation_design": "treat commit BUSY as rollback",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-D11",
+      "area": "unknown",
+      "stimulus": "actual COMMIT succeeds, ACK lost; restart; retry changed/same I",
+      "expected": "fresh reconcile actual bytes; no duplicate; conflict explicit",
+      "mutation_design": "blind retry",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-D12",
+      "area": "readback",
+      "stimulus": "same-length BLOB changed in disposable DB, stored digest unchanged",
+      "expected": "byte rehash detects corruption despite integrity_check ok",
+      "mutation_design": "trust stored digest",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-D13",
+      "area": "scope",
+      "stimulus": "two scopes same stream/seq; reopen with changed header",
+      "expected": "reject mismatch, preserve header, no cross-scope pollution",
+      "mutation_design": "replace header on reopen",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-D14",
+      "area": "terminal",
+      "stimulus": "seal before STOP then valid insert and valid seal",
+      "expected": "first refused no fence or receipt; later valid progress",
+      "mutation_design": "write fence before preconditions",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-D15",
+      "area": "terminal",
+      "stimulus": "seal after STOP with no DB or test-only mirror",
+      "expected": "no durable success",
+      "mutation_design": "nullable store or Boolean seal",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-D16",
+      "area": "terminal",
+      "stimulus": "all valid; compare returned receipt exact bytes to fresh DB receipt/fence",
+      "expected": "same canonical bytes and digest; immutable",
+      "mutation_design": "persist pre-seal object then return different receipt",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-D17",
+      "area": "terminal",
+      "stimulus": "after successful seal reopen; repeat seal, insert, update, delete",
+      "expected": "identical receipt, no mutation on allowed paths",
+      "mutation_design": "volatile-only fence",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-D18",
+      "area": "terminal",
+      "stimulus": "fresh snapshot checked; inject intervening write before final transaction",
+      "expected": "version mismatch or exclusion; no stale-success receipt",
+      "mutation_design": "omit TOCTOU guard",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-D19",
+      "area": "crash",
+      "stimulus": "SIGKILL before final terminal commit after earlier committed batches",
+      "expected": "prior batches preserved, no new terminal receipt/fence",
+      "mutation_design": "write terminal separately before commit",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-D20",
+      "area": "crash",
+      "stimulus": "SIGKILL after actual terminal commit before response; reopen",
+      "expected": "same terminal receipt + bytes; idempotent reconciliation",
+      "mutation_design": "regenerate terminal receipt",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-D21",
+      "area": "time",
+      "stimulus": "pre-STOP flush ACKs then STOP; stale/duplicate/unexpected ACK",
+      "expected": "no success until exact post-request required set and barrier",
+      "mutation_design": "use pre-STOP ACK/count",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-D22",
+      "area": "time",
+      "stimulus": "event before STOP/deadline delivered during drain; equality at cutoff",
+      "expected": "only eligible bounded arrivals; correct exact dispositions",
+      "mutation_design": "reject all post-STOP arrivals or admit equality",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-D23",
+      "area": "time",
+      "stimulus": "retroactive cutoff, previously committed event outside window; no sensor deadline case",
+      "expected": "preserve rows, no success; deadline independent",
+      "mutation_design": "ignore retro-cutoff or wait for callback",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-D24",
+      "area": "race",
+      "stimulus": "queue full/rejection handler nonthrowing Future; worker exception; flush ACK",
+      "expected": "no false admission; bounded queue; no deadlock",
+      "mutation_design": "submit returned implies admission",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-D25",
+      "area": "race",
+      "stimulus": "offer vs STOP, drain barrier vs seal, reconcile vs retry with deterministic barriers and stress",
+      "expected": "trace consistent with sequential spec or witness; no false success",
+      "mutation_design": "remove owner synchronization",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-D26",
+      "area": "reorder",
+      "stimulus": "same arrival [100,300,50], W100; input partitions 1/2/3 and commit schedules",
+      "expected": "emit 100,300 reject 50; disposition invariant",
+      "mutation_design": "update highwater only after chunk",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-D27",
+      "area": "replay",
+      "stimulus": "synthetic 50-byte full records, both streams, input partitions 1/7/128/full, variable commit schedules, fresh readback",
+      "expected": "exact expected ID/order/bytes through full lifecycle; genuine success control",
+      "mutation_design": "subset hash or skip actual DB",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-D28",
+      "area": "replay",
+      "stimulus": "T18 adapter on unchanged private historical bytes (AXIOM only absent authorization)",
+      "expected": "same candidate runs full path; exact canonical ID/BLOB/order + receipts; NOT_RUN if unavailable",
+      "mutation_design": "substitute sorted/generated corpus",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-D29",
+      "area": "calib",
+      "stimulus": "48x12 correlated seed 527 known sigma .01 plus Golden/Noisy",
+      "expected": "theta/full covariance compare independent SVD with prereg tolerance",
+      "mutation_design": "omit covariance backtransform",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-D30",
+      "area": "calib",
+      "stimulus": "sigma 1e-200, extreme scale/overflow/nonfinite/rank deficient",
+      "expected": "representable validated result or typed reject, no false zero-uncertainty success",
+      "mutation_design": "underflow to zero and return OK",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-D31",
+      "area": "recovery",
+      "stimulus": "ENOSPC/rollback failure, earlier committed batch, migration and rollback on copies",
+      "expected": "typed outcome, old data exact, recover or explicit unresolved",
+      "mutation_design": "discard prior confirmed rows",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R8-D32",
+      "area": "integration",
+      "stimulus": "STOP + overflow + lost ACK + reopen + changed retry + readback; clean alternate path",
+      "expected": "no false seal on fault; exact successful positive path; actual source mutations",
+      "mutation_design": "clear sticky conflict or bypass readback",
+      "status": "NOT_RUN"
+    }
+  ]
+}

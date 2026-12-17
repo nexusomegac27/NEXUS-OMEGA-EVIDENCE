@@ -1,0 +1,40 @@
+{
+  "baseline": "VC29",
+  "versionName": "1.3.23-r52-2-4-r2-chain-hardening",
+  "apk": {
+    "bytes": 23225523,
+    "sha256": "4a1cdfbb9b27833619bec368aa62c0b76dd131a632bb2f9cf5598edc14a63159"
+  },
+  "R6_checkpoint": {
+    "bytes": 25551,
+    "sha256": "3629f5263c6349d0729422700739af940d9df53d577f1ad2dbec7644d4a83946",
+    "manifest_rows": 19,
+    "crc": "PASS",
+    "scope": "LOCAL_REHASH_THIS_TURN"
+  },
+  "R6_transition": "FROZEN_AT_INTERIM_OPERATOR_OPENS_R7; LATE_RETURNS_SEPARATE; NO_FULL_IR_PASS",
+  "private_evidence": {
+    "filename": "NEXUS_OMEGA_AXIOM_R52_2_7_PRIVATE_EVIDENCE_20261217_R0.zip",
+    "bytes": 87028,
+    "sha256": "f6bfc2349d0edab98ea3c8178e46f4cb57b697722fa0a513da76f990ff3e33e2",
+    "manifest": 24,
+    "crc": "PASS"
+  },
+  "source_capsule": {
+    "bytes": 18765,
+    "sha256": "daa7172b15c681a24cf64131766d5a9de610971b8672460a9144d8bf829d069a",
+    "manifest_rows": 11,
+    "crc": "PASS",
+    "exact_VC29_source_matches": 8
+  },
+  "governance": {
+    "R52": "OPEN",
+    "R52_2_7": "OPEN",
+    "F2": "HOLD",
+    "TYPE_C": "LOCKED",
+    "CURSOR": "HOLD_OUTSIDE_ROUND",
+    "CALIBRATION_ADOPT": false,
+    "R53_START": false,
+    "CLAIM_CEILING": "C1_DESCRIPTIVE_ONLY"
+  }
+}
