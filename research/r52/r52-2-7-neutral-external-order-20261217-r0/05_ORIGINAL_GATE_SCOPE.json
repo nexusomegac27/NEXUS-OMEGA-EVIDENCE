@@ -1,0 +1,78 @@
+{
+  "gates": [
+    {
+      "id": "BUILD",
+      "criterion_ref": null,
+      "status": "OPEN",
+      "note": "Original F0 reference pending reconciliation; supplemental contracts not replacements"
+    },
+    {
+      "id": "APK",
+      "criterion_ref": null,
+      "status": "OPEN",
+      "note": "Original F0 reference pending reconciliation; supplemental contracts not replacements"
+    },
+    {
+      "id": "PIXEL",
+      "criterion_ref": null,
+      "status": "OPEN",
+      "note": "Original F0 reference pending reconciliation; supplemental contracts not replacements"
+    },
+    {
+      "id": "OPPO",
+      "criterion_ref": null,
+      "status": "OPEN",
+      "note": "Original F0 reference pending reconciliation; supplemental contracts not replacements"
+    },
+    {
+      "id": "IMU",
+      "criterion_ref": null,
+      "status": "OPEN",
+      "note": "Original F0 reference pending reconciliation; supplemental contracts not replacements"
+    },
+    {
+      "id": "CALIB",
+      "criterion_ref": null,
+      "status": "OPEN",
+      "note": "Original F0 reference pending reconciliation; supplemental contracts not replacements"
+    },
+    {
+      "id": "TIME",
+      "criterion_ref": null,
+      "status": "OPEN",
+      "note": "Original F0 reference pending reconciliation; supplemental contracts not replacements"
+    },
+    {
+      "id": "DIAG",
+      "criterion_ref": null,
+      "status": "OPEN",
+      "note": "Original F0 reference pending reconciliation; supplemental contracts not replacements"
+    },
+    {
+      "id": "STORE",
+      "criterion_ref": null,
+      "status": "OPEN",
+      "note": "Original F0 reference pending reconciliation; supplemental contracts not replacements"
+    },
+    {
+      "id": "EXPORT",
+      "criterion_ref": null,
+      "status": "OPEN",
+      "note": "Original F0 reference pending reconciliation; supplemental contracts not replacements"
+    },
+    {
+      "id": "OFFLINE",
+      "criterion_ref": null,
+      "status": "OPEN",
+      "note": "Original F0 reference pending reconciliation; supplemental contracts not replacements"
+    },
+    {
+      "id": "RECOVERY",
+      "criterion_ref": null,
+      "status": "OPEN",
+      "note": "Original F0 reference pending reconciliation; supplemental contracts not replacements"
+    }
+  ],
+  "phase": "EXTERNAL_RESEARCH_ONLY",
+  "readiness": "IR0–IR6, distinct from F2/TYPE_C/F6"
+}

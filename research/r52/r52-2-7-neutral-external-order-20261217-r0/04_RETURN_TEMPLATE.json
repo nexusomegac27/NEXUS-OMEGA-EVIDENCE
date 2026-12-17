@@ -1,0 +1,53 @@
+{
+  "object": "NEXUS_OMEGA_R52_2_7_<SELF_ID>_RETURN_<REVISION>",
+  "identity": {
+    "self_id": null,
+    "model_if_known": null,
+    "environment": null,
+    "order_sha256": null,
+    "private_evidence_receipt": null,
+    "source_hashes": [],
+    "exposure": null
+  },
+  "scope": "FULL_A_G",
+  "candidate": {
+    "version": null,
+    "patch_hashes": [],
+    "original_hashes": [],
+    "callpath_binding": []
+  },
+  "new_findings": [],
+  "tests": [],
+  "test_receipt_required_fields": [
+    "id",
+    "fixture_sha256",
+    "source_before_after",
+    "command",
+    "exit_code",
+    "expected",
+    "observed",
+    "evidence_level",
+    "raw_log",
+    "mutation_result"
+  ],
+  "coverage": {
+    "B01_B30": null,
+    "R1_SYNTH_T01_T20": null,
+    "X01_X18": null,
+    "R7_C01_C24": null
+  },
+  "IR": {
+    "IR0": "NOT_RUN",
+    "IR1": "NOT_RUN",
+    "IR2": "NOT_RUN",
+    "IR3": "NOT_RUN",
+    "IR4": "NOT_RUN",
+    "IR5": "NOT_RUN",
+    "IR6": "NOT_RUN"
+  },
+  "source_gaps": [],
+  "integration_rollback": null,
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "cursor_action": "NONE",
+  "next": "AXIOM_INDEPENDENT_FULL_VERSION_INTAKE"
+}

@@ -1,0 +1,198 @@
+{
+  "status": "SUPPLEMENTAL_SYNTHETIC_CONTRACT_NOT_ORIGINAL_F0",
+  "all_agents_identical": true,
+  "tests": [
+    {
+      "id": "R7-C01",
+      "area": "identity",
+      "stimulus": "same I, t0 and seq; change x raw IEEE754 bits, including +0/-0; repeat before and after commit/cutoff",
+      "expected": "changed bytes -> CONFLICT; sticky; original I preserved; same bytes retry separate",
+      "mutant": "hash only subset / unconditional durable retry",
+      "default_status": "NOT_RUN"
+    },
+    {
+      "id": "R7-C02",
+      "area": "identity",
+      "stimulus": "same I, same sample payload; alter T0 then T1/T2 or flag separately",
+      "expected": "every changed bound field conflicts; foreign/syntax scope cannot enter primary ledger",
+      "mutant": "hash only xyz",
+      "default_status": "NOT_RUN"
+    },
+    {
+      "id": "R7-C03",
+      "area": "identity",
+      "stimulus": "offer mutable byte array, mutate caller buffer after queue; retry original",
+      "expected": "owned immutable first bytes persisted, retry idempotent",
+      "mutant": "alias mutable buffer",
+      "default_status": "NOT_RUN"
+    },
+    {
+      "id": "R7-C04",
+      "area": "identity",
+      "stimulus": "first ID, changed digest conflict, retry original then another conflict",
+      "expected": "unique first count stays 1; conflicts persist; attempts count 4; disjoint U partition",
+      "mutant": "overwrite identity state with retry/conflict",
+      "default_status": "NOT_RUN"
+    },
+    {
+      "id": "R7-C05",
+      "area": "identity",
+      "stimulus": "foreign device, boot, session, generation independently; stream -1/2, flag2/255, seq overflow, nonfinite sample",
+      "expected": "reject with typed audit outside admitted scope; no heap or DB pollution; legacy and NXF1 distinct",
+      "mutant": "skip scope check",
+      "default_status": "NOT_RUN"
+    },
+    {
+      "id": "R7-C06",
+      "area": "time",
+      "stimulus": "open, commit t0=200, first STOP=150",
+      "expected": "retain original bytes; never successful terminal seal with out-of-window committed record",
+      "mutant": "ignore retro-cutoff",
+      "default_status": "NOT_RUN"
+    },
+    {
+      "id": "R7-C07",
+      "area": "time",
+      "stimulus": "seal before STOP, then valid STOP and complete drain; repeated seal after terminal",
+      "expected": "first refused; valid success only with proofs; terminal receipt immutable across repetitions",
+      "mutant": "boolean owner seal / terminal rewrite",
+      "default_status": "NOT_RUN"
+    },
+    {
+      "id": "R7-C08",
+      "area": "time",
+      "stimulus": "mandatory streams {acc,gyro}; flush ACK empty, duplicate acc, stale generation or unexpected sensor; then actual exact ACK set",
+      "expected": "incomplete or refused until valid exact required set and barrier; no stale substitution",
+      "mutant": "all(empty) or count only",
+      "default_status": "NOT_RUN"
+    },
+    {
+      "id": "R7-C09",
+      "area": "time",
+      "stimulus": "event T0=99 before deadline 100, callback after STOP, processing < drain cutoff 120; repeat equality at 120 and event T0=100",
+      "expected": "predeadline event eligible only within bounded drain; equality new offer rejected; preserve exact attempt disposition",
+      "mutant": "reject all post-STOP arrivals or accept equality cutoff",
+      "default_status": "NOT_RUN"
+    },
+    {
+      "id": "R7-C10",
+      "area": "time",
+      "stimulus": "no sensor event; simulated elapsed reaches deadline despite stalled callback/uptime",
+      "expected": "watchdog binds stop independently; no green seal before drain",
+      "mutant": "watchdog flag only",
+      "default_status": "NOT_RUN"
+    },
+    {
+      "id": "R7-C11",
+      "area": "race",
+      "stimulus": "two threads offer vs STOP, drain/flush completion vs final seal, retry vs commit ack; controlled scheduling plus stress",
+      "expected": "history linearizable to explicit sequential spec; final invariants hold; no deadlock",
+      "mutant": "unsynchronized owner or early seal",
+      "default_status": "NOT_RUN"
+    },
+    {
+      "id": "R7-C12",
+      "area": "reorder",
+      "stimulus": "arrival [100,300,50], W=100, partition sizes 1,2,3",
+      "expected": "emit 100,300; reject 50 in all partitions; not arbitrary permutation invariance",
+      "mutant": "release after whole batch",
+      "default_status": "NOT_RUN"
+    },
+    {
+      "id": "R7-C13",
+      "area": "reorder",
+      "stimulus": "equal T0 with stream=0 then stream=1; W=0, later retry first",
+      "expected": "second canonical key accepted; retry never emitted twice; true backward key rejected",
+      "mutant": "watermark admission / compare T0 only",
+      "default_status": "NOT_RUN"
+    },
+    {
+      "id": "R7-C14",
+      "area": "reorder",
+      "stimulus": "five synthetic keys, all permutations with W=1000 and enough capacity, partition 1/2/5; same sequence bounded W negative",
+      "expected": "360 comparisons equal canonical ordering at large W; finite W may reject as defined",
+      "mutant": "exclusive release / held-list reoffer",
+      "default_status": "NOT_RUN"
+    },
+    {
+      "id": "R7-C15",
+      "area": "store",
+      "stimulus": "commit failure after gate release for two identities; one already committed; retry/reconcile",
+      "expected": "each I appears in exactly one U class; no pending/unresolved overlap; no success until resolved",
+      "mutant": "release counts by emitted size",
+      "default_status": "NOT_RUN"
+    },
+    {
+      "id": "R7-C16",
+      "area": "store",
+      "stimulus": "reader BEGIN+SELECT; writer BEGIN IMMEDIATE+INSERT+COMMIT BUSY in DELETE journal; release reader then retry or rollback",
+      "expected": "if BUSY keeps transaction active, handle state explicitly; no automatic commit success; exactly one row on retry",
+      "mutant": "treat BUSY as definite rollback",
+      "default_status": "NOT_RUN"
+    },
+    {
+      "id": "R7-C17",
+      "area": "store",
+      "stimulus": "actual COMMIT succeeds, inject exception before ACK observed, then re-open/readback and retry identical or changed bytes",
+      "expected": "UNKNOWN_OUTCOME, read actual bytes/digest first, no double insert, conflict explicit",
+      "mutant": "inject only before commit / blind retry",
+      "default_status": "NOT_RUN"
+    },
+    {
+      "id": "R7-C18",
+      "area": "store",
+      "stimulus": "seal with no real mirror; host test-only mirror; then durable SQLite and fresh snapshot",
+      "expected": "test-only status not durable claim; true success only with persisted final receipt and bytes",
+      "mutant": "nullable mirror?.commit",
+      "default_status": "NOT_RUN"
+    },
+    {
+      "id": "R7-C19",
+      "area": "store",
+      "stimulus": "two sessions same IDs in distinct scope; mismatched header; terminal INSERT/UPDATE/DELETE and reopen",
+      "expected": "scope isolation; header mismatch explicit; terminal immutable on admitted paths; rollback all affected statements",
+      "mutant": "global STOP or OR IGNORE",
+      "default_status": "NOT_RUN"
+    },
+    {
+      "id": "R7-C20",
+      "area": "store",
+      "stimulus": "mutate one byte of same-length BLOB in temporary DB, leave stored digest; integrity_check ok",
+      "expected": "fresh BLOB recompute detects mismatch despite SQLite integrity ok",
+      "mutant": "trust stored digest",
+      "default_status": "NOT_RUN"
+    },
+    {
+      "id": "R7-C21",
+      "area": "android",
+      "stimulus": "queue full, executor rejected after shutdown with nonthrowing handler, awaitTermination false, worker exception and flush ACK thread",
+      "expected": "no false submit success, no hidden task/drop; explicit incomplete; bounded resources, no callback block",
+      "mutant": "submit returns true / ignore timeout",
+      "default_status": "NOT_RUN"
+    },
+    {
+      "id": "R7-C22",
+      "area": "calib",
+      "stimulus": "X=[[10,0],[0,2],[10,0],[0,2]], y=[10,4,10,4], known sigma=1; correlated 3-column scaling fixture in oracle",
+      "expected": "theta=[1,2], cov diag=[.005,.125], offdiag/correlated backtransform matches analytic reference",
+      "mutant": "omit covariance backtransform",
+      "default_status": "NOT_RUN"
+    },
+    {
+      "id": "R7-C23",
+      "area": "calib",
+      "stimulus": "finite 1e308 input or sigma, NaN/Inf, rank-deficiency, near-collinearity, two Golden + Noisy + transpose mutant",
+      "expected": "finite valid theta/SSE/cov and PSD or typed reject; rank/condition diagnostics; no false success; no adoption",
+      "mutant": "finite input only / diag ratio / hardcode",
+      "default_status": "NOT_RUN"
+    },
+    {
+      "id": "R7-C24",
+      "area": "integration",
+      "stimulus": "STOP + queue overflow + ACK lost + restart + altered retry + fresh readback; test both permitted successful path and fault paths; F0/manifest/admission evidence separate",
+      "expected": "exact scoped payload and immutable receipt, no false seal; complete rollback/migration, no invented gate closure",
+      "mutant": "remove sticky incomplete / cached export",
+      "default_status": "NOT_RUN"
+    }
+  ]
+}

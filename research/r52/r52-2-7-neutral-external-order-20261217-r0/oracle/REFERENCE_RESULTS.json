@@ -1,0 +1,80 @@
+{
+  "busy": {
+    "commit_retry_rows": 1,
+    "error": "SQLITE_BUSY",
+    "transaction_active_after_busy": true
+  },
+  "calib": {
+    "correlated_scaling_max_error": 2.7755575615628914e-17,
+    "max_abs_error": 2.7755575615628914e-17,
+    "physical_covariance": [
+      [
+        0.005,
+        0.0
+      ],
+      [
+        0.0,
+        0.12499999999999997
+      ]
+    ],
+    "scaled_covariance": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "scaled_covariance_mutant_detected": true,
+    "theta": [
+      0.9999999999999999,
+      1.9999999999999996
+    ]
+  },
+  "numpy": "2.3.5",
+  "python": "3.13.5",
+  "scope": "HOST_REFERENCE_ONLY_NOT_CANDIDATE_OR_ANDROID",
+  "sqlite": "3.46.1",
+  "synthetic": {
+    "fixed_arrival_partition_checks": 3,
+    "full_payload": {
+      "canonical_payload_sha256": "a58c4b97e1614df8282775bdbcbde972f6f7207e444b83c853af45e27692b3fe",
+      "chunk_replays": [
+        {
+          "chunk": 1,
+          "records": 5,
+          "sha256": "a58c4b97e1614df8282775bdbcbde972f6f7207e444b83c853af45e27692b3fe"
+        },
+        {
+          "chunk": 7,
+          "records": 5,
+          "sha256": "a58c4b97e1614df8282775bdbcbde972f6f7207e444b83c853af45e27692b3fe"
+        },
+        {
+          "chunk": 128,
+          "records": 5,
+          "sha256": "a58c4b97e1614df8282775bdbcbde972f6f7207e444b83c853af45e27692b3fe"
+        },
+        {
+          "chunk": 5,
+          "records": 5,
+          "sha256": "a58c4b97e1614df8282775bdbcbde972f6f7207e444b83c853af45e27692b3fe"
+        }
+      ],
+      "full_bytes_match": true,
+      "input_sha256": "b15afbcb982149346ae20c89651e20856e967a5006ec6b9eaba1c059a62f16f9",
+      "records": 5,
+      "sqlite": {
+        "independent_readback": true,
+        "integrity": "ok",
+        "journal": "delete",
+        "mutant_integrity": "ok",
+        "stale_digest_mutant_detected": 1,
+        "synchronous": 3
+      }
+    },
+    "large_window_permutation_partition_checks": 360
+  }
+}
