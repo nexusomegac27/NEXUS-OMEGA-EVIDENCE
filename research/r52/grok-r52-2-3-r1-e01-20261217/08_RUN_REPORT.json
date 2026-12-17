@@ -1,0 +1,99 @@
+{
+  "apk_install": false,
+  "bodytwin_validated": false,
+  "calibration_adopt": false,
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "claim_promotion": false,
+  "device_io": false,
+  "failures": [],
+  "historical": {
+    "devices": {
+      "OPPO": {
+        "analytical_w_ns": 1497686147,
+        "bytes": 722800,
+        "deviations_at_inclusive": 0,
+        "deviations_at_inclusive_minus_1": 2,
+        "export_sha_equals_records": true,
+        "flag_set": [
+          0
+        ],
+        "host_not_before_t0": true,
+        "identity_unique": true,
+        "label": "B054S001",
+        "lmax_ns": 1517664636,
+        "max_heap_at_inclusive": 153,
+        "records": 14456,
+        "sha256": "37885b885c531b3734c7ec95912c385b824609e03f682208a23634270f2af6f9",
+        "streams": {
+          "0": 7306,
+          "1": 7150
+        },
+        "t_host_lmax_ns": 0,
+        "w_exclusive_ns": 1497686146,
+        "w_inclusive_ns": 1497686147
+      },
+      "PIXEL": {
+        "analytical_w_ns": 1,
+        "bytes": 523600,
+        "deviations_at_inclusive": 0,
+        "deviations_at_inclusive_minus_1": 10472,
+        "export_sha_equals_records": true,
+        "flag_set": [
+          0
+        ],
+        "host_not_before_t0": true,
+        "identity_unique": true,
+        "label": "B160S001",
+        "lmax_ns": 0,
+        "max_heap_at_inclusive": 3,
+        "records": 10472,
+        "sha256": "914524fa5b589dc391a7293858bf658fda9c8539ffb98f9c01af18a643b56db8",
+        "streams": {
+          "0": 5236,
+          "1": 5236
+        },
+        "t_host_lmax_ns": 0,
+        "w_exclusive_ns": 0,
+        "w_inclusive_ns": 1
+      }
+    },
+    "zip_bytes": 854369,
+    "zip_sha256": "316d354e0a039ff41bd4922a66fb6820d0e520208d50e072b4cdec6af46501e8"
+  },
+  "mutants": {
+    "mutants_detected": 5,
+    "mutants_required": 5
+  },
+  "narrative_bytes": 47187,
+  "narrative_sha256": "e94288618903a901427a012ac9449e03e363aea0c51268c1e20441c3ce629fde",
+  "object": "NEXUS_OMEGA_GROK_R52_2_3_R1_E01_TIME_STOP_SESSION_20261217_R0",
+  "pass": true,
+  "permutations": {
+    "analytical_equals_search": 120,
+    "axiom_unpublished_set_reused": false,
+    "max_w_ns": 301,
+    "negative_boundary_applicable": 119,
+    "negative_boundary_detected": 119,
+    "permutations": 120,
+    "set": "GROK_SYNTH_5_TIE_AND_INVERSION"
+  },
+  "sealed_preflight_zip_in_custody": false,
+  "session": {
+    "failures_so_far": [],
+    "mixed_metrics": {
+      "bad_session": 1,
+      "committed": 1,
+      "conflict_reject": 1,
+      "drain_closed": 1,
+      "event_time_buffer_age_ns": 0,
+      "idempotent": 1,
+      "ignored_terminal": 0,
+      "late": 0,
+      "offered": 6,
+      "out_of_window": 1,
+      "wall_hold_ns": 0
+    }
+  },
+  "terminal_rows_held": 36,
+  "transition_rows": 36
+}
