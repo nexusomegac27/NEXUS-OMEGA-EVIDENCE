@@ -1,0 +1,4 @@
+id=R8-D29
+expected=48x12 correlated seed 527 known sigma .01 + Golden/Noisy: theta/full covariance match independent oracle within preregistered tolerance; scaling backtransform exact incl. off-diagonals
+observed=PASS: fixture e0320b9f1c25df89...; maxThetaErr=8.66e-15<=tol=4.22e-08; maxCovErr=9.15e-20<=tol=2.27e-11; kappa=3.517e+01; theta=D*theta_s, Sigma=D*Sigma_s*D^T verified with off-diagonals
+verdict=PASS

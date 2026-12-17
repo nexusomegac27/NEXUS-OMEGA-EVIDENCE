@@ -1,0 +1,4 @@
+id=R8-D02
+expected=typed rejects for seq=0, negative/overflow seq, T0>T1, T1>T2, invalid flags/stream, nonfinite sample; no ledger/heap pollution
+observed=PASS: 10/10 invalid inputs typed-rejected, U=0, audit entries=10
+verdict=PASS

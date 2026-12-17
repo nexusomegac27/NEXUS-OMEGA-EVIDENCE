@@ -1,0 +1,4 @@
+id=R8-D32
+expected=STOP + overflow + lost ACK + reopen + changed retry + readback: no false seal on fault; exact successful positive path; actual source mutations separate
+observed=PASS: overflow sticky -> no false seal (STICKY_OVERFLOW, changed retry=StickyConflict); clean alternate path sealed 3 rows with readback + identical reopen receipt
+verdict=PASS

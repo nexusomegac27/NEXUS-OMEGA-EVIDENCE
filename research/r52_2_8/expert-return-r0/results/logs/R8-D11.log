@@ -1,0 +1,4 @@
+id=R8-D11
+expected=actual COMMIT succeeds, ACK lost: typed UNKNOWN_OUTCOME, fresh-byte reconcile first, no duplicate, changed bytes explicit conflict
+observed=PASS: UNKNOWN_OUTCOME typed; reconcile via actual BLOB bytes; no double insert; changed retry sticky conflict
+verdict=PASS

@@ -1,0 +1,4 @@
+id=R7-C07
+expected=seal before STOP refused; valid STOP+drain then success; repeated seal after terminal immutable
+observed=PASS: refusal before STOP, proven success, receipt immutable across repetitions
+verdict=PASS

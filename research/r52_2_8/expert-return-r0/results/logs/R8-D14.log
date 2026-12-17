@@ -1,0 +1,4 @@
+id=R8-D14
+expected=seal before STOP refused: no fence, no receipt; later valid insert+seal succeed
+observed=PASS: refused seal wrote nothing (no fence/receipt); later valid path sealed
+verdict=PASS

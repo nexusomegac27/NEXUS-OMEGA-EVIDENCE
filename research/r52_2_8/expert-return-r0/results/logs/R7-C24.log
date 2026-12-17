@@ -1,0 +1,4 @@
+id=R7-C24
+expected=STOP + queue overflow + ACK lost + restart + altered retry + fresh readback, both permitted paths; F0/manifest/admission evidence separate
+observed=PASS: ACK lost typed=true, restart adopts durable state (2 rows), altered retry=StickyConflict (no overwrite), fresh readback exact, permitted path sealed
+verdict=PASS

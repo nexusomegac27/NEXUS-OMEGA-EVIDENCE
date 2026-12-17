@@ -1,0 +1,4 @@
+id=R7-C16
+expected=reader BEGIN+SELECT; writer BEGIN IMMEDIATE+INSERT+COMMIT BUSY in DELETE journal; release reader then retry or rollback: tx-active state handled explicitly, no automatic commit success, exactly one row on retry
+observed=PASS: COMMIT-BUSY -> tx active (verified), bounded retry after reader release commits exactly one row
+verdict=PASS

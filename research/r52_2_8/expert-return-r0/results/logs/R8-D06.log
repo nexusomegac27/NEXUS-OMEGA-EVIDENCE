@@ -1,0 +1,4 @@
+id=R8-D06
+expected=commit 2 then 1 new then 4 new: 7 exact unique rows, independent readback, three batches; transaction count never a record offset
+observed=PASS: 7 unique rows via 2+1+4 batches, fresh readback exact+canonical
+verdict=PASS

@@ -1,0 +1,4 @@
+id=R7-C02
+expected=every changed bound field (T0/T1/T2/flags) conflicts; foreign scope cannot enter primary ledger
+observed=PASS: T0/T1/T2/flag changes each conflict (sticky map keyed by identity, 4 attempts on id + original); foreign scope separated (see R7-C05)
+verdict=PASS

@@ -1,0 +1,4 @@
+id=R8-D24
+expected=queue full/shutdown with nonthrowing handler: rejected submit is never an admission; bounded queue; no deadlock; worker exception surfaced
+observed=PASS: FUTURE_RETURNED=true FUTURE_COMPLETED=false TASK_EXECUTED=false (nonthrowing handler proves nothing); production executor: bounded queue (capacity 1), explicit REJECTED_FULL while worker blocked, no false admission, worker exception surfaced=1, no deadlock
+verdict=PASS

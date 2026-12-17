@@ -1,0 +1,4 @@
+id=R7-C12
+expected=arrival [100,300,50], W=100, partition 1/2/3: emit 100,300; reject 50 in all partitions; not arbitrary permutation invariance
+observed=PASS: emit 100,300, reject 50 (partition invariance verified in R8-D26; small-W permutation variance expected and defined)
+verdict=PASS

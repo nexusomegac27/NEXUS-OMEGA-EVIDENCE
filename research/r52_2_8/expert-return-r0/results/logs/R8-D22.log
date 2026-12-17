@@ -1,0 +1,4 @@
+id=R8-D22
+expected=event before deadline delivered during drain eligible; cutoff equality rejected; out-of-window T0 rejected; exact dispositions
+observed=PASS: drain arrival eligible (T0=60<100), cutoff equality excluded, T0==STOP excluded, seal valid
+verdict=PASS

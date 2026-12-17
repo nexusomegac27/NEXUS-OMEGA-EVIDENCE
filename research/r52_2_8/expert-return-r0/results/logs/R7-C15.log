@@ -1,0 +1,4 @@
+id=R7-C15
+expected=commit failure after gate release for two identities, one already committed: each I in exactly one U class; unresolved blocks success
+observed=PASS: each identity in exactly one class; unresolved present -> no success
+verdict=PASS

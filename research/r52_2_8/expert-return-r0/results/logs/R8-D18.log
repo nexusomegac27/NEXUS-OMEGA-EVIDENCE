@@ -1,0 +1,4 @@
+id=R8-D18
+expected=intervening write between fresh snapshot check and final transaction detected (TOCTOU); no stale-success receipt
+observed=PASS: version mismatch detected, refusal without fence, valid seal after restore
+verdict=PASS

@@ -1,0 +1,5 @@
+id=R8-D28
+expected=T18 adapter on unchanged private historical bytes (AXIOM only, absent authorization): NOT_RUN if unavailable
+observed=NOT_RUN_BY_EXPERT: T18 raw corpus remains in internal AXIOM custody; no authorization for private access in this round. Corpus adapter and replay command delivered:
+java -cp <cp> nexus.r8.CorpusReplayKt <corpus-file-50B-records> <device> <boot> <session> <generation> <window-ns> [db-path]
+verdict=NOT_RUN

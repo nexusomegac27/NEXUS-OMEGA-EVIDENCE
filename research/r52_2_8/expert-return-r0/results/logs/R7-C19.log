@@ -1,0 +1,4 @@
+id=R7-C19
+expected=same IDs in distinct scope isolated; terminal INSERT/UPDATE/DELETE blocked with statement rollback; reopen immutable
+observed=PASS: durable triggers block INSERT/UPDATE/DELETE after terminal (statements aborted+rolled back); scope-isolated data intact
+verdict=PASS

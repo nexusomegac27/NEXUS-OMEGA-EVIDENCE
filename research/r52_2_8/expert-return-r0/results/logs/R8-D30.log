@@ -1,0 +1,4 @@
+id=R8-D30
+expected=sigma=1e-200, extreme scale/overflow/nonfinite/rank deficiency: representable validated result or typed reject, never false zero-uncertainty success
+observed=PASS: sigma=1e-200 -> NUMERIC_LIMIT(underflow, no zero-cov success); 1e308 -> NUMERIC_LIMIT; NaN/Inf/sigma<=0 typed rejects; rank deficiency -> RANK_DEFICIENT; near-collinear -> typed:RANK_DEFICIENT
+verdict=PASS

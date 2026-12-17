@@ -1,0 +1,4 @@
+id=R7-C09
+expected=T0=99 < deadline 100, callback after STOP, processing < drain cutoff 120: eligible; equality at 120 rejected; T0=100 rejected
+observed=PASS: bounded drain eligibility (T0=99), cutoff equality excluded, window boundary excluded
+verdict=PASS

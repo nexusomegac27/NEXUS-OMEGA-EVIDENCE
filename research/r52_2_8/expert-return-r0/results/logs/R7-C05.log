@@ -1,0 +1,4 @@
+id=R7-C05
+expected=foreign device/boot/session/generation; stream -1/2, flag 2/255, seq overflow, nonfinite: typed audit outside admitted scope; no DB pollution
+observed=PASS: foreign scope identities never enter primary ledger; syntax-invalid inputs audited separately
+verdict=PASS

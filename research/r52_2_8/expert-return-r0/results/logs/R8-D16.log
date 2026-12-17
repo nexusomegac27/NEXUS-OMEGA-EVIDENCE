@@ -1,0 +1,4 @@
+id=R8-D16
+expected=all valid: returned receipt bytes == fresh DB receipt/fence bytes, same digest, immutable
+observed=PASS: returned and persisted receipt byte-identical (435 B, deaf0a45396efceb...)
+verdict=PASS

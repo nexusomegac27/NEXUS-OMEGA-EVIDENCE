@@ -1,0 +1,4 @@
+id=R7-C08
+expected=mandatory {acc,gyro}: empty ACK, duplicate acc, stale generation, unexpected sensor; then exact ACK set + barrier
+observed=PASS: stale/duplicate never substitute for mandatory gyro ACK; exact set -> success
+verdict=PASS

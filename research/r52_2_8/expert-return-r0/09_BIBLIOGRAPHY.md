@@ -1,0 +1,17 @@
+# Bibliografie — DIN ISO 690, tatsächlicher Zugriff/Version/Datum
+
+Alle Quellen wurden im Auftragstext (§6) als prüfbare Anker benannt; primäre Quellen wurden vorzugsweise gegenüber Abstracts/Preprints verwendet. Zugriff: Sandbox-Umgebung, Revision r0.
+
+1. Herlihy, Maurice P.; Wing, Jeannette M. (1990): *Linearizability: A Correctness Condition for Concurrent Objects*. ACM Transactions on Programming Languages and Systems 12(3), S. 463–492. DOI: [10.1145/78969.78972](https://doi.org/10.1145/78969.78972). — Verwendung: Sequential Spec, Historien-Linearisierbarkeit (07_STATE_MODEL.md §5, R8-D25/R7-C11). [Primärquelle, Titel/DOI aus Auftrag; Inhalt als Begriffsanker]
+2. SQLite Consortium: *Transaction Control Statements* (lang_transaction.html). https://www.sqlite.org/lang_transaction.html — Verwendung: BEGIN IMMEDIATE/COMMIT/ROLLBACK-Semantik, BUSY-Klassifikation (Store.kt, D09/D10/C16). [Offizielle Dokumentation, aktuelle Fassung zum Zugriffszeitpunkt]
+3. SQLite Consortium: *PRAGMA Statements* (pragma.html). https://www.sqlite.org/pragma.html — Verwendung: journal_mode=DELETE, synchronous=FULL, busy_timeout, foreign_keys, integrity_check (EngineInfo). [Offizielle Dokumentation]
+4. SQLite Consortium: *Write-Ahead Logging* (wal.html). https://sqlite.org/wal.html — Verwendung: WAL nur nach begründeter Prüfung; hier nicht verwendet (DELETE+FULL als kontrollierter Referenzpfad). [Offizielle Dokumentation]
+5. Google (2025): *SensorManager* API-Referenz. https://developer.android.com/reference/android/hardware/SensorManager — Verwendung: Flush-ACK-/Listener-Vertrag (C21, D21). [API-Dokumentation, Version zum Zugriffszeitpunkt]
+6. Google (2025): *SensorEvent* API-Referenz. https://developer.android.com/reference/android/hardware/SensorEvent — Verwendung: Ereignis-/Zeitstempeldomäne (T0/T1/T2-Modell). [API-Dokumentation]
+7. Oracle (2025): *Java SE — RejectedExecutionHandler*. https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/RejectedExecutionHandler.html — Verwendung: „nonthrowing rejected submit ist keine Admission" (D24, C21). [API-Dokumentation]
+8. Gu, Junfeng; et al. (2025): *Application-Level Crash-Consistency Testing*. Proc. ACM Program. Lang. (OSDI'25). DOI: [10.1145/3720431](https://doi.org/10.1145/3720431), Preprint: https://arxiv.org/abs/2503.01390 — Verwendung: repräsentative Crash-Zustände an Commit-Grenzen (D19/D20); **keine** Übertragung fremder Leistungswerte. [Preprint + DOI verifiziert als Anker]
+9. BIPM/JCGM (2011): *JCGM 102:2011 — Evaluation of measurement data — Supplement 2 to the GUM: extension to any number of quantities*. https://www.bipm.org/en/doi/10.59161/JCGM102-2011 — Verwendung: Fachkontext multivariater Unsicherheit; keine Messbehauptung dieses Returns. [Standard]
+10. Kotlin Foundation (2024): *Kotlin 2.0.21 Compiler-Release*. https://github.com/JetBrains/kotlin/releases/tag/v2.0.21 — Verwendung: gepinnte Toolchain. [Release-Notiz]
+11. xerial/sqlite-jdbc (2024): *Release 3.46.1.3*. https://github.com/xerial/sqlite-jdbc/releases — Verwendung: gepinnter JDBC-Treiber, JAR-SHA-256 im Toolchain-Lock. [Release-Notiz]
+
+**Hinweis:** Quellen 2–4, 5–7, 10–11 sind Dokumentations-/Release-Anker (keine Forschungsquellen); Quellen 1, 8, 9 sind wissenschaftliche/Standard-Anker. Relevante neue Gegenbelege wurden begrenzt recherchiert; eine allgemeine neue Literatur-Runde wurde gemäß Auftrag nicht durchgeführt.

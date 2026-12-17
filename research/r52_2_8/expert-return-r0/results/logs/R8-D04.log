@@ -1,0 +1,4 @@
+id=R8-D04
+expected=late I only rejected (R), no pending/unresolved overlap; valid later offer admitted; repeat late separate attempt
+observed=PASS: late in R only, later valid admitted, repeat attempts=2, sets disjoint
+verdict=PASS

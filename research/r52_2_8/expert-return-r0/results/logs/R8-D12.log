@@ -1,0 +1,4 @@
+id=R8-D12
+expected=same-length BLOB changed in disposable DB, stored digest unchanged: byte rehash detects corruption despite integrity_check ok
+observed=PASS: integrity_check=ok, independent rehash of actual BLOB bytes detected corruption (1 mismatch)
+verdict=PASS

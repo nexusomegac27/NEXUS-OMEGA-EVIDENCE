@@ -1,0 +1,4 @@
+id=R8-D08
+expected=commit 2; second batch fails; third offered+committed; retry exact unresolved set: earlier rows retained, explicit unresolved, no missing/double rows
+observed=PASS: earlier rows retained, failure explicit unresolved=[3, 4], third batch committed, exact retry resolved, 5 unique rows
+verdict=PASS
