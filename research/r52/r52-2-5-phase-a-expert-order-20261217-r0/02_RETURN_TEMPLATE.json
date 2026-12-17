@@ -1,0 +1,38 @@
+{
+  "object": "",
+  "expert": "",
+  "phase": "A|B|C",
+  "order_sha256": "",
+  "source_identities": [],
+  "environment": {},
+  "independence_statement": "",
+  "coverage": [],
+  "findings": [
+    {
+      "id": "",
+      "severity": "critical|material|minor",
+      "source_symbol": "",
+      "source_sha256": "",
+      "claim": "",
+      "evidence_level": "STATIC|EXECUTED_ORIGINAL_JVM|EXECUTED_SQL|SYNTHETIC_MODEL|REPORTED|NOT_RUN",
+      "repro_command": "",
+      "fixture_sha256": "",
+      "expected": "",
+      "actual": "",
+      "root_cause": "",
+      "patch_path": "",
+      "positive_control": "",
+      "negative_control": "",
+      "mutation_result": "",
+      "remaining_uncertainty": ""
+    }
+  ],
+  "source_register": [],
+  "gate_delta": [],
+  "IR0_IR6": {},
+  "blocking_gaps": [],
+  "dependencies": [],
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "cursor_action": "NONE",
+  "next": "AXIOM_INDEPENDENT_EXPERT_INTAKE"
+}
