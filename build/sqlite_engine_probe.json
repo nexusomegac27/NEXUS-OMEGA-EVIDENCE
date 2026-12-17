@@ -1,0 +1,15 @@
+{
+  "begin_immediate_second_writer": "BUSY (SQLITE_BUSY)",
+  "begin_second_writer_tx_active": false,
+  "begin_busy_leaves_deferred_tx_open": false,
+  "commit_with_reader": "BUSY (SQLITE_BUSY)",
+  "commit_tx_still_active": true,
+  "rows_before_release": 0,
+  "commit_after_release": "COMMITTED",
+  "rows_after_retry": 1,
+  "integrity": "ok",
+  "sqlite_host_lib_version": "3.54.1",
+  "statement_abort_error": "SQLITE_ERROR",
+  "statement_abort_tx_still_active": true,
+  "rows_after_statement_abort": 0
+}

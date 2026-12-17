@@ -1,0 +1,106 @@
+{
+  "object": "NEXUS_OMEGA_GLM_R52_2_8_MUTATION_RESULTS",
+  "summary": "10/10 killed, all compile OK",
+  "mutants": [
+    {
+      "name": "M1_ledger_count_only",
+      "target_file": "Ledger.kt",
+      "killers": ["R8-D05"],
+      "design": "count-only validator accepts overlap with balanced totals (D05 mutation_design)",
+      "compile": "OK",
+      "verdict": "KILLED",
+      "killer_probes_failed": ["R8-D05"],
+      "evidence_class": "SOURCE_MUTATION"
+    },
+    {
+      "name": "M2_store_tx_offset",
+      "target_file": "Store.kt",
+      "killers": ["R8-D06", "R8-D07"],
+      "design": "transaction count used as record index (R7 multibatch defect, D06/D07 mutation_design)",
+      "compile": "OK",
+      "verdict": "KILLED",
+      "killer_probes_failed": ["R8-D06", "R8-D07"],
+      "evidence_class": "SOURCE_MUTATION"
+    },
+    {
+      "name": "M3_insert_or_ignore",
+      "target_file": "Store.kt",
+      "killers": ["R8-D08"],
+      "design": "INSERT OR IGNORE counted as success, no conflict detection (D08 mutation_design)",
+      "compile": "OK",
+      "verdict": "KILLED",
+      "killer_probes_failed": ["R8-D08"],
+      "evidence_class": "SOURCE_MUTATION"
+    },
+    {
+      "name": "M4_premature_fence",
+      "target_file": "Session.kt",
+      "killers": ["R8-D14", "R7-C07"],
+      "design": "terminal fence written before precondition evaluation (D14 mutation_design)",
+      "compile": "OK",
+      "verdict": "KILLED",
+      "killer_probes_failed": ["R8-D14", "R7-C07"],
+      "evidence_class": "SOURCE_MUTATION"
+    },
+    {
+      "name": "M5_receipt_mismatch",
+      "target_file": "Store.kt",
+      "killers": ["R8-D16"],
+      "design": "persisted receipt differs from returned receipt (D16 mutation_design)",
+      "compile": "OK",
+      "verdict": "KILLED",
+      "killer_probes_failed": ["R8-D16"],
+      "evidence_class": "SOURCE_MUTATION"
+    },
+    {
+      "name": "M6_trust_stored_digest",
+      "target_file": "Store.kt",
+      "killers": ["R8-D12", "R7-C20"],
+      "design": "readback trusts stored digest instead of rehashing actual BLOBs (D12 mutation_design)",
+      "compile": "OK",
+      "verdict": "KILLED",
+      "killer_probes_failed": ["R8-D12", "R7-C20"],
+      "evidence_class": "SOURCE_MUTATION"
+    },
+    {
+      "name": "M7_highwater_per_chunk",
+      "target_file": "ReorderGate.kt",
+      "killers": ["R8-D26", "R7-C12"],
+      "design": "highwater updated only after chunk instead of per event (D26 mutation_design)",
+      "compile": "OK",
+      "verdict": "KILLED",
+      "killer_probes_failed": ["R8-D26", "R7-C12"],
+      "evidence_class": "SOURCE_MUTATION"
+    },
+    {
+      "name": "M8_calib_transpose",
+      "target_file": "Calib.kt",
+      "killers": ["R7-C22", "R8-D29"],
+      "design": "transposed design fed to solver (C23 transpose mutant)",
+      "compile": "OK",
+      "verdict": "KILLED",
+      "killer_probes_failed": ["R7-C22", "R8-D29"],
+      "evidence_class": "SOURCE_MUTATION"
+    },
+    {
+      "name": "M9_blind_retry",
+      "target_file": "Store.kt",
+      "killers": ["R7-C15"],
+      "design": "unknown-outcome retry confirmed without actual byte verification (C17/D11 mutation_design)",
+      "compile": "OK",
+      "verdict": "KILLED",
+      "killer_probes_failed": ["R7-C15"],
+      "evidence_class": "SOURCE_MUTATION"
+    },
+    {
+      "name": "M10_ack_count_only",
+      "target_file": "Session.kt",
+      "killers": ["R8-D21", "R7-C08"],
+      "design": "count-only ACK validation; stale/unexpected ACKs substitute for required set (C08 mutation_design)",
+      "compile": "OK",
+      "verdict": "KILLED",
+      "killer_probes_failed": ["R8-D21", "R7-C08"],
+      "evidence_class": "SOURCE_MUTATION"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "object": "NEXUS_OMEGA_GLM_R52_2_8_COVERAGE_LEDGER",
+  "revision": "R0",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "totals": {
+    "R8_D01_D32": { "pass": 31, "not_run": 1, "fail": 0, "source_gap": 0 },
+    "R7_C01_C24": { "pass": 24, "not_run": 0, "fail": 0, "source_gap": 0 },
+    "B01_B30": { "disposition": "SOURCE_GAP (exact original specifications not in expert custody)" },
+    "R1_SYNTH_T01_T20": { "disposition": "SOURCE_GAP (exact original specifications not in expert custody)" },
+    "X01_X18": { "disposition": "SOURCE_GAP (exact original specifications not in expert custody)" }
+  },
+  "source_gap_mapping": {
+    "note": "B01-B30, R1_SYNTH_T01-T20 and X01-X18 original specifications are held in authorized operator custody and were not part of the R8 order package. Per order section 0 they are dispositioned SOURCE_GAP, not silently deleted. Each group is bound to the contract areas below; the executable probes listed cover the same material at host level, which does NOT substitute the original criteria.",
+    "B01_B30": {
+      "contract_area": "A-G inherited R7 contracts",
+      "covered_materially_by": ["R8-D01..D32", "R7-C01..C24"],
+      "original_spec": "SOURCE_GAP"
+    },
+    "R1_SYNTH_T01_T20": {
+      "contract_area": "B/C/D host verification lineage",
+      "covered_materially_by": ["R8-D06", "R8-D07", "R8-D10", "R8-D11", "R8-D12", "R8-D27"],
+      "original_spec": "SOURCE_GAP"
+    },
+    "X01_X18": {
+      "contract_area": "identity/admission/store negative controls",
+      "covered_materially_by": ["R8-D02", "R8-D03", "R8-D04", "R8-D05", "R7-C01..C05", "R7-C20"],
+      "original_spec": "SOURCE_GAP"
+    }
+  },
+  "R8_D01_D32": [
+    {"id": "R8-D01", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION_BUILD; two clean builds byte-identical, workspace-loss restore rebuild byte-identical", "locator": "build/build_identity.json, build.sh"},
+    {"id": "R8-D02", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; 9 typed rejects, U unchanged, audits separate", "locator": "build/probes_results.json#R8-D02"},
+    {"id": "R8-D03", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; sticky conflict pre/post commit, owned bytes", "locator": "build/probes_results.json#R8-D03"},
+    {"id": "R8-D04", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; late-only reject, retry separate, no overlap", "locator": "build/probes_results.json#R8-D04"},
+    {"id": "R8-D05", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; set-based invariant rejects balanced overlap", "locator": "build/probes_results.json#R8-D05; mutant M1 killed"},
+    {"id": "R8-D06", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; 2+1+4 commits, 7 unique rows, 3 batches", "locator": "build/probes_results.json#R8-D06; mutant M2 killed"},
+    {"id": "R8-D07", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; 1+7+2, empty batch, idempotent batch retry", "locator": "build/probes_results.json#R8-D07"},
+    {"id": "R8-D08", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; sticky conflict rollback, unresolved resolved by exact retry", "locator": "build/probes_results.json#R8-D08; mutant M3 killed"},
+    {"id": "R8-D09", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; BEGIN-BUSY classified, no active tx claim", "locator": "build/probes_results.json#R8-D09; engine cross-check build/sqlite_engine_probe.json"},
+    {"id": "R8-D10", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; COMMIT-BUSY engine-truth probe, reconcile, exactly one row after release", "locator": "build/probes_results.json#R8-D10; engine cross-check"},
+    {"id": "R8-D11", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; UNKNOWN_OUTCOME after ack loss, fresh byte reconcile, conflict explicit", "locator": "build/probes_results.json#R8-D11"},
+    {"id": "R8-D12", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; tampered BLOB detected despite integrity_check ok", "locator": "build/probes_results.json#R8-D12; mutant M6 killed"},
+    {"id": "R8-D13", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; scope isolation, header mismatch typed, header preserved", "locator": "build/probes_results.json#R8-D13"},
+    {"id": "R8-D14", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; refused seal writes nothing, later valid progress", "locator": "build/probes_results.json#R8-D14; mutant M4 killed"},
+    {"id": "R8-D15", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; seal against unlinked backing file -> no durable success", "locator": "build/probes_results.json#R8-D15"},
+    {"id": "R8-D16", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; returned==persisted==reopen receipt bytes, digest==fence", "locator": "build/probes_results.json#R8-D16; mutant M5 killed"},
+    {"id": "R8-D17", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; reopen read-only terminal, second seal/insert blocked, bytes stable", "locator": "build/probes_results.json#R8-D17"},
+    {"id": "R8-D18", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; intervening write -> STALE_SNAPSHOT refusal, no fence", "locator": "build/probes_results.json#R8-D18"},
+    {"id": "R8-D19", "verdict": "PASS", "evidence": "REAL_SIGKILL; prior batches preserved, no terminal receipt/fence", "locator": "build/probes_results.json#R8-D19"},
+    {"id": "R8-D20", "verdict": "PASS", "evidence": "REAL_SIGKILL; terminal receipt byte-identical to independent recomputation (bd36c192...)", "locator": "build/probes_results.json#R8-D20"},
+    {"id": "R8-D21", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; exact post-request ACK set required; stale/duplicate/unexpected audited", "locator": "build/probes_results.json#R8-D21; mutant M10 killed"},
+    {"id": "R8-D22", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; drain eligibility window, cutoff equality rejected", "locator": "build/probes_results.json#R8-D22"},
+    {"id": "R8-D23", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; retroactive cutoff preserves rows, no seal; watchdog deadline independent", "locator": "build/probes_results.json#R8-D23"},
+    {"id": "R8-D24", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; AbortPolicy typed reject, DiscardPolicy silent drop with incomplete Future, future != admission", "locator": "build/probes_results.json#R8-D24"},
+    {"id": "R8-D25", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; 20 stress iterations offer-vs-stop, invariants hold, no false seal", "locator": "build/probes_results.json#R8-D25"},
+    {"id": "R8-D26", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; [100,300,50] W=100 partitions 1/2/3 disposition-invariant", "locator": "build/probes_results.json#R8-D26; mutant M7 killed"},
+    {"id": "R8-D27", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; 8 full-lifecycle replay pipelines (2 corpora x partitions 1/7/128/full x commit schedules), byte-exact vs pre-registered oracle", "locator": "build/probes_results.json#R8-D27"},
+    {"id": "R8-D28", "verdict": "NOT_RUN", "evidence": "T18_NOT_RUN_BY_EXPERT; historical raw corpus at AXIOM custody, no authorized private access", "locator": "src/com/nexusomega/r8/T18.kt (adapter + replay command)", "limitation": "AXIOM may run the unchanged corpus through the identical chain via ReplayMain"},
+    {"id": "R8-D29", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; theta max err <= 1e-12, cov max err <= 1e-16 vs pre-registered SVD", "locator": "build/probes_results.json#R8-D29; mutant M8 killed"},
+    {"id": "R8-D30", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; sigma=1e-200 typed NUMERIC_LIMIT, no false zero-covariance success", "locator": "build/probes_results.json#R8-D30"},
+    {"id": "R8-D31", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; ENOSPC typed, rollback-failure UNKNOWN via real SQLITE_BUSY, migration+rollback on copies", "locator": "build/probes_results.json#R8-D31"},
+    {"id": "R8-D32", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; combined fault path no false seal; clean alternate path exact", "locator": "build/probes_results.json#R8-D32"}
+  ],
+  "R7_C01_C24": [
+    {"id": "R7-C01", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; +0/-0 bits conflict, sticky after commit, retry separate", "locator": "build/probes_results.json#R7-C01"},
+    {"id": "R7-C02", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; every changed bound field conflicts; foreign scope excluded", "locator": "build/probes_results.json#R7-C02"},
+    {"id": "R7-C03", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; owned immutable bytes; caller buffer mutation harmless", "locator": "build/probes_results.json#R7-C03"},
+    {"id": "R7-C04", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; attempts=4, conflicts persist, unique first identity", "locator": "build/probes_results.json#R7-C04"},
+    {"id": "R7-C05", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; typed rejects incl. SCOPE_FOREIGN audit separation", "locator": "build/probes_results.json#R7-C05"},
+    {"id": "R7-C06", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION (via R8-D23 core); retro cutoff keeps rows, no seal", "locator": "build/probes_results.json#R7-C06"},
+    {"id": "R7-C07", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; refused first, proofs required, receipt immutable across repetitions", "locator": "build/probes_results.json#R7-C07"},
+    {"id": "R7-C08", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; empty/duplicate/stale/unexpected ACKs refused; exact set succeeds", "locator": "build/probes_results.json#R7-C08; mutant M10 killed"},
+    {"id": "R7-C09", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; bounded drain eligibility; cutoff equality rejected", "locator": "build/probes_results.json#R7-C09"},
+    {"id": "R7-C10", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; watchdog binds stop with zero events; no green seal", "locator": "build/probes_results.json#R7-C10"},
+    {"id": "R7-C11", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; 12 race iterations, refusal under race correct, terminal exactly once", "locator": "build/probes_results.json#R7-C11"},
+    {"id": "R7-C12", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION (via R8-D26 core); partition invariance", "locator": "build/probes_results.json#R7-C12"},
+    {"id": "R7-C13", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; W=0 equal-T0 canonical keys; retry never re-emitted", "locator": "build/probes_results.json#R7-C13"},
+    {"id": "R7-C14", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; 360 permutation comparisons canonical-equal; negative W typed reject", "locator": "build/probes_results.json#R7-C14"},
+    {"id": "R7-C15", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; one U class per I; no success until resolved; exact rows", "locator": "build/probes_results.json#R7-C15; mutant M9 killed"},
+    {"id": "R7-C16", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION (via R8-D10 core); COMMIT-BUSY engine truth", "locator": "build/probes_results.json#R7-C16"},
+    {"id": "R7-C17", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION (via R8-D11 core); UNKNOWN_OUTCOME + byte reconcile", "locator": "build/probes_results.json#R7-C17"},
+    {"id": "R7-C18", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION (via R8-D15 core); test-only persistence is no durable claim", "locator": "build/probes_results.json#R7-C18"},
+    {"id": "R7-C19", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION (via R8-D13+D17); scope isolation + terminal immutability", "locator": "build/probes_results.json#R7-C19"},
+    {"id": "R7-C20", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION (via R8-D12 core); BLOB rehash beats stored digest", "locator": "build/probes_results.json#R7-C20"},
+    {"id": "R7-C21", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION (via R8-D24 core); executor rejection semantics", "locator": "build/probes_results.json#R7-C21"},
+    {"id": "R7-C22", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION; golden theta=[1,2], cov diag=[.005,.125]; correlated backtransform exact", "locator": "build/probes_results.json#R7-C22"},
+    {"id": "R7-C23", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION (via R8-D30 core); typed numeric limits; transpose mutant killed (M8)", "locator": "build/probes_results.json#R7-C23"},
+    {"id": "R7-C24", "verdict": "PASS", "evidence": "ACTUAL_EXECUTION (via R8-D32 core); combined faults, no false seal, clean path exact", "locator": "build/probes_results.json#R7-C24"}
+  ],
+  "mutations": {"summary": "10/10 SOURCE_MUTATION killed, 0 compile failures, all real code changes with unified diffs", "register": "build/mutants_results.json", "diffs": "mutants/*/mutation.diff"},
+  "engine_cross_check": {"file": "build/sqlite_engine_probe.json", "host_libsqlite3": "3.54.1", "findings": ["COMMIT-BUSY leaves tx ACTIVE (engine truth)", "failed COMMIT leaves journal requiring recovery by fresh connection", "statement ABORT != transaction rollback (tx stays active)"]}
+}
