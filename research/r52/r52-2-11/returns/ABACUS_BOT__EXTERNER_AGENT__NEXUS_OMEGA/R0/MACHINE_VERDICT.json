@@ -1,0 +1,62 @@
+{
+  "object": "NEXUS_OMEGA_R52_2_11_MACHINE_VERDICT",
+  "self_id": "ABACUS_BOT__EXTERNER_AGENT__NEXUS_OMEGA",
+  "lane": "ABACUS",
+  "revision": "R0",
+  "date_europe_berlin": "2026-12-18",
+  "order_object": "NEXUS_OMEGA_AXIOM_R52_2_11_DUAL_DEVICE_APP_ACTIVATION_AND_VISUAL_BODYTWIN_RESEARCH_ORDER_20261218_R0",
+  "order_zip_sha256": "2b398f359a31774f9dbffdeb0652fb44715a91bea47757cc1612d3f031f4d5f8",
+  "verdict": "HOLD",
+  "acceptance_state": "HOLD_R11_UI_OR_LIFECYCLE_GAP",
+  "acceptance_state_note": "Die Order §5 kennt drei HOLD-Formen. Belegt ist HOLD_R11_UI_OR_LIFECYCLE_GAP (keine UI-Aktivierung, kein Screen-off, kein Export beobachtet). Zusaetzlich gilt HOLD_R11_ANDROID_INTEGRITY_GAP, weil der R10-Vertrag im Live-Pfad nicht implementiert ist.",
+  "gates_closed": [],
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "truth_authority": "NONE",
+  "claim_promotion": "NO",
+  "cursor_action": "NONE",
+  "measurement": {
+    "r11_cases_total": 32,
+    "r11_cases_pass": 21,
+    "r11_cases_fail": 0,
+    "r11_cases_not_run": 11,
+    "i_class": "8/8 PASS",
+    "v_class": "8/8 PASS",
+    "a_class": "1/12 PASS, 11 NOT_RUN",
+    "g_class": "4/4 PASS",
+    "negative_controls": "4/4 detecting",
+    "mutants": "10 planned, 10 killed, 0 survived, 0 compile_fail"
+  },
+  "corpora": {
+    "source_zip_sha256": "316d354e0a039ff41bd4922a66fb6820d0e520208d50e072b4cdec6af46501e8",
+    "PIXEL_S001": {
+      "bytes": 523600,
+      "sha256": "914524fa5b589dc391a7293858bf658fda9c8539ffb98f9c01af18a643b56db8",
+      "records": 10472,
+      "duration_ms": 90077.3,
+      "intra_stream_time_order_violations": 0
+    },
+    "OPPO_S001": {
+      "bytes": 722800,
+      "sha256": "37885b885c531b3734c7ec95912c385b824609e03f682208a23634270f2af6f9",
+      "records": 14456,
+      "duration_ms": 145894.9,
+      "intra_stream_time_order_violations": 0,
+      "burst_max_interval_ms": 419.369
+    }
+  },
+  "flags": {
+    "DEVICE_IO": "NO",
+    "APK_BUILD": "NO",
+    "APK_INSTALL": "NO",
+    "PRODUCTION_WRITE": "NO",
+    "MERGE": "NO",
+    "HOSTINGER": "NO",
+    "WWW_WRITE": "NO",
+    "DEFAULT_BRANCH_WRITE": "NO",
+    "R10_INTEGRATION": "NOT_IMPLEMENTED",
+    "BODYTWIN_V0": "SCHEMA_ONLY",
+    "R52": "OPEN"
+  },
+  "not_run_count": 11,
+  "statement": "Diese Rueckgabe belegt Intake-Treue, die unabhaengige Struktur der vc22-Korpora, die Pruefbarkeit des Integritaetsvertrags in einer Zweitimplementierung und die Isolation des Bodytwin-ViewState. Sie belegt KEINE Aktivierung der Nexus_App auf einem Geraet, KEINE Integration des R10-Vertrags in den Android-Pfad und KEINEN visuellen Bodytwin. Jede Darstellung als Produktions- oder Aktivierungsnachweis waere falsch."
+}
