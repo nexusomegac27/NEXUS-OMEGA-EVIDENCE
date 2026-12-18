@@ -1,0 +1,99 @@
+{
+ "note": "original F0 criteria locators are null per R8 section 5 (originals in operator custody); supplemental contracts are NOT replacements; no new thresholds invented",
+ "gates": [
+  {
+   "id": "BUILD",
+   "criterion_ref": null,
+   "status": "OPEN",
+   "evidence_available": "candidate-level partial evidence only where stated in RETURN.json",
+   "note": "original reference pending reconciliation by AXIOM"
+  },
+  {
+   "id": "APK",
+   "criterion_ref": null,
+   "status": "OPEN",
+   "evidence_available": "candidate-level partial evidence only where stated in RETURN.json",
+   "note": "original reference pending reconciliation by AXIOM"
+  },
+  {
+   "id": "PIXEL",
+   "criterion_ref": null,
+   "status": "OPEN",
+   "evidence_available": "candidate-level partial evidence only where stated in RETURN.json",
+   "note": "original reference pending reconciliation by AXIOM"
+  },
+  {
+   "id": "OPPO",
+   "criterion_ref": null,
+   "status": "OPEN",
+   "evidence_available": "candidate-level partial evidence only where stated in RETURN.json",
+   "note": "original reference pending reconciliation by AXIOM"
+  },
+  {
+   "id": "IMU",
+   "criterion_ref": null,
+   "status": "OPEN",
+   "evidence_available": "candidate-level partial evidence only where stated in RETURN.json",
+   "note": "original reference pending reconciliation by AXIOM"
+  },
+  {
+   "id": "CALIB",
+   "criterion_ref": null,
+   "status": "OPEN",
+   "evidence_available": "candidate-level partial evidence only where stated in RETURN.json",
+   "note": "original reference pending reconciliation by AXIOM"
+  },
+  {
+   "id": "TIME",
+   "criterion_ref": null,
+   "status": "OPEN",
+   "evidence_available": "candidate-level partial evidence only where stated in RETURN.json",
+   "note": "original reference pending reconciliation by AXIOM"
+  },
+  {
+   "id": "DIAG",
+   "criterion_ref": null,
+   "status": "OPEN",
+   "evidence_available": "candidate-level partial evidence only where stated in RETURN.json",
+   "note": "original reference pending reconciliation by AXIOM"
+  },
+  {
+   "id": "STORE",
+   "criterion_ref": null,
+   "status": "OPEN",
+   "evidence_available": "candidate-level partial evidence only where stated in RETURN.json",
+   "note": "original reference pending reconciliation by AXIOM"
+  },
+  {
+   "id": "EXPORT",
+   "criterion_ref": null,
+   "status": "OPEN",
+   "evidence_available": "candidate-level partial evidence only where stated in RETURN.json",
+   "note": "original reference pending reconciliation by AXIOM"
+  },
+  {
+   "id": "OFFLINE",
+   "criterion_ref": null,
+   "status": "OPEN",
+   "evidence_available": "candidate-level partial evidence only where stated in RETURN.json",
+   "note": "original reference pending reconciliation by AXIOM"
+  },
+  {
+   "id": "RECOVERY",
+   "criterion_ref": null,
+   "status": "OPEN",
+   "evidence_available": "candidate-level partial evidence only where stated in RETURN.json",
+   "note": "original reference pending reconciliation by AXIOM"
+  }
+ ],
+ "supplemental_evidence_pointers": {
+  "BUILD": "evidence/build/build_report.json (candidate level only)",
+  "STORE": "harness results R8-D06..D18, R9-E01..E10 (candidate level, real SQLite)",
+  "TIME": "harness results R7-C06..C10, R8-D21..D23, R9-E04/E05",
+  "CALIB": "harness results R8-D29/D30, R9-E13..E15, R7-C22/C23 + py_oracle",
+  "RECOVERY": "harness results R8-D19/D20/D31, R9-E12 (real SIGKILL)",
+  "DIAG": "harness results R8-D24/D25 (JVM executor + bounded race stress)",
+  "OFFLINE": "replay runs offline (no network in candidate)",
+  "EXPORT": "replay result folders (ordered IDs, BLOB export, receipt/fence bytes)"
+ }
+}
