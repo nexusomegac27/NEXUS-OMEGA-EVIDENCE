@@ -1,0 +1,56 @@
+{
+ "object": "NEXUS_OMEGA_R52_2_10_MACHINE_VERDICT",
+ "self_id": "ABACUS_BOT__EXTERNER_AGENT__NEXUS_OMEGA__R52_2_10",
+ "revision": "R0",
+ "verdict": "HOLD",
+ "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+ "truth_authority": "NONE",
+ "claim_promotion": "NO",
+ "cursor_action": "NONE",
+ "gates": {
+  "IR2": "HOLD",
+  "IR3": "HOLD",
+  "IR6": "PARTIAL_AXIOM",
+  "F2": "HOLD",
+  "F0": "12_OPEN",
+  "TYPE_C": "LOCKED",
+  "R52": "OPEN",
+  "R53_START": "NO"
+ },
+ "measurements": {
+  "oracle": "CHECKS_TOTAL=77 CHECKS_PASS=77 CHECKS_FAIL=0",
+  "ecases": "E_CASES_TOTAL=22 PASS=17 FAIL=0 NOT_RUN=6",
+  "gcases": "G_CASES_TOTAL=16 PASS=16 FAIL=0 NOT_RUN=0"
+ },
+ "mutants": {
+  "total": 20,
+  "killed": 17,
+  "survived": 3,
+  "survived_kind": "alle drei sind Kontrollmutanten",
+  "compile_fail": 0,
+  "materialise_failed": 0
+ },
+ "not_run": {
+  "T18": "NOT_RUN_BY_EXPERT",
+  "apk_signature_dex_runtime": "NOT_RUN",
+  "ecases_not_run": [
+   "E01",
+   "E03",
+   "E04",
+   "E05",
+   "E08",
+   "E16"
+  ],
+  "source_gaps": [
+   "MetadataReceiptLogic",
+   "R45EvidenceLayerAdapters",
+   "ScientificImuStopDeadlineGate",
+   "ScientificImuSampleLedger",
+   "ScientificImuDeadlineCallbackPolicy",
+   "ScientificImuDeadlineAbort"
+  ]
+ },
+ "gates_closed": [],
+ "statement": "Kein Gate geschlossen. Ein PASS auf einer eigenen Pruefung ist kein Gate-Abschluss.",
+ "sealed_by": "ABACUS_BOT__EXTERNER_AGENT__NEXUS_OMEGA__R52_2_10"
+}
