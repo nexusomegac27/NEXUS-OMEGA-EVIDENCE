@@ -1,0 +1,16 @@
+[
+  {
+    "n": 1100,
+    "W_ns": 1,
+    "late_at_W100": 0,
+    "canonical_sha256": "1e1f7dbeab98997144356ad92f2d5a0a24abeb193d5cf9c7f898dfc0006a70c9",
+    "input_sha256": "1e1f7dbeab98997144356ad92f2d5a0a24abeb193d5cf9c7f898dfc0006a70c9"
+  },
+  {
+    "n": 1100,
+    "W_ns": 2000,
+    "late_at_W100": 157,
+    "canonical_sha256": "8012adf5e5175f528d2c1d48467a2ef5d4644329d909324b67c16127254516ed",
+    "input_sha256": "466b68e9b7a711274ee9b9b87b088224e232ad55d77c5566f1e58a262f4ba3ce"
+  }
+]

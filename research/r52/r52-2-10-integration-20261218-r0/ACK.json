@@ -1,0 +1,14 @@
+{
+  "object": "NEXUS_OMEGA_R52_2_10_ACK",
+  "scope": "FULL_A_G",
+  "self_id": null,
+  "model": null,
+  "revision": null,
+  "receipt_utc": null,
+  "order_sha256": null,
+  "manifest_status": null,
+  "exposure": null,
+  "tools": null,
+  "rights": null,
+  "blockers": null
+}

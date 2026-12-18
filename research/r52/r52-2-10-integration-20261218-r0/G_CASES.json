@@ -1,0 +1,98 @@
+[
+  {
+    "id": "R10-G01",
+    "reference": "E02",
+    "stimulus": "Seq=1, x ändern, Bytes 37–40 variieren",
+    "expected": "Seq bleibt 1. Mutant liest Int64 bei 33 und scheitert."
+  },
+  {
+    "id": "R10-G02",
+    "reference": "E02",
+    "stimulus": "Int32-Maximum, Null, negativ, NaN, Inf, Tail, 49/51 Byte",
+    "expected": "Nur gültige vollständige Elemente. Keine stille Kürzung oder CRC-Ergänzung."
+  },
+  {
+    "id": "R10-G03",
+    "reference": "E06",
+    "stimulus": "Gleiche I, je ein Bit in x und y ändern, separat identischer Retry",
+    "expected": "Beide Konflikte sperren Erfolg. Identischer Retry genau einmal bilanziert."
+  },
+  {
+    "id": "R10-G04",
+    "reference": "E01",
+    "stimulus": "Gleiche Anzahl und BLOBs, gespeicherte seq falsch",
+    "expected": "Externer ID-Vergleich erkennt jede Abweichung vor Erfolg."
+  },
+  {
+    "id": "R10-G05",
+    "reference": "E01",
+    "stimulus": "Nichtleere Pflichtmenge, null oder nur ein Stream, ein fehlender Record bei sonst gültigen Daten",
+    "expected": "Kein erfolgreiches Receipt. Soll vor Filterung binden."
+  },
+  {
+    "id": "R10-G06",
+    "reference": "E04",
+    "stimulus": "Direkter atomarer Abschluss ohne Flush, mit einem ACK oder zwei gleichen ACKs",
+    "expected": "Alle Wege verweigern dauerhaftes Erfolgsreceipt. Korrektes ACK-Paar als Positivkontrolle."
+  },
+  {
+    "id": "R10-G07",
+    "reference": "E09",
+    "stimulus": "Stale Generation, falscher Listener, Request vor STOP, überlastete Queue",
+    "expected": "Kein vorzeitiger Abschluss. Echte Barriere im Trace."
+  },
+  {
+    "id": "R10-G08",
+    "reference": "E08",
+    "stimulus": "Zwischen Prüfung und Write Nutzdaten bei gleicher Anzahl ändern",
+    "expected": "Writer-Exclusion nachweisen oder abweisen. Externen Digest verwenden."
+  },
+  {
+    "id": "R10-G09",
+    "reference": "E10",
+    "stimulus": "UNKNOWN nach Commit, dann BLOB ändern und DB-Digest mitändern",
+    "expected": "Reconciliation gegen ursprüngliche Bytes schlägt fehl. Mutant vertraut vorhandenem BLOB."
+  },
+  {
+    "id": "R10-G10",
+    "reference": "E10",
+    "stimulus": "Payload direkt vor Seal verändern und Digests im Store belassen",
+    "expected": "Erneute Byteprüfung erkennt Änderung. Mutant entfernt genau diesen Vergleich."
+  },
+  {
+    "id": "R10-G11",
+    "reference": "E07",
+    "stimulus": "2+1+4 bei anderer Chunkfolge, Fehler nach zweitem Commit",
+    "expected": "Frontier 2/3/7, echtes gemeinsames Batch- und Receipt-Commit. Kein Split."
+  },
+  {
+    "id": "R10-G12",
+    "reference": "D26",
+    "stimulus": "Verspätete synthetische Fixture mit W=2000 und W=100 ns",
+    "expected": "Mit 2000 vollständig. Bei 100 verpasste IDs aus unabhängiger Regel t<highwater-W belegen. Kein Vollständigkeitserfolg bei Verlust."
+  },
+  {
+    "id": "R10-G13",
+    "reference": "D27",
+    "stimulus": "2 Korpora × 4 Chunkgrößen × 2 zyklische Commitpläne",
+    "expected": "16 individuelle Traces mit wirksamer Konfiguration. Identische IDs und Nutzbytes je Korpus."
+  },
+  {
+    "id": "R10-G14",
+    "reference": "D28",
+    "stimulus": "Export und Prozessneustart",
+    "expected": "Roh-Export genau 50*N Bytes. Kein T0-Präfix. Receipt und Fence neu lesen. T18 intern."
+  },
+  {
+    "id": "R10-G15",
+    "reference": "E13–E15",
+    "stimulus": "Direkte SVD, diag(2,4), 48×12 und extreme Skalierung",
+    "expected": "Alle 144 Einträge vergleichen. Keine stille Nullvarianz. Getrennte numerische und physische Bewertung."
+  },
+  {
+    "id": "R10-G16",
+    "reference": "E16",
+    "stimulus": "Leere Arbeitskopie, fehlender JDBC-Treiber, falscher Auftragshash, fingierter PASS ohne Log",
+    "expected": "Preflight erkennt jeden Mangel. Echte Toolchain positiv prüfen. Alle 156 IDs einzeln disponieren."
+  }
+]
