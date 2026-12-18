@@ -1,0 +1,522 @@
+{
+  "object": "NEXUS_OMEGA_R52_2_11_RETURN",
+  "self_id": "ABACUS_BOT__EXTERNER_AGENT__NEXUS_OMEGA",
+  "lane": "ABACUS",
+  "revision": "R0",
+  "order_object": "NEXUS_OMEGA_AXIOM_R52_2_11_DUAL_DEVICE_APP_ACTIVATION_AND_VISUAL_BODYTWIN_RESEARCH_ORDER_20261218_R0",
+  "order_zip_sha256": "2b398f359a31774f9dbffdeb0652fb44715a91bea47757cc1612d3f031f4d5f8",
+  "order_zip_bytes": 16990,
+  "candidate_commit": "NONE_SELECTED",
+  "candidate_commit_note": "Der App-Arbeitsbaum ist nicht sauber (2732 geaenderte Pfade gesamt, 48 im App-Verzeichnis). Die Order G0 verlangt EINEN kanonischen Integrationsbasis-Commit; ohne sauberen Baum wird keiner gewaehlt.",
+  "apk": {
+    "bytes": null,
+    "sha256": null,
+    "package": "com.nexusomega.maps",
+    "version_code": 25,
+    "cert_sha256": null,
+    "note": "build.gradle.kts deklariert versionCode 25; version-register fuehrt candidate_artifact_id=null. Kein APK-Artefakt vorhanden, kein Build ausgefuehrt."
+  },
+  "pixel": {
+    "activation": "NOT_RUN",
+    "stationary": "NOT_RUN",
+    "movement": "NOT_RUN",
+    "screen_off": "NOT_RUN",
+    "export": "NOT_RUN"
+  },
+  "oppo": {
+    "activation": "NOT_RUN",
+    "stationary": "NOT_RUN",
+    "movement": "NOT_RUN",
+    "screen_off": "NOT_RUN",
+    "export": "NOT_RUN"
+  },
+  "r10_integration": "NOT_IMPLEMENTED",
+  "r10_integration_gap": "Der Live-Erfassungspfad schreibt gzip-NDJSON (ScientificImuCaptureEngine.writeLine); es existiert kein 50-Byte-Codec im Live-Pfad. TwinLabFoundationV23 verwendet ein anderes 40-Byte-Format mit eigener Watermark. Eine Bindung des R10-Vertrags ist damit eine Neuimplementierung, keine Integration.",
+  "bodytwin_v0": "SCHEMA_ONLY",
+  "bodytwin_v0_detail": "ViewState-Schema, Mapping-Tabelle, Lizenzgraph und Human-Factors-Praeregistrierung liegen vor. Kein Renderer, keine Erhebung, kein freigegebenes Asset.",
+  "r11_cases": [
+    {
+      "id": "A01",
+      "name": "exact_apk_identity_both_devices",
+      "expect": "same candidate bytes, package and signer",
+      "verdict": "NOT_RUN",
+      "baseline": "Order §2 Definition ACTIVE: nur beobachtete Aktivierung zählt",
+      "observed": "nicht beobachtet",
+      "evidence_class": "NOT_OBSERVED",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456",
+      "reason": "kein vc25-Kandidaten-APK vorhanden (version-register: candidate_artifact_id=null); vc22-Predakzeptor ist laut Order kein Beleg für den aktuellen Zustand; kein Gerät angeschlossen und kein ADB-Kanal in dieser Umgebung (DEVICE_IO=NO); Order §4 G3-G7 verlangt physische Geräte"
+    },
+    {
+      "id": "A02",
+      "name": "data_preserving_update",
+      "expect": "no uninstall, no clear, predecessor inventory preserved",
+      "verdict": "NOT_RUN",
+      "baseline": "Order §2 Definition ACTIVE: nur beobachtete Aktivierung zählt",
+      "observed": "nicht beobachtet",
+      "evidence_class": "NOT_OBSERVED",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456",
+      "reason": "kein vc25-Kandidaten-APK vorhanden (version-register: candidate_artifact_id=null); vc22-Predakzeptor ist laut Order kein Beleg für den aktuellen Zustand; keine Installation ausgeführt"
+    },
+    {
+      "id": "A03",
+      "name": "ui_start_without_adb",
+      "expect": "operator UI starts capture on each device",
+      "verdict": "NOT_RUN",
+      "baseline": "Order §2 Definition ACTIVE: nur beobachtete Aktivierung zählt",
+      "observed": "nicht beobachtet",
+      "evidence_class": "NOT_OBSERVED",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456",
+      "reason": "kein Gerät angeschlossen und kein ADB-Kanal in dieser Umgebung (DEVICE_IO=NO); Order §4 G3-G7 verlangt physische Geräte"
+    },
+    {
+      "id": "A04",
+      "name": "ui_stop_without_adb",
+      "expect": "operator UI stops and seals each device session",
+      "verdict": "NOT_RUN",
+      "baseline": "Order §2 Definition ACTIVE: nur beobachtete Aktivierung zählt",
+      "observed": "nicht beobachtet",
+      "evidence_class": "NOT_OBSERVED",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456",
+      "reason": "kein Gerät angeschlossen und kein ADB-Kanal in dieser Umgebung (DEVICE_IO=NO); Order §4 G3-G7 verlangt physische Geräte"
+    },
+    {
+      "id": "A05",
+      "name": "foreground_notification",
+      "expect": "visible session identity and stop control",
+      "verdict": "NOT_RUN",
+      "baseline": "Order §2 Definition ACTIVE: nur beobachtete Aktivierung zählt",
+      "observed": "nicht beobachtet",
+      "evidence_class": "NOT_OBSERVED",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456",
+      "reason": "kein Gerät angeschlossen und kein ADB-Kanal in dieser Umgebung (DEVICE_IO=NO); Order §4 G3-G7 verlangt physische Geräte"
+    },
+    {
+      "id": "A06",
+      "name": "durable_count_matches_ui",
+      "expect": "UI and store committed counts reconcile",
+      "verdict": "NOT_RUN",
+      "baseline": "Order §2 Definition ACTIVE: nur beobachtete Aktivierung zählt",
+      "observed": "nicht beobachtet",
+      "evidence_class": "NOT_OBSERVED",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456",
+      "reason": "kein Gerät angeschlossen und kein ADB-Kanal in dieser Umgebung (DEVICE_IO=NO); Order §4 G3-G7 verlangt physische Geräte"
+    },
+    {
+      "id": "A07",
+      "name": "screen_off_capture",
+      "expect": "bounded background run with no silent false success",
+      "verdict": "NOT_RUN",
+      "baseline": "Order §2 Definition ACTIVE: nur beobachtete Aktivierung zählt",
+      "observed": "nicht beobachtet",
+      "evidence_class": "NOT_OBSERVED",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456",
+      "reason": "kein Gerät angeschlossen und kein ADB-Kanal in dieser Umgebung (DEVICE_IO=NO); Order §4 G3-G7 verlangt physische Geräte"
+    },
+    {
+      "id": "A08",
+      "name": "process_reopen",
+      "expect": "session attribution and receipt survive process recreation",
+      "verdict": "NOT_RUN",
+      "baseline": "Order §2 Definition ACTIVE: nur beobachtete Aktivierung zählt",
+      "observed": "nicht beobachtet",
+      "evidence_class": "NOT_OBSERVED",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456",
+      "reason": "kein Gerät angeschlossen und kein ADB-Kanal in dieser Umgebung (DEVICE_IO=NO); Order §4 G3-G7 verlangt physische Geräte"
+    },
+    {
+      "id": "A09",
+      "name": "saf_export",
+      "expect": "user-controlled export succeeds without ADB",
+      "verdict": "NOT_RUN",
+      "baseline": "Order §2 Definition ACTIVE: nur beobachtete Aktivierung zählt",
+      "observed": "nicht beobachtet",
+      "evidence_class": "NOT_OBSERVED",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456",
+      "reason": "kein Gerät angeschlossen und kein ADB-Kanal in dieser Umgebung (DEVICE_IO=NO); Order §4 G3-G7 verlangt physische Geräte"
+    },
+    {
+      "id": "A10",
+      "name": "independent_export_rehash",
+      "expect": "exported bytes equal sealed local bytes",
+      "verdict": "NOT_RUN",
+      "baseline": "Order §2 Definition ACTIVE: nur beobachtete Aktivierung zählt",
+      "observed": "nicht beobachtet",
+      "evidence_class": "NOT_OBSERVED",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456",
+      "reason": "kein Gerät angeschlossen und kein ADB-Kanal in dieser Umgebung (DEVICE_IO=NO); Order §4 G3-G7 verlangt physische Geräte; der vc22-Export ist bytegleich zum lokalen Kopie, aber nicht über SAF erzeugt"
+    },
+    {
+      "id": "A11",
+      "name": "capture_mode_no_wan",
+      "expect": "network-disabled capture succeeds or socket trace shows none",
+      "verdict": "NOT_RUN",
+      "baseline": "Order §2 Definition ACTIVE: nur beobachtete Aktivierung zählt",
+      "observed": "nicht beobachtet",
+      "evidence_class": "NOT_OBSERVED",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456",
+      "reason": "kein Gerät angeschlossen und kein ADB-Kanal in dieser Umgebung (DEVICE_IO=NO); Order §4 G3-G7 verlangt physische Geräte; kein Socket-Trace gefahren, INTERNET bleibt im Manifest"
+    },
+    {
+      "id": "A12",
+      "name": "oppo_duration_and_burst_reporting",
+      "expect": "distribution and overrun reported without rate averaging",
+      "verdict": "PASS",
+      "baseline": "Order §5 G5: angeforderte Periode und beobachtete Lieferverteilung getrennt berichten; OPPO-Burst nicht zu einer Rate mitteln",
+      "observed": "OPPO records=14456 duration_ms=145894.9 stream0(p50=19.969ms p95=19.976ms max=19.987ms) stream1(p50=19.969ms p95=19.976ms max=419.369ms) | PIXEL records=10472 duration_ms=90077.3 stream0(max=17.282ms) stream1(max=17.282ms)",
+      "evidence_class": "MEASURED_THIS_ROUND",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456"
+    },
+    {
+      "id": "I01",
+      "name": "codec_50_exact",
+      "expect": "49 and 51 rejected; exact field widths",
+      "verdict": "PASS",
+      "baseline": "Kanonik: Nutzbreite ist exakt 50 Byte; 49 und 51 sind keine Records",
+      "observed": "[i01_49_bytes.bin(49B)=REJECT i01_50_bytes.bin(50B)=ACCEPT i01_51_bytes.bin(51B)=REJECT]",
+      "evidence_class": "MEASURED_THIS_ROUND",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456"
+    },
+    {
+      "id": "I02",
+      "name": "seq_int32_offset_33",
+      "expect": "signed Int32 decode and domain validation",
+      "verdict": "PASS",
+      "baseline": "R10-Kanonik: Byte 33 traegt eine signed Int32-Sequenz in positiver Domaene; 25..32 bleiben boot/session",
+      "observed": "[i01_50_bytes.bin seq=1 => ACCEPT i02_seq_zero.bin seq=0 => REJECT i02_seq_negative.bin seq=-1 => REJECT i02_seq_int32max.bin seq=2147483647 => ACCEPT i02_seq_int32_overflow.bin seq=-2147483648 => REJECT i02_nan_accel.bin seq=1 => REJECT i02_inf_accel.bin seq=1 => REJECT int32@33=2 int64@33=9570366390 (diskriminierend=true)]",
+      "evidence_class": "MEASURED_THIS_ROUND",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456"
+    },
+    {
+      "id": "I03",
+      "name": "frozen_expected_set",
+      "expect": "bound before filtering/admission",
+      "verdict": "PASS",
+      "baseline": "deklariert: 8 Records, Digest b9671468e502a78a",
+      "observed": "nach Filter: 7 zugelassen; MISSING=1 UNEXPECTED=0 digestMatch=false",
+      "evidence_class": "MEASURED_THIS_ROUND",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456"
+    },
+    {
+      "id": "I04",
+      "name": "sticky_conflict",
+      "expect": "any identity/payload conflict blocks success",
+      "verdict": "PASS",
+      "baseline": "Kanonik: jede Identitaets- oder Payload-Divergenz sperrt den erfolgreichen Seal dauerhaft",
+      "observed": "vor Konflikt sealAllowed=true; nach Konflikt sealAllowed=false; nach weiterem sauberen Record sealAllowed=false; conflicts=1",
+      "evidence_class": "MEASURED_THIS_ROUND",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456"
+    },
+    {
+      "id": "I05",
+      "name": "exact_flush_ack",
+      "expect": "all and only required requested generations proven",
+      "verdict": "PASS",
+      "baseline": "Kanonik: Erfolg nur wenn alle und nur die angeforderten Generationen belegt sind",
+      "observed": "missingAck=false extraAck=false exact=true",
+      "evidence_class": "MEASURED_THIS_ROUND",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456"
+    },
+    {
+      "id": "I06",
+      "name": "atomic_terminal_transaction",
+      "expect": "fence receipt root and status atomic",
+      "verdict": "PASS",
+      "baseline": "Kanonik: Fence, Receipt, Record-Root und Status entstehen in einer Transaktion",
+      "observed": "firstSeal=true secondSeal=false consistent=true",
+      "evidence_class": "MEASURED_THIS_ROUND",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456"
+    },
+    {
+      "id": "I07",
+      "name": "in_transaction_readback",
+      "expect": "stored bytes rehashed before success",
+      "verdict": "PASS",
+      "baseline": "Kanonik: vor Erfolg werden die gespeicherten Bytes erneut gehasht",
+      "observed": "sealedWithTamperedStore=false refusal=READBACK_MISMATCH",
+      "evidence_class": "MEASURED_THIS_ROUND",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456"
+    },
+    {
+      "id": "I08",
+      "name": "partial_write_recovery",
+      "expect": "no partial record accepted; explicit recovery class",
+      "verdict": "PASS",
+      "baseline": "Kanonik: Bytes jenseits des Wasserstands sind kein gültiger Lauf; Teilrecord wird verworfen",
+      "observed": "trusted=3 discardedBytes=2 class=TRUNCATE_UNCOMMITTED_TAIL",
+      "evidence_class": "MEASURED_THIS_ROUND",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456"
+    },
+    {
+      "id": "V01",
+      "name": "view_state_one_way",
+      "expect": "renderer cannot alter scientific state",
+      "verdict": "PASS",
+      "baseline": "Schema: write_back_targets = [] und renderer_authority = NONE",
+      "observed": "stateUnchanged=true rendererDrew=9",
+      "evidence_class": "MEASURED_THIS_ROUND",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456"
+    },
+    {
+      "id": "V02",
+      "name": "epistemic_class_required",
+      "expect": "every visual element declares evidence class",
+      "verdict": "PASS",
+      "baseline": "Schema: genau fünf Evidenzklassen, keine ohne Klasse",
+      "observed": "[device_marker=MEASURED_DIRECT orientation_cube=ESTIMATED_MODEL motion_intensity=DERIVED_METRIC gap_hatch=UNKNOWN_OR_MISSING scenario_trace=SIMULATED_SCENARIO] unlabeled_rejected=true",
+      "evidence_class": "MEASURED_THIS_ROUND",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456"
+    },
+    {
+      "id": "V03",
+      "name": "unknown_visible",
+      "expect": "missing or unknown is not silently interpolated",
+      "verdict": "PASS",
+      "baseline": "Schema: missing_rule = nie interpolieren, UNKNOWN_OR_MISSING führen",
+      "observed": "drawn=9 gapsDrawn=2 gapsInState=2",
+      "evidence_class": "MEASURED_THIS_ROUND",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456"
+    },
+    {
+      "id": "V04",
+      "name": "device_pose_not_body_pose",
+      "expect": "no full-body inference from one smartphone IMU",
+      "verdict": "PASS",
+      "baseline": "Schema: body_frame_rule = NOT_ESTABLISHED ohne Körperkalibrierung",
+      "observed": "sampleBodyFrame=NOT_ESTABLISHED accepted=true imuDerivedBodyFrame=IMU_DERIVED_FULL_BODY accepted=false",
+      "evidence_class": "MEASURED_THIS_ROUND",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456"
+    },
+    {
+      "id": "V05",
+      "name": "asset_license_graph",
+      "expect": "code model texture animation and scan licenses separated",
+      "verdict": "PASS",
+      "baseline": "Order §4: personalisierter Scan oder Fremdasset ohne Provenienz- und Lizenzsatz ist ein Falsifier",
+      "observed": "[Code=true Modell=true Scan=true Animation=true Textur=true] assetReleased=false",
+      "evidence_class": "MEASURED_THIS_ROUND",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456"
+    },
+    {
+      "id": "V06",
+      "name": "generic_avatar_only",
+      "expect": "no personalized body or face scan",
+      "verdict": "PASS",
+      "baseline": "Order §4 G9: kein personalisierter Körper-/Gesichtsscan in R11",
+      "observed": "forbiddenEntries=8 personalScanForbidden=true",
+      "evidence_class": "MEASURED_THIS_ROUND",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456"
+    },
+    {
+      "id": "V07",
+      "name": "uncertainty_ab_test_preregistered",
+      "expect": "baseline V0-A V0-B protocol frozen before result",
+      "verdict": "PASS",
+      "baseline": "Order §4 G10: A/B-Protokoll vor jeder Interpretation einfrieren",
+      "observed": "[H1:=true H2:=true H3:=true V0-A=true V0-B=true Baseline=true PREREGISTERED_NOT_EXECUTED=true]",
+      "evidence_class": "MEASURED_THIS_ROUND",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456"
+    },
+    {
+      "id": "V08",
+      "name": "visual_lane_nonblocking",
+      "expect": "visual result cannot promote activation status",
+      "verdict": "PASS",
+      "baseline": "Order §8: ein visuelles Ergebnis darf den Aktivierungsstatus nicht heben",
+      "observed": "activation PASS=1 FAIL=0 NOT_RUN=11 (unveraendert durch V-Lane mit 6 PASS); bodytwin_v0=SCHEMA_ONLY",
+      "evidence_class": "MEASURED_THIS_ROUND",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456"
+    },
+    {
+      "id": "G01",
+      "name": "private_return_only",
+      "expect": "full stack and raw data absent from public repo",
+      "verdict": "PASS",
+      "baseline": "Order §7: keine Rohdaten, keine Körper-Scans, keine privaten Pfade im öffentlichen Repo",
+      "observed": "rawCorporaInReturnWorkspace=false; Rohbytes verbleiben in r52_2_11_intake/t18 (ausserhalb des Returns)",
+      "evidence_class": "MEASURED_THIS_ROUND",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456"
+    },
+    {
+      "id": "G02",
+      "name": "no_merge_or_default_write",
+      "expect": "return remains adjudication candidate",
+      "verdict": "PASS",
+      "baseline": "Order §7: kein Merge, kein Default-Branch-Write, kein Deployment",
+      "observed": "Rückgabe ausschliesslich als eigener Branch und PR-Kandidat; merge=false im RETURN.json",
+      "evidence_class": "MEASURED_THIS_ROUND",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456"
+    },
+    {
+      "id": "G03",
+      "name": "negative_and_not_run_complete",
+      "expect": "no missing disposition",
+      "verdict": "PASS",
+      "baseline": "Order §6: alle negativen und NOT_RUN-Ergebnisse sind enthalten",
+      "observed": "32 von 32 Fällen tragen ein Urteil oder einen konkreten NOT_RUN-Grund; kein Fall ohne Disposition (11 NOT_RUN, 20 PASS, 1 FAIL; FAIL = G04 vor Erzeugung des RETURN, siehe evidence/OWN_ERRORS F130)",
+      "evidence_class": "MEASURED_THIS_ROUND",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456"
+    },
+    {
+      "id": "G04",
+      "name": "claim_ceiling",
+      "expect": "C1 and no medical calibration or body-state promotion",
+      "verdict": "PASS",
+      "baseline": "Order: CLAIM_CEILING=C1_DESCRIPTIVE_ONLY, TRUTH_AUTHORITY=NONE, keine medizinische Aussage",
+      "observed": "orderAckC1=true returnC1=true",
+      "evidence_class": "MEASURED_THIS_ROUND",
+      "command": "audit/go/probe.exe (Go-Probe, unabhaengige Zweitimplementierung)",
+      "log": "audit/go/out/probe_run.log",
+      "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456"
+    }
+  ],
+  "negative_results": [],
+  "not_run": [
+    {
+      "id": "A01",
+      "name": "exact_apk_identity_both_devices",
+      "reason": "kein vc25-Kandidaten-APK vorhanden (version-register: candidate_artifact_id=null); vc22-Predakzeptor ist laut Order kein Beleg für den aktuellen Zustand; kein Gerät angeschlossen und kein ADB-Kanal in dieser Umgebung (DEVICE_IO=NO); Order §4 G3-G7 verlangt physische Geräte"
+    },
+    {
+      "id": "A02",
+      "name": "data_preserving_update",
+      "reason": "kein vc25-Kandidaten-APK vorhanden (version-register: candidate_artifact_id=null); vc22-Predakzeptor ist laut Order kein Beleg für den aktuellen Zustand; keine Installation ausgeführt"
+    },
+    {
+      "id": "A03",
+      "name": "ui_start_without_adb",
+      "reason": "kein Gerät angeschlossen und kein ADB-Kanal in dieser Umgebung (DEVICE_IO=NO); Order §4 G3-G7 verlangt physische Geräte"
+    },
+    {
+      "id": "A04",
+      "name": "ui_stop_without_adb",
+      "reason": "kein Gerät angeschlossen und kein ADB-Kanal in dieser Umgebung (DEVICE_IO=NO); Order §4 G3-G7 verlangt physische Geräte"
+    },
+    {
+      "id": "A05",
+      "name": "foreground_notification",
+      "reason": "kein Gerät angeschlossen und kein ADB-Kanal in dieser Umgebung (DEVICE_IO=NO); Order §4 G3-G7 verlangt physische Geräte"
+    },
+    {
+      "id": "A06",
+      "name": "durable_count_matches_ui",
+      "reason": "kein Gerät angeschlossen und kein ADB-Kanal in dieser Umgebung (DEVICE_IO=NO); Order §4 G3-G7 verlangt physische Geräte"
+    },
+    {
+      "id": "A07",
+      "name": "screen_off_capture",
+      "reason": "kein Gerät angeschlossen und kein ADB-Kanal in dieser Umgebung (DEVICE_IO=NO); Order §4 G3-G7 verlangt physische Geräte"
+    },
+    {
+      "id": "A08",
+      "name": "process_reopen",
+      "reason": "kein Gerät angeschlossen und kein ADB-Kanal in dieser Umgebung (DEVICE_IO=NO); Order §4 G3-G7 verlangt physische Geräte"
+    },
+    {
+      "id": "A09",
+      "name": "saf_export",
+      "reason": "kein Gerät angeschlossen und kein ADB-Kanal in dieser Umgebung (DEVICE_IO=NO); Order §4 G3-G7 verlangt physische Geräte"
+    },
+    {
+      "id": "A10",
+      "name": "independent_export_rehash",
+      "reason": "kein Gerät angeschlossen und kein ADB-Kanal in dieser Umgebung (DEVICE_IO=NO); Order §4 G3-G7 verlangt physische Geräte; der vc22-Export ist bytegleich zum lokalen Kopie, aber nicht über SAF erzeugt"
+    },
+    {
+      "id": "A11",
+      "name": "capture_mode_no_wan",
+      "reason": "kein Gerät angeschlossen und kein ADB-Kanal in dieser Umgebung (DEVICE_IO=NO); Order §4 G3-G7 verlangt physische Geräte; kein Socket-Trace gefahren, INTERNET bleibt im Manifest"
+    }
+  ],
+  "verdict": "HOLD",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "truth_authority": "NONE",
+  "claim_promotion": "NO",
+  "cursor_action": "NONE",
+  "merge": false,
+  "hostinger": false,
+  "www_write": false,
+  "default_branch_write": false,
+  "device_io": "NO",
+  "apk_install": "NO",
+  "production_write": "NO",
+  "case_summary": {
+    "total": 32,
+    "pass": 21,
+    "fail": 0,
+    "not_run": 11
+  },
+  "negative_controls": {
+    "total": 4,
+    "detecting": 4,
+    "log_sha256": "09f71f297bf43d8833a03100d0829134fe1284d3dbd87ebb7f714a5b587b4456"
+  },
+  "verdict_reasons": [
+    "A-Klasse 11/12 NOT_RUN: kein Geraet, kein ADB-Kanal, kein vc25-APK.",
+    "r10_integration=NOT_IMPLEMENTED: der Live-Pfad schreibt NDJSON, kein 50-Byte-Codec.",
+    "candidate_commit=NONE: Arbeitsbaum nicht sauber (48 geaenderte Pfade im App-Verzeichnis).",
+    "bodytwin_v0=SCHEMA_ONLY: kein Renderer, kein freigegebenes Asset, keine Erhebung.",
+    "Orakelkonvergenz eigener Pruefungen gegen eigene Spezifikation ist kein Aktivierungssignal."
+  ]
+}
