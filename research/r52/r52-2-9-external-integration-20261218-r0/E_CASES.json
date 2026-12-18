@@ -1,0 +1,114 @@
+[
+  {
+    "id": "R9-E01",
+    "priority": "P0",
+    "reference": "D27/D28",
+    "stimulus": "Gültige, nichtleere Zwei-Stream-Fixture vollständig auf unzulässige Streams umleiten",
+    "expected": "Test muss scheitern, wenn accepted=0 oder eine Soll-ID fehlt. Gleichheit zweier Nullzähler genügt nie. Positive Kontrolle alle Sollbytes."
+  },
+  {
+    "id": "R9-E02",
+    "priority": "P0",
+    "reference": "D28",
+    "stimulus": "Unveränderte Legacy-50-Bytes, Flags 0/1, zusätzlich falsches Layout und abgeschnittenes Ende",
+    "expected": "Gültige Bytes bitgleich als 0/1 durchreichen. Ungültige Eingaben explizit bilanzieren. Keine Laufzeitkorrektur im Abnahmelauf."
+  },
+  {
+    "id": "R9-E03",
+    "priority": "P0",
+    "reference": "D27",
+    "stimulus": "Alten Commitpfad gezielt aktivieren oder neue Receipt-Funktion ausschalten",
+    "expected": "Integrationstest erkennt Umgehung. Im Positivlauf echte Batch- und Terminalbelege aus neuer Verbindung lesen."
+  },
+  {
+    "id": "R9-E04",
+    "priority": "P0",
+    "reference": "STOP",
+    "stimulus": "Fehlender Flush, ACK vor STOP, falsche Generation, alter Listener, nur ein Pflichtsensor, doppeltes ACK statt zweitem Sensor",
+    "expected": "Kein Erfolg. Nur exakt zugeordnete Bestätigungen nach STOP und Request mit geleerter Queue zulassen. Fehlende Plattform-ID über Listener-Lebensdauer und eindeutige offene Anfrage absichern."
+  },
+  {
+    "id": "R9-E05",
+    "priority": "P0",
+    "reference": "STOP",
+    "stimulus": "Offload verzögern, stillen Submit-Verlust provozieren, spätes gültiges Event vor Drain-Grenze liefern",
+    "expected": "Keine vorzeitige Barriere. Vor STOP erzeugtes gültiges Event im Drain genau einmal berücksichtigen. Grenzzeit exklusiv."
+  },
+  {
+    "id": "R9-E06",
+    "priority": "P0",
+    "reference": "IDENTITY",
+    "stimulus": "Identisches I mit identischen und danach geänderten Bytes vor und nach Commit",
+    "expected": "Retry idempotent. Bytekonflikt bleibt bis Abschluss sperrend. Nach bereits erfolgtem Abschluss Vorfall getrennt protokollieren und versiegelte Bytes erhalten."
+  },
+  {
+    "id": "R9-E07",
+    "priority": "P0",
+    "reference": "D06",
+    "stimulus": "Sieben Records in echten Transaktionen 2+1+4, ACK-Verlust bei Batch 2",
+    "expected": "Drei dauerhafte Batch-Receipts, Frontier 2/3/7, keine Duplikate. Bei Abbruch zwischen Writes sind Records, Receipt und Frontier gemeinsam alt oder neu."
+  },
+  {
+    "id": "R9-E08",
+    "priority": "P0",
+    "reference": "D18",
+    "stimulus": "BLOB bei gleicher Anzahl vor Snapshot und getrennt zwischen Prüfung und finalem Write austauschen",
+    "expected": "Fremdwrite nachweislich ausgeschlossen oder Abweichung vom vorab eingefrorenen externen Ledger erkannt. Eigener DB-Digest ist keine Sollquelle."
+  },
+  {
+    "id": "R9-E09",
+    "priority": "P0",
+    "reference": "OWNER",
+    "stimulus": "Finale Transaktion nach Eignungsprüfung ablehnen",
+    "expected": "Owner vor und nach Verweigerung beobachten. Kein terminaler Owner, kein neues Receipt oder Fence. Gültiger neuer Versuch nach behebbarer Ursache möglich."
+  },
+  {
+    "id": "R9-E10",
+    "priority": "P0",
+    "reference": "REOPEN",
+    "stimulus": "Nach Seal auf Kopien Payload, Fence, Header und Receipt jeweils einzeln verändern",
+    "expected": "Erlaubte Schreibpfade blockieren. Bei tatsächlich injizierter Korruption kein verifiziertes Reopen. Unveränderte Kopie liefert identische Receipt-Bytes."
+  },
+  {
+    "id": "R9-E11",
+    "priority": "P0",
+    "reference": "TX",
+    "stimulus": "Realer Writer blockiert BEGIN, Reader blockiert COMMIT in DELETE+FULL. Dritter Writer als Gegenkontrolle",
+    "expected": "Zielverbindung inaktiv bzw. aktiv unterscheiden. Nach Readerfreigabe genau einmal committen. JDBC und native Messung separat, data_version nur innerhalb derselben Verbindung vergleichen."
+  },
+  {
+    "id": "R9-E12",
+    "priority": "P0",
+    "reference": "RECOVERY",
+    "stimulus": "Vor und nach Commit Prozess beenden, ACK verlieren, Readback und Rollback scheitern lassen, Speicherplatz erschöpfen",
+    "expected": "Ungewissheit bis unabhängiger Neulesung als UNKNOWN behandeln. Keine blinde Wiederholung. Echte und simulierte Fehler getrennt protokollieren."
+  },
+  {
+    "id": "R9-E13",
+    "priority": "P1",
+    "reference": "D29",
+    "stimulus": "X=diag(2,4), y=(2,4), bekanntes sigma=0.1 als Algebra-Teiltest",
+    "expected": "theta=(1,1), Kovarianz diag(0.0025,0.000625). Eigenwerte von XtX nur einmal invertieren. Keine Residualschätzung bei df=0."
+  },
+  {
+    "id": "R9-E14",
+    "priority": "P1",
+    "reference": "D29",
+    "stimulus": "Korrelierte 48x12-Fixture, direkte unabhängige SVD, diagonale Spaltenskalierung und Rücktransformation",
+    "expected": "Rang 12 für vollrangige Referenz. Alle 144 Kovarianzeinträge einschließlich Offdiagonalen und PSD prüfen. Xs=XD ergibt Cov=D Cov_s D^T. Fixture-Hash vor Vergleich binden."
+  },
+  {
+    "id": "R9-E15",
+    "priority": "P1",
+    "reference": "D30",
+    "stimulus": "48x12 mit X und y mal 1e160, sigma=1e150. Zusätzlich sigma=1e-200 bei ursprünglicher Matrix",
+    "expected": "Darstellbare Varianzen über (sigma/s_i)^2 prüfen. Keine falsche Null mit SOLVED. Bei Grenze typisierter NUMERIC_LIMIT, darstellbare ungelöste Fälle als Restlücke ausweisen."
+  },
+  {
+    "id": "R9-E16",
+    "priority": "P1",
+    "reference": "D01",
+    "stimulus": "Zwei saubere Builds, absichtlich defekte Buildkopie, Wiederanlauf aus Checkpoint",
+    "expected": "Fehlerhafter Build liefert Fehlerstatus und kein altes Artefakt. Positivläufe mit identischem Quellhash und erklärten Binärdifferenzen. Original- und Adapterstatus getrennt."
+  }
+]
