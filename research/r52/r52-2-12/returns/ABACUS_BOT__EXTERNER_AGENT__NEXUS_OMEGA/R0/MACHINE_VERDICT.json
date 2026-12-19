@@ -1,0 +1,49 @@
+{
+  "object": "NEXUS_OMEGA_R52_2_12_MACHINE_VERDICT",
+  "agent": "ABACUS_BOT - EXTERNER AGENT",
+  "verdict": "HOLD",
+  "gates_closed": [],
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "truth_authority": "NONE",
+  "claim_promotion": "NO",
+  "verdict_reasons": [
+    "HOLD_R12_KG1_OPEN_IN_LIVE_PATH",
+    "HOLD_R12_ANDROID_INTEGRITY_GAP",
+    "HOLD_R12_UI_POWER_OR_LIFECYCLE_GAP"
+  ],
+  "case_summary": {"total": 48, "pass": 26, "fail": 0, "not_run": 22},
+  "kg1": {
+    "status": "CLOSED_IN_OWN_SHARED_CONTRACT",
+    "detail": "ValidateAcks ist die gemeinsame Funktion; beide Terminalpfade laufen durch sie; 7/7 K-Faelle PASS inkl. Charakterisierungskontrolle K07",
+    "live_path": "NOT_IMPLEMENTED"
+  },
+  "android_integrity": {
+    "status": "NOT_IMPLEMENTED",
+    "detail": "kein 50-Byte-Codec im Live-Pfad; NDJSON und 40-Byte-Rahmen sind Vorlaeufer, keine Aequivalenz"
+  },
+  "dual_device": {
+    "oppo": "NOT_RUN",
+    "pixel": "NOT_RUN",
+    "detail": "kein Geraet, kein ADB, kein APK"
+  },
+  "bodytwin": {
+    "status": "SCHEMA_ONLY",
+    "renderer": false,
+    "released_asset": false,
+    "preregistration": "PREREGISTERED_NOT_EXECUTED"
+  },
+  "flags": {
+    "DEVICE_IO": "NO",
+    "APK_INSTALL": "NO",
+    "PRODUCTION_WRITE": "NO",
+    "MERGE": "NO",
+    "WWW": "NO",
+    "HOSTINGER": "NO",
+    "RAW_CORPORA_IN_RETURN": "NO"
+  },
+  "r11_custody": {
+    "disposition": "PASS_SEMANTIC_WITH_CUSTODY_CAVEAT",
+    "superseding_receipt": "evidence/SUPERSEDING_RECEIPT_R52_2_11_CUSTODY.md",
+    "original_preserved": true
+  }
+}
