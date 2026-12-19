@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "object": "NEXUS_OMEGA_R52_2_15_R15_ORDER_PACKAGE_DETACHED_MANIFEST_20261219_R0",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "repository": "nexusomegac27/NEXUS-OMEGA-EVIDENCE",
+  "source_commit": "f879e8d8871f7125244f2941b19ac8ecb96b3d35",
+  "source_tree": "1d8371388985ec86cc26f0e714fa9fa3f8b18ebb",
+  "manifest_excludes_self": true,
+  "children": [
+    {"path":"research/r15/r52-2-15-physical-app-calibration-adjudication-20261219/README.md","bytes":1618,"sha256":"da0deae85bfc69558ec5f1788e9be51509c7e9a6af6cb1e91316f02fd362a799","git_blob_sha1":"7e0a8f19971542fb1dbf03bd0f64c5e8e163848c"},
+    {"path":"research/r15/r52-2-15-physical-app-calibration-adjudication-20261219/R15_GITHUB_HANDOFF_POLICY.md","bytes":1491,"sha256":"3597a62766b41cc23a1bccc9a67739a1a2b27f362d174e6dd69ff2be2d077435","git_blob_sha1":"fcc14c427ae54c4d649b3d4a2c9c245d9ec2e979"},
+    {"path":"research/r15/r52-2-15-physical-app-calibration-adjudication-20261219/orders/NEXUS_OMEGA_AXIOM_R52_2_15_R15_EXTERNAL_EXPERT_IMPLEMENTATION_AND_PHYSICAL_CALIBRATION_ADJUDICATION_ORDER_20261219_R0.md","bytes":17969,"sha256":"ef8912e5a9088f93bbd5d86bf4532845cd0e86a504cb79399a7d519e67ceb4a5","git_blob_sha1":"62f4da210610f3d72b614e87d276c9f20e99d265"},
+    {"path":"research/r15/r52-2-15-physical-app-calibration-adjudication-20261219/orders/NEXUS_OMEGA_AXIOM_R52_2_15_R15_EXTERNAL_EXPERT_IMPLEMENTATION_AND_PHYSICAL_CALIBRATION_ADJUDICATION_ORDER_20261219_R0.zip","bytes":17912,"sha256":"b46fa1db7883845831db0b6eb9f421828af552dd79428d4ba2df6747ef74d430","git_blob_sha1":"9cb44e5ddb7fae5481bd016f56a7649144a0ca69"},
+    {"path":"research/r15/r52-2-15-physical-app-calibration-adjudication-20261219/orders/NEXUS_OMEGA_AXIOM_R52_2_15_R15_EXTERNAL_EXPERT_IMPLEMENTATION_AND_PHYSICAL_CALIBRATION_ADJUDICATION_ORDER_20261219_R0.zip.sha256","bytes":188,"sha256":"610bd4eb94e7a345c0ce1944e08573eb0c0319c405c9af184ba8793b4fdf135e","git_blob_sha1":"bd3805814b16c203b99a39e16795eeafe8e67c53"},
+    {"path":"research/r15/r52-2-15-physical-app-calibration-adjudication-20261219/orders/R15_AXIOM_CHECKPOINT.md","bytes":3215,"sha256":"0243c9e7460bb20c97e49ebee249de673bab4946b13ab0db05ab775a3cbf9c04","git_blob_sha1":"e62cccc8946fb46a20b54b7943f61a72d992b917"},
+    {"path":"research/r15/r52-2-15-physical-app-calibration-adjudication-20261219/orders/R15_CASE_MATRIX.csv","bytes":2940,"sha256":"f3a28c36c866d7874776043777c250d8119765c7368526bbacd3237c0e1b25ab","git_blob_sha1":"70f481a6b8b072decf2666dc52261a8a06968e77"},
+    {"path":"research/r15/r52-2-15-physical-app-calibration-adjudication-20261219/orders/R15_EXPERT_RETURN_INSTRUCTIONS.md","bytes":1656,"sha256":"3d10f4bdbe80323d5e531fb2260ef17bbf1b275fa2c6e7103e3d35a4b82e1528","git_blob_sha1":"f4dda1ed2a4fdaf5e5260edba96c98f2b327b420"},
+    {"path":"research/r15/r52-2-15-physical-app-calibration-adjudication-20261219/orders/R15_RETURN_SCHEMA.json","bytes":3484,"sha256":"12b2403ed1473a030a6db8a8cf5577fb0a1e095ad04801b557f121eab1f5c6cc","git_blob_sha1":"71da711262df056152733c31c485501a2fcdb093"},
+    {"path":"research/r15/r52-2-15-physical-app-calibration-adjudication-20261219/orders/R15_SOURCE_REGISTER.md","bytes":1562,"sha256":"2f7ce6cb48d3d5afbc2c087998a169e862f83116f27dedb676bb92f65eb7d6ca","git_blob_sha1":"d121c30945ce00e634bf05c92fede2b7fee12850"},
+    {"path":"research/r15/r52-2-15-physical-app-calibration-adjudication-20261219/orders/README.md","bytes":776,"sha256":"520fe5ed1912c25bfebcf8603c535bedee3cc482efcf58e4117d9a3ac6491844","git_blob_sha1":"24cb3c45e47a8be1af9c0dd8edce9f86cec4e0bd"},
+    {"path":"research/r15/r52-2-15-physical-app-calibration-adjudication-20261219/orders/SHA256SUMS.txt","bytes":907,"sha256":"9e083dfe217ccc9c54d9a5bdfd21fbdf40ecd81f9c682e723abc9cb7cc5c5cbd","git_blob_sha1":"3967da9f590e73606ac19cb9ae5faa779bd773c0"},
+    {"path":"research/r15/r52-2-15-physical-app-calibration-adjudication-20261219/returns/README.md","bytes":813,"sha256":"183f207cc4755d4653e27423e4f997c421d7d4932f4d5f818f8eff2f6282705d","git_blob_sha1":"3e5fcd15b5d2c4b59c7f3e2300515ebfe04f3f85"},
+    {"path":"research/r15/r52-2-15-physical-app-calibration-adjudication-20261219/sources/R15_R1_EVIDENCE_POINTER.json","bytes":1351,"sha256":"6fea01a642df0ae7f01bc433262f096dfbfa48c9190bac90d33d68e80058bf1f","git_blob_sha1":"b386c06fd07396600aae71031e2df761e8fa7b3a"}
+  ],
+  "parent_r1_zip": {
+    "filename": "NEXUS_OMEGA_CURSOR_R52_2_14_R1_IMPLEMENTATION_EVIDENCE_CLOSURE_RETURN_20261219_R0.zip",
+    "bytes": 166902614,
+    "sha256": "5a31f90a78b8508e9b9285c4c9e46a4d621a3d83b32700a69237c122aa6ead14",
+    "github_publication": "NOT_PUBLISHED"
+  },
+  "receiver": "NEXUS_OPERATOR_AXIOM",
+  "receiver_ack": "PENDING_AXIOM_INDEPENDENT_REHASH"
+}

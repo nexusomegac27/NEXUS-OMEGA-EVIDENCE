@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "object": "NEXUS_OMEGA_R52_2_15_R15_GITHUB_SOURCE_AND_ANCHOR_RECEIPT_20261219_R0",
+  "state": "SOURCE_COMMIT_BOUND_TASK_ANCHOR_VALIDATED_FORMAT_ONLY",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "repository": "nexusomegac27/NEXUS-OMEGA-EVIDENCE",
+  "branch": "axiom/r52-2-15-r15-external-expert-order-20261219-r0",
+  "base_commit": "a0851058f4bfcf4b376628f7f362b8cfdedab80d",
+  "source_commit": "f879e8d8871f7125244f2941b19ac8ecb96b3d35",
+  "source_tree": "1d8371388985ec86cc26f0e714fa9fa3f8b18ebb",
+  "order": {
+    "object": "NEXUS_OMEGA_AXIOM_R52_2_15_R15_EXTERNAL_EXPERT_IMPLEMENTATION_AND_PHYSICAL_CALIBRATION_ADJUDICATION_ORDER_20261219_R0",
+    "path": "research/r15/r52-2-15-physical-app-calibration-adjudication-20261219/orders/NEXUS_OMEGA_AXIOM_R52_2_15_R15_EXTERNAL_EXPERT_IMPLEMENTATION_AND_PHYSICAL_CALIBRATION_ADJUDICATION_ORDER_20261219_R0.md",
+    "bytes": 17969,
+    "sha256": "ef8912e5a9088f93bbd5d86bf4532845cd0e86a504cb79399a7d519e67ceb4a5",
+    "git_blob_sha1": "62f4da210610f3d72b614e87d276c9f20e99d265"
+  },
+  "task_anchor": {
+    "object": "NEXUS_OMEGA_R52_2_15_R15_TASK_ORDER_ANCHOR_20261219_R0",
+    "bytes": 6616,
+    "sha256": "b9ece5da92cfc5910c6dd14cf6ab957d26d794888863f507d3af46f2892e089f",
+    "validator": "scripts/validate_task_anchor_norm_v1.py",
+    "validator_source_commit": "a0851058f4bfcf4b376628f7f362b8cfdedab80d",
+    "validation_state": "ANCHOR_FORMAT_VALIDATED_ONLY",
+    "actor_authorization_from_format": "NOT_ESTABLISHED",
+    "scientific_validation_from_format": "NOT_ESTABLISHED"
+  },
+  "order_zip": {
+    "bytes": 17912,
+    "sha256": "b46fa1db7883845831db0b6eb9f421828af552dd79428d4ba2df6747ef74d430",
+    "sidecar_match": true
+  },
+  "parent_r1_zip": {
+    "bytes": 166902614,
+    "sha256": "5a31f90a78b8508e9b9285c4c9e46a4d621a3d83b32700a69237c122aa6ead14",
+    "public_github_bytes": "NOT_PUBLISHED",
+    "missing_byte_policy": "SOURCE_GAP_NO_RECONSTRUCTION"
+  },
+  "external_write_slot": "NOT_ALLOCATED",
+  "return_transport": "OPERATOR_TO_AXIOM_BRIDGE",
+  "receiver": "NEXUS_OPERATOR_AXIOM",
+  "receiver_ack": "PENDING_AXIOM_INDEPENDENT_REHASH",
+  "device_execution": "NOT_AUTHORIZED",
+  "claim_promotion": false,
+  "pull_request": "PENDING_AFTER_ANCHOR_COMMIT"
+}

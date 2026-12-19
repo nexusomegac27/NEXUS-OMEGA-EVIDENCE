@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0.0",
+  "object": "NEXUS_OMEGA_R52_2_15_R15_TASK_ORDER_ANCHOR_20261219_R0",
+  "norm_id": "NEXUS_OMEGA_TASK_ANCHOR_NORM_V1",
+  "norm_class": "NEXUS_INTERNAL_BINDING_TECHNICAL_SPECIFICATION",
+  "din_status": "DIN_SPEC_92001_1_INSPIRED_NOT_DIN_ISSUED_NOT_CERTIFIED",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "origin": {
+    "operator_authority": "OPERATOR_GOVERNED_ONLY",
+    "issuer_role": "AXIOM",
+    "recipient_role": "EXTERNAL_RESEARCH_CANDIDATE_EIGHT_LANES",
+    "verified_github_actor": "nexusomegac27",
+    "predecessor_object": "NEXUS_OMEGA_AXIOM_R52_2_15_R15_EXTERNAL_EXPERT_IMPLEMENTATION_AND_PHYSICAL_CALIBRATION_ADJUDICATION_ORDER_20261219_R0",
+    "predecessor_repository": "nexusomegac27/NEXUS-OMEGA-EVIDENCE",
+    "predecessor_commit": "f879e8d8871f7125244f2941b19ac8ecb96b3d35",
+    "predecessor_path": "research/r15/r52-2-15-physical-app-calibration-adjudication-20261219/orders/NEXUS_OMEGA_AXIOM_R52_2_15_R15_EXTERNAL_EXPERT_IMPLEMENTATION_AND_PHYSICAL_CALIBRATION_ADJUDICATION_ORDER_20261219_R0.md",
+    "predecessor_bytes": 17969,
+    "predecessor_sha256": "ef8912e5a9088f93bbd5d86bf4532845cd0e86a504cb79399a7d519e67ceb4a5"
+  },
+  "delegation": {
+    "scope": "READ_ONLY_EXTERNAL_IMPLEMENTATION_AND_PHYSICAL_CALIBRATION_ADJUDICATION",
+    "allowed_actions": [
+      "READ_PUBLIC_SOURCES",
+      "REHASH_OPERATOR_SUPPLIED_R1_BYTES",
+      "INSPECT_ISOLATED_SOURCE_COPY",
+      "REPRODUCE_READ_ONLY_TESTS",
+      "INDEPENDENT_FALSIFICATION",
+      "DESIGN_NONEXECUTED_OPPO_AND_PIXEL_RUN_CARDS",
+      "OPERATOR_BRIDGE_RETURN"
+    ],
+    "prohibited_actions": [
+      "NODE_RESET",
+      "MEMORY_DELETION",
+      "GITHUB_UNAUTHORIZED_WRITE",
+      "RUNTIME_EXECUTION",
+      "CLAIM_PROMOTION",
+      "SOURCE_MUTATION",
+      "DEVICE_INSTALL_OR_CAPTURE",
+      "CALIBRATION_ADOPTION",
+      "BODYTWIN_VALIDATION",
+      "R53_START",
+      "HOSTINGER_DEPLOY",
+      "PFV_COMMIT_PUSH"
+    ],
+    "write_slot": "NOT_ALLOCATED",
+    "runtime_authorized": false,
+    "node_reset_authorized": false,
+    "claim_promotion_authorized": false
+  },
+  "mission": {
+    "question": "Does the sealed VC30 candidate satisfy the source, ownership, measurement, launch, calibration-lock and evidence gates required for an operator-authorized Oppo physical run before any Pixel run?",
+    "deliverables": [
+      "EIGHT_LANE_SOURCE_BOUND_ADJUDICATION_RETURNS",
+      "INDEPENDENT_SYNTHESIS_WITH_ONE_TERMINAL_STATE",
+      "OPPO_FIRST_AND_PIXEL_SECOND_NONEXECUTED_ACTION_CARDS",
+      "SOURCE_AND_COUNTEREVIDENCE_REGISTERS",
+      "SEALED_RETURN_ZIPS_AND_DETACHED_SHA256_SIDECARS"
+    ],
+    "falsifiers": [
+      "R1_BYTE_OR_MANIFEST_MISMATCH",
+      "SOURCE_TO_APK_BINDING_FAILURE",
+      "SECOND_PHYSICAL_LISTENER_WRITER_OR_CLOCK_OWNER",
+      "UNSAFE_OR_UNREACHABLE_OPERATOR_LAUNCH_PATH",
+      "RAW_TIME_SENSOR_IDENTITY_OR_LOSS_CONTRACT_FAILURE",
+      "CALIBRATION_AUTO_ADOPTION_OR_NON_FAIL_CLOSED_RECORD",
+      "BODYTWIN_RAW_CAPTURE_MUTATION",
+      "TEST_ORACLE_ACCEPTS_PROVEN_FALSE_IMPLEMENTATION"
+    ],
+    "acceptance_tests": [
+      "EVERY_LANE_COMPLETES_OR_REPORTS_SOURCE_GAP",
+      "ALL_MATERIAL_ASSERTIONS_HAVE_EXACT_EVIDENCE_OR_PRIMARY_SOURCE",
+      "G0_THROUGH_G6_CLOSED_BEFORE_READY_STATE",
+      "NEGATIVE_RESULTS_AND_NOT_RUN_STATES_PRESERVED",
+      "NO_C1_PROMOTION_OR_DEVICE_EXECUTION",
+      "ONE_UNAMBIGUOUS_SYNTHESIS_NEXT_ACTION"
+    ],
+    "pause_conditions": [
+      "MISSING_OR_MISMATCHED_PARENT_BYTES",
+      "UNREGISTERED_GITHUB_WRITE_REQUEST",
+      "CANONICAL_SOURCE_MUTATION_REQUIRED",
+      "DEVICE_AUTHORITY_REQUIRED",
+      "UNSOURCED_THRESHOLD_OR_RESULT_REQUIRED",
+      "PRIVACY_COPYRIGHT_OR_SECRET_RISK"
+    ],
+    "not_executed": [
+      "PHYSICAL_CAPTURE",
+      "SOFT_CALIBRATION_RUN",
+      "HARD_CALIBRATION_RUN",
+      "PIXEL_RUN",
+      "CALIBRATION_ADOPTION",
+      "BODYTWIN_VALIDATION",
+      "R53",
+      "HOSTINGER_WWW_WRITE",
+      "PFV_COMMIT_PUSH"
+    ]
+  },
+  "continuity": {
+    "anchor_id": "NEXUS_OMEGA_R52_2_15_R15_TASK_ORDER_ANCHOR_20261219_R0",
+    "rebind_mode": "DRIFT_RESET_ONLY",
+    "node_reset_prohibited": true,
+    "history_preserved": true,
+    "source_bytes_preserved": true,
+    "observations_preserved": true,
+    "checkpoints_preserved": true,
+    "runtime_state_preserved": true,
+    "drift_triggers": [
+      "ORDER_BYTE_MISMATCH",
+      "PREDECESSOR_COMMIT_OR_PATH_DRIFT",
+      "R1_EVIDENCE_IDENTITY_DRIFT",
+      "RECIPIENT_OR_GITHUB_ACTOR_SUBSTITUTION",
+      "AUTHORITY_ESCALATION",
+      "CLAIM_PROMOTION",
+      "NEGATIVE_EVIDENCE_REMOVAL"
+    ],
+    "rebind_procedure": "RELOAD_VERIFIED_ANCHOR_APPEND_DIFFERENCE_WITNESS_NO_DELETION",
+    "correction_policy": "APPEND_ONLY_SUCCESSOR"
+  },
+  "provenance": {
+    "sources": [
+      {
+        "repository": "nexusomegac27/NEXUS-OMEGA-EVIDENCE",
+        "commit": "f879e8d8871f7125244f2941b19ac8ecb96b3d35",
+        "path": "research/r15/r52-2-15-physical-app-calibration-adjudication-20261219/orders/NEXUS_OMEGA_AXIOM_R52_2_15_R15_EXTERNAL_EXPERT_IMPLEMENTATION_AND_PHYSICAL_CALIBRATION_ADJUDICATION_ORDER_20261219_R0.md",
+        "bytes": 17969,
+        "sha256": "ef8912e5a9088f93bbd5d86bf4532845cd0e86a504cb79399a7d519e67ceb4a5",
+        "source_status": "GITHUB_SOURCE_VERIFIED"
+      }
+    ],
+    "missing_source_policy": "HOLD_SCOPED_NOT_RECONSTRUCT",
+    "copyright_privacy": "PUBLIC_SAFE_ORDER_ONLY_PARENT_R1_BYTES_OPERATOR_SUPPLIED_NO_PRIVATE_RAW_DATA_IN_GITHUB",
+    "independent_rehash_required": true
+  },
+  "return_contract": {
+    "recipient": "NEXUS_OPERATOR_AXIOM",
+    "inbox_issue_url": "https://github.com/nexusomegac27/NEXUS-OMEGA-EVIDENCE/issues/93",
+    "transport_class": "OPERATOR_TO_AXIOM_BRIDGE",
+    "manifest_schema": "schema/expert-hash-handshake-v1.schema.json",
+    "receiver_ack": "PENDING_AXIOM_INDEPENDENT_REHASH",
+    "scientific_adjudication_separate": true
+  },
+  "quality_gates": {
+    "functionality_performance": [
+      "ORDER_AND_PARENT_BYTES_INDEPENDENTLY_REHASHED",
+      "SOURCE_BUILD_TEST_AND_APK_CHAIN_EXPLICITLY_ADJUDICATED",
+      "OPPO_FIRST_AND_PIXEL_SECOND_ACTION_CARDS_ARE_OPERATOR_EXECUTABLE"
+    ],
+    "robustness_stability": [
+      "NODE_RESET_DENIED",
+      "HISTORY_AND_NEGATIVE_EVIDENCE_SURVIVE_DRIFT_REBIND",
+      "MISSING_BYTES_FAIL_AS_SOURCE_GAP",
+      "UNAUTHORIZED_WRITE_AND_DEVICE_ACTIONS_FAIL_CLOSED"
+    ],
+    "traceability_comprehensibility": [
+      "PINNED_FULL_SOURCE_COMMIT_PATH_BYTES_AND_SHA256",
+      "OBSERVED_INFERRED_PROPOSED_SOURCE_GAP_NOT_RUN_REFUTED_SEPARATED",
+      "SENDER_RECEIPT_SEPARATE_FROM_AXIOM_ACK",
+      "GITHUB_IDENTITY_SEPARATE_FROM_EXPERT_ROLE"
+    ]
+  }
+}
