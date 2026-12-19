@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nexus-mobile.de/schemas/r52-2-15-r15-expert-return-r0.json",
+  "title": "NEXUS OMEGA R15 Expert Return",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "object",
+    "expert_lane",
+    "expert_identity",
+    "state",
+    "claim_ceiling",
+    "parent_zip_sha256",
+    "byte_access",
+    "intake_gate",
+    "findings",
+    "locks",
+    "terminal_recommendation"
+  ],
+  "properties": {
+    "object": {"type": "string", "minLength": 1},
+    "expert_lane": {"type": "string", "pattern": "^AI-[1-8]$"},
+    "expert_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "model", "started_at_utc", "finished_at_utc"],
+      "properties": {
+        "provider": {"type": "string"},
+        "model": {"type": "string"},
+        "started_at_utc": {"type": "string", "format": "date-time"},
+        "finished_at_utc": {"type": "string", "format": "date-time"},
+        "tools": {"type": "array", "items": {"type": "string"}},
+        "network_status": {"type": "string"}
+      }
+    },
+    "state": {
+      "enum": ["PASS_C1", "PASS_WITH_CAVEATS_C1", "HOLD_C1", "REFUTED_C1", "INCONCLUSIVE_SOURCE_GAP"]
+    },
+    "claim_ceiling": {"const": "C1_DESCRIPTIVE_ONLY"},
+    "parent_zip_sha256": {"const": "5a31f90a78b8508e9b9285c4c9e46a4d621a3d83b32700a69237c122aa6ead14"},
+    "byte_access": {"enum": ["FULL", "PARTIAL", "NONE"]},
+    "intake_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["zip_rehash", "sidecar_match", "zip_integrity", "source_snapshot_rehash", "apk_pair_verified"],
+      "properties": {
+        "zip_rehash": {"enum": ["MATCH", "MISMATCH", "NOT_AVAILABLE"]},
+        "sidecar_match": {"enum": ["MATCH", "MISMATCH", "NOT_AVAILABLE"]},
+        "zip_integrity": {"enum": ["PASS", "FAIL", "NOT_RUN"]},
+        "source_snapshot_rehash": {"enum": ["MATCH", "MISMATCH", "NOT_AVAILABLE"]},
+        "apk_pair_verified": {"enum": ["BYTE_IDENTICAL", "DIFFERENT", "NOT_SEPARATELY_PRESENT", "NOT_AVAILABLE"]}
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "disposition", "severity", "claim", "evidence"],
+        "properties": {
+          "id": {"type": "string"},
+          "disposition": {"enum": ["OBSERVED", "INFERRED", "PROPOSED", "SOURCE_GAP", "NOT_RUN", "REFUTED"]},
+          "severity": {"enum": ["INFO", "LOW", "MEDIUM", "HIGH", "CRITICAL"]},
+          "claim": {"type": "string"},
+          "evidence": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+          "counterevidence": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "locks": {
+      "type": "object",
+      "required": ["calibration_adopt", "bodytwin_validated", "r53_start", "claim_promotion"],
+      "properties": {
+        "calibration_adopt": {"const": false},
+        "bodytwin_validated": {"const": false},
+        "r53_start": {"const": false},
+        "claim_promotion": {"const": false}
+      }
+    },
+    "terminal_recommendation": {
+      "enum": [
+        "READY_FOR_OPERATOR_AUTHORIZED_OPPO_PHYSICAL_RUN_C1",
+        "READY_WITH_BOUNDED_PRE_RUN_REPAIR_C1",
+        "HOLD_SOURCE_OR_BUILD_CHAIN",
+        "HOLD_CAPTURE_OWNER_OR_LAUNCH_PATH",
+        "HOLD_MEASUREMENT_OR_CALIBRATION_CONTRACT",
+        "INCONCLUSIVE_SOURCE_GAP"
+      ]
+    }
+  }
+}

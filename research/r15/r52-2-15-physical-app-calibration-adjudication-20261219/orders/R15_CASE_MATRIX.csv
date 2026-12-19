@@ -1,0 +1,23 @@
+case_id,gate,requirement,allowed_disposition,evidence_required
+R15-G0-01,CUSTODY,R1 ZIP rehashes to declared SHA-256,"PASS|FAIL|SOURCE_GAP",Independent digest and tool output
+R15-G0-02,CUSTODY,Sidecar syntax and digest match exact ZIP,"PASS|FAIL|SOURCE_GAP",Sidecar bytes and parsed value
+R15-G0-03,CUSTODY,Source snapshot is present and matches declared digest,"PASS|FAIL|SOURCE_GAP",Independent digest
+R15-G0-04,CUSTODY,Two APK build outputs are separately present and byte-identical,"PASS|FAIL|SOURCE_GAP",Paths sizes digests byte comparison
+R15-G1-01,BUILD,Source build environment commands and APK are bound,"PASS|PARTIAL|FAIL|SOURCE_GAP",Build logs provenance and artifact hashes
+R15-G1-02,BUILD,Test evidence is fresh and bound to the built source,"PASS|PARTIAL|FAIL|SOURCE_GAP",Test logs timestamps source digest and APK binding
+R15-G2-01,CAPTURE_OWNER,Exactly one physical sensor listener owner exists,"PASS|FAIL|SOURCE_GAP",Complete listener and lifecycle census
+R15-G2-02,CAPTURE_OWNER,Second start cannot create second writer wake lock or clock anchor,"PASS|FAIL|NOT_RUN|SOURCE_GAP",Source proof and test evidence
+R15-G2-03,BODYTWIN,Bodytwin and visual probes consume read-only canonical output,"PASS|FAIL|SOURCE_GAP",Dependency and write-path analysis
+R15-G3-01,LAUNCH,Legitimate internal capture start exists with exported false,"PASS|FAIL|SOURCE_GAP",UI service call path and manifest evidence
+R15-G3-02,LAUNCH,ADB external start fails closed without weakening security,"PASS|FAIL|NOT_RUN|SOURCE_GAP",ADB receipt and manifest evidence
+R15-G4-01,MEASUREMENT,Raw samples preserve hardware timestamps units and sensor identity,"PASS|FAIL|SOURCE_GAP",Schema source tests and export mapping
+R15-G4-02,MEASUREMENT,Loss quality accuracy and clock anchors are durable,"PASS|FAIL|NOT_RUN|SOURCE_GAP",Source tests SQLite and device requirements
+R15-G4-03,MEASUREMENT,Raw and derived provenance cannot collide,"PASS|FAIL|SOURCE_GAP",Queries schema constraints and mutants
+R15-G5-01,CALIBRATION,Calibration remains candidate-only and not adopted,"PASS|FAIL|SOURCE_GAP",Source state machine and negative tests
+R15-G5-02,CALIBRATION,Wrong stale corrupt and foreign records fail closed,"PASS|FAIL|SOURCE_GAP",Mutants and persistence tests
+R15-G5-03,CALIBRATION,Soft protocol is source-backed and uncertainty-aware,"PASS|PARTIAL|FAIL",Primary sources and complete run card
+R15-G5-04,CALIBRATION,Hard protocol is source-backed and device-specific,"PASS|PARTIAL|FAIL",Primary sources and complete run card
+R15-G6-01,OPPO,Oppo run prerequisites rollback and abort criteria are complete,"PASS|PARTIAL|FAIL",Device action card
+R15-G7-01,PIXEL,Pixel run prerequisites rollback and abort criteria are complete,"PASS|PARTIAL|FAIL",Device action card
+R15-G8-01,SYNTHESIS,All findings preserve C1 and locks,"PASS|FAIL",Independent synthesis
+R15-G8-02,SYNTHESIS,One unambiguous next action is issued,"PASS|FAIL",Terminal recommendation and action card

@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "object": "NEXUS_OMEGA_R52_2_14_R1_IMPLEMENTATION_EVIDENCE_POINTER_20261219_R0",
+  "parent_object": "NEXUS_OMEGA_CURSOR_R52_2_14_R1_IMPLEMENTATION_EVIDENCE_CLOSURE_RETURN_20261219_R0",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "filename": "NEXUS_OMEGA_CURSOR_R52_2_14_R1_IMPLEMENTATION_EVIDENCE_CLOSURE_RETURN_20261219_R0.zip",
+  "bytes": 166902614,
+  "sha256": "5a31f90a78b8508e9b9285c4c9e46a4d621a3d83b32700a69237c122aa6ead14",
+  "sidecar_match": true,
+  "public_github_bytes": "NOT_PUBLISHED",
+  "supply_route": "OPERATOR_MEDIATED_EXPERT_INPUT",
+  "source_snapshot": {
+    "bytes": 4292684,
+    "sha256": "ce151d28d9659da28e2ecee7f378763e3fc83264121ea2e8fb42742b3e269c18",
+    "manifest_entries_verified_by_axiom": 236
+  },
+  "apk_pair": {
+    "files_separately_present": true,
+    "byte_identical": true,
+    "bytes_each": 23261700,
+    "sha256_each": "75f38ca8582f7588df9678ef24d02ddecedd65dae4145a998355622c7d934022"
+  },
+  "tests": {
+    "xml_suites": 48,
+    "tests": 453,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "device_execution": {
+    "oppo_vc30_install": "EVIDENCED",
+    "capture": "FAIL_CLOSED_UNEXPORTED_START",
+    "physical_calibration": "NOT_EXECUTED",
+    "pixel": "ABSENT"
+  },
+  "missing_byte_policy": "SOURCE_GAP_NO_RECONSTRUCTION",
+  "scientific_truth_from_hash": false
+}
