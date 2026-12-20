@@ -20,10 +20,11 @@ from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
-CONTRACT_ID = re.compile(r"^NEXUS_AGENT_CONTRACT_[A-Z0-9][A-Z0-9_-]{7,127}$")
+CONTRACT_ID = re.compile(r"^NEXUS_OMEGA_AGENT_CONTRACT_[A-Z0-9][A-Z0-9_-]{7,127}$")
 ALLOWED_ADAPTERS = {"GEMINI_CLI", "CODEX_ACTION", "EXTERNAL_GITHUB_AGENT"}
 PROOF_KINDS = {"SHA256_GOLDEN", "SQLITE_DATABASE", "SOURCE_PATCH", "BUILD_LOG", "TEST_LOG", "SOURCE_FILE"}
 PLACEHOLDER_MARKERS = (b"PLACEHOLDER", b"SIMULATED_EVIDENCE", b"FAKE_SQLITE", b"DUMMY_BYTES")
+TRANSIENT_HTTP = {429, 500, 502, 503, 504}
 
 
 def utc_now() -> str:
@@ -90,7 +91,7 @@ def exact_keys(obj: dict, required: set[str], optional: set[str] = frozenset(), 
 def validate_contract(contract: dict, root: Path) -> list[str]:
     errors: list[str] = []
     try:
-        exact_keys(contract, {"schema_version", "contract_id", "repository", "claim_ceiling", "order", "assets", "stages", "return_contract"})
+        exact_keys(contract, {"schema_version", "contract_id", "repository", "claim_ceiling", "identity", "execution_policy", "order", "assets", "stages", "return_contract"})
         if contract["schema_version"] != "1.0.0":
             errors.append("SCHEMA_VERSION")
         if not CONTRACT_ID.fullmatch(contract["contract_id"]):
@@ -99,6 +100,29 @@ def validate_contract(contract: dict, root: Path) -> list[str]:
             errors.append("CLAIM_CEILING")
         if contract["repository"] != "nexusomegac27/NEXUS-OMEGA-EVIDENCE":
             errors.append("REPOSITORY")
+
+        identity = contract["identity"]
+        exact_keys(identity, {"profile", "display_mark", "document_class", "object_id", "lineage_id", "revision", "sequence", "parent_object_id", "naming_profile", "detached_seal_required"}, label="IDENTITY")
+        if identity["profile"] != "NEXUS_OMEGA_DOCUMENT_IDENTITY_AND_SEAL_V1": errors.append("IDENTITY_PROFILE")
+        if identity["display_mark"] != "NEXUS Ω" or identity["document_class"] != "RUN_CONTRACT": errors.append("IDENTITY_CLASS_OR_MARK")
+        if identity["object_id"] != contract["contract_id"] or identity["detached_seal_required"] is not True: errors.append("IDENTITY_OBJECT_BINDING")
+        if identity["naming_profile"] != "ASCII_CANONICAL_UTF8_DISPLAY": errors.append("IDENTITY_NAMING_PROFILE")
+
+        policy = contract["execution_policy"]
+        exact_keys(policy, {"provider_retry", "workspace_isolation", "preflight_required"}, label="EXECUTION_POLICY")
+        retry = policy["provider_retry"]
+        exact_keys(retry, {"transient_http_statuses", "max_attempts", "backoff_seconds", "capacity_exhausted_state", "fallback_independence"}, label="PROVIDER_RETRY")
+        if set(retry["transient_http_statuses"]) != TRANSIENT_HTTP or retry["max_attempts"] != 3:
+            errors.append("PROVIDER_RETRY_POLICY")
+        if retry["capacity_exhausted_state"] != "BLOCKED_PROVIDER_CAPACITY": errors.append("PROVIDER_CAPACITY_STATE")
+        if retry["fallback_independence"] != "SAME_PROVIDER_NOT_INDEPENDENT": errors.append("FALLBACK_INDEPENDENCE")
+        if len(retry["backoff_seconds"]) != retry["max_attempts"] - 1: errors.append("BACKOFF_SHAPE")
+        workspace = policy["workspace_isolation"]
+        exact_keys(workspace, {"gradle_user_home", "gh_config_dir", "xdg_config_home", "reuse_global_user_profile"}, label="WORKSPACE_ISOLATION")
+        if any(workspace[k] != "RUNNER_TEMP" for k in ("gradle_user_home", "gh_config_dir", "xdg_config_home")) or workspace["reuse_global_user_profile"] is not False:
+            errors.append("WORKSPACE_NOT_ISOLATED")
+        required_preflight = {"ASSETS_REHASHED", "WORKSPACE_WRITABLE", "TOOLCHAIN_DISCOVERED", "PROVIDER_AUTH_PRESENT", "DISK_CAPACITY_RECORDED"}
+        if not required_preflight.issubset(set(policy["preflight_required"])): errors.append("PREFLIGHT_INCOMPLETE")
 
         order = contract["order"]
         exact_keys(order, {"object", "path", "bytes", "sha256"}, label="ORDER")
@@ -191,13 +215,15 @@ def prepare(contract_path: Path, root: Path, out: Path) -> dict:
         "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
         "scientific_truth": "NOT_ESTABLISHED",
     }
-    dump_json(out / "PREPARE_RECEIPT.json", receipt)
+    dump_json(out / "06_NEXUS_OMEGA_PREPARE_GATE.json", receipt)
     if errors:
         return receipt
     prompt = compile_prompt(contract, root)
-    (out / "AGENT_PROMPT.md").write_text(prompt, encoding="utf-8")
-    dump_json(out / "RUN_PLAN.json", {
+    (out / "00_NEXUS_OMEGA_ORDER.md").write_text(prompt, encoding="utf-8")
+    dump_json(out / "01_NEXUS_OMEGA_RUN_CONTRACT.json", contract)
+    dump_json(out / "03_NEXUS_OMEGA_EXECUTION_PLAN.json", {
         "contract_id": contract["contract_id"],
+        "omega_identity": contract["identity"],
         "order_sha256": contract["order"]["sha256"],
         "stages": contract["stages"],
         "return_directory": contract["return_contract"]["directory"],
@@ -238,7 +264,56 @@ def fetch_assets(contract_path: Path, root: Path, out: Path, token_env: str | No
                "status": "PASS" if not errors else "FAIL_CLOSED", "fetched": fetched,
                "errors": sorted(set(errors)), "recorded_at_utc": utc_now(),
                "claim_ceiling": "C1_DESCRIPTIVE_ONLY", "scientific_truth": "NOT_ESTABLISHED"}
-    dump_json(out / "ASSET_RECEIPT.json", receipt)
+    dump_json(out / "02_NEXUS_OMEGA_ASSET_MANIFEST.json", receipt)
+    return receipt
+
+
+def classify_provider_error(text: str) -> dict:
+    upper = text.upper()
+    statuses = {int(x) for x in re.findall(r"(?:HTTP\s*)?([45][0-9]{2})", upper)}
+    transient = bool(statuses & TRANSIENT_HTTP) or "UNAVAILABLE" in upper or "NO CAPACITY" in upper
+    if transient:
+        state = "RETRY_TRANSIENT_PROVIDER_CAPACITY"
+    elif "ACCESSDENIED" in upper or "ACCESS IS DENIED" in upper or "PERMISSION DENIED" in upper:
+        state = "BLOCKED_EXECUTION_ENVIRONMENT"
+    else:
+        state = "BLOCKED_PROVIDER_NONTRANSIENT"
+    return {"classification": state, "retry": transient,
+            "observed_http_statuses": sorted(statuses),
+            "scientific_counterevidence": False,
+            "claim_ceiling": "C1_DESCRIPTIVE_ONLY"}
+
+
+def environment_preflight(out: Path, require_provider_auth: bool) -> dict:
+    errors = []
+    runner_temp = Path(os.environ.get("RUNNER_TEMP", "")).resolve() if os.environ.get("RUNNER_TEMP") else None
+    paths = {}
+    for name in ("GRADLE_USER_HOME", "GH_CONFIG_DIR", "XDG_CONFIG_HOME"):
+        value = os.environ.get(name)
+        if not value:
+            errors.append("ENV_PATH_MISSING:" + name); continue
+        path = Path(value).resolve(); paths[name] = str(path)
+        if runner_temp is None or (path != runner_temp and runner_temp not in path.parents):
+            errors.append("ENV_PATH_NOT_RUNNER_TEMP:" + name)
+        try:
+            path.mkdir(parents=True, exist_ok=True)
+            probe = path / ".nexus-write-probe"; probe.write_bytes(b"NEXUS_OMEGA\n"); probe.unlink()
+        except OSError:
+            errors.append("ENV_PATH_NOT_WRITABLE:" + name)
+    tools = {name: shutil.which(name) for name in ("python", "git", "java")}
+    errors += ["TOOL_NOT_FOUND:" + name for name, value in tools.items() if not value]
+    auth = {"GEMINI_API_KEY": bool(os.environ.get("GEMINI_API_KEY")),
+            "OPENAI_API_KEY": bool(os.environ.get("OPENAI_API_KEY"))}
+    if require_provider_auth:
+        errors += ["PROVIDER_AUTH_MISSING:" + name for name, present in auth.items() if not present]
+    disk = shutil.disk_usage(out.parent if out.parent.exists() else Path.cwd())
+    receipt = {"object": "NEXUS_OMEGA_EXECUTION_ENVIRONMENT_PREFLIGHT_V1",
+               "status": "PASS" if not errors else "FAIL_CLOSED",
+               "workspace_paths": paths, "tools": tools, "provider_auth_present": auth,
+               "disk_free_bytes": disk.free, "errors": sorted(set(errors)),
+               "recorded_at_utc": utc_now(), "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+               "scientific_counterevidence": False}
+    dump_json(out, receipt)
     return receipt
 
 
@@ -356,7 +431,7 @@ def validate_return(contract_path: Path, root: Path, return_dir: Path, out: Path
         "scientific_truth": "NOT_ESTABLISHED",
         "claim_promotion": False,
     }
-    dump_json(out / "RETURN_GATE_RECEIPT.json", receipt)
+    dump_json(out / "06_NEXUS_OMEGA_EVIDENCE_GATE.json", receipt)
     return receipt
 
 
@@ -369,11 +444,25 @@ def parser() -> argparse.ArgumentParser:
     f.add_argument("--contract", type=Path, required=True); f.add_argument("--root", type=Path, default=Path.cwd()); f.add_argument("--out", type=Path, required=True); f.add_argument("--token-env")
     b = sp.add_parser("validate-return")
     b.add_argument("--contract", type=Path, required=True); b.add_argument("--root", type=Path, default=Path.cwd()); b.add_argument("--return-dir", type=Path, required=True); b.add_argument("--out", type=Path, required=True)
+    c = sp.add_parser("classify-provider-error")
+    c.add_argument("--error-file", type=Path, required=True); c.add_argument("--github-output", type=Path)
+    e = sp.add_parser("preflight")
+    e.add_argument("--out", type=Path, required=True); e.add_argument("--require-provider-auth", action="store_true")
     return p
 
 
 def main() -> int:
     ns = parser().parse_args()
+    if ns.command == "classify-provider-error":
+        result = classify_provider_error(ns.error_file.read_text(encoding="utf-8", errors="replace"))
+        if ns.github_output:
+            with ns.github_output.open("a", encoding="utf-8") as handle:
+                handle.write("retry=" + str(result["retry"]).lower() + "\n")
+                handle.write("classification=" + result["classification"] + "\n")
+        print(json.dumps(result, sort_keys=True)); return 0
+    if ns.command == "preflight":
+        result = environment_preflight(ns.out, ns.require_provider_auth)
+        print(json.dumps(result, sort_keys=True)); return 0 if result["status"] == "PASS" else 1
     if ns.command == "prepare": result = prepare(ns.contract, ns.root.resolve(), ns.out)
     elif ns.command == "fetch-assets": result = fetch_assets(ns.contract, ns.root.resolve(), ns.out, ns.token_env)
     else: result = validate_return(ns.contract, ns.root.resolve(), ns.return_dir, ns.out)

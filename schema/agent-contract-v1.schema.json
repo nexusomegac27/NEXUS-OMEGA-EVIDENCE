@@ -4,12 +4,56 @@
   "title": "NEXUS OMEGA GitHub Agent Contract v1",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "contract_id", "repository", "claim_ceiling", "order", "assets", "stages", "return_contract"],
+  "required": ["schema_version", "contract_id", "repository", "claim_ceiling", "identity", "execution_policy", "order", "assets", "stages", "return_contract"],
   "properties": {
     "schema_version": {"const": "1.0.0"},
-    "contract_id": {"type": "string", "pattern": "^NEXUS_AGENT_CONTRACT_[A-Z0-9][A-Z0-9_-]{7,127}$"},
+    "contract_id": {"type": "string", "pattern": "^NEXUS_OMEGA_AGENT_CONTRACT_[A-Z0-9][A-Z0-9_-]{7,127}$"},
     "repository": {"const": "nexusomegac27/NEXUS-OMEGA-EVIDENCE"},
     "claim_ceiling": {"const": "C1_DESCRIPTIVE_ONLY"},
+    "identity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["profile", "display_mark", "document_class", "object_id", "lineage_id", "revision", "sequence", "parent_object_id", "naming_profile", "detached_seal_required"],
+      "properties": {
+        "profile": {"const": "NEXUS_OMEGA_DOCUMENT_IDENTITY_AND_SEAL_V1"},
+        "display_mark": {"const": "NEXUS Ω"},
+        "document_class": {"const": "RUN_CONTRACT"},
+        "object_id": {"type": "string", "pattern": "^NEXUS_OMEGA_AGENT_CONTRACT_[A-Z0-9][A-Z0-9_-]{7,127}$"},
+        "lineage_id": {"type": "string", "minLength": 1},
+        "revision": {"type": "string", "pattern": "^R[0-9]+$"},
+        "sequence": {"type": "integer", "minimum": 0},
+        "parent_object_id": {"type": "string", "minLength": 1},
+        "naming_profile": {"const": "ASCII_CANONICAL_UTF8_DISPLAY"},
+        "detached_seal_required": {"const": true}
+      }
+    },
+    "execution_policy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["provider_retry", "workspace_isolation", "preflight_required"],
+      "properties": {
+        "provider_retry": {
+          "type": "object", "additionalProperties": false,
+          "required": ["transient_http_statuses", "max_attempts", "backoff_seconds", "capacity_exhausted_state", "fallback_independence"],
+          "properties": {
+            "transient_http_statuses": {"type": "array", "uniqueItems": true, "items": {"type": "integer"}},
+            "max_attempts": {"const": 3},
+            "backoff_seconds": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0}},
+            "capacity_exhausted_state": {"const": "BLOCKED_PROVIDER_CAPACITY"},
+            "fallback_independence": {"const": "SAME_PROVIDER_NOT_INDEPENDENT"}
+          }
+        },
+        "workspace_isolation": {
+          "type": "object", "additionalProperties": false,
+          "required": ["gradle_user_home", "gh_config_dir", "xdg_config_home", "reuse_global_user_profile"],
+          "properties": {
+            "gradle_user_home": {"const": "RUNNER_TEMP"},
+            "gh_config_dir": {"const": "RUNNER_TEMP"},
+            "xdg_config_home": {"const": "RUNNER_TEMP"},
+            "reuse_global_user_profile": {"const": false}
+          }
+        },
+        "preflight_required": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+      }
+    },
     "order": {"$ref": "#/$defs/boundRepositoryObject"},
     "assets": {"type": "array", "items": {"$ref": "#/$defs/asset"}},
     "stages": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/stage"}},
