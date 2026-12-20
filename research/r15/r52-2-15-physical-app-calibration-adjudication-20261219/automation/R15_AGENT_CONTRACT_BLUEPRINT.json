@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "contract_id": "NEXUS_AGENT_CONTRACT_R15_ANTIGRAVITY_BLUEPRINT_20261220_R0",
+  "repository": "nexusomegac27/NEXUS-OMEGA-EVIDENCE",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "order": {
+    "object": "NEXUS_OMEGA_AXIOM_R52_2_15_R15_EXTERNAL_EXPERT_IMPLEMENTATION_AND_PHYSICAL_CALIBRATION_ADJUDICATION_ORDER_20261219_R0",
+    "path": "research/r15/r52-2-15-physical-app-calibration-adjudication-20261219/orders/NEXUS_OMEGA_AXIOM_R52_2_15_R15_EXTERNAL_EXPERT_IMPLEMENTATION_AND_PHYSICAL_CALIBRATION_ADJUDICATION_ORDER_20261219_R0.md",
+    "bytes": 17969,
+    "sha256": "ef8912e5a9088f93bbd5d86bf4532845cd0e86a504cb79399a7d519e67ceb4a5"
+  },
+  "assets": [
+    {
+      "asset_id": "R15_ORDER_SOURCE",
+      "transport": "GITHUB_REPOSITORY_FILE",
+      "uri": "research/r15/r52-2-15-physical-app-calibration-adjudication-20261219/orders/NEXUS_OMEGA_AXIOM_R52_2_15_R15_EXTERNAL_EXPERT_IMPLEMENTATION_AND_PHYSICAL_CALIBRATION_ADJUDICATION_ORDER_20261219_R0.md",
+      "filename": "R15_ORDER.md",
+      "bytes": 17969,
+      "sha256": "ef8912e5a9088f93bbd5d86bf4532845cd0e86a504cb79399a7d519e67ceb4a5",
+      "required": true
+    }
+  ],
+  "stages": [
+    {
+      "sequence": 1,
+      "stage_id": "R15_AI1_AI7_EXPERT_EXECUTION",
+      "role": "AI-1_TO_AI-7",
+      "provider_adapter": "GEMINI_CLI",
+      "provider_instance": "gemini-r15-expert-instance-1",
+      "depends_on": [],
+      "objective": "Execute source-bound expert lanes against the real declared subjects and preserve negative evidence.",
+      "required_outputs": ["provider-return/gemini/GEMINI_SUMMARY.md", "provider-return/gemini/source-bound-evidence"]
+    },
+    {
+      "sequence": 2,
+      "stage_id": "R15_AI8_INDEPENDENT_SYNTHESIS",
+      "role": "AI-8_SYNTHESIS",
+      "provider_adapter": "CODEX_ACTION",
+      "provider_instance": "codex-r15-synthesis-instance-1",
+      "depends_on": ["R15_AI1_AI7_EXPERT_EXECUTION"],
+      "objective": "Independently falsify the expert return, bind real source/build/test evidence and issue one terminal C1 result.",
+      "required_outputs": ["provider-return/RETURN.json", "provider-return/SHA256SUMS.txt"]
+    }
+  ],
+  "return_contract": {
+    "directory": "provider-return",
+    "completion_file": "RETURN.json",
+    "manifest_file": "SHA256SUMS.txt",
+    "required_files": ["RETURN.json", "SHA256SUMS.txt", "fix.patch", "build.log", "tests.log", "golden.txt", "evidence.sqlite"],
+    "source_closure_requires": ["SOURCE_PATCH", "BUILD_LOG", "TEST_LOG"]
+  }
+}
