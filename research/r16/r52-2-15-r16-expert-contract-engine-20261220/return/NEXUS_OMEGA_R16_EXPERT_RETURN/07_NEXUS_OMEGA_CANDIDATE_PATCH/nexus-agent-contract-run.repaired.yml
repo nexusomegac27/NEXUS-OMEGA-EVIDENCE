@@ -1,0 +1,284 @@
+name: NEXUS agent contract run
+
+on:
+  workflow_dispatch:
+    inputs:
+      contract_path:
+        description: Repository-relative path to one immutable agent contract
+        required: true
+        type: string
+      execute_providers:
+        description: Run Gemini expert lanes followed by independent Codex synthesis
+        required: true
+        default: false
+        type: boolean
+  repository_dispatch:
+    types: [nexus-agent-contract-v1]
+  pull_request:
+    paths:
+      - 'schema/agent-contract-v1.schema.json'
+      - 'schema/omega-document-seal-v1.schema.json'
+      - 'scripts/nexus_agent_contract.py'
+      - 'scripts/nexus_omega_seal.py'
+      - 'tests/test_nexus_agent_contract.py'
+      - 'tests/test_nexus_omega_seal.py'
+      - 'docs/governance/NEXUS_OMEGA_DOCUMENT_IDENTITY_AND_SEAL_V1.md'
+      - '.github/workflows/nexus-agent-contract-run.yml'
+      - 'research/r15/**/automation/**'
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+concurrency:
+  group: nexus-agent-contract-${{ inputs.contract_path || github.event.client_payload.contract_path || github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  contract-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      CONTRACT_PATH: ${{ inputs.contract_path || github.event.client_payload.contract_path || 'research/r15/r52-2-15-physical-app-calibration-adjudication-20261219/automation/R15_AGENT_CONTRACT_BLUEPRINT.json' }}
+      EXECUTE_PROVIDERS: ${{ inputs.execute_providers || github.event.client_payload.execute_providers || 'false' }}
+    steps:
+      - name: Check out immutable contract source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Provision runner-temp workspace directories
+        run: |
+          cat >> "$GITHUB_ENV" <<EOF
+          GRADLE_USER_HOME=${RUNNER_TEMP}/nexus-gradle-home
+          GH_CONFIG_DIR=${RUNNER_TEMP}/nexus-gh-config
+          XDG_CONFIG_HOME=${RUNNER_TEMP}/nexus-xdg-config
+          EOF
+          mkdir -p "$RUNNER_TEMP/nexus-gradle-home" "$RUNNER_TEMP/nexus-gh-config" "$RUNNER_TEMP/nexus-xdg-config"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run contract negative fixtures
+        run: python -m unittest tests.test_nexus_agent_contract tests.test_nexus_omega_seal -v
+
+      - name: Preflight isolated execution environment
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          args=()
+          if [[ "$EXECUTE_PROVIDERS" == "true" ]]; then args+=(--require-provider-auth); fi
+          python scripts/nexus_agent_contract.py preflight \
+            --out .nexus-run/02_NEXUS_OMEGA_ENVIRONMENT_PREFLIGHT.json "${args[@]}"
+
+      - name: Compile causal run plan
+        run: |
+          python scripts/nexus_agent_contract.py prepare \
+            --root . --contract "$CONTRACT_PATH" --out .nexus-run
+
+      - name: Fetch and independently rehash GitHub assets
+        env:
+          NEXUS_EVIDENCE_TOKEN: ${{ secrets.NEXUS_EVIDENCE_TOKEN }}
+        run: |
+          python scripts/nexus_agent_contract.py fetch-assets \
+            --root . --contract "$CONTRACT_PATH" --out .nexus-run/assets \
+            --token-env NEXUS_EVIDENCE_TOKEN
+
+      - name: Run Gemini expert stages — attempt 1
+        if: env.EXECUTE_PROVIDERS == 'true'
+        id: gemini_1
+        continue-on-error: true
+        uses: google-github-actions/run-gemini-cli@9cf9fde495d46c76c738de06b5dcbc322260e65b
+        env:
+          GEMINI_CLI_TRUST_WORKSPACE: 'true'
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          prompt: >-
+            Read .nexus-run/00_NEXUS_OMEGA_ORDER.md and the byte-verified assets in
+            .nexus-run/assets. Execute only stages whose provider_adapter is
+            GEMINI_CLI, in sequence. Inspect the real bound subjects. Write
+            machine-readable evidence under provider-return/gemini/. Do not
+            claim AI-8 independence and do not close source defects using a
+            replacement model or placeholder bytes.
+          upload_artifacts: false
+
+      - name: Classify Gemini attempt 1 failure
+        if: env.EXECUTE_PROVIDERS == 'true' && steps.gemini_1.outcome == 'failure'
+        id: classify_1
+        env:
+          PROVIDER_ERROR: ${{ steps.gemini_1.outputs.error }}
+        run: |
+          mkdir -p .nexus-run/incidents
+          printf '%s\n' "$PROVIDER_ERROR" > .nexus-run/incidents/gemini-attempt-1.txt
+          python scripts/nexus_agent_contract.py classify-provider-error \
+            --error-file .nexus-run/incidents/gemini-attempt-1.txt \
+            --github-output "$GITHUB_OUTPUT"
+
+      - name: Backoff and quarantine Gemini attempt 1
+        if: steps.classify_1.outputs.retry == 'true'
+        run: |
+          mkdir -p .nexus-run/failed-attempts
+          if [[ -d provider-return/gemini ]]; then mv provider-return/gemini .nexus-run/failed-attempts/gemini-1; fi
+          sleep 20
+
+      - name: Run Gemini expert stages — attempt 2
+        if: steps.classify_1.outputs.retry == 'true'
+        id: gemini_2
+        continue-on-error: true
+        uses: google-github-actions/run-gemini-cli@9cf9fde495d46c76c738de06b5dcbc322260e65b
+        env:
+          GEMINI_CLI_TRUST_WORKSPACE: 'true'
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          gemini_model: ${{ vars.NEXUS_GEMINI_PRIMARY_MODEL }}
+          prompt: >-
+            Retry the exact contract in .nexus-run/00_NEXUS_OMEGA_ORDER.md after a
+            transient provider incident. Use only byte-verified .nexus-run/assets,
+            execute GEMINI_CLI stages in causal order, and write real evidence to
+            provider-return/gemini/. Do not claim AI-8 independence, use placeholder
+            bytes, or substitute a provider-authored model for the bound source.
+          upload_artifacts: false
+
+      - name: Classify Gemini attempt 2 failure
+        if: steps.gemini_2.outcome == 'failure'
+        id: classify_2
+        env:
+          PROVIDER_ERROR: ${{ steps.gemini_2.outputs.error }}
+        run: |
+          printf '%s\n' "$PROVIDER_ERROR" > .nexus-run/incidents/gemini-attempt-2.txt
+          python scripts/nexus_agent_contract.py classify-provider-error \
+            --error-file .nexus-run/incidents/gemini-attempt-2.txt \
+            --github-output "$GITHUB_OUTPUT"
+
+      - name: Backoff and quarantine Gemini attempt 2
+        if: steps.classify_2.outputs.retry == 'true'
+        run: |
+          if [[ -d provider-return/gemini ]]; then mv provider-return/gemini .nexus-run/failed-attempts/gemini-2; fi
+          sleep 60
+
+      - name: Run Gemini expert stages — attempt 3 with configured fallback
+        if: steps.classify_2.outputs.retry == 'true'
+        id: gemini_3
+        continue-on-error: true
+        uses: google-github-actions/run-gemini-cli@9cf9fde495d46c76c738de06b5dcbc322260e65b
+        env:
+          GEMINI_CLI_TRUST_WORKSPACE: 'true'
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          gemini_model: ${{ vars.NEXUS_GEMINI_FALLBACK_MODEL }}
+          prompt: >-
+            Final capacity fallback for the same provider and contract. Read
+            .nexus-run/00_NEXUS_OMEGA_ORDER.md and byte-verified assets, execute only
+            GEMINI_CLI stages, and write source-bound evidence under
+            provider-return/gemini/. This fallback remains the same provider for
+            independence counting and may not certify AI-8.
+          upload_artifacts: false
+
+      - name: Resolve Gemini attempt state
+        if: env.EXECUTE_PROVIDERS == 'true'
+        id: gemini_final
+        env:
+          OUTCOME_1: ${{ steps.gemini_1.outcome }}
+          OUTCOME_2: ${{ steps.gemini_2.outcome }}
+          OUTCOME_3: ${{ steps.gemini_3.outcome }}
+          SUMMARY_1: ${{ steps.gemini_1.outputs.summary }}
+          SUMMARY_2: ${{ steps.gemini_2.outputs.summary }}
+          SUMMARY_3: ${{ steps.gemini_3.outputs.summary }}
+        run: |
+          mkdir -p provider-return/gemini
+          if [[ "$OUTCOME_1" == "success" ]]; then summary="$SUMMARY_1"; attempt=1
+          elif [[ "$OUTCOME_2" == "success" ]]; then summary="$SUMMARY_2"; attempt=2
+          elif [[ "$OUTCOME_3" == "success" ]]; then summary="$SUMMARY_3"; attempt=3
+          else
+            echo 'success=false' >> "$GITHUB_OUTPUT"
+            printf '%s\n' 'BLOCKED_PROVIDER_CAPACITY_OR_NONTRANSIENT_ERROR' > provider-return/gemini/PROVIDER_BLOCKED.txt
+            exit 0
+          fi
+          printf '%s\n' "$summary" > provider-return/gemini/05_NEXUS_OMEGA_PROVIDER_RETURN.md
+          echo 'success=true' >> "$GITHUB_OUTPUT"
+          echo "attempt=$attempt" >> "$GITHUB_OUTPUT"
+
+      - name: Bind Gemini output for independent synthesis
+        if: steps.gemini_final.outputs.success == 'true'
+        run: |
+          cp .nexus-run/00_NEXUS_OMEGA_ORDER.md .nexus-run/CODEX_SYNTHESIS_PROMPT.md
+          printf '%s\n' \
+            '' \
+            '## Independent AI-8 execution' \
+            '' \
+            'Execute only stages whose provider_adapter is CODEX_ACTION. Independently inspect' \
+            'the bound source and provider-return/gemini/. Then create the complete declared' \
+            'return directory, including RETURN.json and SHA256SUMS.txt. A CLOSED source defect' \
+            'requires an actual source diff plus real build and test logs. Recompute every' \
+            'golden hash and verify every SQLite proof as a real database. Never convert a' \
+            'provider summary or hash match into scientific truth.' \
+            >> .nexus-run/CODEX_SYNTHESIS_PROMPT.md
+
+      - name: Run independent Codex synthesis
+        if: steps.gemini_final.outputs.success == 'true'
+        uses: openai/codex-action@72a8252ca7bc8723ad872daa57b92783c378dc11
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          prompt-file: .nexus-run/CODEX_SYNTHESIS_PROMPT.md
+          output-file: provider-return/CODEX_FINAL_MESSAGE.md
+          sandbox: workspace-write
+          safety-strategy: drop-sudo
+
+      - name: Validate provider return against real evidence gates
+        if: env.EXECUTE_PROVIDERS == 'true'
+        id: gate
+        shell: bash
+        run: |
+          set +e
+          python scripts/nexus_agent_contract.py validate-return \
+            --root . --contract "$CONTRACT_PATH" \
+            --return-dir provider-return --out .nexus-run/gate
+          code=$?
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Seal run bundle
+        if: always()
+        run: |
+          mkdir -p .nexus-run/bundle
+          cp -a .nexus-run/*.json .nexus-run/*.md .nexus-run/bundle/ 2>/dev/null || true
+          cp -a .nexus-run/gate .nexus-run/bundle/ 2>/dev/null || true
+          cp -a provider-return .nexus-run/bundle/ 2>/dev/null || true
+          (cd .nexus-run/bundle && find . -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+          (cd .nexus-run && zip -qr 08_NEXUS_OMEGA_RUN_BUNDLE.zip bundle)
+          python scripts/nexus_omega_seal.py create \
+            --subject .nexus-run/08_NEXUS_OMEGA_RUN_BUNDLE.zip \
+            --document-class RUN_BUNDLE \
+            --object-id NEXUS_OMEGA_AGENT_RUN_${GITHUB_RUN_ID} \
+            --lineage-id NEXUS_OMEGA_AGENT_RUN_LINEAGE \
+            --revision R0 --sequence 8 --producer GITHUB_ACTIONS \
+            --parent-object-id NEXUS_OMEGA_AGENT_CONTRACT \
+            --out .nexus-run/07_NEXUS_OMEGA_FINAL_SEAL.json \
+            --markdown-out .nexus-run/07_NEXUS_OMEGA_FINAL_SEAL.md
+
+      - name: Upload complete run evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexus-agent-contract-${{ github.run_id }}
+          path: |
+            .nexus-run/08_NEXUS_OMEGA_RUN_BUNDLE.zip
+            .nexus-run/07_NEXUS_OMEGA_FINAL_SEAL.json
+            .nexus-run/07_NEXUS_OMEGA_FINAL_SEAL.md
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Attest passing run bundle
+        if: env.EXECUTE_PROVIDERS == 'true' && steps.gate.outputs.exit_code == '0'
+        uses: actions/attest@v4
+        with:
+          subject-path: .nexus-run/08_NEXUS_OMEGA_RUN_BUNDLE.zip
+
+      - name: Enforce final gate
+        if: env.EXECUTE_PROVIDERS == 'true' && steps.gate.outputs.exit_code != '0'
+        run: exit 1

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "profile": "NEXUS_OMEGA_DOCUMENT_IDENTITY_AND_SEAL_V1",
+  "object_id": "NEXUS_OMEGA_R16_EXPERT_RETURN_RUN_BUNDLE",
+  "lineage_id": "NEXUS_OMEGA_R16_EXPERT_RETURN_LINEAGE",
+  "revision": "R0",
+  "sequence": 13,
+  "instance_id": "NEXUS_OMEGA_R16_EXPERT_RETURN_RUN_BUNDLE:R0:13",
+  "document_class": "RUN_BUNDLE",
+  "ascii_mark": "NEXUS_OMEGA",
+  "display_mark": "NEXUS Ω",
+  "producer": "Vibe (Mistral) external scientific-neutral expert; execution account nexusomegac27 on explicit operator instruction",
+  "recorded_at_utc": "2026-12-20T12:10:46Z",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "scientific_truth": "NOT_ESTABLISHED_BY_SEAL",
+  "signature_status": "DETACHED_HASH_SEAL_NOT_DIGITAL_SIGNATURE",
+  "subject": {
+    "name": "NEXUS_OMEGA_R16_EXPERT_RETURN.zip",
+    "bytes": 86891,
+    "sha256": "40993a92460a8d3bae44656b4250eb442c660ad42d13f9bbba7e3b2e168f5a77"
+  },
+  "parent": {
+    "object_id": "NEXUS_OMEGA_R16_EXPERT_RETURN_IDENTITY:R0:4",
+    "sha256": "7b6a3938ba3447a4e2d18b82b2a19a8f161ae459ba31fc42a364a5684f6652a6"
+  },
+  "seal_sha256": "1b3b06f6ba5b7dba396b45f79172b0cfcf6bcead6d70add5ff346f82226ece52"
+}

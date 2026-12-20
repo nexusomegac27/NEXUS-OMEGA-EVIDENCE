@@ -1,0 +1,28 @@
+--- a/nexus-agent-contract-run.yml
++++ b/nexus-agent-contract-run.yml
+@@ -42,9 +42,6 @@
+     env:
+       CONTRACT_PATH: ${{ inputs.contract_path || github.event.client_payload.contract_path || 'research/r15/r52-2-15-physical-app-calibration-adjudication-20261219/automation/R15_AGENT_CONTRACT_BLUEPRINT.json' }}
+       EXECUTE_PROVIDERS: ${{ inputs.execute_providers || github.event.client_payload.execute_providers || 'false' }}
+-      GRADLE_USER_HOME: ${{ runner.temp }}/nexus-gradle-home
+-      GH_CONFIG_DIR: ${{ runner.temp }}/nexus-gh-config
+-      XDG_CONFIG_HOME: ${{ runner.temp }}/nexus-xdg-config
+     steps:
+       - name: Check out immutable contract source
+         uses: actions/checkout@v4
+@@ -52,6 +49,15 @@
+           fetch-depth: 1
+           persist-credentials: false
+ 
++      - name: Provision runner-temp workspace directories
++        run: |
++          cat >> "$GITHUB_ENV" <<EOF
++          GRADLE_USER_HOME=${RUNNER_TEMP}/nexus-gradle-home
++          GH_CONFIG_DIR=${RUNNER_TEMP}/nexus-gh-config
++          XDG_CONFIG_HOME=${RUNNER_TEMP}/nexus-xdg-config
++          EOF
++          mkdir -p "$RUNNER_TEMP/nexus-gradle-home" "$RUNNER_TEMP/nexus-gh-config" "$RUNNER_TEMP/nexus-xdg-config"
++
+       - name: Set up Python
+         uses: actions/setup-python@v5
+         with:

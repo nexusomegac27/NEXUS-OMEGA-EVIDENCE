@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0.0",
+  "profile": "NEXUS_OMEGA_R16_CONTINUITY_V1",
+  "time_anchor": "2026-12-20T11:42:32Z",
+  "lineage_id": "NEXUS_OMEGA_R16_EXPERT_RETURN_LINEAGE",
+  "regeneration_history": [
+    {
+      "instance": "NEXUS_OMEGA_R16_EXPERT_RETURN_IDENTITY:R0:1",
+      "status": "SUPERSEDED",
+      "note": "Vorverifikatorischer Entwurf, ersetzt durch :R0:2"
+    },
+    {
+      "instance": "NEXUS_OMEGA_R16_EXPERT_RETURN_IDENTITY:R0:2",
+      "status": "LOST",
+      "manifest_sha256": "971c1e6b1014118f4ac8c919a9ee3266b99147279b5f6c356d287936efa66e4f",
+      "manifest_bytes": 1731,
+      "identity_seal_sha256": "2a720cd43356d7a7a922ef9b9daf257359b125fab621b1137767f398dd9be979",
+      "zip_sha256": "290f21617bd54eeff9c950d9b6f5cf10ebf10366a877c1b991e3c0d617d3120d",
+      "zip_bytes": 100197,
+      "note": "Nach vollständiger Hash-Verifikation (16/16) und gegenläufiger ZIP-Prüfung durch Umgebungsfehler verloren (R16-E01/R16-F17)"
+    },
+    {
+      "instance": "NEXUS_OMEGA_R16_EXPERT_RETURN_IDENTITY:R0:3",
+      "status": "PARTIALLY_PUBLISHED_THEN_LOST",
+      "batch1_commit": "c5fa9d00b986714a4028aa83b4bcaf3c5641d2b1",
+      "published_files": [
+        "00_NEXUS_OMEGA_EXECUTIVE.md",
+        "01_NEXUS_OMEGA_HANDSHAKE.txt",
+        "02_NEXUS_OMEGA_IDENTITY.json",
+        "03_NEXUS_OMEGA_SOURCE_REGISTER.md",
+        "04_NEXUS_OMEGA_FINDINGS.csv",
+        "05_NEXUS_OMEGA_ARCHITECTURE.md",
+        "06_NEXUS_OMEGA_COUNTEREVIDENCE.md"
+      ],
+      "manifest_sha256": "b145811dfcc2353f7554c334d10bf8a032124ad362875eb8aa5e3b7cf41391cb",
+      "manifest_bytes": 1741,
+      "identity_seal_sha256": "15d7a7ffb47b260e163e03e12f638877fd41f2ff35a0b4b1a01b07615400920f",
+      "zip_sha256": "be7fe77e793cf3eb6b6762b6002745744f96be33bb3a5e4162c5898f114711f8",
+      "zip_bytes": 80965,
+      "note": "Batch 1 (00-06) publiziert; Batch 2 (07-10, Manifest, Identity) vor dem Push verloren (R16-E02); Dateimenge nicht byte-exakt reproduzierbar"
+    },
+    {
+      "instance": "NEXUS_OMEGA_R16_EXPERT_RETURN_IDENTITY:R0:4",
+      "status": "CURRENT",
+      "note": "Identität als Sequenz :R0:4 neu ausgestellt: neues Manifest, neues Identity-Siegel, RUN_BUNDLE-Siegel mit parent = Identity :R0:4; publizierte :R0:3-Hashes bleiben historische Fakten"
+    }
+  ],
+  "incidents": [
+    {
+      "id": "R16-E01",
+      "subject": "Erster Umgebungsdatenverlust",
+      "description": "Verlust des verifizierten :R0:2-Stands (Verzeichnisverlust zwischen Arbeitsschritten nach overwrite-Schreibfehlern der Sandbox); dokumentiert als R16-F17"
+    },
+    {
+      "id": "R16-E02",
+      "subject": "Zweiter Umgebungsdatenverlust",
+      "description": "Verlust des :R0:3-Arbeitsstands (12 Batch-2-Dateien inklusive sämtlicher Prosa) vor dem Batch-2-Push; nur Batch 1 (00-06) war publiziert"
+    },
+    {
+      "id": "R16-E03",
+      "subject": "Sandbox-Writer-Degradation",
+      "description": "Geschachtelte JSON-Felder gingen bei Schreibvorgängen der Ausführungsumgebung verloren; Abhilfe: vollständiger Wiederaufbau in einem einzelnen Programm"
+    },
+    {
+      "id": "R16-E04",
+      "subject": "Stale-Replay-Lesezugriffe",
+      "description": "Replay-Cache lieferte veraltete Dateiinhalte; Abhilfe: bytegenaue Verifikation über Git-Blob-SHA-1 nach jedem Abruf"
+    },
+    {
+      "id": "R16-E05",
+      "subject": "Connector-Präfix",
+      "description": "Der Dateiabruf über den GitHub-Connector stellt jeder Rückgabe eine 81-Byte-Statuszeile voran; Abhilfe: Abschneiden und Verifikation über Git-Blob-SHA-1"
+    }
+  ],
+  "custody_anchors": [
+    {
+      "object": "Auftragsdatei R52_2_~1.TXT",
+      "sha256": "a29dfd768749051ee2aaafd7d4dcad29edb3c852220bb125546cc18eb31a5785",
+      "bytes": 15265,
+      "state": "INTAKT"
+    },
+    {
+      "object": "Workflow nexus-agent-contract-run.yml @ main b425125",
+      "git_blob_sha1": "cd595da28370a1b2709824fcdb048442d86a1f28",
+      "bytes": 12262,
+      "state": "INTAKT"
+    },
+    {
+      "object": "Batch-1-Commit (Branch axiom/r16-expert-return-20261220)",
+      "commit": "c5fa9d00b986714a4028aa83b4bcaf3c5641d2b1",
+      "state": "PUBLIZIERT"
+    }
+  ],
+  "fail_closed_registers": [
+    {
+      "id": "G01",
+      "object": "R15-Startstack",
+      "expected_sha256": "c881b54fb636277af43bf990a3f273328b56c014e437c4b6e52f290faa626926",
+      "expected_bytes": 81457
+    },
+    {
+      "id": "G02",
+      "object": "R1-Parent",
+      "expected_sha256": "5a31f90a78b8508e9b9285c4c9e46a4d621a3d83b32700a69237c122aa6ead14",
+      "expected_bytes": 166902614
+    }
+  ],
+  "self_referential_hashes": "NONE — Zirkularitätsschutz wie in 09_MACHINE_RETURN"
+}

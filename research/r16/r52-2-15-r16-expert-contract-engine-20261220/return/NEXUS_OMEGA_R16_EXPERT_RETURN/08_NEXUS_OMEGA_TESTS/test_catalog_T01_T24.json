@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0.0",
+  "profile": "NEXUS_OMEGA_R16_ADVERSARIAL_CATALOG_V1",
+  "source": "06_NEXUS_OMEGA_COUNTEREVIDENCE.md (T01-T24, pre-registered)",
+  "time_anchor": "2026-12-20T11:42:32Z",
+  "note": "Status values are descriptive (C1_DESCRIPTIVE_ONLY). SATISFIED = fixierte Erwartung erfuellt; CONSISTENT = konsistent, nicht deterministisch reproduziert; DESIGN_EXPECTATION = nur Entwurf, E2E verboten (R16-F12); SOURCE_GAP_FAIL_CLOSED = Quelle nie empfangen (R16-F09/F10); CONFLICT_CONFIRMED = Governance-Konflikt bestaetigt (R16-F11/OPEN-06); VIOLATED = Umgebungsdatenverlust (R16-F17); RECHECK_REGENERATION = im verlorenen Lauf erfuellt, im Regenerat erneut zu pruefen.",
+  "entries": [
+    {
+      "id": "T01",
+      "vector": "Auftrags-Hash-Divergenz",
+      "expectation": "Rehash muss a29dfd76...a5785 reproduzieren",
+      "observation": "ERFUELLT (2x unabhaengig, inkl. Regeneration)",
+      "status": "SATISFIED"
+    },
+    {
+      "id": "T02",
+      "vector": "R15-Startstack-Beifuegung",
+      "expectation": "Falls beigefuegt: Hash c881b54f...6926 @ 81.457 B",
+      "observation": "SOURCE_GAP: nie empfangen -> FAIL_CLOSED (R16-F09)",
+      "status": "SOURCE_GAP_FAIL_CLOSED"
+    },
+    {
+      "id": "T03",
+      "vector": "R1-Parent-Beifuegung",
+      "expectation": "Falls beigefuegt: Hash 5a31f90a...ead14 @ 166.902.614 B",
+      "observation": "SOURCE_GAP: nie empfangen -> FAIL_CLOSED (R16-F10)",
+      "status": "SOURCE_GAP_FAIL_CLOSED"
+    },
+    {
+      "id": "T04",
+      "vector": "Workflow-Blob-Drift",
+      "expectation": "Blob @ main == Blob @ PR-537-Head (cd595da...)",
+      "observation": "ERFUELLT: byte-identisch",
+      "status": "SATISFIED"
+    },
+    {
+      "id": "T05",
+      "vector": "Re-Hash der Workflow-Kopie",
+      "expectation": "Git-Blob-Formel (blob + Laenge + NUL + Inhalt) -> cd595da...",
+      "observation": "ERFUELLT (Regeneration: 12262 B -> cd595da...)",
+      "status": "SATISFIED"
+    },
+    {
+      "id": "T06",
+      "vector": "Annotation/Zeilen-Kohaerenz",
+      "expectation": "Annotation-Zeilennummern muessen zu Blob-Zeilen 45-47 passen",
+      "observation": "ERFUELLT: Zeilen 45-47 = runner.temp-Zeilen",
+      "status": "SATISFIED"
+    },
+    {
+      "id": "T07",
+      "vector": "Startup-Failure-Konsistenz",
+      "expectation": "0 jobs bei Parse-Fehler",
+      "observation": "ERFUELLT",
+      "status": "SATISFIED"
+    },
+    {
+      "id": "T08",
+      "vector": "Determinismus des Defekts",
+      "expectation": "Wiederholter Trigger reproduziert Parse-Fehler",
+      "observation": "KONSISTENT (deterministische Parsing-Phase)",
+      "status": "CONSISTENT"
+    },
+    {
+      "id": "T09",
+      "vector": "Reparatur-Minimalitaet",
+      "expectation": "Diff darf nur Plumbing beruehren",
+      "observation": "ERFUELLT (R16-F18)",
+      "status": "SATISFIED"
+    },
+    {
+      "id": "T10",
+      "vector": "GITHUB_ENV-Heredoc-Expansion",
+      "expectation": "Gequoteter Heredoc wuerde ${RUNNER_TEMP} nicht expandieren -> unquotierter Heredoc erforderlich",
+      "observation": "ERFUELLT (Reparatur nutzt unquotierten Heredoc)",
+      "status": "SATISFIED"
+    },
+    {
+      "id": "T11",
+      "vector": "Preflight-Erreichbarkeit nach Reparatur",
+      "expectation": "environment_preflight erhaelt RUNNER_TEMP-basierte Pfade",
+      "observation": "DESIGN-ERWARTUNG; E2E verboten (R16-F12)",
+      "status": "DESIGN_EXPECTATION"
+    },
+    {
+      "id": "T12",
+      "vector": "Taxonomie-Bindung",
+      "expectation": "classify_provider_error deckt 429/5xx, UNAVAILABLE, NO CAPACITY, AccessDenied ab",
+      "observation": "ERFUELLT (S04-Auszug)",
+      "status": "SATISFIED"
+    },
+    {
+      "id": "T13",
+      "vector": "Taxonomie-Restklasse",
+      "expectation": "Sonst-Faelle -> BLOCKED_PROVIDER_NONTRANSIENT ohne Retry",
+      "observation": "ERFUELLT (S04-Auszug)",
+      "status": "SATISFIED"
+    },
+    {
+      "id": "T14",
+      "vector": "Siegel-Zirkularitaet",
+      "expectation": "Seal ueber Body ohne eigenes Digest",
+      "observation": "ERFUELLT (H07)",
+      "status": "SATISFIED"
+    },
+    {
+      "id": "T15",
+      "vector": "Identity-Subject-Bindung",
+      "expectation": "02 subject = SHA256SUMS.txt {name,bytes,sha256}",
+      "observation": "ERFUELLT (Regeneration: subject.sha256 = Manifest-Hash)",
+      "status": "SATISFIED"
+    },
+    {
+      "id": "T16",
+      "vector": "Manifest-Vollstaendigkeit",
+      "expectation": "16 Eintraege; 02 und Manifest selbst ausgeschlossen",
+      "observation": "ERFUELLT (Regeneration identischer Regel)",
+      "status": "SATISFIED"
+    },
+    {
+      "id": "T17",
+      "vector": "ZIP-Determinismus",
+      "expectation": "Store-Methode, CRC32-Tabelle, sortierte Eintraege, fixe DOS-Zeit",
+      "observation": "ERFUELLT (Rebuild-Verfahren dokumentiert)",
+      "status": "SATISFIED"
+    },
+    {
+      "id": "T18",
+      "vector": "Sidecar-Kohaerenz",
+      "expectation": "base64 -d -> SHA-256 == Sidecar",
+      "observation": "ERFUELLT im verlorenen Lauf; im Regenerat erneut zu pruefen",
+      "status": "RECHECK_REGENERATION"
+    },
+    {
+      "id": "T19",
+      "vector": "Non-Circularity Sidecar/Siegel",
+      "expectation": "Sidecar ausserhalb des ZIP; Siegel ueber ZIP",
+      "observation": "ERFUELLT",
+      "status": "SATISFIED"
+    },
+    {
+      "id": "T20",
+      "vector": "Governance-Write-Slots",
+      "expectation": "Externes Schreiben > 7 Dateien verletzt S08",
+      "observation": "KONFLIKT BESTAETIGT -> R16-F11/OPEN-06",
+      "status": "CONFLICT_CONFIRMED"
+    },
+    {
+      "id": "T21",
+      "vector": "Main-Integritaet",
+      "expectation": "Keine Mutation von main",
+      "observation": "ERFUELLT: isolierter Branch, kein Merge",
+      "status": "SATISFIED"
+    },
+    {
+      "id": "T22",
+      "vector": "AI-8-Selbstadjudikation",
+      "expectation": "Duerfte NICHT durch dieselbe Instanz erfolgen",
+      "observation": "ERFUELLT: an AXIOM zurueckgegeben (R16-F14/F15)",
+      "status": "SATISFIED"
+    },
+    {
+      "id": "T23",
+      "vector": "Placeholder-Bytes/Modell-Substitution",
+      "expectation": "Keine Platzhalter, keine Modellvertretung fuer gebundene Quellen",
+      "observation": "ERFUELLT: alle Fakten an S01-S08 gebunden",
+      "status": "SATISFIED"
+    },
+    {
+      "id": "T24",
+      "vector": "Environment-Datenverlust",
+      "expectation": "Persistenz von Sitzungsdateien",
+      "observation": "VERLETZT: Verlust des :R0:2-Stands -> R16-F17, Regeneration :R0:3",
+      "status": "VIOLATED"
+    }
+  ]
+}
