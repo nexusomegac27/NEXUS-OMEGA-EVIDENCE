@@ -1,0 +1,53 @@
+NEXUS OMEGA — EXPERT HASH HANDSHAKE (R52_2_15_R16)
+====================================================
+
+Zeitanker: 2026-12-20T11:42:32Z
+Rolle: Externer wissenschaftlich-neutraler Agent; Arbeitsbereich GitHub (nexusomegac27).
+Kanal: GitHub-Connector (Lesezugriff main@b425125a95991e7bfbe7c2b9fdf840f4e8987098),
+       Schreibzugriff ausschließlich auf isolierten Branch, kein main-Mutation, kein Auto-Merge.
+
+1. AUFTRAGS-CUSTODY
+   Datei: R52_2_~1.TXT (Upload, 15.265 Bytes)
+   SHA-256 (empfangen, unabhängig neu gehasht): a29dfd768749051ee2aaafd7d4dcad29edb3c852220bb125546cc18eb31a5785
+   SHA-256 (Rehash bei Regeneration 2026-12-20): a29dfd768749051ee2aaafd7d4dcad29edb3c852220bb125546cc18eb31a5785 — IDENTISCH.
+   Custody: INTAKT.
+
+2. HARTGEBUNDENE KONSTANTEN (aus Auftragsdatei)
+   CLAIM_CEILING = C1_DESCRIPTIVE_ONLY
+   CLAIM_PROMOTION = NO
+   TRUTH_AUTHORITY = NONE
+   FAILURE_POLICY = FAIL_CLOSED
+   TRANSFER_POLICY = GITHUB_ONLY
+   CANONICAL_SOURCE_MUTATION = NO
+   CURSOR_ACTION = NONE
+   DEVICE_EXECUTION = NO
+
+3. SOURCE_GAPS (FAIL_CLOSED deklariert)
+   - R15-Startstack: erwartet 81.457 Bytes, erwarteter SHA-256
+     c881b54fb636277af43bf990a3f273328b56c014e437c4b6e52f290faa626926 — NICHT EMPFANGEN (T02).
+     Keine Inhaltsansprüche möglich; FAIL_CLOSED.
+   - R1-Parent: erwartet 166.902.614 Bytes, erwarteter SHA-256
+     5a31f90a78b8508e9b9285c4c9e46a4d621a3d83b32700a69237c122aa6ead14 — NICHT EMPFANGEN.
+     Keine Inhaltsansprüche möglich; FAIL_CLOSED.
+
+4. UNABHÄNGIGKEITSERKLÄRUNG
+   Die Mandate AI-1 bis AI-7 wurden von derselben Agenteninstanz (Vibe/Mistral,
+   Ausführungskonto nexusomegac27 auf ausdrückliche Operator-Anweisung) ausgeführt.
+   AI-8 (unabhängige Adjudikation) wurde daher NICHT selbst ausgeführt, sondern an den
+   Operator AXIOM zurückgegeben (F15/deferred). Keine Selbstadjudikation.
+
+5. REGRESSIONS-/VORFALLSNOTIZ
+   Der ursprünglich erstellte und verifizierte Stack (Identity-Sequenz :R0:2,
+   Manifest-SHA-256 971c1e6b1014118f4ac8c919a9ee3266b99147279b5f6c356d287936efa66e4f)
+   ging durch einen Fehler der Ausführungsumgebung verloren (Verzeichnisverlust zwischen
+   aufeinanderfolgenden Arbeitsschritten; overwrite-Schreibfehler der Sandbox zuvor).
+   Alle 16 Manifest-Dateien waren zu diesem Zeitpunkt hash-verifiziert; das ZIP war
+   dekodiert und gegenläufig geprüft (SHA-256 290f21617bd54eeff9c950d9b6f5cf10ebf10366a877c1b991e3c0d617d3120d).
+   Der vorliegende Stack ist eine vollständige Regeneration aus den intakten Primärquellen
+   (Identity-Sequenz :R0:3). Die Hashes der verlorenen Ausgabe werden als historisches
+   Faktum über den verlorenen Lauf geführt, nicht als Hashes dieses Returns.
+
+6. EMFPANGSBESTÄTIGUNG
+   Auftrag empfangen, neu gehasht, bindend anerkannt. Bearbeitung vollständig unter
+   Einhaltung der Hartkonstanten. Auslieferung: GitHub, isolierter Branch
+   axiom/r16-expert-return-20261220, als RUN_BUNDLE mit Ω-Siegel und SHA-256-Sidecar.
