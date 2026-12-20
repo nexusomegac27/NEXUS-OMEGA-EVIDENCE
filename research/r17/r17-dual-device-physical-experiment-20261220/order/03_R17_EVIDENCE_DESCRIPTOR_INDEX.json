@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "policy": "CONTENT_ADDRESSED_TIERED_EVIDENCE",
+  "tiers": {
+    "TIER_0_CORE": {
+      "required_for_all_agents": true,
+      "maximum_total_bytes": 1048576,
+      "objects": [
+        {
+          "asset_id": "R16_VERIFIED_RETURN_R1",
+          "filename": "NEXUS_OMEGA_R16_VERIFIED_RETURN_20261220_R1.zip",
+          "bytes": 128603,
+          "sha256": "196f00e82c025fb2d2fd526397a5ce1a91b4ed1d7150c6ddd083c284afeadfcd",
+          "included_in_compact_zip": true,
+          "included_in_repository": false,
+          "repository_research_prerequisite": false
+        },
+        {
+          "asset_id": "R17_ORDER",
+          "filename": "00_NEXUS_OMEGA_AXIOM_R17_DUAL_DEVICE_PHYSICAL_BODYTWIN_EXPERIMENT_AND_R18_LIVE_IMPLEMENTATION_READINESS_ORDER_20261220_R0.md",
+          "included": true,
+          "digest_bound_by": "SHA256SUMS.txt"
+        }
+      ]
+    },
+    "TIER_1_LANE_SLICES": {
+      "required_for_all_agents": false,
+      "selection": "LANE_SPECIFIC",
+      "transports": [
+        "GITHUB_REPOSITORY_FILE_AT_PINNED_COMMIT",
+        "GITHUB_ACTIONS_ARTIFACT_MEMBER",
+        "GITHUB_RELEASE_ASSET_MEMBER",
+        "HASHED_EXTRACT_FROM_COLD_PARENT"
+      ],
+      "request_file": "ASSET_REQUEST.json",
+      "mandatory_descriptor_fields": [
+        "asset_id",
+        "parent_object_id",
+        "source_uri_or_repository_path",
+        "bytes",
+        "sha256",
+        "content_type",
+        "required_by_lane"
+      ]
+    },
+    "TIER_2_COLD_CUSTODY": {
+      "required_for_standard_research": false,
+      "objects": [
+        {
+          "asset_id": "R52_2_14_R1_PARENT_FULL_ARCHIVE",
+          "bytes": 166902614,
+          "sha256": "5a31f90a78b8508e9b9285c4c9e46a4d621a3d83b32700a69237c122aa6ead14",
+          "download_required": false,
+          "research_prerequisite": false,
+          "identity_evidence": "R16_VERIFIED_RETURN_R1"
+        }
+      ]
+    }
+  },
+  "repository_source": {
+    "repository": "nexusomegac27/NEXUS-OMEGA-EVIDENCE",
+    "minimum_bound_main_commit": "22e56ded5f9250831f83fd049c8ea0ecf6300f83",
+    "recommended_clone": "git clone --filter=blob:none --sparse",
+    "full_history_or_full_binary_clone_required": false
+  },
+  "rules": {
+    "verify_bytes_before_parse": true,
+    "missing_cold_parent_never_global_hold": true,
+    "slice_hash_mismatch_blocks_only_dependent_claims": true,
+    "raw_data_embedded_in_central_return": false,
+    "base64_binary_in_git": false
+  }
+}
