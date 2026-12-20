@@ -1,8 +1,42 @@
 {
   "schema_version": "1.0.0",
-  "contract_id": "NEXUS_AGENT_CONTRACT_R15_ANTIGRAVITY_BLUEPRINT_20261220_R0",
+  "contract_id": "NEXUS_OMEGA_AGENT_CONTRACT_R15_ANTIGRAVITY_BLUEPRINT_20261220_R1",
   "repository": "nexusomegac27/NEXUS-OMEGA-EVIDENCE",
   "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "identity": {
+    "profile": "NEXUS_OMEGA_DOCUMENT_IDENTITY_AND_SEAL_V1",
+    "display_mark": "NEXUS Ω",
+    "document_class": "RUN_CONTRACT",
+    "object_id": "NEXUS_OMEGA_AGENT_CONTRACT_R15_ANTIGRAVITY_BLUEPRINT_20261220_R1",
+    "lineage_id": "NEXUS_OMEGA_R15_AGENT_CONTRACT_LINEAGE",
+    "revision": "R1",
+    "sequence": 1,
+    "parent_object_id": "NEXUS_OMEGA_AXIOM_R52_2_15_R15_EXPERT_DEFECT_CLOSURE_ORDER_20261220_R0",
+    "naming_profile": "ASCII_CANONICAL_UTF8_DISPLAY",
+    "detached_seal_required": true
+  },
+  "execution_policy": {
+    "provider_retry": {
+      "transient_http_statuses": [429, 500, 502, 503, 504],
+      "max_attempts": 3,
+      "backoff_seconds": [20, 60],
+      "capacity_exhausted_state": "BLOCKED_PROVIDER_CAPACITY",
+      "fallback_independence": "SAME_PROVIDER_NOT_INDEPENDENT"
+    },
+    "workspace_isolation": {
+      "gradle_user_home": "RUNNER_TEMP",
+      "gh_config_dir": "RUNNER_TEMP",
+      "xdg_config_home": "RUNNER_TEMP",
+      "reuse_global_user_profile": false
+    },
+    "preflight_required": [
+      "ASSETS_REHASHED",
+      "WORKSPACE_WRITABLE",
+      "TOOLCHAIN_DISCOVERED",
+      "PROVIDER_AUTH_PRESENT",
+      "DISK_CAPACITY_RECORDED"
+    ]
+  },
   "order": {
     "object": "NEXUS_OMEGA_AXIOM_R52_2_15_R15_EXTERNAL_EXPERT_IMPLEMENTATION_AND_PHYSICAL_CALIBRATION_ADJUDICATION_ORDER_20261219_R0",
     "path": "research/r15/r52-2-15-physical-app-calibration-adjudication-20261219/orders/NEXUS_OMEGA_AXIOM_R52_2_15_R15_EXTERNAL_EXPERT_IMPLEMENTATION_AND_PHYSICAL_CALIBRATION_ADJUDICATION_ORDER_20261219_R0.md",

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nexusomegac27.github.io/NEXUS-OMEGA-EVIDENCE/schema/omega-document-seal-v1.schema.json",
+  "title": "NEXUS OMEGA Document Identity and Detached Seal v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "profile", "display_mark", "ascii_mark", "document_class", "object_id", "lineage_id", "revision", "sequence", "instance_id", "producer", "recorded_at_utc", "parent", "subject", "claim_ceiling", "scientific_truth", "signature_status", "seal_sha256"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "profile": {"const": "NEXUS_OMEGA_DOCUMENT_IDENTITY_AND_SEAL_V1"},
+    "display_mark": {"const": "NEXUS Ω"},
+    "ascii_mark": {"const": "NEXUS_OMEGA"},
+    "document_class": {"enum": ["ORDER", "RUN_CONTRACT", "ASSET_MANIFEST", "EXECUTION_PLAN", "HEARTBEAT", "PROVIDER_RETURN", "EVIDENCE_GATE", "FINAL_SEAL", "RUN_BUNDLE", "INCIDENT_RECEIPT", "ADJUDICATION"]},
+    "object_id": {"type": "string", "pattern": "^NEXUS_OMEGA_[A-Z0-9][A-Z0-9_]{7,191}$"},
+    "lineage_id": {"type": "string", "pattern": "^NEXUS_OMEGA_[A-Z0-9][A-Z0-9_]{7,191}$"},
+    "revision": {"type": "string", "pattern": "^R[0-9]+$"},
+    "sequence": {"type": "integer", "minimum": 0},
+    "instance_id": {"type": "string", "minLength": 1},
+    "producer": {"type": "string", "minLength": 1},
+    "recorded_at_utc": {"type": "string", "format": "date-time"},
+    "parent": {
+      "type": "object", "additionalProperties": false, "required": ["object_id", "sha256"],
+      "properties": {"object_id": {"type": "string", "minLength": 1}, "sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"}}
+    },
+    "subject": {
+      "type": "object", "additionalProperties": false, "required": ["name", "bytes", "sha256"],
+      "properties": {"name": {"type": "string", "minLength": 1}, "bytes": {"type": "integer", "minimum": 0}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
+    },
+    "claim_ceiling": {"const": "C1_DESCRIPTIVE_ONLY"},
+    "scientific_truth": {"const": "NOT_ESTABLISHED_BY_SEAL"},
+    "signature_status": {"const": "DETACHED_HASH_SEAL_NOT_DIGITAL_SIGNATURE"},
+    "seal_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "object": "NEXUS_OMEGA_R15_AGENT_PROCESSING_FINDINGS_20261220_R0",
+  "identity_profile": "NEXUS_OMEGA_DOCUMENT_IDENTITY_AND_SEAL_V1",
+  "display_mark": "NEXUS Ω",
+  "state": "PROCESSING_FAILURES_CLASSIFIED_AND_BOUND_TO_CONTRACT_R1",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "sources": [
+    {
+      "object": "NEXUS_OMEGA_R15_EXPERT_CLOSURE_START_STACK_20261220_R0",
+      "bytes": 81457,
+      "sha256": "c881b54fb636277af43bf990a3f273328b56c014e437c4b6e52f290faa626926",
+      "transport_integrity": "PASS"
+    },
+    {
+      "object": "NEXUS_OMEGA_ABACUS_R52_2_15_R15_EXPERT_DEFECT_CLOSURE_RETURN_20261220_R0",
+      "bytes": 144984,
+      "sha256": "d3184a127a98dd8e19aaa92f3375e6859794445c1fffc977ee186395f55b79ca",
+      "transport_integrity": "PASS_INTERNAL_MANIFEST_ALL_MATCH"
+    },
+    {
+      "object": "NEXUS_OMEGA_ANTIGRAVITY_R52_2_15_CLOSURE_MULTI_ROLE_RETURN_20261220_OUTER",
+      "bytes": 21029,
+      "sha256": "f280738a1cb8d3105c4c72ee0028aac1e702c1423ce7710b6336c1ecbfaa5a40",
+      "transport_integrity": "PASS_OUTER_INVENTORY"
+    }
+  ],
+  "findings": [
+    {
+      "id": "R15-PROC-01",
+      "class": "DOCUMENT_IDENTITY",
+      "source": "ABACUS_03_RESULT_AND_08_MACHINE",
+      "finding": "implementation_tree_digest contains 61 hexadecimal characters while the handshake carries the correct 64-character digest",
+      "disposition": "FAIL_MACHINE_IDENTITY_BINDING"
+    },
+    {
+      "id": "R15-PROC-02",
+      "class": "RUN_IDENTITY",
+      "source": "ABACUS_01_HANDSHAKE",
+      "finding": "session start and end are both 2026-12-20T00:00:00Z and therefore do not evidence actual run duration",
+      "disposition": "TIMESTAMP_PROVENANCE_NOT_ESTABLISHED"
+    },
+    {
+      "id": "R15-PROC-03",
+      "class": "INDEPENDENCE",
+      "source": "ABACUS_EXECUTIVE_AND_ROLE",
+      "finding": "one provider describes AI-1 through AI-7 work and identifies the same return as AI-8 synthesis without seven independent full-byte returns",
+      "disposition": "SINGLE_PROVIDER_MULTI_ROLE_NOT_INDEPENDENT_AI8"
+    },
+    {
+      "id": "R15-PROC-04",
+      "class": "EVIDENCE",
+      "source": "ANTIGRAVITY_R0",
+      "finding": "the claimed SHA-256 for S1:0:1 was the empty-input digest and the SQLite proof used placeholder bytes",
+      "disposition": "FAIL_CLOSED_NEGATIVE_FIXTURE"
+    },
+    {
+      "id": "R15-PROC-05",
+      "class": "EXECUTION_ENVIRONMENT",
+      "source": "ANTIGRAVITY_FOLLOWUP",
+      "finding": "local access to the global Gradle wrapper cache and GitHub CLI profile was denied",
+      "disposition": "BLOCKED_EXECUTION_ENVIRONMENT_NOT_SCIENTIFIC_COUNTEREVIDENCE"
+    },
+    {
+      "id": "R15-PROC-06",
+      "class": "PROVIDER_CAPACITY",
+      "source": "ANTIGRAVITY_FOLLOWUP",
+      "finding": "gemini-4-hydrogen-medium returned HTTP 503 UNAVAILABLE with no server capacity",
+      "disposition": "RETRY_TRANSIENT_PROVIDER_CAPACITY_THEN_BLOCKED_PROVIDER_CAPACITY"
+    },
+    {
+      "id": "R15-PROC-07",
+      "class": "TRANSPORT",
+      "source": "R15_START_STACK",
+      "finding": "the mandatory 166902614-byte R1 parent was referenced but transported separately, preserving manual search and pairing work",
+      "disposition": "REAL_CONTRACT_MUST_BIND_REQUIRED_PRIVATE_GITHUB_ASSET"
+    }
+  ],
+  "contract_repairs": [
+    "VISIBLE_NEXUS_OMEGA_DOCUMENT_MARK",
+    "OBJECT_LINEAGE_REVISION_SEQUENCE_AND_INSTANCE_ID",
+    "DETACHED_BYTE_SEAL",
+    "64_HEX_IDENTITY_VALIDATION",
+    "RUNNER_TEMP_GRADLE_AND_GH_CONFIG",
+    "THREE_ATTEMPT_TRANSIENT_PROVIDER_RETRY",
+    "SAME_PROVIDER_FALLBACK_NOT_COUNTED_AS_INDEPENDENT",
+    "SEPARATE_ENVIRONMENT_PROVIDER_EVIDENCE_AND_SCIENCE_STATES",
+    "ONE_REQUIRED_GITHUB_ASSET_MANIFEST"
+  ],
+  "scientific_truth": "NOT_ESTABLISHED_BY_HASH_OR_DOCUMENT_SEAL"
+}

@@ -22,9 +22,11 @@ class AgentContractTests(unittest.TestCase):
         (self.root / "orders/order.md").write_bytes(self.order)
         self.contract = {
             "schema_version": "1.0.0",
-            "contract_id": "NEXUS_AGENT_CONTRACT_R15_BLUEPRINT_20261220_R0",
+            "contract_id": "NEXUS_OMEGA_AGENT_CONTRACT_R15_BLUEPRINT_20261220_R1",
             "repository": "nexusomegac27/NEXUS-OMEGA-EVIDENCE",
             "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+            "identity": {"profile": "NEXUS_OMEGA_DOCUMENT_IDENTITY_AND_SEAL_V1", "display_mark": "NEXUS Ω", "document_class": "RUN_CONTRACT", "object_id": "NEXUS_OMEGA_AGENT_CONTRACT_R15_BLUEPRINT_20261220_R1", "lineage_id": "NEXUS_OMEGA_R15_AGENT_CONTRACT_LINEAGE", "revision": "R1", "sequence": 1, "parent_object_id": "NEXUS_OMEGA_R15_ORDER_20261220_R0", "naming_profile": "ASCII_CANONICAL_UTF8_DISPLAY", "detached_seal_required": True},
+            "execution_policy": {"provider_retry": {"transient_http_statuses": [429, 500, 502, 503, 504], "max_attempts": 3, "backoff_seconds": [20, 60], "capacity_exhausted_state": "BLOCKED_PROVIDER_CAPACITY", "fallback_independence": "SAME_PROVIDER_NOT_INDEPENDENT"}, "workspace_isolation": {"gradle_user_home": "RUNNER_TEMP", "gh_config_dir": "RUNNER_TEMP", "xdg_config_home": "RUNNER_TEMP", "reuse_global_user_profile": False}, "preflight_required": ["ASSETS_REHASHED", "WORKSPACE_WRITABLE", "TOOLCHAIN_DISCOVERED", "PROVIDER_AUTH_PRESENT", "DISK_CAPACITY_RECORDED"]},
             "order": {"object": "ORDER_R15", "path": "orders/order.md", "bytes": len(self.order), "sha256": sha(self.order)},
             "assets": [{"asset_id": "ORDER_COPY", "transport": "GITHUB_REPOSITORY_FILE", "uri": "orders/order.md", "filename": "ORDER_COPY.md", "bytes": len(self.order), "sha256": sha(self.order), "required": True}],
             "stages": [
@@ -43,8 +45,9 @@ class AgentContractTests(unittest.TestCase):
         out = self.root / "out"
         r = C.prepare(self.contract_path, self.root, out)
         self.assertEqual(r["status"], "PASS")
-        self.assertTrue((out / "AGENT_PROMPT.md").is_file())
-        self.assertEqual(json.loads((out / "RUN_PLAN.json").read_text())["stages"][1]["depends_on"], ["AI1_AI7_EXPERT"])
+        self.assertTrue((out / "00_NEXUS_OMEGA_ORDER.md").is_file())
+        self.assertTrue((out / "01_NEXUS_OMEGA_RUN_CONTRACT.json").is_file())
+        self.assertEqual(json.loads((out / "03_NEXUS_OMEGA_EXECUTION_PLAN.json").read_text())["stages"][1]["depends_on"], ["AI1_AI7_EXPERT"])
 
     def test_repository_asset_is_fetched_and_rehashed(self):
         out = self.root / "assets"
@@ -61,6 +64,17 @@ class AgentContractTests(unittest.TestCase):
     def test_ai8_same_provider_is_rejected(self):
         self.contract["stages"][1]["provider_instance"] = "gemini-r15-1"
         self.assertIn("AI8_NOT_INDEPENDENT:AI8_SYNTHESIS", C.validate_contract(self.contract, self.root))
+
+    def test_provider_503_is_retryable_not_scientific_evidence(self):
+        result = C.classify_provider_error("HTTP 503 UNAVAILABLE: No capacity available")
+        self.assertTrue(result["retry"])
+        self.assertEqual(result["classification"], "RETRY_TRANSIENT_PROVIDER_CAPACITY")
+        self.assertFalse(result["scientific_counterevidence"])
+
+    def test_access_denied_is_environment_block_not_retryable_capacity(self):
+        result = C.classify_provider_error("AccessDeniedException: .gradle wrapper dists")
+        self.assertFalse(result["retry"])
+        self.assertEqual(result["classification"], "BLOCKED_EXECUTION_ENVIRONMENT")
 
     def make_return(self, *, bad_golden=False, placeholder_sqlite=False):
         rd = self.root / "provider-return"; rd.mkdir()
