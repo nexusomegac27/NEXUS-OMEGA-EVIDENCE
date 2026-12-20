@@ -1,0 +1,24 @@
+{
+  "omega_seal": "NEXUS_OMEGA_AXIOM_R17_FINAL_CAUSAL_ADJUDICATION_20261220_R0",
+  "sealed_utc": "2026-12-20T19:31:50Z",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "claim_promotion": false,
+  "r17_research_phase": "CLOSED",
+  "r17_physical_validation": "NOT_COMPLETED",
+  "calibration_adopt": false,
+  "bodytwin_validated": false,
+  "r18_next": "INCREMENTAL_LIVE_IMPLEMENTATION_P01_P07",
+  "subjects": [
+    {
+      "path": "NEXUS_OMEGA_AXIOM_R17_FINAL_CAUSAL_ADJUDICATION_20261220_R0.md",
+      "bytes": 10136,
+      "sha256": "90b97e9e1e8922324733c816c67c0f1d57455493cc9c9c4a41fda0a704afc459"
+    },
+    {
+      "path": "NEXUS_OMEGA_AXIOM_R17_FINAL_MACHINE_RETURN_20261220_R0.json",
+      "bytes": 3763,
+      "sha256": "699a8d6367a6d31ba5a59365b7fcb95aef339546f0efa23645550ef7aed2707b"
+    }
+  ],
+  "hash_interpretation": "INTEGRITY_ONLY_NOT_SCIENTIFIC_TRUTH"
+}
