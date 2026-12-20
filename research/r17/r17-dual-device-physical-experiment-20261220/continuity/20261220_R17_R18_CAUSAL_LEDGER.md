@@ -37,3 +37,39 @@ R18_PRODUCTION_DEPLOY=NOT_AUTHORIZED
 CLAIM_CEILING=C1_DESCRIPTIVE_ONLY
 NEXT=MISTRAL_EXECUTE_NOW
 Return: binary diff status, intervention status, hypothesis/alternatives, source binding, Pixel/Oppo runtime, P0 patch specification, regression matrix, readiness, evidence manifest, minimum operator action. Preserve original R17 return contract. No main merge, Hostinger/WWW changes or claim promotion. Historical 166902614-byte parent remains cold custody only; no full download gate.
+
+## E06 — R1 independent archive and DEX adjudication
+Mistral R1 canonical ZIP: 3501195 bytes, SHA-256 1d51e9b4f073e09b355b20eeae8b0c730f0907e9589f27b926d1796b63be8a12; main manifest SHA-256 5490cc281004ed49c25830d17c916573f67d77ba2d42391a11049ab795de0113. AXIOM independently reported 103/103 manifest matches and 3/3 available DEX integrity checks. Static binary evidence supports the capture-owner fail-closed path; runtime causality remains unconfirmed. Claim ceiling remains C1_DESCRIPTIVE_ONLY.
+
+## E07 — Independent offline S001 byte/structural replay
+S001 records.bin and export.bin: 523600 bytes each, SHA-256 914524fa5b589dc391a7293858bf658fda9c8539ffb98f9c01af18a643b56db8; byte-identical. Independent parser decoded 10472 fixed 50-byte records, 5236 per inferred type. Canonical replay SHA-256 8f5e20205ac19d205224ae3a32a1d42cb1f05262467d7da6bb0aabc3c84f38b0; second implementation cross-check passed. Ten record-level negative controls passed; originals remained unchanged. The 50-byte layout, timestamp semantics, sensor mapping and accuracy field remain inferred/not source-bound. App reimport/replay and physical validity are NOT_RUN/NOT_ESTABLISHED.
+
+## E08 — Calibration identifiability and uncertainty
+Historical S001 analysis is descriptive only. Ten complete windows were flagged by an explicitly exploratory screen; the partial window was excluded. Full accelerometer scale, bias-separated-from-orientation, axis misalignment, time-varying bias and temperature coefficients are not identifiable from this run. CALIBRATION_ADOPT=FALSE. NIS/NEES not computed; format, clock, axis/unit and reference-orientation uncertainty components remain unquantified.
+
+## E09 — P07 privacy-preserving security audit
+Local static scan covered 194 APK/DEX/known XML artifacts (308658902 bytes) without emitting secret or endpoint values. Credential labels were observed in vc22 and vc30; a heuristic context comparison found no high-complexity shared candidate. Credential identity and validity are NOT_ESTABLISHED/NOT_RUN. The previously reported vc22 embedded credential remains potentially compromised. Authorized administrator review, revocation and rotation are required; no server or production change was made. P07-A/B/C remain proposed, not applied.
+
+## E10 — P06 persistence falsification reference harness
+Reference-only harness passed 11/11 cases on temporary copies, including boundary-aligned half-write, wrong hash, missing files, duplicate IDs, nonmonotonic time, stale session and deterministic replay. Historical queue aggregate: 5 entries, 3 unique package IDs, 5 SHA256_MISMATCH conflict holds; one package ID occurs three times with different hashes. No production queue was modified and no app patch was applied. Actual app writer, live crash test and real reimport remain open.
+
+## E11 — Non-destructive dual-device runtime preflight
+Current Pixel and Oppo base APKs independently pulled to private custody: each 23261700 bytes, SHA-256 75f38ca8582f7588df9678ef24d02ddecedd65dae4145a998355622c7d934022; common signer SHA-256 034a69d80f766e48ea68768f124af7294f35da48f7e065cef15bf2a5c2d44a23. Both report versionCode 30. Current PID sensor-registration line count is zero on both; four Pixel lines belong to an older PID and are not current vc30 owner evidence. Metadata-only persistence differs: Pixel scientific_imu file count 1 with queue/runtime state absent; Oppo count 9327 with 8503 segment files, 820 package files and queue/runtime state present. This is a scoped retention/migration issue, not a global hold. Three clock anchors per device were recorded; drift is NOT_ESTABLISHED and no validated synchronization is claimed. T01-T06 and physical blocks remain NOT_RUN pending operator UI participation.
+
+## E12 — Source-to-binary binding and exact asset request
+A historical R15 pointer reports parent ZIP 166902614 bytes / SHA-256 5a31f90a78b8508e9b9285c4c9e46a4d621a3d83b32700a69237c122aa6ead14 and source snapshot 4292684 bytes / SHA-256 ce151d28d9659da28e2ecee7f378763e3fc83264121ea2e8fb42742b3e269c18. The parent ZIP is absent locally and was not published to GitHub. Current local/GitHub searches did not establish canonical Kotlin source, commit, blobs or build binding. SOURCE_TO_BINARY_BINDING=NOT_ESTABLISHED_INDEPENDENTLY; no source patch or production deployment. Exact parent/source asset request remains OPEN.
+
+## E13 — Terminal continuation status
+R17_SOURCE_BINDING_STATUS=NOT_ESTABLISHED_INDEPENDENTLY
+R17_CAUSAL_INTERVENTION_STATUS=NOT_RUN_OPERATOR_UI_REQUIRED
+R17_S001_INDEPENDENT_REPLAY_STATUS=PASS_OFFLINE_BYTE_STRUCTURAL_ONLY
+R17_CALIBRATION_IDENTIFIABILITY_STATUS=DESCRIPTIVE_ONLY_FULL_PARAMETERS_NOT_IDENTIFIABLE
+R17_CLOCK_MAPPING_STATUS=PARTIAL_DRIFT_NOT_ESTABLISHED
+R17_PERSISTENCE_FALSIFICATION_STATUS=REFERENCE_HARNESS_PASS_APP_NOT_RUN
+R17_SECURITY_AUDIT_STATUS=STATIC_SCAN_EXECUTED_CREDENTIAL_VALIDITY_NOT_RUN
+R18_P01_P07_READINESS=SPECIFIED_NOT_APPLIED_SOURCE_BINDING_OPEN
+GLOBAL_HOLD=NOT_TRIGGERED_SCOPED_BLOCKERS_ONLY
+CALIBRATION_ADOPT=FALSE
+R18_PRODUCTION_DEPLOY=NOT_AUTHORIZED
+NEXT=OPERATOR_UI_T01_T06_PHYSICAL_BLOCKS_ADMIN_CREDENTIAL_REVIEW_AND_EXACT_SOURCE_ASSET
+Independent GitHub readback is required after commit; this entry does not assert its own commit/readback.
