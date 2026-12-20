@@ -1,0 +1,34 @@
+{
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "claim_promotion": false,
+  "cursor_action": "NONE",
+  "device_io": false,
+  "implementation_readiness": "VALIDATION_ONLY_VERIFIED",
+  "merge": {
+    "commit": "2507a1633c1f159295f2b245c5f3092460648ef6",
+    "pull_request": 539,
+    "status": "MERGED_TO_MAIN"
+  },
+  "next": "SEPARATED_PROVIDER_RUN_ONLY_AFTER_PRIVATE_R1_PARENT_AND_SECRETS_ARE_BOUND",
+  "object": "NEXUS_OMEGA_AXIOM_R16_GITHUB_VALIDATION_ONLY_CLOSURE_20261220_R1",
+  "parent": "NEXUS_OMEGA_AXIOM_R16_FULL_BYTE_ADJUDICATION_AND_ENGINE_HARDENING_CHECKPOINT_20261220_R0",
+  "physical_calibration_run": false,
+  "provider_execution": false,
+  "scientific_truth": "NOT_ESTABLISHED_BY_HASH_OR_CI",
+  "state": "PASS_WITH_CAVEATS_C1_R16_ENGINE_HARDENING_MERGED_VALIDATION_ONLY_VERIFIED",
+  "validation": {
+    "artifact": {
+      "bytes": 13514,
+      "digest": "sha256:f677fad33413aadaf79bcc03d1ebdaddc16da4b1b95c1d3dcab64307c51a6ef8",
+      "expired": false,
+      "id": 17370416512,
+      "name": "nexus-agent-contract-50636987687"
+    },
+    "conclusion": "SUCCESS",
+    "execute_providers": false,
+    "job_id": 156248339529,
+    "run_id": 50636987687,
+    "source_commit": "2e18b9718425554f5f54d081510726b29e68a796",
+    "tests": "27_OF_27_PASS"
+  }
+}
