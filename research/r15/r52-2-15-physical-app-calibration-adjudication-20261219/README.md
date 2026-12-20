@@ -16,4 +16,6 @@ Start with the canonical order in `orders/`. Verify its exact bytes and the sepa
 
 The round is read-only. It does not authorize device installation or capture, source mutation, calibration adoption, Bodytwin validation, R53, Hostinger/www writing, PFV commit/push or claim promotion. Direct external GitHub returns are denied because no R15 GitHub actor or exact write slot is registered. Sealed expert returns travel through `OPERATOR_TO_AXIOM_BRIDGE` and remain pending until independent AXIOM rehash and scientific adjudication.
 
-GitHub publication, hashes, CI, review and merge are provenance signals only; none establishes scientific truth, physical execution or implementation readiness.
+The `automation/` child now contains the owner-controlled GitHub-only contract blueprint and the Antigravity R0 negative fixture. It does not allocate an external write slot. After the required provider secrets and a private GitHub-native parent asset are configured, one dispatch can run Gemini expert stages, independent Codex synthesis, deterministic evidence gates, sealing and attestation without operator file searching or copy/paste between stages.
+
+GitHub publication, hashes, CI, review, merge and artifact attestations are provenance signals only; none establishes scientific truth, physical execution or implementation readiness.

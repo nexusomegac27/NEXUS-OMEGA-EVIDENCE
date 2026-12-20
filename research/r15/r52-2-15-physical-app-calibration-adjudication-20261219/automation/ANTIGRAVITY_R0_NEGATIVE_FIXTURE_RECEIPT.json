@@ -1,0 +1,31 @@
+{
+  "object": "NEXUS_OMEGA_R15_ANTIGRAVITY_R0_NEGATIVE_FIXTURE_RECEIPT_20261220_R0",
+  "source_archive": "NEXUS_OMEGA_ANTIGRAVITY_R52_2_15_CLOSURE_MULTI_ROLE_RETURN_20261220_R0.zip",
+  "source_archive_bytes": 14342,
+  "source_archive_sha256": "d3899982724e7fc4704568f86c290d4d0e5ce06fef8edd7a3ea4873918ed3939",
+  "internal_manifest": "12_OF_12_MATCH",
+  "transport_integrity": "PASS",
+  "scientific_closure": "REJECTED_AS_PROOF",
+  "falsifiers": [
+    {
+      "id": "FALSE_GOLDEN_HASH",
+      "input_utf8": "S1:0:1",
+      "claimed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "recomputed_sha256": "6b6d20aad2b56592a786cf869dbeee77ab079c0606308916f0ca7d1822af7374",
+      "finding": "The claimed value is SHA-256 of the empty byte string."
+    },
+    {
+      "id": "SQLITE_PLACEHOLDER_NOT_DATABASE",
+      "observed_literal": "SQLITE_SNAPSHOT_PLACEHOLDER_BYTES",
+      "required_header_hex": "53514c69746520666f726d6174203300",
+      "finding": "The proof did not serialize or reimport a SQLite database."
+    },
+    {
+      "id": "REPLACEMENT_MODEL_NOT_SOURCE_CLOSURE",
+      "finding": "Four passing Node.js mutant checks exercised a provider-authored replacement model, not the bound Kotlin/Android implementation."
+    }
+  ],
+  "required_automated_disposition": "FAIL_CLOSED",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "claim_promotion": false
+}
