@@ -1,0 +1,57 @@
+{
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "claim_promotion": false,
+  "cursor_action": "NONE",
+  "device_io": false,
+  "implementation_readiness": "VALIDATION_ONLY_CANDIDATE",
+  "inputs": [
+    {
+      "bytes": 15265,
+      "object": "R16_ORDER",
+      "sha256": "a29dfd768749051ee2aaafd7d4dcad29edb3c852220bb125546cc18eb31a5785",
+      "status": "CANONICAL_PARENT"
+    },
+    {
+      "bytes": 5360456,
+      "object": "R16_FULL_INTERIM_DATE_STACK",
+      "sha256": "67ef1730bd202c3072ba5a0e876dbf0527be437ffd9487588937d93919cffbfb",
+      "status": "TRANSPORT_MATCH"
+    },
+    {
+      "bytes": 81560,
+      "object": "R16_EXPERT_RETURN_INSTANCE_R0_1",
+      "sha256": "7166cd408f3f8249b578f8d0e5e849c5dcc1e48cc3bcb08c521ee9d6e39b597f",
+      "status": "ACCEPTED_WITH_CAVEATS"
+    },
+    {
+      "bytes": 92171,
+      "object": "R16_MISTRAL_SINGLE_INSTANCE_RETURN",
+      "sha256": "857a7f05d9be51226d47a447fcf36d3a2c1c2d48487ad19156155b1ce949e5e2",
+      "status": "NONCANONICAL_PARENT_BINDING"
+    },
+    {
+      "bytes": 19279,
+      "object": "R16_ABACUS_RETURN",
+      "sha256": "0d353a2da16f1d4b163687fb21fb3bfa5fd9a4afb57582db63052d3b80723353",
+      "status": "NEGATIVE_GATE_FINDINGS_ACCEPTED"
+    },
+    {
+      "bytes": 21900,
+      "object": "R16_CONSERVATIVE_ADVERSARIAL_RETURN",
+      "sha256": "c92f6e59aeadc2a8bf1deb431f40ec5ad8479ceaae9535df9732cbb69b906e2c",
+      "status": "FAIL_OPEN_PROBES_ACCEPTED"
+    }
+  ],
+  "next": "GITHUB_VALIDATION_ONLY_RUN_THEN_SEPARATED_PROVIDER_RUN",
+  "object": "NEXUS_OMEGA_AXIOM_R16_FULL_BYTE_ADJUDICATION_AND_ENGINE_HARDENING_CHECKPOINT_20261220_R0",
+  "provider_execution": false,
+  "root_cause": {
+    "classification": "WORKFLOW_EXPRESSION_SCOPE_ERROR",
+    "expression": "runner.temp",
+    "location": "jobs.contract-run.env",
+    "status": "ESTABLISHED"
+  },
+  "scientific_truth": "NOT_ESTABLISHED_BY_HASH_OR_CI",
+  "state": "PASS_WITH_MATERIAL_CAVEATS_C1_R16_FULL_BYTE_ADJUDICATED_ENGINE_HARDENED",
+  "workflow_gate": "PENDING_VALIDATION_ONLY_GITHUB_RUN"
+}

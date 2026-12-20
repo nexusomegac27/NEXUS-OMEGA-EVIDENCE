@@ -7,21 +7,21 @@
   "lineage_id": "NEXUS_OMEGA_R15_AGENT_CONTRACT_LINEAGE",
   "object_id": "NEXUS_OMEGA_AGENT_CONTRACT_R15_ANTIGRAVITY_BLUEPRINT_20261220_R1",
   "parent": {
-    "object_id": "NEXUS_OMEGA_AXIOM_R52_2_15_R15_EXPERT_DEFECT_CLOSURE_ORDER_20261220_R0",
+    "object_id": "NEXUS_OMEGA_AXIOM_R52_2_15_R15_EXTERNAL_EXPERT_IMPLEMENTATION_AND_PHYSICAL_CALIBRATION_ADJUDICATION_ORDER_20261219_R0",
     "sha256": "ef8912e5a9088f93bbd5d86bf4532845cd0e86a504cb79399a7d519e67ceb4a5"
   },
   "producer": "AXIOM",
   "profile": "NEXUS_OMEGA_DOCUMENT_IDENTITY_AND_SEAL_V1",
-  "recorded_at_utc": "2026-12-20T09:59:51Z",
+  "recorded_at_utc": "2026-12-20T14:13:31Z",
   "revision": "R1",
   "schema_version": "1.0.0",
   "scientific_truth": "NOT_ESTABLISHED_BY_SEAL",
-  "seal_sha256": "2ec069c1c93c1ca3f6c84709dc966c8e804c97f02534238c3bdb9de4d2af9830",
+  "seal_sha256": "458540f6a961f5ad2f01e3eb9431ff5221f2f077fc875c1fa09581dfeb41d189",
   "sequence": 1,
   "signature_status": "DETACHED_HASH_SEAL_NOT_DIGITAL_SIGNATURE",
   "subject": {
-    "bytes": 3714,
+    "bytes": 3844,
     "name": "R15_AGENT_CONTRACT_BLUEPRINT.json",
-    "sha256": "9a0374e505c91f0b2dc08c8cda6b33bfaa82da8b7450f378a4c59a92ecd4cc53"
+    "sha256": "cf4f825676684ce2d0c0cdc357de6cdb621419abd095ccb1fcd8db64c5707b2b"
   }
 }

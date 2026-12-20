@@ -42,18 +42,24 @@ jobs:
     env:
       CONTRACT_PATH: ${{ inputs.contract_path || github.event.client_payload.contract_path || 'research/r15/r52-2-15-physical-app-calibration-adjudication-20261219/automation/R15_AGENT_CONTRACT_BLUEPRINT.json' }}
       EXECUTE_PROVIDERS: ${{ inputs.execute_providers || github.event.client_payload.execute_providers || 'false' }}
-      GRADLE_USER_HOME: ${{ runner.temp }}/nexus-gradle-home
-      GH_CONFIG_DIR: ${{ runner.temp }}/nexus-gh-config
-      XDG_CONFIG_HOME: ${{ runner.temp }}/nexus-xdg-config
     steps:
+      - name: Initialize isolated runner paths
+        shell: bash
+        run: |
+          {
+            echo "GRADLE_USER_HOME=$RUNNER_TEMP/nexus-gradle-home"
+            echo "GH_CONFIG_DIR=$RUNNER_TEMP/nexus-gh-config"
+            echo "XDG_CONFIG_HOME=$RUNNER_TEMP/nexus-xdg-config"
+          } >> "$GITHUB_ENV"
+
       - name: Check out immutable contract source
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 1
           persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
 
@@ -243,7 +249,7 @@ jobs:
           cp -a .nexus-run/*.json .nexus-run/*.md .nexus-run/bundle/ 2>/dev/null || true
           cp -a .nexus-run/gate .nexus-run/bundle/ 2>/dev/null || true
           cp -a provider-return .nexus-run/bundle/ 2>/dev/null || true
-          (cd .nexus-run/bundle && find . -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+          (cd .nexus-run/bundle && rm -f SHA256SUMS.txt && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
           (cd .nexus-run && zip -qr 08_NEXUS_OMEGA_RUN_BUNDLE.zip bundle)
           python scripts/nexus_omega_seal.py create \
             --subject .nexus-run/08_NEXUS_OMEGA_RUN_BUNDLE.zip \
@@ -257,7 +263,7 @@ jobs:
 
       - name: Upload complete run evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: nexus-agent-contract-${{ github.run_id }}
           path: |
@@ -269,7 +275,7 @@ jobs:
 
       - name: Attest passing run bundle
         if: env.EXECUTE_PROVIDERS == 'true' && steps.gate.outputs.exit_code == '0'
-        uses: actions/attest@v4
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
         with:
           subject-path: .nexus-run/08_NEXUS_OMEGA_RUN_BUNDLE.zip
 
