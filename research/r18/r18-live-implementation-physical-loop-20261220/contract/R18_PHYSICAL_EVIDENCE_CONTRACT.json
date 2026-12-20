@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "object": "NEXUS_OMEGA_R18_PHYSICAL_EVIDENCE_CONTRACT_20261220_R0",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "devices": [
+    {
+      "device_id": "DEVICE_PIXEL",
+      "expected_model": "Pixel 9a",
+      "transport": "USB_ADB",
+      "expected_selector": "58201JEBF06640",
+      "runtime_identity_required": true
+    },
+    {
+      "device_id": "DEVICE_OPPO",
+      "expected_model": "CPH2219",
+      "transport": "WIRELESS_DEBUGGING_CLOSED_OPERATOR_HOTSPOT",
+      "runtime_selector_policy": "DISCOVER_AND_RECORD_REDACTED_ALIAS_EACH_RUN",
+      "runtime_identity_required": true
+    }
+  ],
+  "candidate_baseline": {
+    "package": "com.nexusomega.maps",
+    "version_code": 30,
+    "version_name": "1.3.24-r52-2-14-measurement-calibration-r0",
+    "bytes": 23261700,
+    "sha256": "75f38ca8582f7588df9678ef24d02ddecedd65dae4145a998355622c7d934022"
+  },
+  "per_run_required": [
+    "run_id",
+    "device_id",
+    "apk_sha256",
+    "source_commit",
+    "owner_state",
+    "owner_generation",
+    "os_sensor_registration_count",
+    "canonical_stream_sample_count",
+    "probe_sample_count",
+    "sensor_event_timestamp_summary",
+    "host_device_clock_anchors_before_after",
+    "ui_state_sequence",
+    "lifecycle_events",
+    "errors",
+    "raw_artifact_descriptors",
+    "operator_stop_status"
+  ],
+  "physical_blocks": ["STABLE_SURFACE", "DEFINED_ORIENTATION", "SEATED", "STANDING", "NORMAL_WALK", "CONTROLLED_TURNS", "SLOW_SIT_TO_STAND"],
+  "t01_t06_required": true,
+  "prohibitions": ["SYNTHETIC_SAMPLE_AS_PHYSICAL_EVIDENCE", "SECOND_CAPTURE_OWNER", "DIRECT_PROBE_SENSOR_MANAGER_REGISTRATION", "UNINSTALL", "DATA_CLEAR", "SECURITY_DIALOG_BYPASS"],
+  "privacy": "NO_IP_NO_PAIRING_CODE_NO_WLAN_CREDENTIALS_NO_PRECISE_LOCATION_IN_PUBLIC_RETURN",
+  "calibration_adopt": false
+}

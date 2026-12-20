@@ -1,0 +1,35 @@
+{
+  "omega_seal": "NEXUS_OMEGA_AXIOM_R18_GITHUB_BOUND_LIVE_IMPLEMENTATION_PHYSICAL_RESEARCH_ORDER_20261220_R0",
+  "sealed_utc": "2026-12-20T20:14:27Z",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "claim_promotion": false,
+  "parent_object": "NEXUS_OMEGA_AXIOM_R17_FINAL_CAUSAL_ADJUDICATION_20261220_R0",
+  "parent_main_commit": "7bf7a343caf589754de2fada61141afae1082a50",
+  "r18_mode": "INCREMENTAL_LIVE_IMPLEMENTATION_PLUS_CONTINUOUS_PHYSICAL_FALSIFICATION",
+  "calibration_adopt": false,
+  "bodytwin_validated": false,
+  "subjects": [
+    {
+      "path": "order/00_NEXUS_OMEGA_AXIOM_R18_GITHUB_BOUND_LIVE_IMPLEMENTATION_PHYSICAL_RESEARCH_ORDER_20261220_R0.md",
+      "bytes": 11296,
+      "sha256": "7ca5f7cbebebc5c9ad2f436fb600484b8a9b3818d32038ebd415a71107317589"
+    },
+    {
+      "path": "contract/R18_AGENT_CONTRACT.json",
+      "bytes": 8830,
+      "sha256": "d21881944fb3228e19fdd47c5ef872ffa71bb88b03fdb4e7b441b5fed547a45c"
+    },
+    {
+      "path": "contract/R18_THEORY_PHYSICS_COUPLING_CONTRACT.json",
+      "bytes": 1145,
+      "sha256": "4657af19cc5fe100ef68acfb312ed2552709d9e6e8ba7745cc5274c141dd6cbf"
+    },
+    {
+      "path": "GITHUB_PACKAGE_INDEX.json",
+      "bytes": 800,
+      "sha256": "0d6fded9717bb61c16a96f3f689e86cdf0a069d6e6cc51f624f2ddd644166439"
+    }
+  ],
+  "signature_status": "DETACHED_HASH_SEAL_NOT_DIGITAL_SIGNATURE",
+  "hash_interpretation": "INTEGRITY_AND_IDENTITY_ONLY_NOT_SCIENTIFIC_TRUTH"
+}

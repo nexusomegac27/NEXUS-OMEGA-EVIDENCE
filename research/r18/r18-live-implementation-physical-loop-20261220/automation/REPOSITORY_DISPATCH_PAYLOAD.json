@@ -1,0 +1,7 @@
+{
+  "event_type": "nexus-agent-contract-v1",
+  "client_payload": {
+    "contract_path": "research/r18/r18-live-implementation-physical-loop-20261220/contract/R18_AGENT_CONTRACT.json",
+    "execute_providers": true
+  }
+}

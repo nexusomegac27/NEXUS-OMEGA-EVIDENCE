@@ -1,0 +1,25 @@
+{
+  "status": "NOT_RUN",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "hypothesis": "MISSING_CAPTURE_OWNER_ORCHESTRATION",
+  "runtime_confirmation": "PENDING",
+  "expected_observations_are_not_results": true,
+  "devices": ["PIXEL_9A_58201JEBF06640", "OPPO_CPH2219"],
+  "required_apk": {
+    "versionCode": 30,
+    "bytes": 23261700,
+    "sha256": "75f38ca8582f7588df9678ef24d02ddecedd65dae4145a998355622c7d934022"
+  },
+  "tests": [
+    {"id": "T01", "owner": "inactive", "probe": "inactive", "purpose": "baseline"},
+    {"id": "T02", "owner": "inactive", "probe": "started", "purpose": "reproduce missing-owner behavior"},
+    {"id": "T03", "owner": "active", "probe": "inactive", "purpose": "activate existing owner through authorized app UI"},
+    {"id": "T04", "owner": "active", "probe": "started", "purpose": "causal comparison against T02"},
+    {"id": "T05", "owner": "controlled_stop", "probe": "still_registered", "purpose": "stream interruption and shared-owner safety"},
+    {"id": "T06", "owner": "restarted", "probe": "still_registered", "purpose": "restart and listener retention"}
+  ],
+  "per_test_metrics": ["owner_state", "os_sensor_registrations", "canonical_stream_sample_count", "probe_sample_count", "ui_state", "timestamp_monotonicity", "error_and_lifecycle_logs", "apk_sha256", "run_id"],
+  "decision_rule": "T04 sample flow greater than T02 with verified active owner strongly supports the hypothesis; no flow with active owner requires alternative hypotheses.",
+  "prohibitions": ["synthetic sample injection", "APK modification", "direct probe SensorManager registration", "unauthorized UI or security-dialog bypass"],
+  "blocker": "ADB devices absent at last check; known Oppo TCP paths refused connection; operator UI participation required"
+}

@@ -1,0 +1,118 @@
+{
+  "object": "NEXUS_OMEGA_R18_P01_P07_ACCEPTANCE_MATRIX_20261220_R0",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "calibration_adopt": false,
+  "source_binding_status": "NOT_ESTABLISHED_INDEPENDENTLY",
+  "implementation_readiness": "PARTIAL_SPECIFIED_NOT_APPLIED_SOURCE_BINDING_OPEN",
+  "rows": [
+    {
+      "patch_id": "P01",
+      "defect_id": "VC30_PROBE_IDLE_NO_SAMPLES_REPORTED",
+      "evidence_reference": "GitHub ledger E03/E04; 01_DEVICE_RUNTIME/RUNTIME_CLOCK_FINAL.json",
+      "source_binding_status": "NOT_ESTABLISHED_INDEPENDENTLY",
+      "test_id": "T01_T06_CAPTURE_OWNER",
+      "test_type": "PHYSICAL_RUNTIME_OPERATOR_UI_REQUIRED",
+      "expected_behavior": "T04 versus T02 restores sample flow only with an active canonical owner; single-owner architecture remains intact.",
+      "observed_behavior": "NOT_RUN_OPERATOR_UI_REQUIRED; no new UI intervention or physical sample evidence.",
+      "acceptance_criterion": "Owner, foreground service, SensorManager registrations, canonical/probe samples, UI, timestamps, start/stop/restart and logs are captured separately on both devices; T04 versus T02 shows an empirical difference.",
+      "status": "NOT_RUN_SOURCE_BINDING_OPEN",
+      "residual_uncertainty": "Capture-owner hypothesis is not runtime-confirmed; alternative stream, permission, lifecycle and hardware causes remain.",
+      "rollback_requirement": "Source revert to a bound commit; preserve raw/queue data; never start a competing engine directly from the probe."
+    },
+    {
+      "patch_id": "P02",
+      "defect_id": "SILENT_IDLE_AND_MISSING_ERROR_STATES",
+      "evidence_reference": "GitHub ledger E04; R18 P02 specification",
+      "source_binding_status": "NOT_ESTABLISHED_INDEPENDENTLY",
+      "test_id": "P02_STATE_ERROR_REGRESSION",
+      "test_type": "STATIC_SPECIFICATION_PLUS_ANDROID_RUNTIME_REQUIRED",
+      "expected_behavior": "Explicit requested/waiting/capturing/stopped/error states and first-sample/registration/interruption errors are observable.",
+      "observed_behavior": "SPECIFIED_NOT_IMPLEMENTED; no Android runtime test.",
+      "acceptance_criterion": "No silent IDLE; justified configurable timeouts; positive and negative lifecycle tests pass on the bound candidate.",
+      "status": "SPECIFIED_NOT_APPLIED",
+      "residual_uncertainty": "Exact state names and timeout policy require source-bound review.",
+      "rollback_requirement": "Source revert; preserve existing owner and raw data."
+    },
+    {
+      "patch_id": "P03",
+      "defect_id": "COMPETING_OR_CONCURRENT_OWNER_RISK",
+      "evidence_reference": "GitHub ledger E04; single-capture-owner constraint",
+      "source_binding_status": "NOT_ESTABLISHED_INDEPENDENTLY",
+      "test_id": "P03_OWNER_LEASE_CONCURRENCY",
+      "test_type": "ANDROID_CONCURRENCY_TEST_REQUIRED",
+      "expected_behavior": "Repeated/concurrent starts cannot create competing owners or stop a shared owner while consumers remain.",
+      "observed_behavior": "NOT_RUN; no lease implementation or concurrency test.",
+      "acceptance_criterion": "Adversarial concurrent start/stop/restart and activity recreation tests preserve exactly one owner and release consumers correctly.",
+      "status": "NOT_RUN_SOURCE_BINDING_OPEN",
+      "residual_uncertainty": "Lease semantics and process-death behavior are not established.",
+      "rollback_requirement": "Source revert; no direct competing registration."
+    },
+    {
+      "patch_id": "P04",
+      "defect_id": "MISSING_ADVERSARIAL_LIFECYCLE_REGRESSION_SUITE",
+      "evidence_reference": "GitHub ledger E04; R18 P04 specification",
+      "source_binding_status": "NOT_ESTABLISHED_INDEPENDENTLY",
+      "test_id": "P04_ADVERSARIAL_LIFECYCLE_SUITE",
+      "test_type": "AUTOMATED_ANDROID_REGRESSION_REQUIRED",
+      "expected_behavior": "Start/stop/restart, registration failure, first-sample timeout, interruption, consumer release, recreation, background/foreground and process restart are covered.",
+      "observed_behavior": "NOT_RUN; P06 reference tests do not cover capture-owner lifecycle.",
+      "acceptance_criterion": "Positive and negative tests pass on the bound candidate and mutants fail; results are reproducible on both device classes.",
+      "status": "NOT_RUN_SOURCE_BINDING_OPEN",
+      "residual_uncertainty": "No bound test source or Android test execution exists.",
+      "rollback_requirement": "Source revert to bound test/build commit; retain test reports."
+    },
+    {
+      "patch_id": "P05",
+      "defect_id": "DUAL_DEVICE_PHYSICAL_ACCEPTANCE_MISSING",
+      "evidence_reference": "01_DEVICE_RUNTIME/RUNTIME_CLOCK_FINAL.json; 02_PERSISTENCE/PERSISTENCE_METADATA_FINAL.json",
+      "source_binding_status": "NOT_ESTABLISHED_INDEPENDENTLY",
+      "test_id": "P05_DUAL_DEVICE_BODYTWIN",
+      "test_type": "PHYSICAL_DUAL_DEVICE_OPERATOR_REQUIRED",
+      "expected_behavior": "Same bound vc30 candidate shows controlled sensor, clock, retention, export/reimport and replay behavior on Pixel and Oppo.",
+      "observed_behavior": "CURRENT_BASE_APK_PARITY_REPORTED_AND_PREFLIGHT_OBSERVED; PHYSICAL_EXPERIMENT_NOT_RUN; persistence asymmetry unresolved.",
+      "acceptance_criterion": "APK/signature parity plus physical samples, monotonicity, owner uniqueness, stop/restart, retention and replay pass under controlled conditions on both devices.",
+      "status": "PARTIAL_PREFLIGHT_PHYSICAL_NOT_RUN",
+      "residual_uncertainty": "Identical APK bytes do not establish identical sensor response or system state.",
+      "rollback_requirement": "No automatic calibration adoption; preserve original data and use a bound recovery plan."
+    },
+    {
+      "patch_id": "P06",
+      "defect_id": "PARTIAL_WRITE_ATOMICITY_AND_QUEUE_CONFLICTS",
+      "evidence_reference": "03_ATOMICITY/P06_ATOMICITY_RESULT.json; 02_PERSISTENCE/PERSISTENCE_METADATA_FINAL.json",
+      "source_binding_status": "NOT_ESTABLISHED_INDEPENDENTLY",
+      "test_id": "P06_REFERENCE_18_AND_ANDROID_RUNTIME",
+      "test_type": "REFERENCE_HARNESS_SIMULATED_CRASH_PLUS_ANDROID_RUNTIME_REQUIRED",
+      "expected_behavior": "Hash/count/sequence/schema/commit binding, atomic publication, idempotency, conflict hold and recovery are fail-closed.",
+      "observed_behavior": "REFERENCE_18_18_PASS_ON_TEMPORARY_COPIES; ANDROID_APP_RUNTIME_NOT_RUN; metadata asymmetry and full manifest hash coverage remain open.",
+      "acceptance_criterion": "All reference cases pass and the real app writer passes crash-before/after-commit, publication, restart, duplicate-ID, wrong-hash, missing-file and deterministic-replay tests without data loss.",
+      "status": "REFERENCE_PASS_APP_NOT_RUN_SOURCE_OPEN",
+      "residual_uncertainty": "Simulated crashes are not OS crashes; real writer, live crash, raw reimport and full manifest coverage are not established.",
+      "rollback_requirement": "Source revert; preserve raw and queues; quarantine incomplete transactions; no automatic data restoration."
+    },
+    {
+      "patch_id": "P07",
+      "defect_id": "POTENTIALLY_COMPROMISED_EMBEDDED_CREDENTIAL",
+      "evidence_reference": "06_SOURCE_SECURITY/P07_ACCEPTANCE.json; prior static security scan",
+      "source_binding_status": "NOT_ESTABLISHED_INDEPENDENTLY",
+      "test_id": "P07_BUILD_CANARY_AND_ADMIN_ROTATION",
+      "test_type": "STATIC_ANALYSIS_PLUS_CI_AND_ADMIN_TEST_REQUIRED",
+      "expected_behavior": "Dummy canaries are detected in every artifact class; no static credential is distributed; authorized revoke/rotate and fail-closed rejection work.",
+      "observed_behavior": "STATIC_SCAN_EXECUTED; CREDENTIAL_VALIDITY_NOT_RUN; CI and administrator rotation tests NOT_RUN.",
+      "acceptance_criterion": "All P07 build-time criteria pass, logs contain no values/secret hashes/endpoints, and authorized admin rotation has an audit trail and recovery plan.",
+      "status": "PROPOSED_NOT_APPLIED_ADMIN_OPEN",
+      "residual_uncertainty": "Credential literal, identity and validity are not established; pattern scanning is not an absence guarantee.",
+      "rollback_requirement": "Source revert to bound commit plus external administrative credential recovery; no production change by agent."
+    }
+  ],
+  "research_candidate": {
+    "patch_id": "P08",
+    "status": "RESEARCH_CANDIDATE_ONLY",
+    "evidence_reference": "05_CALIBRATION/CALIBRATION_READINESS_RESULT.json",
+    "note": "Autonomous calibration readiness is not an R18 production patch and no coefficients are adopted."
+  },
+  "status_separation": {
+    "REFERENCE_HARNESS": "P06 18/18 PASS on temporary copies with simulated crash points",
+    "STATIC_ANALYSIS": "P07 static scan executed; source binding open",
+    "PHYSICAL_RUNTIME": "T01-T06 and physical blocks NOT_RUN operator required"
+  }
+}

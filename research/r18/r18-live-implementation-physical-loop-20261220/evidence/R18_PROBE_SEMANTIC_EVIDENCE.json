@@ -1,0 +1,38 @@
+{
+  "vc22": {
+    "declared_interfaces": [
+      "#0              : 'Landroid/hardware/SensorEventListener;'"
+    ],
+    "listener_references": [
+      "#0              : 'Landroid/hardware/SensorEventListener;'",
+      "0f00                              |003b: check-cast v7, Landroid/hardware/SensorEventListener;",
+      "1000 7634                         |003d: invoke-virtual {v6, v7, v4, v3, v1}, Landroid/hardware/SensorManager;.registerListener:(Landroid/hardware/SensorEventListener;Landroid/hardware/Sensor;ILandroid/os/Handler;)Z",
+      "0f00                              |0048: check-cast v7, Landroid/hardware/SensorEventListener;",
+      "1000 7634                         |004a: invoke-virtual {v6, v7, v4, v3, v1}, Landroid/hardware/SensorManager;.registerListener:(Landroid/hardware/SensorEventListener;Landroid/hardware/Sensor;ILandroid/os/Handler;)Z",
+      "0f00                              |0011: check-cast v1, Landroid/hardware/SensorEventListener;",
+      "1100 1000                         |0013: invoke-virtual {v0, v1}, Landroid/hardware/SensorManager;.unregisterListener:(Landroid/hardware/SensorEventListener;)V"
+    ],
+    "direct_sensor_registration": true,
+    "canonical_stream_registration": false,
+    "owner_running_check": false,
+    "handler_thread_present": true
+  },
+  "vc30": {
+    "declared_interfaces": [
+      "#0              : 'Lcom/nexusomega/maps/sensor/ScientificImuCanonicalStream$SampleListener;'"
+    ],
+    "listener_references": [
+      "#0              : 'Lcom/nexusomega/maps/sensor/ScientificImuCanonicalStream$SampleListener;'",
+      "a000                              |0026: check-cast v1, Lcom/nexusomega/maps/sensor/ScientificImuCanonicalStream$SampleListener;",
+      "d100 1000                         |0028: invoke-virtual {v0, v1}, Lcom/nexusomega/maps/sensor/ScientificImuCanonicalStream;.addListener:(Lcom/nexusomega/maps/sensor/ScientificImuCanonicalStream$SampleListener;)V",
+      "a000                              |0010: check-cast v1, Lcom/nexusomega/maps/sensor/ScientificImuCanonicalStream$SampleListener;",
+      "d300 1000                         |0012: invoke-virtual {v0, v1}, Lcom/nexusomega/maps/sensor/ScientificImuCanonicalStream;.removeListener:(Lcom/nexusomega/maps/sensor/ScientificImuCanonicalStream$SampleListener;)V"
+    ],
+    "direct_sensor_registration": false,
+    "canonical_stream_registration": true,
+    "owner_running_check": true,
+    "handler_thread_present": false,
+    "start_returns_false_when_owner_not_running": true
+  },
+  "interpretation": "Binary evidence only; runtime causal confirmation requires the T01-T06 intervention matrix."
+}
