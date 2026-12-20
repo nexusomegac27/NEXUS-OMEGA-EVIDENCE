@@ -1,0 +1,25 @@
+{
+  "status": "NOT_RUN",
+  "specification": "15_R18_IMPLEMENTATION_DELTA.md#r18-p04",
+  "tests": [
+    {"id":"RT-01","scenario":"normal start","expected":"one owner, samples, CAPTURING"},
+    {"id":"RT-02","scenario":"start with active owner","expected":"reuse; no second owner"},
+    {"id":"RT-03","scenario":"multiple start","expected":"idempotent; balanced leases"},
+    {"id":"RT-04","scenario":"concurrent consumers","expected":"one owner; correct refcount"},
+    {"id":"RT-05","scenario":"sensor registration failure","expected":"ERROR_SENSOR_REGISTRATION"},
+    {"id":"RT-06","scenario":"no first sample","expected":"ERROR_FIRST_SAMPLE_TIMEOUT"},
+    {"id":"RT-07","scenario":"stream interruption","expected":"ERROR_STREAM_INTERRUPTED"},
+    {"id":"RT-08","scenario":"stop one consumer","expected":"owner remains while other consumers active"},
+    {"id":"RT-09","scenario":"stop last consumer","expected":"controlled owner stop"},
+    {"id":"RT-10","scenario":"restart","expected":"new lease/generation and sample flow"},
+    {"id":"RT-11","scenario":"activity recreation","expected":"no duplicate owner"},
+    {"id":"RT-12","scenario":"background/foreground","expected":"defined lifecycle state"},
+    {"id":"RT-13","scenario":"process restart","expected":"persistence/recovery without data loss"},
+    {"id":"RT-14","scenario":"data retention","expected":"raw, queue and session remain hash-checkable"},
+    {"id":"RT-15","scenario":"raw/derived separation","expected":"separate IDs and unchanged raw bytes"},
+    {"id":"RT-16","scenario":"export/replay","expected":"deterministic digest and hash verification"}
+  ],
+  "required_mutants": ["direct probe SensorManager registration", "second capture owner", "silent IDLE", "unbalanced leases", "non-monotonic time", "unbound APK digest"],
+  "synthetic_sample_injection_allowed": false,
+  "execution_evidence": "None; specification only"
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "object": "NEXUS_OMEGA_R18_GITHUB_PACKAGE_INDEX_20261220_R0",
+  "repository": "nexusomegac27/NEXUS-OMEGA-EVIDENCE",
+  "base_path": "research/r18/r18-live-implementation-physical-loop-20261220",
+  "canonical_ref_policy": "USE_MERGED_MAIN_COMMIT_AND_RECORD_RESOLVED_HEAD",
+  "entrypoint": "order/00_NEXUS_OMEGA_AXIOM_R18_GITHUB_BOUND_LIVE_IMPLEMENTATION_PHYSICAL_RESEARCH_ORDER_20261220_R0.md",
+  "agent_contract": "contract/R18_AGENT_CONTRACT.json",
+  "dispatch_payload": "automation/REPOSITORY_DISPATCH_PAYLOAD.json",
+  "bootstrap_windows": "automation/bootstrap_r18.ps1",
+  "manifest": "SHA256SUMS.txt",
+  "seal": "OMEGA_SEAL.json",
+  "large_parent_required": false,
+  "physical_data_integration": "MANDATORY_STATUS_PER_THEORY_CLAIM",
+  "direct_main_write": false
+}

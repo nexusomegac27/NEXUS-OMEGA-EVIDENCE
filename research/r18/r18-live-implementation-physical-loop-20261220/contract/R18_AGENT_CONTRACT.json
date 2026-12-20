@@ -1,0 +1,207 @@
+{
+  "schema_version": "1.0.0",
+  "contract_id": "NEXUS_OMEGA_AGENT_CONTRACT_R18_LIVE_PHYSICAL_LOOP_20261220_R0",
+  "repository": "nexusomegac27/NEXUS-OMEGA-EVIDENCE",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "identity": {
+    "profile": "NEXUS_OMEGA_DOCUMENT_IDENTITY_AND_SEAL_V1",
+    "display_mark": "NEXUS Ω",
+    "document_class": "RUN_CONTRACT",
+    "object_id": "NEXUS_OMEGA_AGENT_CONTRACT_R18_LIVE_PHYSICAL_LOOP_20261220_R0",
+    "lineage_id": "NEXUS_OMEGA_R18_LIVE_PHYSICAL_LOOP_LINEAGE",
+    "revision": "R0",
+    "sequence": 18,
+    "parent_object_id": "NEXUS_OMEGA_AXIOM_R17_FINAL_CAUSAL_ADJUDICATION_20261220_R0",
+    "naming_profile": "ASCII_CANONICAL_UTF8_DISPLAY",
+    "detached_seal_required": true
+  },
+  "execution_policy": {
+    "provider_retry": {
+      "transient_http_statuses": [429, 500, 502, 503, 504],
+      "max_attempts": 3,
+      "backoff_seconds": [20, 60],
+      "capacity_exhausted_state": "BLOCKED_PROVIDER_CAPACITY",
+      "fallback_independence": "SAME_PROVIDER_NOT_INDEPENDENT"
+    },
+    "workspace_isolation": {
+      "gradle_user_home": "RUNNER_TEMP",
+      "gh_config_dir": "RUNNER_TEMP",
+      "xdg_config_home": "RUNNER_TEMP",
+      "reuse_global_user_profile": false
+    },
+    "preflight_required": [
+      "ASSETS_REHASHED",
+      "WORKSPACE_WRITABLE",
+      "TOOLCHAIN_DISCOVERED",
+      "PROVIDER_AUTH_PRESENT",
+      "DISK_CAPACITY_RECORDED",
+      "R17_PARENT_READBACK",
+      "THEORY_PHYSICS_CONTRACT_LOADED",
+      "SOURCE_ASSET_STATUS_RECORDED"
+    ]
+  },
+  "order": {
+    "object": "NEXUS_OMEGA_AXIOM_R18_GITHUB_BOUND_LIVE_IMPLEMENTATION_PHYSICAL_RESEARCH_ORDER_20261220_R0",
+    "path": "research/r18/r18-live-implementation-physical-loop-20261220/order/00_NEXUS_OMEGA_AXIOM_R18_GITHUB_BOUND_LIVE_IMPLEMENTATION_PHYSICAL_RESEARCH_ORDER_20261220_R0.md",
+    "bytes": 11296,
+    "sha256": "7ca5f7cbebebc5c9ad2f436fb600484b8a9b3818d32038ebd415a71107317589"
+  },
+  "assets": [
+    {
+      "asset_id": "R17_FINAL_ADJUDICATION",
+      "transport": "GITHUB_REPOSITORY_FILE",
+      "uri": "research/r17/r17-dual-device-physical-experiment-20261220/closure/NEXUS_OMEGA_AXIOM_R17_FINAL_CAUSAL_ADJUDICATION_20261220_R0.md",
+      "filename": "R17_FINAL_ADJUDICATION.md",
+      "bytes": 10136,
+      "sha256": "90b97e9e1e8922324733c816c67c0f1d57455493cc9c9c4a41fda0a704afc459",
+      "required": true
+    },
+    {
+      "asset_id": "R17_FINAL_MACHINE_RETURN",
+      "transport": "GITHUB_REPOSITORY_FILE",
+      "uri": "research/r17/r17-dual-device-physical-experiment-20261220/closure/NEXUS_OMEGA_AXIOM_R17_FINAL_MACHINE_RETURN_20261220_R0.json",
+      "filename": "R17_FINAL_MACHINE_RETURN.json",
+      "bytes": 3763,
+      "sha256": "699a8d6367a6d31ba5a59365b7fcb95aef339546f0efa23645550ef7aed2707b",
+      "required": true
+    },
+    {
+      "asset_id": "R18_THEORY_PHYSICS_COUPLING",
+      "transport": "GITHUB_REPOSITORY_FILE",
+      "uri": "research/r18/r18-live-implementation-physical-loop-20261220/contract/R18_THEORY_PHYSICS_COUPLING_CONTRACT.json",
+      "filename": "R18_THEORY_PHYSICS_COUPLING_CONTRACT.json",
+      "bytes": 1145,
+      "sha256": "4657af19cc5fe100ef68acfb312ed2552709d9e6e8ba7745cc5274c141dd6cbf",
+      "required": true
+    },
+    {
+      "asset_id": "R18_PHYSICAL_EVIDENCE_CONTRACT",
+      "transport": "GITHUB_REPOSITORY_FILE",
+      "uri": "research/r18/r18-live-implementation-physical-loop-20261220/contract/R18_PHYSICAL_EVIDENCE_CONTRACT.json",
+      "filename": "R18_PHYSICAL_EVIDENCE_CONTRACT.json",
+      "bytes": 1816,
+      "sha256": "ecbc580f2e1bbc7fda5bdce7e1d20498e58b65c6a665194b489a8be6039efab4",
+      "required": true
+    },
+    {
+      "asset_id": "R18_SOURCE_DESCRIPTOR",
+      "transport": "GITHUB_REPOSITORY_FILE",
+      "uri": "research/r18/r18-live-implementation-physical-loop-20261220/evidence/R18_SOURCE_ASSET_DESCRIPTOR.json",
+      "filename": "R18_SOURCE_ASSET_DESCRIPTOR.json",
+      "bytes": 871,
+      "sha256": "594a6cbc512f1cc9ce146584f781c1a94e250221ecf3187c83ab048dc73bbd46",
+      "required": true
+    },
+    {
+      "asset_id": "R18_PATCH_SPECIFICATION",
+      "transport": "GITHUB_REPOSITORY_FILE",
+      "uri": "research/r18/r18-live-implementation-physical-loop-20261220/evidence/R18_PATCH_SPECIFICATION.json",
+      "filename": "R18_PATCH_SPECIFICATION.json",
+      "bytes": 7187,
+      "sha256": "0ae290f2114e8bdbff296c855dca3a43cac93a10d468807ecfee34591c97742b",
+      "required": true
+    },
+    {
+      "asset_id": "R18_ACCEPTANCE_MATRIX",
+      "transport": "GITHUB_REPOSITORY_FILE",
+      "uri": "research/r18/r18-live-implementation-physical-loop-20261220/evidence/R18_P01_P07_ACCEPTANCE_MATRIX.json",
+      "filename": "R18_P01_P07_ACCEPTANCE_MATRIX.json",
+      "bytes": 8733,
+      "sha256": "548dea5a079bf49518de847cd6af7b87ed4cf1873a86552225a14a59163437be",
+      "required": true
+    },
+    {
+      "asset_id": "R18_CAUSAL_MATRIX",
+      "transport": "GITHUB_REPOSITORY_FILE",
+      "uri": "research/r18/r18-live-implementation-physical-loop-20261220/evidence/R18_CAUSAL_INTERVENTION_MATRIX.json",
+      "filename": "R18_CAUSAL_INTERVENTION_MATRIX.json",
+      "bytes": 1796,
+      "sha256": "44a39ac3fb2df587ffe6e392713fe5a4cb190999b40ed381fff7314e05830e9c",
+      "required": true
+    },
+    {
+      "asset_id": "R18_REGRESSION_MATRIX",
+      "transport": "GITHUB_REPOSITORY_FILE",
+      "uri": "research/r18/r18-live-implementation-physical-loop-20261220/evidence/R18_REGRESSION_TEST_MATRIX.json",
+      "filename": "R18_REGRESSION_TEST_MATRIX.json",
+      "bytes": 1923,
+      "sha256": "1670d622ee95e7539c6568f1c0bafaa27a7d7c2b1d439e5894bce4759a18107a",
+      "required": true
+    },
+    {
+      "asset_id": "R18_PROBE_BINARY_SEMANTICS",
+      "transport": "GITHUB_REPOSITORY_FILE",
+      "uri": "research/r18/r18-live-implementation-physical-loop-20261220/evidence/R18_PROBE_SEMANTIC_EVIDENCE.json",
+      "filename": "R18_PROBE_SEMANTIC_EVIDENCE.json",
+      "bytes": 2684,
+      "sha256": "50ce03a8fefda6ac1c906c9efdd7264b76188818707c01024556339b2ec66c99",
+      "required": true
+    },
+    {
+      "asset_id": "R18_T01_T06_RUN_CARD",
+      "transport": "GITHUB_REPOSITORY_FILE",
+      "uri": "research/r18/r18-live-implementation-physical-loop-20261220/run_cards/R18_T01_T06_DUAL_DEVICE_RUN_CARD.md",
+      "filename": "R18_T01_T06_DUAL_DEVICE_RUN_CARD.md",
+      "bytes": 1722,
+      "sha256": "8b635bb73f688ee7baeaa621376fd78f1436718c9f736f1bdaac69ca6a89fc6d",
+      "required": true
+    }
+  ],
+  "stages": [
+    {
+      "sequence": 1,
+      "stage_id": "R18_AI1_AI7_LIVE_IMPLEMENTATION_AND_PHYSICAL_RESEARCH",
+      "role": "AI-1_TO_AI-7",
+      "provider_adapter": "GEMINI_CLI",
+      "provider_family": "GOOGLE_GEMINI",
+      "provider_instance": "gemini-r18-live-physical-instance-1",
+      "depends_on": [],
+      "objective": "Execute AI-1 through AI-7 in causal order: bind source, implement minimal P01-P07 deltas where source is available, build and test real subjects, integrate existing and newly supplied dual-device physical evidence, preserve negative results, and never substitute simulated or provider-authored evidence for Android runtime evidence.",
+      "required_outputs": [
+        "provider-return/gemini/GEMINI_SUMMARY.md",
+        "provider-return/gemini/source-bound-evidence",
+        "provider-return/gemini/theory-physics-ledger",
+        "provider-return/gemini/counterevidence"
+      ]
+    },
+    {
+      "sequence": 2,
+      "stage_id": "R18_AI8_INDEPENDENT_CAUSAL_SYNTHESIS",
+      "role": "AI-8_SYNTHESIS",
+      "provider_adapter": "CODEX_ACTION",
+      "provider_family": "OPENAI_CODEX",
+      "provider_instance": "codex-r18-independent-instance-1",
+      "depends_on": ["R18_AI1_AI7_LIVE_IMPLEMENTATION_AND_PHYSICAL_RESEARCH"],
+      "objective": "Independently verify source, patch, build, automated tests, physical evidence, metrology, security and provenance; issue one terminal C1 result with explicit physical status per claim and no promotion from hash equality.",
+      "required_outputs": [
+        "provider-return/RETURN.json",
+        "provider-return/SHA256SUMS.txt",
+        "provider-return/R18_ACCEPTANCE_MATRIX.json",
+        "provider-return/theory_physics_ledger.jsonl"
+      ]
+    }
+  ],
+  "return_contract": {
+    "directory": "provider-return",
+    "completion_file": "RETURN.json",
+    "manifest_file": "SHA256SUMS.txt",
+    "required_files": [
+      "RETURN.json",
+      "SHA256SUMS.txt",
+      "fix.patch",
+      "build.log",
+      "tests.log",
+      "candidate_apk.json",
+      "device_matrix.json",
+      "physical_evidence.jsonl",
+      "causal_intervention.json",
+      "theory_physics_ledger.jsonl",
+      "R18_ACCEPTANCE_MATRIX.json",
+      "counterevidence.md",
+      "evidence.sqlite",
+      "golden.txt",
+      "OMEGA_SEAL.json"
+    ],
+    "source_closure_requires": ["SOURCE_PATCH", "BUILD_LOG", "TEST_LOG"]
+  }
+}

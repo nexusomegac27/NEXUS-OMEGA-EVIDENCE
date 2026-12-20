@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "object": "NEXUS_OMEGA_R18_EVIDENCE_INDEX_20261220_R0",
+  "parent_main_commit": "7bf7a343caf589754de2fada61141afae1082a50",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "tiers": {
+    "CORE_GITHUB_REPOSITORY": [
+      "R18_ORDER",
+      "R18_AGENT_CONTRACT",
+      "R18_THEORY_PHYSICS_COUPLING_CONTRACT",
+      "R18_PHYSICAL_EVIDENCE_CONTRACT",
+      "R18_RETURN_CONTRACT",
+      "R18_PATCH_SPECIFICATION",
+      "R18_ACCEPTANCE_MATRIX",
+      "R18_CAUSAL_INTERVENTION_MATRIX",
+      "R18_REGRESSION_TEST_MATRIX",
+      "R18_PROBE_SEMANTIC_EVIDENCE",
+      "R18_RUN_CARDS",
+      "R18_SOURCE_REGISTER"
+    ],
+    "TARGETED_GITHUB_ASSETS": [
+      {
+        "asset_id": "SOURCE_SNAPSHOT",
+        "bytes": 4292684,
+        "sha256": "ce151d28d9659da28e2ecee7f378763e3fc83264121ea2e8fb42742b3e269c18",
+        "status": "PATH_TO_BE_ESTABLISHED_BEFORE_PATCH_APPLICATION"
+      },
+      {
+        "asset_id": "CANDIDATE_APK",
+        "bytes": 23261700,
+        "sha256": "75f38ca8582f7588df9678ef24d02ddecedd65dae4145a998355622c7d934022",
+        "status": "BASELINE_DESCRIPTOR_BOUND"
+      }
+    ],
+    "COLD_CUSTODY": [
+      {
+        "asset_id": "R52_2_14_R1_PARENT",
+        "bytes": 166902614,
+        "sha256": "5a31f90a78b8508e9b9285c4c9e46a4d621a3d83b32700a69237c122aa6ead14",
+        "standard_research_prerequisite": false
+      }
+    ]
+  },
+  "raw_evidence_policy": "GITHUB_ACTIONS_OR_RELEASE_ASSET_WITH_SHA256_AND_ATTESTATION",
+  "missing_targeted_asset_policy": "SCOPED_SOURCE_GAP_NOT_GLOBAL_HOLD"
+}

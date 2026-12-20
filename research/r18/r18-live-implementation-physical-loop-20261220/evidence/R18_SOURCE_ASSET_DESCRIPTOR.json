@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "object": "NEXUS_OMEGA_R18_SOURCE_ASSET_DESCRIPTOR_20261220_R0",
+  "status": "EXPECTED_BYTES_KNOWN_GITHUB_ASSET_PATH_NOT_YET_ESTABLISHED",
+  "source_snapshot": {
+    "filename": "SOURCE_SNAPSHOT.zip",
+    "bytes": 4292684,
+    "sha256": "ce151d28d9659da28e2ecee7f378763e3fc83264121ea2e8fb42742b3e269c18"
+  },
+  "implementation_digest": "9b893a11101cbaccff7898f187b04f8428b61200d5e668eae3684627379291df",
+  "cold_parent": {
+    "bytes": 166902614,
+    "sha256": "5a31f90a78b8508e9b9285c4c9e46a4d621a3d83b32700a69237c122aa6ead14",
+    "standard_research_prerequisite": false
+  },
+  "required_resolution": "PUBLISH_OR_LOCATE_EXACT_4_29_MB_SOURCE_SNAPSHOT_AS_GITHUB_RELEASE_OR_ACTIONS_ASSET_AND_REHASH_BEFORE_PATCH_APPLICATION",
+  "failure_scope": "SOURCE_PATCH_AND_BUILD_ONLY_OTHER_RESEARCH_LANES_CONTINUE",
+  "substitution": "PROHIBITED"
+}

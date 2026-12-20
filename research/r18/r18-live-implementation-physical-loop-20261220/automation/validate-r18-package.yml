@@ -1,0 +1,46 @@
+name: Validate R18 GitHub research package
+
+on:
+  pull_request:
+    paths:
+      - 'research/r18/r18-live-implementation-physical-loop-20261220/**'
+      - '.github/workflows/validate-r18-package.yml'
+      - 'scripts/nexus_agent_contract.py'
+      - 'schema/agent-contract-v1.schema.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-r18:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+
+      - name: Validate contract engine regression tests
+        run: python -m unittest tests.test_nexus_agent_contract tests.test_nexus_omega_seal -v
+
+      - name: Compile R18 causal contract
+        run: |
+          python scripts/nexus_agent_contract.py prepare \
+            --root . \
+            --contract research/r18/r18-live-implementation-physical-loop-20261220/contract/R18_AGENT_CONTRACT.json \
+            --out .nexus-r18-validation
+
+      - name: Verify package hashes and syntax
+        working-directory: research/r18/r18-live-implementation-physical-loop-20261220
+        run: |
+          sha256sum -c SHA256SUMS.txt
+          find . -type f -name '*.json' -print0 | sort -z | xargs -0 -r -n1 python -m json.tool >/dev/null
+

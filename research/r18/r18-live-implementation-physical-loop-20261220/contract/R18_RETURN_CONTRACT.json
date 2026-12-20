@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "object": "NEXUS_OMEGA_R18_RETURN_CONTRACT_20261220_R0",
+  "directory": "provider-return",
+  "completion_file": "RETURN.json",
+  "manifest_file": "SHA256SUMS.txt",
+  "required_files": [
+    "RETURN.json",
+    "SHA256SUMS.txt",
+    "fix.patch",
+    "build.log",
+    "tests.log",
+    "candidate_apk.json",
+    "device_matrix.json",
+    "physical_evidence.jsonl",
+    "causal_intervention.json",
+    "theory_physics_ledger.jsonl",
+    "R18_ACCEPTANCE_MATRIX.json",
+    "counterevidence.md",
+    "evidence.sqlite",
+    "golden.txt",
+    "OMEGA_SEAL.json"
+  ],
+  "source_closure_requires": ["SOURCE_PATCH", "BUILD_LOG", "TEST_LOG"],
+  "physical_claim_requires": ["PHYSICAL_EVIDENCE_SOURCE_FILE", "RUN_ID", "DEVICE_ID", "APK_SHA256", "SOURCE_COMMIT"],
+  "terminal_status_enum": ["PASS", "FAIL", "PARTIAL", "NOT_RUN", "SOURCE_GAP", "REJECTED"],
+  "raw_artifact_transport": ["GITHUB_ACTIONS_ARTIFACT", "GITHUB_RELEASE_ASSET"],
+  "central_return_max_bytes": 5242880,
+  "raw_chunk_max_bytes": 26214400,
+  "base64_binary_in_git": false,
+  "hash_is_scientific_truth": false
+}

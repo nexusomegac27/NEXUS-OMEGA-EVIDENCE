@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "object": "NEXUS_OMEGA_R18_THEORY_PHYSICS_COUPLING_CONTRACT_20261220_R0",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "principle": "THEORY_AND_PHYSICAL_EVIDENCE_FORM_ONE_ITERATIVE_FALSIFICATION_LOOP",
+  "required_claim_fields": [
+    "theory_claim_id",
+    "statement",
+    "source_or_model_binding",
+    "physical_evidence_status",
+    "physical_run_ids",
+    "device_scope",
+    "counterevidence",
+    "residual_uncertainty"
+  ],
+  "physical_status_enum": ["PASS", "FAIL", "PARTIAL", "NOT_RUN", "NOT_APPLICABLE"],
+  "rules": [
+    "NO_PHYSICAL_RUN_MEANS_PREDICTION_NOT_PHYSICALLY_TESTED",
+    "PHYSICAL_OBSERVATION_WITHOUT_CONTROLLED_INTERVENTION_DOES_NOT_ALONE_ESTABLISH_CAUSALITY",
+    "NEGATIVE_PHYSICAL_RESULTS_ARE_PRESERVED_AS_COUNTEREVIDENCE",
+    "EACH_IMPLEMENTATION_PATCH_REEVALUATES_DEPENDENT_PHYSICAL_CLAIMS",
+    "DEVICE_SPECIFIC_RESULTS_ARE_NOT_AUTOMATICALLY_TRANSFERRED_TO_THE_OTHER_DEVICE",
+    "CALIBRATION_COEFFICIENTS_REQUIRE_SEPARATE_IDENTIFIABILITY_UNCERTAINTY_AND_VALIDATION_GATES"
+  ],
+  "global_hold_policy": "SCOPED_FAILURES_BLOCK_ONLY_DEPENDENT_CLAIMS",
+  "calibration_adopt": false
+}
