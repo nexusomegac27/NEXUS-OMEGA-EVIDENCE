@@ -4,24 +4,24 @@
   "object_id": "NEXUS_OMEGA_R16_EXPERT_RETURN_IDENTITY",
   "lineage_id": "NEXUS_OMEGA_R16_EXPERT_RETURN_LINEAGE",
   "revision": "R0",
-  "sequence": 3,
-  "instance_id": "NEXUS_OMEGA_R16_EXPERT_RETURN_IDENTITY:R0:3",
+  "sequence": 4,
+  "instance_id": "NEXUS_OMEGA_R16_EXPERT_RETURN_IDENTITY:R0:4",
   "document_class": "ADJUDICATION",
   "ascii_mark": "NEXUS_OMEGA",
   "display_mark": "NEXUS Ω",
   "producer": "Vibe (Mistral) external scientific-neutral expert; execution account nexusomegac27 on explicit operator instruction",
-  "recorded_at_utc": "2026-12-20T11:42:32Z",
+  "recorded_at_utc": "2026-12-20T12:10:46Z",
   "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
   "scientific_truth": "NOT_ESTABLISHED_BY_SEAL",
   "signature_status": "DETACHED_HASH_SEAL_NOT_DIGITAL_SIGNATURE",
   "subject": {
     "name": "SHA256SUMS.txt",
     "bytes": 1741,
-    "sha256": "b145811dfcc2353f7554c334d10bf8a032124ad362875eb8aa5e3b7cf41391cb"
+    "sha256": "e5f0908c09d9b3358b39c1f6efb4c62a1e655836fe1065ba21104e6a6cec0d66"
   },
   "parent": {
     "object_id": "NEXUS_OMEGA_AXIOM_R16_AUTONOMOUS_EXPERT_CONTRACT_ENGINE_MAXI_ORDER_20261220_R0",
     "sha256": "a29dfd768749051ee2aaafd7d4dcad29edb3c852220bb125546cc18eb31a5785"
   },
-  "seal_sha256": "15d7a7ffb47b260e163e03e12f638877fd41f2ff35a0b4b1a01b07615400920f"
+  "seal_sha256": "7b6a3938ba3447a4e2d18b82b2a19a8f161ae459ba31fc42a364a5684f6652a6"
 }

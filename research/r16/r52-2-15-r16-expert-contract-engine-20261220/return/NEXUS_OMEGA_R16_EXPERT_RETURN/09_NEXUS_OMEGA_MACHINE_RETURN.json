@@ -1,0 +1,248 @@
+{
+  "schema_version": "1.0.0",
+  "profile": "NEXUS_OMEGA_R16_MACHINE_RETURN_V1",
+  "time_anchor": "2026-12-20T11:42:32Z",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "hard_constants": {
+    "CLAIM_CEILING": "C1_DESCRIPTIVE_ONLY",
+    "CLAIM_PROMOTION": "NO",
+    "TRUTH_AUTHORITY": "NONE",
+    "FAILURE_POLICY": "FAIL_CLOSED",
+    "TRANSFER_POLICY": "GITHUB_ONLY",
+    "CANONICAL_SOURCE_MUTATION": "NO",
+    "CURSOR_ACTION": "NONE",
+    "DEVICE_EXECUTION": "NO"
+  },
+  "order": {
+    "object_id": "NEXUS_OMEGA_AXIOM_R16_AUTONOMOUS_EXPERT_CONTRACT_ENGINE_MAXI_ORDER_20261220_R0",
+    "bytes": 15265,
+    "sha256": "a29dfd768749051ee2aaafd7d4dcad29edb3c852220bb125546cc18eb31a5785"
+  },
+  "identity_instance_id": "NEXUS_OMEGA_R16_EXPERT_RETURN_IDENTITY:R0:4",
+  "lineage_id": "NEXUS_OMEGA_R16_EXPERT_RETURN_LINEAGE",
+  "mandates": [
+    {
+      "id": "AI-1",
+      "title": "Grundursache",
+      "status": "ABGESCHLOSSEN"
+    },
+    {
+      "id": "AI-2",
+      "title": "Quelle/Register",
+      "status": "ABGESCHLOSSEN_MIT_2_SOURCE_GAPS"
+    },
+    {
+      "id": "AI-3",
+      "title": "Adversarieller Katalog",
+      "status": "ABGESCHLOSSEN"
+    },
+    {
+      "id": "AI-4",
+      "title": "Reparatur",
+      "status": "ABGESCHLOSSEN_ALS_KANDIDAT_NICHT_IN_MAIN"
+    },
+    {
+      "id": "AI-5",
+      "title": "Testarchitektur",
+      "status": "ENTWORFEN_NICHT_IN_CI_AUSGEFUEHRT"
+    },
+    {
+      "id": "AI-6",
+      "title": "Metrologie",
+      "status": "DEFINIERT_NICHT_GEMESSEN"
+    },
+    {
+      "id": "AI-7",
+      "title": "Custody/Hygienik",
+      "status": "ABGESCHLOSSEN"
+    },
+    {
+      "id": "AI-8",
+      "title": "Unabhängige Adjudikation",
+      "status": "ZURUECKGEGEBEN_AN_AXIOM"
+    }
+  ],
+  "findings_index": [
+    {
+      "id": "R16-F01",
+      "mandate": "AI-1",
+      "status": "CLOSED_AS_OBSERVED"
+    },
+    {
+      "id": "R16-F02",
+      "mandate": "AI-1",
+      "status": "CLOSED_AS_OBSERVED"
+    },
+    {
+      "id": "R16-F03",
+      "mandate": "AI-1",
+      "status": "ESTABLISHED"
+    },
+    {
+      "id": "R16-F04",
+      "mandate": "AI-4",
+      "status": "CANDIDATE_PATCH"
+    },
+    {
+      "id": "R16-F05",
+      "mandate": "AI-5",
+      "status": "ESTABLISHED"
+    },
+    {
+      "id": "R16-F06",
+      "mandate": "AI-5",
+      "status": "ESTABLISHED"
+    },
+    {
+      "id": "R16-F07",
+      "mandate": "AI-2",
+      "status": "ESTABLISHED"
+    },
+    {
+      "id": "R16-F08",
+      "mandate": "AI-2",
+      "status": "ESTABLISHED"
+    },
+    {
+      "id": "R16-F09",
+      "mandate": "AI-2",
+      "status": "OPEN"
+    },
+    {
+      "id": "R16-F10",
+      "mandate": "AI-2",
+      "status": "OPEN"
+    },
+    {
+      "id": "R16-F11",
+      "mandate": "AI-7",
+      "status": "OPEN_AS_OPEN-06"
+    },
+    {
+      "id": "R16-F12",
+      "mandate": "AI-6",
+      "status": "OPEN"
+    },
+    {
+      "id": "R16-F13",
+      "mandate": "AI-5",
+      "status": "OPEN"
+    },
+    {
+      "id": "R16-F14",
+      "mandate": "AI-8",
+      "status": "DEFERRED"
+    },
+    {
+      "id": "R16-F15",
+      "mandate": "AI-8",
+      "status": "DEFERRED"
+    },
+    {
+      "id": "R16-F16",
+      "mandate": "AI-7",
+      "status": "ESTABLISHED"
+    },
+    {
+      "id": "R16-F17",
+      "mandate": "AI-7",
+      "status": "ESTABLISHED_AS_INCIDENT"
+    },
+    {
+      "id": "R16-F18",
+      "mandate": "AI-1",
+      "status": "ESTABLISHED"
+    }
+  ],
+  "source_gaps": [
+    {
+      "id": "G01",
+      "object": "R15-Startstack",
+      "expected_bytes": 81457,
+      "expected_sha256": "c881b54fb636277af43bf990a3f273328b56c014e437c4b6e52f290faa626926",
+      "received": false,
+      "consequence": "FAIL_CLOSED"
+    },
+    {
+      "id": "G02",
+      "object": "R1-Parent",
+      "expected_bytes": 166902614,
+      "expected_sha256": "5a31f90a78b8508e9b9285c4c9e46a4d621a3d83b32700a69237c122aa6ead14",
+      "received": false,
+      "consequence": "FAIL_CLOSED"
+    }
+  ],
+  "open_items": [
+    {
+      "id": "OPEN-06",
+      "finding": "R16-F11",
+      "subject": "Governance-Konflikt EXTERNAL_AGENT_WRITE_SLOTS_V1 vs. 18-teilige §7-Returnstruktur",
+      "decision_owner": "AXIOM"
+    },
+    {
+      "id": "OPEN-E2E",
+      "finding": "R16-F12",
+      "subject": "E2E-Messung der Reparatur-Metrik am reparierten Workflow (DEVICE_EXECUTION = NO)",
+      "decision_owner": "AXIOM"
+    },
+    {
+      "id": "OPEN-CI-SUITE",
+      "finding": "R16-F13",
+      "subject": "Ausführung der entworfenen Testsuite (08_TESTS) in CI",
+      "decision_owner": "AXIOM"
+    },
+    {
+      "id": "OPEN-SOURCE-GAP-G01",
+      "finding": "R16-F09",
+      "subject": "Nachreichung R15-Startstack",
+      "decision_owner": "AXIOM"
+    },
+    {
+      "id": "OPEN-SOURCE-GAP-G02",
+      "finding": "R16-F10",
+      "subject": "Nachreichung R1-Parent",
+      "decision_owner": "AXIOM"
+    }
+  ],
+  "delivery": {
+    "channel": "GITHUB_ONLY",
+    "repository": "nexusomegac27/NEXUS-OMEGA-EVIDENCE",
+    "branch": "axiom/r16-expert-return-20261220",
+    "base_main_commit": "b425125a95991e7bfbe7c2b9fdf840f4e8987098",
+    "main_mutated": false,
+    "merged": false,
+    "stack_files": 18,
+    "manifest_entries": 16,
+    "manifest_name": "SHA256SUMS.txt",
+    "zip_name": "NEXUS_OMEGA_R16_EXPERT_RETURN.zip",
+    "zip_sidecar_name": "NEXUS_OMEGA_R16_EXPERT_RETURN.zip.sha256",
+    "zip_seal_name": "NEXUS_OMEGA_R16_EXPERT_RETURN.OMEGA_SEAL.json",
+    "zip_seal": {
+      "object_id": "NEXUS_OMEGA_R16_EXPERT_RETURN_RUN_BUNDLE",
+      "document_class": "RUN_BUNDLE",
+      "sequence": 13,
+      "parent": "NEXUS_OMEGA_R16_EXPERT_RETURN_IDENTITY:R0:4",
+      "circularity": "DETACHED_OUTSIDE_ZIP_NON_CIRCULAR"
+    },
+    "self_referential_hashes": "NONE — dieses Dokument enthält keine Hashes des vorliegenden Laufs (Zirkularitätsschutz); historische Hashes siehe 10_CONTINUITY"
+  },
+  "historical_registrations": [
+    {
+      "instance": "NEXUS_OMEGA_R16_EXPERT_RETURN_IDENTITY:R0:2",
+      "status": "LOST",
+      "manifest_sha256": "971c1e6b1014118f4ac8c919a9ee3266b99147279b5f6c356d287936efa66e4f",
+      "zip_sha256": "290f21617bd54eeff9c950d9b6f5cf10ebf10366a877c1b991e3c0d617d3120d",
+      "zip_bytes": 100197
+    },
+    {
+      "instance": "NEXUS_OMEGA_R16_EXPERT_RETURN_IDENTITY:R0:3",
+      "status": "PARTIALLY_PUBLISHED_THEN_LOST",
+      "batch1_commit": "c5fa9d00b986714a4028aa83b4bcaf3c5641d2b1",
+      "manifest_sha256": "b145811dfcc2353f7554c334d10bf8a032124ad362875eb8aa5e3b7cf41391cb",
+      "identity_seal_sha256": "15d7a7ffb47b260e163e03e12f638877fd41f2ff35a0b4b1a01b07615400920f",
+      "zip_sha256": "be7fe77e793cf3eb6b6762b6002745744f96be33bb3a5e4162c5898f114711f8",
+      "zip_bytes": 80965
+    }
+  ],
+  "terminal_state": "READY_FOR_AXIOM_ADJUDICATION_C1"
+}
