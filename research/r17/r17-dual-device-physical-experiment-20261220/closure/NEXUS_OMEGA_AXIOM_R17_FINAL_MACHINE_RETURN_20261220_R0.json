@@ -1,0 +1,91 @@
+{
+  "object": "NEXUS_OMEGA_AXIOM_R17_FINAL_CAUSAL_ADJUDICATION_20261220_R0",
+  "created_utc": "2026-12-20T19:31:50Z",
+  "state": "PASS_WITH_MATERIAL_CAVEATS_C1_R17_RESEARCH_CLOSED_R18_LIVE_IMPLEMENTATION_READY",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "claim_promotion": false,
+  "calibration_adopt": false,
+  "bodytwin_validated": false,
+  "r17": {
+    "research_phase": "CLOSED",
+    "physical_validation": "NOT_COMPLETED",
+    "causal_intervention_t01_t06": "NOT_RUN_TRANSFERRED_TO_R18_ACCEPTANCE",
+    "additional_r17_round": "NOT_REQUIRED"
+  },
+  "intake": {
+    "outer_zip": {
+      "bytes": 3716066,
+      "sha256": "d9c0e0445e71b9b16eaad926d711af600992ed61b0ca7920d70531d6e404fc0a"
+    },
+    "mistral_r1": {
+      "bytes": 3501195,
+      "sha256": "1d51e9b4f073e09b355b20eeae8b0c730f0907e9589f27b926d1796b63be8a12",
+      "manifest": "104/104_PASS"
+    },
+    "continuation_r0": {
+      "bytes": 117668,
+      "sha256": "fc1bbe8227821f861f2f2dce0acdab46962e72d5d1142480e278f3e3e4e2e3e9",
+      "manifest": "48/48_PASS",
+      "final_return_missing_input_caveat": "CLOSED_BY_AXIOM_INDEPENDENT_REHASH"
+    },
+    "final_research_r0": {
+      "bytes": 82994,
+      "sha256": "67a908dcb74db4c4ca3f2448de132159284ba5f1f27ec0ae62e7f8d5ca05091e",
+      "manifest": "35/35_PASS"
+    }
+  },
+  "established": [
+    "PIXEL_OPPO_VC30_EXACT_APK_PARITY",
+    "PIXEL_NON_DESTRUCTIVE_VC22_TO_VC30_UPGRADE",
+    "VC22_DIRECT_SENSOR_REGISTRATION_VERSUS_VC30_CANONICAL_STREAM_CONSUMER_DELTA",
+    "VC30_CANONICAL_OWNER_PATH_PRESENT_AND_NON_OWNER_START_FAIL_CLOSED",
+    "P06_REFERENCE_ATOMICITY_18_OF_18_PASS",
+    "CALIBRATION_STATE_MACHINE_SYNTHETIC_9_OF_9_PASS",
+    "DUAL_DEVICE_CLOCK_ANCHORS_7_PER_DEVICE",
+    "PERSISTENCE_METADATA_ASYMMETRY_OBSERVED"
+  ],
+  "axiom_independent_rerun": {
+    "p06_reference_atomicity": "18/18_PASS_ORIGINALS_UNCHANGED",
+    "format_alternatives": "4_REPRODUCED",
+    "calibration_state_tests": "9/9_PASS_ADOPTION_DENIED",
+    "r18_acceptance_rows": "7_REPRODUCED"
+  },
+  "causal_hypothesis": {
+    "primary": "MISSING_CAPTURE_OWNER_LIFECYCLE_ORCHESTRATION",
+    "support": "STRONG_STATIC_AND_OBSERVATIONAL",
+    "runtime_confirmation": "NOT_ESTABLISHED",
+    "required_test": "T01_T06_ON_BOTH_DEVICES"
+  },
+  "scientific_limits": {
+    "clock_drift_model": "NOT_ESTABLISHED",
+    "source_schema_and_units": "NOT_BOUND",
+    "persistence_asymmetry_cause": "NOT_ADJUDICATED",
+    "android_writer_atomicity": "NOT_RUN",
+    "physical_soft_hard_calibration": "NOT_RUN",
+    "nis_nees": "NOT_COMPUTED",
+    "calibration_coefficients": "NOT_ESTIMATED_NOT_ADOPTED"
+  },
+  "r18": {
+    "start": "READY_INCREMENTAL_LIVE_IMPLEMENTATION",
+    "patch_order": ["P01", "P02", "P03", "P04", "P05", "P06", "P07"],
+    "p08": "RESEARCH_CANDIDATE_ONLY",
+    "single_capture_owner": "REQUIRED",
+    "direct_probe_sensor_manager_registration": "PROHIBITED",
+    "production_deploy": "NOT_AUTHORIZED_BY_THIS_ADJUDICATION"
+  },
+  "automation": {
+    "large_parent": "COLD_CUSTODY_NOT_RESEARCH_PREREQUISITE",
+    "agent_input": "SMALL_HASH_BOUND_EVIDENCE_DESCRIPTORS_AND_TARGETED_FIXTURES",
+    "source_transport": "GIT_PARTIAL_CLONE_PLUS_SPARSE_CHECKOUT",
+    "binary_transport": "ON_DEMAND_RELEASE_OR_WORKFLOW_ASSET_WITH_HASH_AND_ATTESTATION",
+    "completion": "CONTRACT_PLUS_ARTIFACT_PLUS_MACHINE_RETURN_PLUS_GITHUB_READBACK"
+  },
+  "github": {
+    "repository": "nexusomegac27/NEXUS-OMEGA-EVIDENCE",
+    "r17_branch_pre_adjudication_head": "e1dfabd07d2f76d4e36fa8bbad0f5e05dcf689ca",
+    "main_pre_adjudication_head": "22e56ded5f9250831f83fd049c8ea0ecf6300f83",
+    "main_merge_at_generation": false
+  },
+  "next": "R18_INCREMENTAL_LIVE_IMPLEMENTATION_P01_P07",
+  "hash_interpretation": "HASH_EQUALITY_ESTABLISHES_INTEGRITY_NOT_SCIENTIFIC_TRUTH"
+}
