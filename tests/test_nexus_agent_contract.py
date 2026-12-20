@@ -18,6 +18,8 @@ class AgentContractTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
         (self.root / "orders").mkdir()
+        (self.root / "app/src/main").mkdir(parents=True)
+        (self.root / "app/src/main/X.kt").write_text("package test\nval before = 1\n", encoding="utf-8")
         self.order = b"canonical order\n"
         (self.root / "orders/order.md").write_bytes(self.order)
         self.contract = {
@@ -30,8 +32,8 @@ class AgentContractTests(unittest.TestCase):
             "order": {"object": "ORDER_R15", "path": "orders/order.md", "bytes": len(self.order), "sha256": sha(self.order)},
             "assets": [{"asset_id": "ORDER_COPY", "transport": "GITHUB_REPOSITORY_FILE", "uri": "orders/order.md", "filename": "ORDER_COPY.md", "bytes": len(self.order), "sha256": sha(self.order), "required": True}],
             "stages": [
-                {"sequence": 1, "stage_id": "AI1_AI7_EXPERT", "role": "AI-1_TO_AI-7", "provider_adapter": "GEMINI_CLI", "provider_instance": "gemini-r15-1", "depends_on": [], "objective": "Inspect real subjects", "required_outputs": ["expert return"]},
-                {"sequence": 2, "stage_id": "AI8_SYNTHESIS", "role": "AI-8_SYNTHESIS", "provider_adapter": "CODEX_ACTION", "provider_instance": "codex-r15-1", "depends_on": ["AI1_AI7_EXPERT"], "objective": "Independent synthesis", "required_outputs": ["terminal adjudication"]},
+                {"sequence": 1, "stage_id": "AI1_AI7_EXPERT", "role": "AI-1_TO_AI-7", "provider_adapter": "GEMINI_CLI", "provider_family": "GOOGLE_GEMINI", "provider_instance": "gemini-r15-1", "depends_on": [], "objective": "Inspect real subjects", "required_outputs": ["expert return"]},
+                {"sequence": 2, "stage_id": "AI8_SYNTHESIS", "role": "AI-8_SYNTHESIS", "provider_adapter": "CODEX_ACTION", "provider_family": "OPENAI_CODEX", "provider_instance": "codex-r15-1", "depends_on": ["AI1_AI7_EXPERT"], "objective": "Independent synthesis", "required_outputs": ["terminal adjudication"]},
             ],
             "return_contract": {"directory": "provider-return", "completion_file": "RETURN.json", "manifest_file": "SHA256SUMS.txt", "required_files": ["RETURN.json", "SHA256SUMS.txt", "fix.patch", "build.log", "tests.log", "golden.txt", "evidence.sqlite"], "source_closure_requires": ["SOURCE_PATCH", "BUILD_LOG", "TEST_LOG"]},
         }
@@ -65,6 +67,10 @@ class AgentContractTests(unittest.TestCase):
         self.contract["stages"][1]["provider_instance"] = "gemini-r15-1"
         self.assertIn("AI8_NOT_INDEPENDENT:AI8_SYNTHESIS", C.validate_contract(self.contract, self.root))
 
+    def test_ai8_same_provider_family_is_rejected(self):
+        self.contract["stages"][1]["provider_family"] = "GOOGLE_GEMINI"
+        self.assertIn("AI8_PROVIDER_FAMILY_NOT_INDEPENDENT:AI8_SYNTHESIS", C.validate_contract(self.contract, self.root))
+
     def test_provider_503_is_retryable_not_scientific_evidence(self):
         result = C.classify_provider_error("HTTP 503 UNAVAILABLE: No capacity available")
         self.assertTrue(result["retry"])
@@ -78,9 +84,9 @@ class AgentContractTests(unittest.TestCase):
 
     def make_return(self, *, bad_golden=False, placeholder_sqlite=False):
         rd = self.root / "provider-return"; rd.mkdir()
-        (rd / "fix.patch").write_text("diff --git a/x b/x\n--- a/x\n+++ b/x\n", encoding="utf-8")
-        (rd / "build.log").write_text("gradle build PASS\n", encoding="utf-8")
-        (rd / "tests.log").write_text("tests PASS\n", encoding="utf-8")
+        (rd / "fix.patch").write_text("diff --git a/app/src/main/X.kt b/app/src/main/X.kt\n--- a/app/src/main/X.kt\n+++ b/app/src/main/X.kt\n@@ -1,2 +1,2 @@\n package test\n-val before = 1\n+val before = 2\n", encoding="utf-8")
+        (rd / "build.log").write_text("command=./gradlew testDebugUnitTest\nexit_code=0\nsubject=app/src/main/X.kt\nresult=PASS\n", encoding="utf-8")
+        (rd / "tests.log").write_text("suite=R52MeasurementContractTest\ntests=10\nfailures=0\nerrors=0\nsubject=app/src/main/X.kt\n", encoding="utf-8")
         (rd / "golden.txt").write_text("S1:0:1\n", encoding="utf-8")
         db = rd / "evidence.sqlite"
         if placeholder_sqlite:
@@ -129,6 +135,78 @@ class AgentContractTests(unittest.TestCase):
         (rd / "SHA256SUMS.txt").write_text("".join(f"{C.sha256_file(p)}  {p.name}\n" for p in files), encoding="utf-8")
         receipt = C.validate_return(self.contract_path, self.root, rd, self.root / "gate")
         self.assertIn("SOURCE_CLOSURE_WITHOUT_REAL_BUILD_CHAIN:R15-C01", receipt["errors"])
+
+    def rewrite_return(self, rd, mutate):
+        result = json.loads((rd / "RETURN.json").read_text())
+        mutate(result)
+        (rd / "RETURN.json").write_text(json.dumps(result), encoding="utf-8")
+        files = sorted(p for p in rd.iterdir() if p.name != "SHA256SUMS.txt")
+        (rd / "SHA256SUMS.txt").write_text("".join(f"{C.sha256_file(p)}  {p.name}\n" for p in files), encoding="utf-8")
+        return C.validate_return(self.contract_path, self.root, rd, self.root / "gate")
+
+    def test_patch_header_without_hunk_fails(self):
+        rd = self.make_return()
+        (rd / "fix.patch").write_text("diff --git a/x b/x\n--- a/x\n+++ b/x\n", encoding="utf-8")
+        receipt = self.rewrite_return(rd, lambda result: None)
+        self.assertIn("PATCH_NOT_APPLICABLE_DIFF:PATCH", receipt["errors"])
+
+    def test_empty_closure_claims_fail(self):
+        rd = self.make_return()
+        receipt = self.rewrite_return(rd, lambda result: result.update(closure_claims=[]))
+        self.assertIn("CLOSURE_CLAIMS_EMPTY", receipt["errors"])
+
+    def test_unknown_claim_kind_and_disposition_fail(self):
+        rd = self.make_return()
+        def mutate(result):
+            result["closure_claims"][0]["subject_kind"] = "UNKNOWN_KIND"
+            result["closure_claims"][0]["disposition"] = "MAGIC_PASS"
+        receipt = self.rewrite_return(rd, mutate)
+        self.assertIn("CLAIM_SUBJECT_KIND:R15-C01", receipt["errors"])
+        self.assertIn("CLAIM_DISPOSITION:R15-C01", receipt["errors"])
+
+    def test_duplicate_provider_instances_fail(self):
+        rd = self.make_return()
+        receipt = self.rewrite_return(rd, lambda result: result.update(provider_instances=["gemini-r15-1", "gemini-r15-1"]))
+        self.assertIn("PROVIDER_INSTANCE_BINDING", receipt["errors"])
+
+    def test_short_execution_log_fails(self):
+        rd = self.make_return()
+        (rd / "build.log").write_text("x", encoding="utf-8")
+        receipt = self.rewrite_return(rd, lambda result: None)
+        self.assertIn("EXECUTION_LOG_TOO_SHORT:BUILD", receipt["errors"])
+
+    def test_unbound_subject_path_fails(self):
+        rd = self.make_return()
+        def mutate(result):
+            result["proofs"][0]["subject_paths"] = ["../../etc/passwd"]
+        receipt = self.rewrite_return(rd, mutate)
+        self.assertTrue(any(x.startswith("PROOF_SUBJECT_UNBOUND:PATCH:") for x in receipt["errors"]))
+
+    def test_hold_terminal_state_cannot_pass_gate(self):
+        rd = self.make_return()
+        receipt = self.rewrite_return(rd, lambda result: result.update(terminal_state="HOLD_WITH_CAVEATS_C1"))
+        self.assertIn("TERMINAL_STATE_NOT_PASS", receipt["errors"])
+
+
+class WorkflowRegressionTests(unittest.TestCase):
+    def setUp(self):
+        self.workflow = (Path(__file__).parents[1] / ".github/workflows/nexus-agent-contract-run.yml").read_text(encoding="utf-8")
+
+    def test_runner_context_is_not_used_in_job_level_env(self):
+        job_env = self.workflow.split("    env:\n", 1)[1].split("    steps:\n", 1)[0]
+        self.assertNotIn("${{ runner.", job_env)
+        self.assertIn("GRADLE_USER_HOME=$RUNNER_TEMP/nexus-gradle-home", self.workflow)
+
+    def test_bundle_manifest_excludes_itself(self):
+        self.assertIn("find . -type f ! -name SHA256SUMS.txt", self.workflow)
+        self.assertIn("xargs -0 -r sha256sum", self.workflow)
+
+    def test_all_actions_are_pinned_to_full_commit_sha(self):
+        for line in self.workflow.splitlines():
+            if "uses:" not in line:
+                continue
+            ref = line.split("uses:", 1)[1].strip().split()[0]
+            self.assertRegex(ref, r"^[^@]+@[0-9a-f]{40}$")
 
 
 if __name__ == "__main__":

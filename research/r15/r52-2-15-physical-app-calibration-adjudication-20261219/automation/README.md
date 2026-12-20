@@ -16,6 +16,8 @@ The default workflow mode is validation-only. Provider execution is enabled by o
 
 The provider policy retries only transient 429/500/502/503/504 or `UNAVAILABLE` capacity incidents, with two bounded backoffs and an optional configured Gemini fallback. A fallback from the same provider is never counted as an independent expert. Gradle, GitHub CLI and XDG configuration are redirected to runner-temporary writable paths; global user profiles are not reused. Environment denial, provider capacity and scientific evidence failure produce different states.
 
+R16 hardening makes provider-family separation explicit (`GOOGLE_GEMINI` versus `OPENAI_CODEX`) and closes the observed fail-open cases: header-only patches, empty closure claims, unknown claim enums, duplicate provider instances, one-byte execution logs, unbound source paths and non-PASS terminal states. A detached Ω seal with a non-null parent digest verifies only when the exact parent bytes are supplied as well.
+
 ## One-time repository configuration
 
 Add these GitHub Actions secrets once:

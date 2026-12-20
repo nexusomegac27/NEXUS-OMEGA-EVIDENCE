@@ -22,8 +22,17 @@ from pathlib import Path, PurePosixPath
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 CONTRACT_ID = re.compile(r"^NEXUS_OMEGA_AGENT_CONTRACT_[A-Z0-9][A-Z0-9_-]{7,127}$")
 ALLOWED_ADAPTERS = {"GEMINI_CLI", "CODEX_ACTION", "EXTERNAL_GITHUB_AGENT"}
+ALLOWED_PROVIDER_FAMILIES = {"GOOGLE_GEMINI", "OPENAI_CODEX", "EXTERNAL_PROVIDER"}
 PROOF_KINDS = {"SHA256_GOLDEN", "SQLITE_DATABASE", "SOURCE_PATCH", "BUILD_LOG", "TEST_LOG", "SOURCE_FILE"}
-PLACEHOLDER_MARKERS = (b"PLACEHOLDER", b"SIMULATED_EVIDENCE", b"FAKE_SQLITE", b"DUMMY_BYTES")
+PLACEHOLDER_PATTERNS = (
+    re.compile(rb"(?:^|[^A-Z0-9])PLACEHOLDER(?:[^A-Z0-9]|$)", re.IGNORECASE),
+    re.compile(rb"\bSIMULATED(?:_EVIDENCE|\s+(?:BUILD|TEST)\s+LOG)?\b", re.IGNORECASE),
+    re.compile(rb"\bFAKE(?:_SQLITE|\s+EVIDENCE)?\b", re.IGNORECASE),
+    re.compile(rb"\bDUMMY(?:_BYTES|\s+EVIDENCE)?\b", re.IGNORECASE),
+)
+MIN_EXECUTION_LOG_BYTES = 64
+CLAIM_SUBJECT_KINDS = {"SOURCE_IMPLEMENTATION", "DATA_EVIDENCE", "DOCUMENTATION", "WORKFLOW"}
+CLAIM_DISPOSITIONS = {"CLOSED", "OPEN", "PARTIAL", "NOT_RUN", "SOURCE_GAP", "REJECTED"}
 TRANSIENT_HTTP = {429, 500, 502, 503, 504}
 
 
@@ -158,11 +167,13 @@ def validate_contract(contract: dict, root: Path) -> list[str]:
         prior_ids: list[str] = []
         providers: dict[str, str] = {}
         for position, stage in enumerate(stages, 1):
-            exact_keys(stage, {"sequence", "stage_id", "role", "provider_adapter", "provider_instance", "depends_on", "objective", "required_outputs"}, label="STAGE")
+            exact_keys(stage, {"sequence", "stage_id", "role", "provider_adapter", "provider_family", "provider_instance", "depends_on", "objective", "required_outputs"}, label="STAGE")
             if stage["sequence"] != position:
                 errors.append("STAGE_SEQUENCE:" + str(stage.get("stage_id")))
             if stage["provider_adapter"] not in ALLOWED_ADAPTERS:
                 errors.append("STAGE_ADAPTER:" + stage["stage_id"])
+            if stage["provider_family"] not in ALLOWED_PROVIDER_FAMILIES:
+                errors.append("STAGE_PROVIDER_FAMILY:" + stage["stage_id"])
             expected_dep = [] if position == 1 else [prior_ids[-1]]
             if stage["depends_on"] != expected_dep:
                 errors.append("NON_CAUSAL_STAGE_DEPENDENCY:" + stage["stage_id"])
@@ -170,6 +181,11 @@ def validate_contract(contract: dict, root: Path) -> list[str]:
                 errors.append("DUPLICATE_STAGE_ID:" + stage["stage_id"])
             if stage["role"] == "AI-8_SYNTHESIS" and any(providers[p] == stage["provider_instance"] for p in stage["depends_on"]):
                 errors.append("AI8_NOT_INDEPENDENT:" + stage["stage_id"])
+            if stage["role"] == "AI-8_SYNTHESIS" and any(
+                next(x["provider_family"] for x in stages if x["stage_id"] == p) == stage["provider_family"]
+                for p in stage["depends_on"]
+            ):
+                errors.append("AI8_PROVIDER_FAMILY_NOT_INDEPENDENT:" + stage["stage_id"])
             prior_ids.append(stage["stage_id"])
             providers[stage["stage_id"]] = stage["provider_instance"]
 
@@ -333,7 +349,7 @@ def parse_sums(path: Path) -> tuple[dict[str, str], list[str]]:
     return entries, errors
 
 
-def inspect_proof(proof: dict, return_dir: Path) -> list[str]:
+def inspect_proof(proof: dict, return_dir: Path, root: Path) -> list[str]:
     errors = []
     try:
         exact_keys(proof, {"proof_id", "kind", "path", "subject_paths"}, {"input_utf8", "claimed_sha256"}, "PROOF")
@@ -344,10 +360,20 @@ def inspect_proof(proof: dict, return_dir: Path) -> list[str]:
         data = path.read_bytes()
         if not data:
             errors.append("EMPTY_PROOF:" + proof["proof_id"])
-        if any(marker in data.upper() for marker in PLACEHOLDER_MARKERS):
+        if any(pattern.search(data) for pattern in PLACEHOLDER_PATTERNS):
             errors.append("PLACEHOLDER_EVIDENCE:" + proof["proof_id"])
         if not isinstance(proof["subject_paths"], list) or not proof["subject_paths"]:
             errors.append("PROOF_SUBJECT_MISSING:" + proof["proof_id"])
+        elif kind in {"SOURCE_PATCH", "BUILD_LOG", "TEST_LOG", "SOURCE_FILE"}:
+            for subject_path in proof["subject_paths"]:
+                try:
+                    subject = under(root, subject_path)
+                    if not subject.is_file():
+                        errors.append("PROOF_SUBJECT_NOT_FILE:" + proof["proof_id"] + ":" + subject_path)
+                except (TypeError, ValueError, OSError):
+                    errors.append("PROOF_SUBJECT_UNBOUND:" + proof["proof_id"] + ":" + str(subject_path))
+        if kind in {"BUILD_LOG", "TEST_LOG"} and len(data) < MIN_EXECUTION_LOG_BYTES:
+            errors.append("EXECUTION_LOG_TOO_SHORT:" + proof["proof_id"])
         if kind == "SHA256_GOLDEN":
             claimed = proof.get("claimed_sha256")
             actual = sha256_bytes(str(proof.get("input_utf8", "")).encode("utf-8"))
@@ -364,8 +390,12 @@ def inspect_proof(proof: dict, return_dir: Path) -> list[str]:
                     if result != "ok": errors.append("SQLITE_INTEGRITY:" + proof["proof_id"])
                 except sqlite3.Error:
                     errors.append("SQLITE_UNREADABLE:" + proof["proof_id"])
-        elif kind == "SOURCE_PATCH" and not (b"diff --git " in data or (b"--- " in data and b"+++ " in data)):
-            errors.append("PATCH_NOT_A_DIFF:" + proof["proof_id"])
+        elif kind == "SOURCE_PATCH":
+            has_headers = b"diff --git " in data and b"--- " in data and b"+++ " in data
+            has_hunk = re.search(rb"(?m)^@@\s+-.+\s+\+.+\s+@@", data) is not None
+            has_change = re.search(rb"(?m)^[+-](?![+-]{2}\s).+", data) is not None
+            if not (has_headers and has_hunk and has_change):
+                errors.append("PATCH_NOT_APPLICABLE_DIFF:" + proof["proof_id"])
     except (KeyError, TypeError, ValueError, OSError) as exc:
         errors.append("PROOF_ERROR:" + type(exc).__name__ + ":" + str(exc))
     return errors
@@ -402,20 +432,29 @@ def validate_return(contract_path: Path, root: Path, return_dir: Path, out: Path
             if result["claim_ceiling"] != "C1_DESCRIPTIVE_ONLY": errors.append("RETURN_CLAIM_CEILING")
             expected_stages = [x["stage_id"] for x in contract["stages"]]
             if result["completed_stages"] != expected_stages: errors.append("STAGE_COMPLETION_ORDER")
-            expected_instances = {x["provider_instance"] for x in contract["stages"]}
-            if set(result["provider_instances"]) != expected_instances: errors.append("PROVIDER_INSTANCE_BINDING")
+            expected_instances = [x["provider_instance"] for x in contract["stages"]]
+            if result["provider_instances"] != expected_instances or len(set(result["provider_instances"])) != len(result["provider_instances"]):
+                errors.append("PROVIDER_INSTANCE_BINDING")
             proofs = {p.get("proof_id"): p for p in result["proofs"] if isinstance(p, dict)}
             if None in proofs or len(proofs) != len(result["proofs"]): errors.append("DUPLICATE_OR_MISSING_PROOF_ID")
-            for proof in result["proofs"]: errors += inspect_proof(proof, return_dir)
+            for proof in result["proofs"]: errors += inspect_proof(proof, return_dir, root)
+            if not isinstance(result["closure_claims"], list) or not result["closure_claims"]:
+                errors.append("CLOSURE_CLAIMS_EMPTY")
             for claim in result["closure_claims"]:
                 exact_keys(claim, {"defect_id", "subject_kind", "disposition", "proof_refs"}, label="CLAIM")
+                if claim["subject_kind"] not in CLAIM_SUBJECT_KINDS:
+                    errors.append("CLAIM_SUBJECT_KIND:" + claim["defect_id"])
+                if claim["disposition"] not in CLAIM_DISPOSITIONS:
+                    errors.append("CLAIM_DISPOSITION:" + claim["defect_id"])
                 missing = [p for p in claim["proof_refs"] if p not in proofs]
                 if missing: errors.append("CLAIM_PROOF_MISSING:" + claim["defect_id"])
                 if claim["disposition"] == "CLOSED" and claim["subject_kind"] == "SOURCE_IMPLEMENTATION":
                     kinds = {proofs[p]["kind"] for p in claim["proof_refs"] if p in proofs}
                     needed = set(ret_spec["source_closure_requires"])
                     if not needed.issubset(kinds): errors.append("SOURCE_CLOSURE_WITHOUT_REAL_BUILD_CHAIN:" + claim["defect_id"])
-            if result["terminal_state"].startswith("PASS") and errors:
+            if not isinstance(result["terminal_state"], str) or not result["terminal_state"].startswith("PASS"):
+                errors.append("TERMINAL_STATE_NOT_PASS")
+            if isinstance(result["terminal_state"], str) and result["terminal_state"].startswith("PASS") and errors:
                 errors.append("PROVIDER_PASS_CONTRADICTS_GATE_FAILURE")
     except (KeyError, TypeError, ValueError, OSError, json.JSONDecodeError) as exc:
         errors.append(type(exc).__name__ + ":" + str(exc))

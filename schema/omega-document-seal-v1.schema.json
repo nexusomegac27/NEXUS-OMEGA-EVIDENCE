@@ -10,7 +10,7 @@
     "profile": {"const": "NEXUS_OMEGA_DOCUMENT_IDENTITY_AND_SEAL_V1"},
     "display_mark": {"const": "NEXUS Ω"},
     "ascii_mark": {"const": "NEXUS_OMEGA"},
-    "document_class": {"enum": ["ORDER", "RUN_CONTRACT", "ASSET_MANIFEST", "EXECUTION_PLAN", "HEARTBEAT", "PROVIDER_RETURN", "EVIDENCE_GATE", "FINAL_SEAL", "RUN_BUNDLE", "INCIDENT_RECEIPT", "ADJUDICATION"]},
+    "document_class": {"enum": ["ORDER", "RUN_CONTRACT", "ASSET_MANIFEST", "EXECUTION_PLAN", "HEARTBEAT", "PROVIDER_RETURN", "EXPERT_RETURN", "EVIDENCE_GATE", "FINAL_SEAL", "RUN_BUNDLE", "INCIDENT_RECEIPT", "ADJUDICATION"]},
     "object_id": {"type": "string", "pattern": "^NEXUS_OMEGA_[A-Z0-9][A-Z0-9_]{7,191}$"},
     "lineage_id": {"type": "string", "pattern": "^NEXUS_OMEGA_[A-Z0-9][A-Z0-9_]{7,191}$"},
     "revision": {"type": "string", "pattern": "^R[0-9]+$"},

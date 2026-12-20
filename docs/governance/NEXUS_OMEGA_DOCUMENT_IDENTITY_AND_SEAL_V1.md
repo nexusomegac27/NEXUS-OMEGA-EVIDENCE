@@ -43,7 +43,7 @@ The glyph is a display mark. Canonical filenames and machine identifiers use ASC
 | 02 | ASSET_MANIFEST | `02_NEXUS_OMEGA_ASSET_MANIFEST.json` |
 | 03 | EXECUTION_PLAN | `03_NEXUS_OMEGA_EXECUTION_PLAN.json` |
 | 04 | HEARTBEAT | `04_NEXUS_OMEGA_HEARTBEAT.jsonl` |
-| 05 | PROVIDER_RETURN | `05_NEXUS_OMEGA_PROVIDER_RETURN.json` |
+| 05 | PROVIDER_RETURN / EXPERT_RETURN | `05_NEXUS_OMEGA_PROVIDER_RETURN.json` |
 | 06 | EVIDENCE_GATE | `06_NEXUS_OMEGA_EVIDENCE_GATE.json` |
 | 07 | FINAL_SEAL | `07_NEXUS_OMEGA_FINAL_SEAL.json` |
 | 08 | RUN_BUNDLE | `08_NEXUS_OMEGA_RUN_BUNDLE.zip` |
@@ -78,11 +78,11 @@ HTTP 429/500/502/503/504 and provider `UNAVAILABLE` are execution incidents, not
 
 ## Independence
 
-Provider name, model name, session identity and role are separate fields. A provider executing AI-1 through AI-7 may not certify AI-8 for the same contract. A retry or fallback model from the same provider remains the same provider for independence counting unless the contract explicitly defines and justifies a stronger independence boundary.
+Provider family, provider name, model name, session identity and role are separate fields. A provider family executing AI-1 through AI-7 may not certify AI-8 for the same contract. A retry or fallback model from the same provider family remains non-independent even when its model or caller-selected instance label changes.
 
 ## Verification
 
-`scripts/nexus_omega_seal.py` creates and verifies detached seals. Verification fails on malformed identifiers, non-64-hex digests, subject mutation, seal mutation or claim-boundary changes. GitHub artifact attestations may additionally bind a bundle to a workflow invocation, but do not replace scientific adjudication.
+`scripts/nexus_omega_seal.py` creates and verifies detached seals. Verification fails on malformed identifiers, empty producers, invalid UTC timestamps, non-64-hex digests, subject mutation, seal mutation or claim-boundary changes. Whenever `parent.sha256` is non-null, the verifier also requires the exact parent bytes via `--parent-subject` and rehashes them; a self-recomputed seal cannot substitute for parent custody. GitHub artifact attestations may additionally bind a bundle to a workflow invocation, but do not replace scientific adjudication.
 
 ## Standards basis
 
