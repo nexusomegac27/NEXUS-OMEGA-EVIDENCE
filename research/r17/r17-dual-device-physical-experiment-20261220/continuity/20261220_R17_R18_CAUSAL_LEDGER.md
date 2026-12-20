@@ -73,3 +73,44 @@ CALIBRATION_ADOPT=FALSE
 R18_PRODUCTION_DEPLOY=NOT_AUTHORIZED
 NEXT=OPERATOR_UI_T01_T06_PHYSICAL_BLOCKS_ADMIN_CREDENTIAL_REVIEW_AND_EXACT_SOURCE_ASSET
 Independent GitHub readback is required after commit; this entry does not assert its own commit/readback.
+
+
+## E14 — Final research continuation order and input binding
+AXIOM final order copied unchanged to the new continuation workspace; order SHA-256 54eb38a20b8534b684561069a413c3ff831df37ba58142b7a998e207523cb2da. R0 continuation input is bound by AXIOM-reported bytes 117668 and SHA-256 fc1bbe8227821f861f2f2dce0acdab46962e72d5d1142480e278f3e3e4e2e3e9 with CRC PASS reported. The original R0 ZIP is absent in the current local workspace, so independent local rehash is NOT_RUN and no reconstructed archive is substituted. This is a scoped open input gate, not a global hold.
+
+## E15 — Privacy-safe runtime and repeated clock anchors
+Both devices were automatically discovered through the existing ADB server and report versionCode 30. Seven non-destructive clock anchors per device were recorded over approximately 65 seconds with host wall/monotonic bounds, device wall/uptime, round-trip intervals and process/boot presence flags. Serials, dynamic endpoints, raw registration lines and file contents were not emitted. Offset and transport variability remain descriptive; drift and an affine clock model are NOT_ESTABLISHED. T01-T06 and physical blocks remain NOT_RUN pending operator UI participation.
+
+## E16 — Persistence asymmetry metadata comparison
+Privacy-safe metadata inventory confirms the scoped asymmetry: Pixel scientific_imu file count 1 with queue/runtime state absent and r52_chain.sqlite present; Oppo count 9327 with 8503 segment files, 820 package files, 262 manifest-like files and queue/runtime state present. Oppo aggregate size is 3710598059 bytes; age and size distributions are recorded without paths or contents. Queue structure was parsed in memory only: 5 entries, 3 unique package IDs, one duplicate-ID group, one ID/hash conflict group and five SHA256_MISMATCH conflict holds; no IDs or hashes were emitted. Session ID consistency is NOT_EVALUABLE because the field is absent. H01-H06 remain NOT_ADJUDICATED; full manifest hash coverage and raw package validation are NOT_RUN.
+
+## E17 — P06 extended atomicity reference harness
+The new reference harness passed 18/18 cases on temporary copies, including record-boundary half-write, complete count with wrong sequence, wrong manifest, missing commit marker, duplicate package ID with different hash, identical ID/hash idempotent replay, simulated crashes before commit, after data write and during publication, and restart after incomplete transaction. Atomic single-file replacement is combined with a commit-bound manifest; multi-file visibility is not claimed atomic. Crash points are simulated exceptions, not OS crashes. Android app runtime remains NOT_RUN and no productive queue or app patch was changed.
+
+## E18 — S001 format confidence
+Structural checks pass for fixed 50-byte framing, byte-identical records/export, receipt counts, big-endian sequence coverage, candidate timestamp monotonicity, finite big-endian float32 values and zero reserved byte. Alternative little-endian time, sequence and float layouts were evaluated as heuristics. BYTE_LAYOUT_CONFIRMED is structural only; FIELD_SEMANTICS_INFERRED, SOURCE_SCHEMA_BOUND=NOT_ESTABLISHED and PHYSICAL_UNIT_VALIDATED=NOT_ESTABLISHED remain unchanged. Paired timestamp equality alone is not treated as proof of endianness or semantics.
+
+## E19 — Calibration readiness and P08 research candidate
+A calibration-readiness state machine was implemented with explicit state history and nine synthetic tests passing. S001 evaluates to EXCITATION_INSUFFICIENT with source/unit, rank/conditioning, temperature, uncertainty and independent-validation gates also open. No coefficients were estimated or adopted; CALIBRATION_ADOPT=FALSE. P08 remains a research candidate, not a production patch.
+
+## E20 — Source asset and P07 acceptance
+The exact R15 source snapshot request remains OPEN with reported 4292684 bytes and SHA-256 ce151d28d9659da28e2ecee7f378763e3fc83264121ea2e8fb42742b3e269c18; exact filename, repository and commit are not established. The 166902614-byte parent remains COLD_CUSTODY_ONLY. P07 acceptance requires build-time dummy-canary detection, no static credentials in distribution artifacts, no values/secret hashes/endpoints in logs, and authorized admin revocation/rotation. Credential identity and validity remain NOT_ESTABLISHED/NOT_RUN.
+
+## E21 — R18 acceptance matrix
+A machine-readable P01-P07 matrix was generated with defect, evidence, source binding, test ID/type, expected and observed behavior, acceptance criterion, status, residual uncertainty and rollback for every row. P06 is REFERENCE_PASS_APP_NOT_RUN; P01-P05 physical runtime remains NOT_RUN; P07 remains proposed and admin-open. P08 is separately labelled RESEARCH_CANDIDATE_ONLY.
+
+## E22 — Final R17 research checkpoint
+R17_CAUSAL_INTERVENTION_STATUS=NOT_RUN_OPERATOR_UI_REQUIRED
+R17_PERSISTENCE_ASYMMETRY_STATUS=METADATA_CONFIRMED_HYPOTHESES_NOT_ADJUDICATED
+R17_ATOMICITY_FALSIFICATION_STATUS=REFERENCE_18_18_PASS_ANDROID_NOT_RUN
+R17_S001_FORMAT_CONFIDENCE=STRUCTURAL_PASS_SEMANTICS_INFERRED_SOURCE_AND_UNITS_OPEN
+R17_CALIBRATION_READINESS=EXCITATION_INSUFFICIENT_ADOPTION_DENIED
+R17_CLOCK_MAPPING_STATUS=PARTIAL_7_ANCHORS_DRIFT_NOT_ESTABLISHED
+R17_SOURCE_ASSET_REQUEST=OPEN_EXACT_SOURCE_SNAPSHOT_REQUIRED
+R17_SECURITY_STATUS=STATIC_SCAN_EXECUTED_ADMIN_VALIDITY_NOT_RUN
+R18_P01_P07_ACCEPTANCE_MATRIX=GENERATED_NOT_APPLIED
+R18_IMPLEMENTATION_READINESS=PARTIAL_SOURCE_BINDING_OPEN
+GLOBAL_HOLD=NOT_TRIGGERED_SCOPED_BLOCKERS_ONLY
+CALIBRATION_ADOPT=FALSE
+R18_PRODUCTION_DEPLOY=NOT_AUTHORIZED
+NEXT=OPERATOR_UI_SOURCE_ASSET_ADMIN_AND_R0_ZIP_REATTACH_FOR_INDEPENDENT_REHASH
