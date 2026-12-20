@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "package": "com.nexusomega.maps",
+  "devices": [
+    {
+      "id": "DEVICE_PIXEL",
+      "expected_manufacturer": "Google",
+      "expected_model": "Pixel 9a",
+      "expected_adb_selector": "58201JEBF06640",
+      "transport": "USB",
+      "required_runtime_fields": [
+        "adb_serial",
+        "ro.product.manufacturer",
+        "ro.product.model",
+        "ro.product.device",
+        "ro.build.fingerprint",
+        "ro.build.version.release",
+        "ro.build.version.security_patch",
+        "package_version_code",
+        "package_version_name",
+        "package_signer_sha256",
+        "battery_level",
+        "battery_temperature",
+        "elapsed_realtime_nanos"
+      ]
+    },
+    {
+      "id": "DEVICE_OPPO",
+      "expected_manufacturer": "OPPO",
+      "expected_model": "CPH2219",
+      "expected_adb_selector": "adb-93bd1037-WQ21VM._adb-tls-connect._tcp",
+      "transport": "WIRELESS_DEBUGGING_CLOSED_OPERATOR_HOTSPOT",
+      "resolve_mdns_to_runtime_serial": true,
+      "redact_from_public_return": ["pairing_code", "dynamic_ip", "hotspot_credentials"],
+      "required_runtime_fields": [
+        "adb_serial",
+        "ro.product.manufacturer",
+        "ro.product.model",
+        "ro.product.device",
+        "ro.build.fingerprint",
+        "ro.build.version.release",
+        "ro.build.version.security_patch",
+        "package_version_code",
+        "package_version_name",
+        "package_signer_sha256",
+        "battery_level",
+        "battery_temperature",
+        "elapsed_realtime_nanos"
+      ]
+    }
+  ],
+  "preflight": {
+    "both_devices_simultaneously_visible": true,
+    "identity_mismatch_policy": "FAIL_CLOSED_FOR_AFFECTED_DEVICE_NO_SUBSTITUTION",
+    "clock_equality_assumption": false,
+    "clock_mapping_required": true,
+    "inventory_before_and_after": true
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "object_id": "NEXUS_OMEGA_AXIOM_R17_DUAL_DEVICE_PHYSICAL_BODYTWIN_EXPERIMENT_AND_R18_LIVE_IMPLEMENTATION_READINESS_ORDER_20261220_R0",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "parent": {
+    "object_id": "NEXUS_OMEGA_R16_VERIFIED_RETURN_20261220_R1",
+    "bytes": 128603,
+    "sha256": "196f00e82c025fb2d2fd526397a5ce1a91b4ed1d7150c6ddd083c284afeadfcd"
+  },
+  "execution": {
+    "device_io_authorized": true,
+    "physical_experiment_authorized": true,
+    "nexus_app_access_authorized": true,
+    "calibration_adopt": false,
+    "cursor_action": "NONE",
+    "hostinger_write": false,
+    "www_write": false,
+    "main_direct_write": false
+  },
+  "devices": [
+    {
+      "device_id": "DEVICE_PIXEL",
+      "expected_model": "Pixel 9a",
+      "adb_transport": "USB",
+      "expected_selector": "58201JEBF06640",
+      "runtime_identity_required": true
+    },
+    {
+      "device_id": "DEVICE_OPPO",
+      "expected_model": "CPH2219",
+      "adb_transport": "WIRELESS_DEBUGGING_CLOSED_OPERATOR_HOTSPOT",
+      "expected_selector": "adb-93bd1037-WQ21VM._adb-tls-connect._tcp",
+      "runtime_identity_required": true,
+      "public_ip_or_pairing_code_recording": false
+    }
+  ],
+  "application": {
+    "package": "com.nexusomega.maps",
+    "expected_candidate": {
+      "version_code": 30,
+      "version_name": "1.3.24-r52-2-14-measurement-calibration-r0",
+      "bytes": 23261700,
+      "sha256": "75f38ca8582f7588df9678ef24d02ddecedd65dae4145a998355622c7d934022"
+    },
+    "candidate_bytes_must_be_verified_before_install": true,
+    "uninstall_or_data_clear_authorized": false
+  },
+  "evidence_policy": {
+    "full_parent_download_required": false,
+    "full_parent_is_research_prerequisite": false,
+    "cold_parent_bytes": 166902614,
+    "cold_parent_sha256": "5a31f90a78b8508e9b9285c4c9e46a4d621a3d83b32700a69237c122aa6ead14",
+    "core_capsule_max_bytes": 1048576,
+    "central_return_max_bytes": 5242880,
+    "raw_chunk_max_bytes": 26214400,
+    "asset_request_on_demand": true,
+    "base64_binary_in_git_forbidden": true
+  },
+  "lanes": [
+    {"sequence": 1, "id": "AI-1", "role": "CUSTODY_AND_COMPACT_EVIDENCE_GRAPH"},
+    {"sequence": 2, "id": "AI-2", "role": "ADB_DEVICE_AND_CLOCK_MAPPING"},
+    {"sequence": 3, "id": "AI-3", "role": "PHYSICAL_EXPERIMENT_AND_METROLOGY"},
+    {"sequence": 4, "id": "AI-4", "role": "APP_CAPTURE_AND_IMPLEMENTATION"},
+    {"sequence": 5, "id": "AI-5", "role": "CROSS_DEVICE_SOFT_HARD_CALIBRATION"},
+    {"sequence": 6, "id": "AI-6", "role": "PACKAGER_REIMPORT_REPLAY"},
+    {"sequence": 7, "id": "AI-7", "role": "ADVERSARIAL_FALSIFICATION_AND_PRIVACY"},
+    {"sequence": 8, "id": "AI-8", "role": "INDEPENDENT_SYNTHESIS", "different_provider_family_required": true}
+  ],
+  "global_hold_allowlist": [
+    "OPERATOR_STOP_OR_SAFETY",
+    "DEVICE_IDENTITY_MISMATCH",
+    "APK_SIGNATURE_OR_HASH_MISMATCH_REQUIRING_DESTRUCTIVE_RECOVERY",
+    "RAW_EVIDENCE_INTEGRITY_FAILURE",
+    "SINGLE_CAPTURE_OWNER_NOT_ESTABLISHED",
+    "MISSING_EXPLICIT_AUTHORITY_FOR_A_NEW_HIGH_IMPACT_ACTION"
+  ],
+  "next": "AXIOM_R17_ADJUDICATION_AND_R18_INCREMENTAL_LIVE_IMPLEMENTATION"
+}
