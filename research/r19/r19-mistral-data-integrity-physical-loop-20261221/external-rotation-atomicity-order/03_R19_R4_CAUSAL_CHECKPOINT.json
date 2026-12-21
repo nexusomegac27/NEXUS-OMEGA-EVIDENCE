@@ -1,0 +1,27 @@
+{
+  "schema": "nexus.omega.r19.r4_causal_checkpoint.v1",
+  "object": "NEXUS_OMEGA_AXIOM_R19_R4_CAUSAL_CHECKPOINT_20261221_R0",
+  "state": "PASS_WITH_MATERIAL_CAVEAT_C1_AUTOMATED_600S_EXPOSED_ROTATION_LOSS",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "established": [
+    "The exact R2/R4 APK completed an automatic 600000 ms Pixel run without manual stop.",
+    "Two approximately 300-second segments were sealed.",
+    "Segment storage contains 139442 unique keys while SQLite and envelope contain 139441.",
+    "Exactly one accepted acc key at sequence 69727 is present in segment 2 and absent from SQLite and envelope.",
+    "The defect is code-and-data consistent with admission/offload preceding final late classification at rotation.",
+    "SQLite file integrity can remain ok while cross-store scientific identity fails."
+  ],
+  "not_established": [
+    "loss-free segment rotation",
+    "full Pixel G5",
+    "full Oppo G5",
+    "Android end-to-end reimport",
+    "G6",
+    "physical Bodytwin B1-B6",
+    "calibration adoption",
+    "R19 completion"
+  ],
+  "decision": "EXTERNAL_CAUSAL_REPAIR_AND_FIXED_BUTTON_FALSIFICATION_ROUND_JUSTIFIED",
+  "provider": "MISTRAL_VIBE",
+  "abacus_assignment": "NONE"
+}
