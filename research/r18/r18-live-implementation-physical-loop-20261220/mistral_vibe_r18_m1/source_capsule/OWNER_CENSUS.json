@@ -1,0 +1,48 @@
+{
+  "object": "NEXUS_OMEGA_CURSOR_R52_2_14_R1_OWNER_CENSUS_20261219_R0",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "canonical_owner_symbol": "ScientificImuForegroundService",
+  "implementation_body": "ScientificImuCaptureEngine",
+  "implementation_body_start_path": "ScientificImuForegroundService.beginEngine -> ScientificImuCaptureEngine.startFromCanonicalOwner",
+  "engine_public_start": "FAIL_CLOSED",
+  "single_capture_owner": true,
+  "exclusive_owner_established": true,
+  "calibration_adopt": false,
+  "bodytwin_validated": false,
+  "production_registerListener_sites": [
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuCaptureEngine.kt",
+      "calls": [
+        "sensorManager.registerListener(this, accel, periodUs)",
+        "sensorManager.registerListener(this, gyro, periodUs)"
+      ],
+      "role": "IMPLEMENTATION_BODY_STARTED_ONLY_BY_CANONICAL_OWNER"
+    }
+  ],
+  "non_owner_consumers": [
+    {
+      "class": "SensorIngestController",
+      "registerListener": false,
+      "unregisterListener": false,
+      "mode": "ScientificImuCanonicalStream_OR_FAIL_CLOSED",
+      "fail_closed_token": "CAPTURE_OWNER_NOT_RUNNING"
+    },
+    {
+      "class": "VisualAnchorLocalImuProbe",
+      "registerListener": false,
+      "unregisterListener": false,
+      "mode": "ScientificImuCanonicalStream_OR_FAIL_CLOSED",
+      "fail_closed_token": "CAPTURE_OWNER_NOT_RUNNING"
+    },
+    {
+      "class": "TwinLabCaptureService",
+      "registerListener": false,
+      "unregisterListener_only": true,
+      "mode": "FAIL_CLOSED",
+      "fail_closed_token": "CAPTURE_OWNER_NOT_AUTHORITATIVE"
+    }
+  ],
+  "test_only_exception": "app/src/test/java/com/nexusomega/maps/r52/R52ExclusiveCaptureOwnerTest.kt",
+  "census_method": "IMPL_TREE_MAIN_DOT_REGISTERLISTENER_ONCE",
+  "hash_match_is_not_scientific_truth": true
+}

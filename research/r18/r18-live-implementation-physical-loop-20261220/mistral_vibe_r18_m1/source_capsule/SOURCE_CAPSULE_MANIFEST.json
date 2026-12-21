@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "object": "NEXUS_OMEGA_R18_M1_SOURCE_CAPSULE_MANIFEST_20261221_R0",
+  "transport": "GITHUB_BINARY_CHUNKS",
+  "output": {
+    "filename": "SOURCE_SNAPSHOT.zip",
+    "bytes": 4292684,
+    "sha256": "ce151d28d9659da28e2ecee7f378763e3fc83264121ea2e8fb42742b3e269c18",
+    "implementation_digest": "9b893a11101cbaccff7898f187b04f8428b61200d5e668eae3684627379291df"
+  },
+  "parts": [
+    {"path": "parts/SOURCE_SNAPSHOT.zip.part-000", "bytes": 524288, "sha256": "4b9ad344c42637e22244cc03f8e9de429cf6a0151a6a1625eaf5e8327e9819cd"},
+    {"path": "parts/SOURCE_SNAPSHOT.zip.part-001", "bytes": 524288, "sha256": "3221e933fcdee8530b18c39e4bec9d3a2b99a5b381a971ce1dbfc01c74c953ae"},
+    {"path": "parts/SOURCE_SNAPSHOT.zip.part-002", "bytes": 524288, "sha256": "e7ab2581eedb850caaa1769804cacef9830861f7d08603d2012ed2ccc2c902ec"},
+    {"path": "parts/SOURCE_SNAPSHOT.zip.part-003", "bytes": 524288, "sha256": "7ff9f6ce89ce87dc395218316ed36080be39d06f6cebb0f4fc7f9b1aeabe1a9f"},
+    {"path": "parts/SOURCE_SNAPSHOT.zip.part-004", "bytes": 524288, "sha256": "19aceef1bc96b74d025f32d9f7c6fa08f630f9e0b6cbe730f27f8628f108924a"},
+    {"path": "parts/SOURCE_SNAPSHOT.zip.part-005", "bytes": 524288, "sha256": "e3a31e4a57dcd3ef3bb5cec1544bdac11d435f3ca6f149a428a46caafed75c4c"},
+    {"path": "parts/SOURCE_SNAPSHOT.zip.part-006", "bytes": 524288, "sha256": "23bd584c104d15b7e5831389ab1ef5859e92715f9bae932aa807a7c4745812e9"},
+    {"path": "parts/SOURCE_SNAPSHOT.zip.part-007", "bytes": 524288, "sha256": "91e71ed3be726fb555e8720659375254feef1a94955c95f7263131108819a6fa"},
+    {"path": "parts/SOURCE_SNAPSHOT.zip.part-008", "bytes": 98380, "sha256": "22429f489286ceee9a7145b1e924ba41a43c07c5dee73cc0579f543b5e7c176f"}
+  ],
+  "parent_custody_zip": {
+    "bytes": 166902614,
+    "sha256": "5a31f90a78b8508e9b9285c4c9e46a4d621a3d83b32700a69237c122aa6ead14",
+    "required_for_execution": false
+  }
+}
