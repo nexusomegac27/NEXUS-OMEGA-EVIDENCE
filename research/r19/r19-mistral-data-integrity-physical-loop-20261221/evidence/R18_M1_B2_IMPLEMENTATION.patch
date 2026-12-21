@@ -1,0 +1,1555 @@
+--- a/app/src/main/java/com/nexusomega/maps/r52/R52AndroidSqliteMirror.kt
++++ b/app/src/main/java/com/nexusomega/maps/r52/R52AndroidSqliteMirror.kt
+@@ -17,8 +17,8 @@
+     private val db: SQLiteDatabase = SQLiteDatabase.openOrCreateDatabase(dbFile, null)
+ 
+     init {
+-        db.execSQL("PRAGMA journal_mode=DELETE")
+-        db.execSQL("PRAGMA synchronous=FULL")
++        execPragma("PRAGMA journal_mode=DELETE")
++        execPragma("PRAGMA synchronous=FULL")
+         db.execSQL(
+             """
+             CREATE TABLE IF NOT EXISTS r52_session (
+@@ -67,6 +67,11 @@
+         if (!normalized.contains("PRIMARY KEY (session_id, stream, seq)")) {
+             error("SCHEMA_IDENTITY_CONFLICT")
+         }
++    }
++
++    private fun execPragma(sql: String) {
++        // PRAGMA journal_mode returns a row; execSQL is only for non-query statements.
++        db.rawQuery(sql, null).use { it.moveToFirst() }
+     }
+ 
+     private fun ensureColumn(table: String, column: String, decl: String) {
+--- a/app/src/main/java/com/nexusomega/maps/r52/R52AuthoritativeSamplePath.kt
++++ b/app/src/main/java/com/nexusomega/maps/r52/R52AuthoritativeSamplePath.kt
+@@ -33,6 +33,7 @@
+     val role: String = "TIME_OWNER_ON_SAMPLE_PATH"
+     val witnessIsNotOwner: Boolean = true
+ 
++    @Synchronized
+     fun admit(sample: R52PathSample): String {
+         val decision = owner.offer(sample.eventNs, sample.arrivalNs)
+         lastDecision = decision
+@@ -49,13 +50,16 @@
+         return decision
+     }
+ 
++    @Synchronized
+     fun requestStop(stopNs: Long): R52Phase = owner.requestStop(stopNs)
+ 
++    @Synchronized
+     fun recordDrop(reason: String = "DROP") {
+         owner.recordStickyLoss(reason)
+         writer.recordStickyLoss(reason)
+     }
+ 
++    @Synchronized
+     fun seal(): String {
+         drain(flushRemainder = true)
+         if (owner.stickyLoss) {
+@@ -78,8 +82,10 @@
+         return R52ShadowSolver.solve(referenceVectors, measurements)
+     }
+ 
++    @Synchronized
+     fun exportReadback(): List<R52StoredSample> = writer.exportReadback()
+ 
++    @Synchronized
+     private fun drain(flushRemainder: Boolean) {
+         if (held.isEmpty()) return
+         val keys = held.map { R52Key(it.eventNs, it.stream, it.seq) }
+--- a/app/src/main/java/com/nexusomega/maps/r52/R52ReorderGate.kt
++++ b/app/src/main/java/com/nexusomega/maps/r52/R52ReorderGate.kt
+@@ -22,6 +22,7 @@
+     private var highwater: Long = Long.MIN_VALUE
+     private var lastEmitted: R52Key? = null
+ 
++    @Synchronized
+     fun release(
+         keys: List<R52Key>,
+         windowNs: Long,
+--- a/app/src/main/java/com/nexusomega/maps/sensor/ScientificImuBootstrap.kt
++++ b/app/src/main/java/com/nexusomega/maps/sensor/ScientificImuBootstrap.kt
+@@ -33,6 +33,42 @@
+             TAG,
+             "Scientific IMU FGS start requested session=${sessionId ?: "auto"} smt=${smtProfile?.profileId ?: "none"}",
+         )
++    }
++
++    /** Labor-only owner request: no battery prompt and no ingest configuration. */
++    fun startLocalCapture(
++        context: Context,
++        sessionId: String? = null,
++    ) {
++        ScientificImuForegroundService.startLocalOnly(
++            context = context.applicationContext,
++            sessionId = sessionId,
++        )
++        Log.i(TAG, "Scientific IMU local-only FGS start requested")
++    }
++
++    fun stopLocalCapture(
++        context: Context,
++        sessionId: String,
++        generation: Long,
++    ) {
++        ScientificImuForegroundService.stopLocalOnly(
++            context = context.applicationContext,
++            sessionId = sessionId,
++            generation = generation,
++        )
++        Log.i(TAG, "Scientific IMU local-only owner stop requested")
++    }
++
++    fun cancelLocalCapture(
++        context: Context,
++        sessionId: String,
++    ) {
++        ScientificImuForegroundService.cancelLocalOnly(
++            context = context.applicationContext,
++            sessionId = sessionId,
++        )
++        Log.i(TAG, "Scientific IMU local-only owner cancel requested")
+     }
+ 
+     fun stopCapture(context: Context) {
+--- a/app/src/main/java/com/nexusomega/maps/sensor/ScientificImuCanonicalStream.kt
++++ b/app/src/main/java/com/nexusomega/maps/sensor/ScientificImuCanonicalStream.kt
+@@ -1,7 +1,6 @@
+ package com.nexusomega.maps.sensor
+ 
+ import java.util.concurrent.CopyOnWriteArrayList
+-import java.util.concurrent.atomic.AtomicBoolean
+ 
+ /**
+  * Canonical accel/gyro stream published only while [ScientificImuForegroundService]
+@@ -11,6 +10,12 @@
+ object ScientificImuCanonicalStream {
+     const val OWNER_SYMBOL: String = "ScientificImuForegroundService"
+     const val ENGINE_BODY: String = "ScientificImuCaptureEngine"
++
++    data class OwnerState(
++        val running: Boolean,
++        val sessionId: String?,
++        val generation: Long,
++    )
+ 
+     fun interface SampleListener {
+         fun onCanonicalSample(
+@@ -24,14 +29,22 @@
+         )
+     }
+ 
+-    private val running = AtomicBoolean(false)
++    @Volatile
++    private var currentOwnerState = OwnerState(running = false, sessionId = null, generation = 0L)
+     private val lastGyro = FloatArray(3)
+     private val listeners = CopyOnWriteArrayList<SampleListener>()
+ 
+-    fun isOwnerRunning(): Boolean = running.get()
++    fun isOwnerRunning(): Boolean = currentOwnerState.running
+ 
+-    fun markOwnerRunning(value: Boolean) {
+-        running.set(value)
++    fun ownerState(): OwnerState = currentOwnerState
++
++    @Synchronized
++    fun markOwnerRunning(value: Boolean, sessionId: String? = null) {
++        currentOwnerState = OwnerState(
++            running = value,
++            sessionId = if (value) sessionId else null,
++            generation = currentOwnerState.generation + 1L,
++        )
+         if (!value) {
+             lastGyro[0] = 0f
+             lastGyro[1] = 0f
+@@ -46,7 +59,7 @@
+     }
+ 
+     fun publishAccel(tUnixMs: Long, ax: Float, ay: Float, az: Float) {
+-        if (!running.get()) return
++        if (!currentOwnerState.running) return
+         val gx = lastGyro[0]
+         val gy = lastGyro[1]
+         val gz = lastGyro[2]
+--- a/app/src/main/java/com/nexusomega/maps/sensor/ScientificImuCaptureEngine.kt
++++ b/app/src/main/java/com/nexusomega/maps/sensor/ScientificImuCaptureEngine.kt
+@@ -157,7 +157,7 @@
+ 
+     fun startFromCanonicalOwner(sessionId: String = System.currentTimeMillis().toString()) {
+         if (!running.compareAndSet(false, true)) return
+-        ScientificImuCanonicalStream.markOwnerRunning(true)
++        ScientificImuCanonicalStream.markOwnerRunning(true, sessionId)
+         this.sessionId = sessionId
+         segmentIndex = 0
+         packageIndex = 0
+--- a/app/src/main/java/com/nexusomega/maps/sensor/ScientificImuForegroundService.kt
++++ b/app/src/main/java/com/nexusomega/maps/sensor/ScientificImuForegroundService.kt
+@@ -59,6 +59,8 @@
+         private const val KEY_ALARM_GENERATION = "alarm_generation"
+         private const val KEY_MANIFEST_COMMITTED = "manifest_committed"
+         private const val KEY_STATE_SEALED = "state_sealed"
++        private const val KEY_LOCAL_ONLY = "local_only"
++        private const val KEY_CANCELED_LOCAL_SESSIONS = "canceled_local_sessions"
+         private const val KEY_LAST_SEAL_PATH = "last_seal_path"
+         private const val KEY_LAST_SEAL_SHA = "last_seal_sha256"
+ 
+@@ -71,6 +73,9 @@
+         const val ACTION_DEADLINE_FIRE = "com.nexusomega.maps.action.SCIENTIFIC_IMU_DEADLINE_FIRE"
+         const val EXTRA_SESSION_ID = "session_id"
+         const val EXTRA_UPLOAD_ENABLED = "upload_enabled"
++        const val EXTRA_LOCAL_ONLY = "local_only"
++        const val EXTRA_CANCEL_ONLY = "cancel_only"
++        const val EXTRA_EXPECTED_OWNER_GENERATION = "expected_owner_generation"
+         const val EXTRA_ENDPOINT_URL = "endpoint_url"
+         const val EXTRA_AUTH_TOKEN = "auth_token"
+         /** Alias for LaunchActivity / Bootstrap callers (same wire key as [EXTRA_ENDPOINT_URL]). */
+@@ -112,6 +117,52 @@
+                         putExtra(EXTRA_SMT_PROFILE_ID, profile.profileId)
+                         putExtra(EXTRA_CAPTURE_DURATION_MS, profile.durationMs)
+                     }
++                }
++            ContextCompat.startForegroundService(context, i)
++        }
++
++        /** Start the canonical owner for Labor without battery prompt or network upload. */
++        fun startLocalOnly(
++            context: Context,
++            sessionId: String? = null,
++        ) {
++            val i =
++                Intent(context, ScientificImuForegroundService::class.java).apply {
++                    action = ACTION_START
++                    putExtra(EXTRA_SESSION_ID, sessionId)
++                    putExtra(EXTRA_LOCAL_ONLY, true)
++                    putExtra(EXTRA_UPLOAD_ENABLED, false)
++                }
++            ContextCompat.startForegroundService(context, i)
++        }
++
++        /** Stop only the labor-owned owner with an exact session and generation. */
++        fun stopLocalOnly(
++            context: Context,
++            sessionId: String,
++            generation: Long,
++        ) {
++            val i =
++                Intent(context, ScientificImuForegroundService::class.java).apply {
++                    action = ACTION_STOP
++                    putExtra(EXTRA_SESSION_ID, sessionId)
++                    putExtra(EXTRA_LOCAL_ONLY, true)
++                    putExtra(EXTRA_EXPECTED_OWNER_GENERATION, generation)
++                }
++            ContextCompat.startForegroundService(context, i)
++        }
++
++        /** Cancel a labor session whose owner has not activated yet. */
++        fun cancelLocalOnly(
++            context: Context,
++            sessionId: String,
++        ) {
++            val i =
++                Intent(context, ScientificImuForegroundService::class.java).apply {
++                    action = ACTION_STOP
++                    putExtra(EXTRA_SESSION_ID, sessionId)
++                    putExtra(EXTRA_LOCAL_ONLY, true)
++                    putExtra(EXTRA_CANCEL_ONLY, true)
+                 }
+             ContextCompat.startForegroundService(context, i)
+         }
+@@ -162,6 +213,8 @@
+     private var uploader: ScientificImuUploader? = null
+     private var lastEnginePackageSeal: ScientificImuCaptureEngine.PackageSeal? = null
+     private var snap = ScientificImuSessionMachine.Snapshot()
++    private val canceledLocalSessions = mutableSetOf<String>()
++    private var canceledSessionsUnreadable = false
+ 
+     private val armRunnable =
+         Runnable {
+@@ -178,8 +231,11 @@
+         super.onCreate()
+         createChannel()
+         snap = loadSnap()
++        val canceled = loadCanceledSessions()
++        canceledSessionsUnreadable = canceled == null
++        if (canceled != null) canceledLocalSessions.addAll(canceled)
+         uploader = ScientificImuUploader(this)
+-        if (snap.ingestUrl.isNotBlank() || snap.ingestToken.isNotBlank()) {
++        if (snap.uploadConfigurationAllowed) {
+             uploader?.configure(snap.ingestUrl, snap.ingestToken, null)
+         }
+     }
+@@ -192,11 +248,15 @@
+         }
+         when (intent.action) {
+             ACTION_START -> {
+-                val sid =
+-                    intent.getStringExtra(EXTRA_SESSION_ID)?.takeIf { it.isNotBlank() }
+-                        ?: snap.sessionId?.takeIf { it.isNotBlank() }
+-                        ?: "sci_${System.currentTimeMillis()}"
++                val requestedSid = intent.getStringExtra(EXTRA_SESSION_ID)?.takeIf { it.isNotBlank() }
++                if (requestedSid != null && (canceledSessionsUnreadable || requestedSid in canceledLocalSessions)) {
++                    Log.w(TAG, "LOCAL_START_REJECTED_CANCELED_SESSION")
++                    return START_NOT_STICKY
++                }
+                 mergeExtras(intent)
++                if (!recoverStaleActiveSessionIfNeeded()) return START_NOT_STICKY
++                // Every explicit start receives a fresh session; stale sessions are sealed, never reused.
++                val sid = requestedSid ?: "sci_${System.currentTimeMillis()}"
+                 dispatch(ScientificImuSessionMachine.Event.SENSOR_START, sessionId = sid)
+             }
+             ACTION_ARM -> {
+@@ -250,6 +310,27 @@
+                 }
+             }
+             ACTION_STOP -> {
++                val stopSession = intent.getStringExtra(EXTRA_SESSION_ID)?.takeIf { it.isNotBlank() }
++                val localStop = intent.getBooleanExtra(EXTRA_LOCAL_ONLY, false)
++                if (localStop && stopSession == null) {
++                    Log.w(TAG, "LOCAL_STOP_REJECTED_MISSING_SESSION")
++                    return START_NOT_STICKY
++                }
++                if (localStop && stopSession != null) {
++                    canceledLocalSessions.add(stopSession)
++                    persistCanceledSessions()
++                    if (intent.getBooleanExtra(EXTRA_CANCEL_ONLY, false)) {
++                        Log.i(TAG, "LOCAL_CANCEL_RECORDED")
++                        return START_NOT_STICKY
++                    }
++                    val current = ScientificImuCanonicalStream.ownerState()
++                    val expectedGeneration = intent.getLongExtra(EXTRA_EXPECTED_OWNER_GENERATION, -1L)
++                    val generationMatches = expectedGeneration < 0L || current.generation == expectedGeneration
++                    if (!current.running || current.sessionId != stopSession || !generationMatches) {
++                        Log.w(TAG, "LOCAL_STOP_REJECTED_OWNER_LEASE_MISMATCH")
++                        return START_NOT_STICKY
++                    }
++                }
+                 dispatch(ScientificImuSessionMachine.Event.STOP)
+             }
+             else -> {
+@@ -296,6 +377,47 @@
+         }
+     }
+ 
++    /**
++     * Recover a persisted active session left by process death without deleting data.
++     * Recovery is always network-silent; a failed seal fails closed instead of starting a new owner.
++     */
++    private fun recoverStaleActiveSessionIfNeeded(): Boolean {
++        if (engineStarted.get() || ScientificImuCanonicalStream.isOwnerRunning()) return true
++        val activeStates = setOf(
++            ScientificImuSessionMachine.State.RECORDING,
++            ScientificImuSessionMachine.State.STOPPING,
++            ScientificImuSessionMachine.State.RECOVERY_PENDING,
++        )
++        if (snap.state !in activeStates) return true
++        val requestedLocalOnly = snap.localOnly
++        Log.w(TAG, "STALE_ACTIVE_SESSION_RECOVERY state=${snap.state}")
++        cancelAlarmsAndHandlers()
++        snap = snap.copy(localOnly = true)
++        persistSnap()
++        val sealed = if (snap.manifestCommitted && snap.stateSealed) true else localSeal(recovery = true)
++        if (!sealed) {
++            snap = snap.copy(
++                state = ScientificImuSessionMachine.State.RECOVERY_PENDING,
++                manifestCommitted = false,
++                stateSealed = false,
++                localOnly = true,
++            )
++            persistSnap()
++            Log.e(TAG, "STALE_ACTIVE_SESSION_RECOVERY_FAILED")
++            return false
++        }
++        snap = snap.copy(
++            state = ScientificImuSessionMachine.State.RECOVERED_SEALED,
++            manifestCommitted = true,
++            stateSealed = true,
++            stopOrigin = ScientificImuSessionMachine.StopOrigin.ADB_ASSISTED_RECOVERY,
++            localOnly = requestedLocalOnly,
++        )
++        persistSnap()
++        Log.i(TAG, "STALE_ACTIVE_SESSION_RECOVERED")
++        return true
++    }
++
+     private fun mergeExtras(intent: Intent) {
+         val armDelay =
+             intent.getLongExtra(EXTRA_ARM_DELAY_MS, snap.armDelayMs).coerceAtLeast(MIN_ARM_DELAY_MS)
+@@ -304,6 +426,7 @@
+         val url = intent.getStringExtra(EXTRA_ENDPOINT_URL)?.trim().orEmpty()
+         val token = intent.getStringExtra(EXTRA_AUTH_TOKEN)?.trim().orEmpty()
+         val src = intent.getStringExtra(EXTRA_SOURCE_BUILD)?.trim().orEmpty()
++        val localOnly = intent.getBooleanExtra(EXTRA_LOCAL_ONLY, false)
+         snap =
+             snap.copy(
+                 armDelayMs = armDelay,
+@@ -311,8 +434,9 @@
+                 ingestUrl = url.ifBlank { snap.ingestUrl },
+                 ingestToken = token.ifBlank { snap.ingestToken },
+                 sourceBuild = src.ifBlank { snap.sourceBuild },
++                localOnly = localOnly,
+             )
+-        if (url.isNotBlank() || token.isNotBlank()) {
++        if (snap.uploadConfigurationAllowed && (url.isNotBlank() || token.isNotBlank())) {
+             uploader?.configure(
+                 url.ifBlank { null },
+                 token.ifBlank { null },
+@@ -511,7 +635,9 @@
+                                 measuredAccHz = 0.0,
+                                 measuredGyroHz = 0.0,
+                             )
+-                        uploader?.enqueue(built)
++                        if (!snap.localOnly) {
++                            uploader?.enqueue(built)
++                        }
+                     } catch (e: Exception) {
+                         Log.e(TAG, "onPackageReady packager failed: ${e.message}")
+                     }
+@@ -683,7 +809,7 @@
+                 Log.e(TAG, "localSeal prefs commit failed")
+                 return false
+             }
+-            if (snap.ingestUrl.isNotBlank()) {
++            if (snap.networkDrainAllowed) {
+                 uploader?.enqueue(built)
+                 // R49 NPC 20261206: never drain HTTPS on main thread
+                 // (live NetworkOnMainThreadException blocked all queue uploads).
+@@ -828,6 +954,27 @@
+         stopSelf()
+     }
+ 
++    private fun loadCanceledSessions(): Set<String>? {
++        val raw = prefs().getString(KEY_CANCELED_LOCAL_SESSIONS, "[]") ?: return emptySet()
++        return try {
++            val array = JSONArray(raw)
++            val result = mutableSetOf<String>()
++            for (index in 0 until array.length()) {
++                val value = array.optString(index).takeIf { it.isNotBlank() }
++                if (value != null) result.add(value)
++            }
++            result
++        } catch (_: Exception) {
++            null
++        }
++    }
++
++    private fun persistCanceledSessions() {
++        val array = JSONArray()
++        canceledLocalSessions.sorted().forEach { array.put(it) }
++        prefs().edit().putString(KEY_CANCELED_LOCAL_SESSIONS, array.toString()).apply()
++    }
++
+     private fun prefs() = getSharedPreferences(PREFS, MODE_PRIVATE)
+ 
+     private fun persistSnap() {
+@@ -847,6 +994,7 @@
+             .putLong(KEY_ALARM_GENERATION, snap.alarmGeneration)
+             .putBoolean(KEY_MANIFEST_COMMITTED, snap.manifestCommitted)
+             .putBoolean(KEY_STATE_SEALED, snap.stateSealed)
++            .putBoolean(KEY_LOCAL_ONLY, snap.localOnly)
+             .apply()
+     }
+ 
+@@ -878,6 +1026,7 @@
+             alarmGeneration = p.getLong(KEY_ALARM_GENERATION, 0L),
+             manifestCommitted = p.getBoolean(KEY_MANIFEST_COMMITTED, false),
+             stateSealed = p.getBoolean(KEY_STATE_SEALED, false),
++            localOnly = p.getBoolean(KEY_LOCAL_ONLY, false),
+         )
+     }
+ 
+--- a/app/src/main/java/com/nexusomega/maps/sensor/ScientificImuSessionMachine.kt
++++ b/app/src/main/java/com/nexusomega/maps/sensor/ScientificImuSessionMachine.kt
+@@ -64,7 +64,15 @@
+         val manifestCommitted: Boolean = false,
+         /** True only when state is SEALED or RECOVERED_SEALED after SEAL_OK. */
+         val stateSealed: Boolean = false,
+-    )
++        /** True only for the Labor local-only owner request. */
++        val localOnly: Boolean = false,
++    ) {
++        val uploadConfigurationAllowed: Boolean
++            get() = !localOnly && (ingestUrl.isNotBlank() || ingestToken.isNotBlank())
++
++        val networkDrainAllowed: Boolean
++            get() = !localOnly && ingestUrl.isNotBlank()
++    }
+ 
+     data class Transition(
+         val next: Snapshot,
+--- a/app/src/main/java/com/nexusomega/maps/visualanchor/VisualAnchorApp.kt
++++ b/app/src/main/java/com/nexusomega/maps/visualanchor/VisualAnchorApp.kt
+@@ -228,7 +228,7 @@
+                             history = imuHistory.toList(),
+                             onStart = {
+                                 imuHistory.clear()
+-                                imuProbe.start()
++                                imuProbe.startLabor()
+                                 imu = imuProbe.snapshot()
+                             },
+                             onStop = {
+@@ -431,8 +431,17 @@
+     val scroll = rememberScrollState()
+     val dataStatus =
+         when {
++            imu.laborState == "FAILED" -> "FAILED · ${imu.statusLine}"
++            imu.statusLine.contains("CAPTURE_OWNER_NOT_RUNNING") ->
++                "CAPTURE_OWNER_NOT_RUNNING · ${imu.statusLine}"
++            imu.laborBusy && imu.laborState != "SUBSCRIBED" ->
++                "OWNER_REQUESTED · ${imu.statusLine}"
++            imu.running -> "LIVE · samples=${imu.sampleCount}"
++            imu.laborState == "SUBSCRIBED" ->
++                "OWNER_RUNNING · PROBE_SUBSCRIBED · samples=${imu.sampleCount}"
++            imu.statusLine.startsWith("STOPPED") ->
++                "STOPPED · samples=${imu.sampleCount} · lokal gehalten"
+             !imu.running && imu.sampleCount == 0L -> "IDLE · keine Messreihe"
+-            imu.running -> "LIVE · samples=${imu.sampleCount}"
+             else -> "STOPPED · samples=${imu.sampleCount} · lokal gehalten"
+         }
+     Column(
+@@ -480,7 +489,7 @@
+         ) {
+             Button(
+                 onClick = onStart,
+-                enabled = !imu.running,
++                enabled = !imu.laborBusy && !imu.running,
+                 modifier =
+                     Modifier
+                         .weight(1f)
+@@ -491,7 +500,7 @@
+             }
+             OutlinedButton(
+                 onClick = onStop,
+-                enabled = imu.running,
++                enabled = imu.laborBusy || imu.running,
+                 modifier =
+                     Modifier
+                         .weight(1f)
+--- /dev/null
++++ b/app/src/main/java/com/nexusomega/maps/visualanchor/VisualAnchorLaborOwnerController.kt
+@@ -0,0 +1,251 @@
++package com.nexusomega.maps.visualanchor
++
++import com.nexusomega.maps.sensor.ScientificImuCanonicalStream
++import com.nexusomega.maps.sensor.ScientificImuCanonicalStream.OwnerState
++
++/**
++ * Lease-/generation-safe orchestration for the R18 Labor consumer.
++ * Pure JVM state machine: no Android or SensorManager dependency.
++ */
++class VisualAnchorLaborOwnerController(
++    private val ownerState: () -> OwnerState,
++    private val requestOwner: (String) -> Unit,
++    private val stopOwner: (String, Long) -> Unit,
++    private val cancelOwner: (String) -> Unit,
++    private val subscribe: () -> Boolean,
++    private val unsubscribe: () -> Unit,
++    private val now: () -> Long,
++    private val timeoutMs: Long = 5_000L,
++) {
++    enum class State {
++        IDLE,
++        REQUESTING_OWNER,
++        WAITING_OWNER,
++        SUBSCRIBED,
++        STOPPING,
++        FAILED,
++    }
++
++    data class Snapshot(
++        val state: State,
++        val generation: Long,
++        val reasonCode: String?,
++        val ownerRequested: Boolean,
++        val subscribed: Boolean,
++        val stopOwnerRequested: Boolean = false,
++        val cancelOwnerRequested: Boolean = false,
++    )
++
++    private var state = State.IDLE
++    private var generation = 0L
++    private var requestedAtMs = 0L
++    private var reasonCode: String? = null
++    private var ownerRequested = false
++    private var subscribed = false
++    private var leaseSessionId: String? = null
++    private var ownerGenerationAtRequest = 0L
++    private var subscribedOwnerGeneration = 0L
++    private var stopOwnerRequested = false
++    private var cancelOwnerRequested = false
++
++    @Synchronized
++    fun start(sessionId: String): Snapshot {
++        if (state == State.REQUESTING_OWNER || state == State.WAITING_OWNER ||
++            state == State.SUBSCRIBED || state == State.STOPPING
++        ) {
++            return snapshot()
++        }
++        generation += 1L
++        reasonCode = null
++        ownerRequested = false
++        subscribed = false
++        stopOwnerRequested = false
++        cancelOwnerRequested = false
++        leaseSessionId = null
++        subscribedOwnerGeneration = 0L
++        if (sessionId.isBlank()) {
++            state = State.FAILED
++            reasonCode = "INVALID_SESSION"
++            return snapshot()
++        }
++        state = State.REQUESTING_OWNER
++        val initial = ownerState()
++        ownerGenerationAtRequest = initial.generation
++        if (initial.running) {
++            // An already running owner is external to this Labor path and is never stopped.
++            return subscribeAndTransition(initial)
++        }
++        leaseSessionId = sessionId
++        ownerRequested = true
++        requestedAtMs = now()
++        try {
++            requestOwner(sessionId)
++        } catch (_: Throwable) {
++            leaseSessionId = null
++            state = State.FAILED
++            reasonCode = "OWNER_REQUEST_FAILED"
++            return snapshot()
++        }
++        state = State.WAITING_OWNER
++        return snapshot()
++    }
++
++    @Synchronized
++    fun poll(expectedGeneration: Long): Snapshot {
++        if (expectedGeneration != generation) return snapshot()
++        when (state) {
++            State.WAITING_OWNER -> {
++                val current = ownerState()
++                if (current.running) {
++                    subscribeAndTransition(current)
++                } else if (now() - requestedAtMs >= timeoutMs) {
++                    state = State.FAILED
++                    reasonCode = "OWNER_TIMEOUT"
++                }
++            }
++            State.SUBSCRIBED -> {
++                val current = ownerState()
++                if (!current.running) {
++                    unsubscribeSafely()
++                    subscribed = false
++                    state = State.FAILED
++                    reasonCode = "OWNER_LOST"
++                } else if (current.generation != subscribedOwnerGeneration ||
++                    (leaseSessionId != null && current.sessionId != leaseSessionId)
++                ) {
++                    unsubscribeSafely()
++                    subscribed = false
++                    state = State.FAILED
++                    reasonCode = "OWNER_LEASE_LOST"
++                }
++            }
++            else -> Unit
++        }
++        return snapshot()
++    }
++
++    @Synchronized
++    fun stop(): Snapshot {
++        generation += 1L
++        state = State.STOPPING
++        val current = ownerState()
++        val wasSubscribed = subscribed
++        if (wasSubscribed) {
++            unsubscribeSafely()
++            subscribed = false
++        }
++        val lease = leaseSessionId
++        var invalidLease = false
++        if (wasSubscribed && lease != null &&
++            (current.sessionId != lease || current.generation != subscribedOwnerGeneration)
++        ) {
++            invalidLease = true
++        }
++        if (lease != null) {
++            val ownedOwnerActive = current.running && current.sessionId == lease &&
++                current.generation > ownerGenerationAtRequest &&
++                (!wasSubscribed || current.generation == subscribedOwnerGeneration)
++            if (ownedOwnerActive) {
++                try {
++                    stopOwner(lease, current.generation)
++                    stopOwnerRequested = true
++                } catch (_: Throwable) {
++                    invalidLease = true
++                }
++            } else if (!current.running) {
++                // Also cancel a queued start which has not activated the owner yet.
++                try {
++                    cancelOwner(lease)
++                    cancelOwnerRequested = true
++                } catch (_: Throwable) {
++                    invalidLease = true
++                }
++            }
++        }
++        state = if (invalidLease) State.FAILED else State.IDLE
++        reasonCode = if (invalidLease) "OWNER_LEASE_LOST" else "STOPPED"
++        ownerRequested = false
++        if (!invalidLease) {
++            leaseSessionId = null
++            subscribedOwnerGeneration = 0L
++        }
++        return snapshot()
++    }
++
++    @Synchronized
++    fun fail(reason: String): Snapshot {
++        generation += 1L
++        if (subscribed) {
++            unsubscribeSafely()
++            subscribed = false
++        }
++        state = State.FAILED
++        reasonCode = reason
++        ownerRequested = false
++        return snapshot()
++    }
++
++    fun isWaiting(): Boolean = synchronized(this) {
++        state == State.REQUESTING_OWNER || state == State.WAITING_OWNER
++    }
++
++    fun isBusy(): Boolean = synchronized(this) {
++        state == State.REQUESTING_OWNER || state == State.WAITING_OWNER ||
++            state == State.SUBSCRIBED || state == State.STOPPING
++    }
++
++    @Synchronized
++    fun snapshot(): Snapshot = Snapshot(
++        state = state,
++        generation = generation,
++        reasonCode = reasonCode,
++        ownerRequested = ownerRequested,
++        subscribed = subscribed,
++        stopOwnerRequested = stopOwnerRequested,
++        cancelOwnerRequested = cancelOwnerRequested,
++    )
++
++    private fun subscribeAndTransition(current: OwnerState): Snapshot {
++        if (!current.running) {
++            state = State.FAILED
++            reasonCode = "OWNER_LOST"
++            return snapshot()
++        }
++        val lease = leaseSessionId
++        if (lease != null && current.sessionId != lease) {
++            state = State.FAILED
++            reasonCode = "OWNER_SESSION_MISMATCH"
++            return snapshot()
++        }
++        if (lease != null && current.generation <= ownerGenerationAtRequest) {
++            state = State.FAILED
++            reasonCode = "OWNER_GENERATION_INVALID"
++            return snapshot()
++        }
++        val ok = try {
++            subscribe()
++        } catch (_: Throwable) {
++            false
++        }
++        if (ok) {
++            subscribed = true
++            subscribedOwnerGeneration = current.generation
++            state = State.SUBSCRIBED
++            reasonCode = "PROBE_SUBSCRIBED"
++        } else {
++            unsubscribeSafely()
++            subscribed = false
++            state = State.FAILED
++            reasonCode = "SUBSCRIBE_FAILED"
++        }
++        return snapshot()
++    }
++
++    private fun unsubscribeSafely() {
++        try {
++            unsubscribe()
++        } catch (_: Throwable) {
++            // Fail-closed state is retained even if consumer cleanup fails.
++        }
++    }
++}
+--- a/app/src/main/java/com/nexusomega/maps/visualanchor/VisualAnchorLocalImuProbe.kt
++++ b/app/src/main/java/com/nexusomega/maps/visualanchor/VisualAnchorLocalImuProbe.kt
+@@ -3,13 +3,23 @@
+ import android.content.Context
+ import android.hardware.Sensor
+ import android.hardware.SensorManager
++import android.os.Handler
++import android.os.Looper
++import android.os.SystemClock
++import android.util.Log
++import com.nexusomega.maps.sensor.ScientificImuBootstrap
+ import com.nexusomega.maps.sensor.ScientificImuCanonicalStream
+ import java.util.concurrent.atomic.AtomicBoolean
++import java.util.concurrent.atomic.AtomicLong
+ 
+ /**
+  * Controlled local IMU probe for Visual Anchor Labor.
+  * R52.2.14-R1: reads the canonical stream. Does not register physical sensors.
+  * Fail-closed if ScientificImuForegroundService is not running.
++ *
++ * R18-M1 candidate A: [start] remains the direct fail-closed consumer operation.
++ * [startLabor] requests the existing canonical owner through ScientificImuBootstrap,
++ * waits with a bounded monotonic timeout, and only then subscribes the consumer.
+  */
+ class VisualAnchorLocalImuProbe(
+     context: Context,
+@@ -24,6 +34,8 @@
+         val sampleCount: Long,
+         val running: Boolean,
+         val statusLine: String,
++        val laborState: String = "IDLE",
++        val laborBusy: Boolean = false,
+     )
+ 
+     private val app = context.applicationContext
+@@ -42,18 +54,62 @@
+     @Volatile private var gz: Float? = null
+     @Volatile private var count: Long = 0
+ 
++    private val handler = Handler(Looper.getMainLooper())
++    private var activePollGeneration = -1L
++    private val laborSessionCounter = AtomicLong(0L)
++
++    private val laborController = VisualAnchorLaborOwnerController(
++        ownerState = { ScientificImuCanonicalStream.ownerState() },
++        requestOwner = { sessionId -> ScientificImuBootstrap.startLocalCapture(app, sessionId) },
++        stopOwner = { sessionId, generation ->
++            ScientificImuBootstrap.stopLocalCapture(app, sessionId, generation)
++        },
++        cancelOwner = { sessionId -> ScientificImuBootstrap.cancelLocalCapture(app, sessionId) },
++        subscribe = { startConsumer() },
++        unsubscribe = { stopConsumer() },
++        now = { SystemClock.elapsedRealtime() },
++        timeoutMs = OWNER_TIMEOUT_MS,
++    )
++
++    private val pollRunnable: Runnable = Runnable {
++        val generation = activePollGeneration
++        if (generation >= 0L) {
++            val result = laborController.poll(generation)
++            Log.i(TAG, "LABOR_POLL state=${result.state} reason=${result.reasonCode} subscribed=${result.subscribed}")
++            if (laborController.isBusy()) {
++                handler.postDelayed(pollRunnable, OWNER_POLL_MS)
++            } else {
++                activePollGeneration = -1L
++            }
++        }
++    }
++
+     val sensorsAvailable: Boolean
+         get() = accel != null || gyro != null
+ 
+     fun snapshot(): Sample {
+         val owner = ScientificImuCanonicalStream.isOwnerRunning()
+         val r = running.get() && owner
++        val labor = laborController.snapshot()
+         val line =
+             when {
+                 !sensorsAvailable -> "NO_ACCEL_OR_GYRO · probe unavailable"
++                labor.state == VisualAnchorLaborOwnerController.State.FAILED ->
++                    "FAILED_${labor.reasonCode ?: "UNKNOWN"}" +
++                        if (running.get() && !owner) " · CAPTURE_OWNER_NOT_RUNNING" else ""
++                labor.state == VisualAnchorLaborOwnerController.State.REQUESTING_OWNER ||
++                    labor.state == VisualAnchorLaborOwnerController.State.WAITING_OWNER ->
++                    "OWNER_REQUESTED · WAITING_OWNER · samples=$count"
++                labor.state == VisualAnchorLaborOwnerController.State.SUBSCRIBED && !owner ->
++                    "CAPTURE_OWNER_NOT_RUNNING · VisualAnchorLocalImuProbe fail-closed · samples=$count"
++                labor.state == VisualAnchorLaborOwnerController.State.SUBSCRIBED && count == 0L ->
++                    "OWNER_RUNNING · PROBE_SUBSCRIBED · waiting_first_sample · samples=0"
++                r && count > 0L ->
++                    "LOCAL_IMU_PROBE_RUNNING · FIRST_SAMPLE · samples=$count · NO_NETWORK_WRITE"
+                 running.get() && !owner ->
+                     "CAPTURE_OWNER_NOT_RUNNING · VisualAnchorLocalImuProbe fail-closed"
+                 r -> "LOCAL_IMU_PROBE_RUNNING · samples=$count · NO_NETWORK_WRITE"
++                labor.reasonCode == "STOPPED" -> "STOPPED · samples=$count · lokal gehalten"
+                 else -> "LOCAL_IMU_PROBE_IDLE · start for controlled measurement"
+             }
+         return Sample(
+@@ -66,11 +122,64 @@
+             sampleCount = count,
+             running = r,
+             statusLine = line,
++            laborState = labor.state.name,
++            laborBusy = laborController.isBusy(),
+         )
+     }
+ 
+-    @Synchronized
+-    fun start(): Boolean {
++    /** Direct consumer start: intentionally does not request an owner (G1/G4/T02). */
++    @Synchronized
++    fun start(): Boolean = startConsumer()
++
++    /** Labor UI start: request the canonical owner first, then subscribe exactly once. */
++    @Synchronized
++    fun startLabor(): Boolean {
++        if (!sensorsAvailable) {
++            laborController.fail("SENSORS_UNAVAILABLE")
++            return false
++        }
++        if (laborController.isBusy()) return true
++        val sessionId = "labor_${SystemClock.elapsedRealtime()}_${laborSessionCounter.incrementAndGet()}"
++        val result = laborController.start(sessionId)
++        activePollGeneration = result.generation
++        handler.removeCallbacks(pollRunnable)
++        when (result.state) {
++            VisualAnchorLaborOwnerController.State.WAITING_OWNER,
++            VisualAnchorLaborOwnerController.State.REQUESTING_OWNER,
++            -> {
++                Log.i(TAG, "OWNER_REQUESTED generation=${result.generation}")
++                handler.postDelayed(pollRunnable, 0L)
++            }
++            VisualAnchorLaborOwnerController.State.SUBSCRIBED -> {
++                Log.i(TAG, "PROBE_SUBSCRIBED generation=${result.generation}")
++                handler.postDelayed(pollRunnable, OWNER_POLL_MS)
++            }
++            VisualAnchorLaborOwnerController.State.FAILED -> {
++                Log.w(TAG, "LABOR_START_FAILED reason=${result.reasonCode}")
++                activePollGeneration = -1L
++            }
++            else -> Unit
++        }
++        return result.state == VisualAnchorLaborOwnerController.State.SUBSCRIBED ||
++            result.state == VisualAnchorLaborOwnerController.State.WAITING_OWNER ||
++            result.state == VisualAnchorLaborOwnerController.State.REQUESTING_OWNER
++    }
++
++    @Synchronized
++    fun stop() {
++        activePollGeneration = -1L
++        handler.removeCallbacks(pollRunnable)
++        val stopped = laborController.stop()
++        stopConsumer()
++        Log.i(
++            TAG,
++            "LABOR_STOPPED owner_stop_requested=${stopped.stopOwnerRequested} " +
++                "owner_cancel_requested=${stopped.cancelOwnerRequested}",
++        )
++    }
++
++    @Synchronized
++    private fun startConsumer(): Boolean {
+         if (!sensorsAvailable) return false
+         if (!ScientificImuCanonicalStream.isOwnerRunning()) return false
+         if (!running.compareAndSet(false, true)) return true
+@@ -80,7 +189,7 @@
+     }
+ 
+     @Synchronized
+-    fun stop() {
++    private fun stopConsumer() {
+         if (!running.compareAndSet(true, false)) return
+         ScientificImuCanonicalStream.removeListener(this)
+     }
+@@ -104,4 +213,10 @@
+         this.gz = gz
+         count += 1
+     }
++
++    private companion object {
++        const val TAG = "VisualAnchorImuProbe"
++        const val OWNER_TIMEOUT_MS = 5_000L
++        const val OWNER_POLL_MS = 100L
++    }
+ }
+--- /dev/null
++++ b/app/src/test/java/com/nexusomega/maps/r52/R18M1SourceContractTest.kt
+@@ -0,0 +1,80 @@
++package com.nexusomega.maps.r52
++
++import org.junit.Assert.assertFalse
++import org.junit.Assert.assertTrue
++import org.junit.Test
++import java.io.File
++
++/** Static R18-M1 contracts; these are not device-runtime evidence. */
++class R18M1SourceContractTest {
++    @Test
++    fun laborStartIsSeparateFromDirectFailClosedProbeStart() {
++        val probe = readMain("com/nexusomega/maps/visualanchor/VisualAnchorLocalImuProbe.kt")
++        val app = readMain("com/nexusomega/maps/visualanchor/VisualAnchorApp.kt")
++        val controller = readMain("com/nexusomega/maps/visualanchor/VisualAnchorLaborOwnerController.kt")
++        assertTrue(probe.contains("fun start(): Boolean = startConsumer()"))
++        assertTrue(probe.contains("if (!ScientificImuCanonicalStream.isOwnerRunning()) return false"))
++        assertTrue(probe.contains("fun startLabor(): Boolean"))
++        assertTrue(app.contains("imuProbe.startLabor()"))
++        assertFalse(app.contains("imuProbe.start()"))
++        assertFalse(probe.contains(".registerListener("))
++        assertFalse(controller.contains(".registerListener("))
++        assertFalse(controller.contains("getSystemService("))
++    }
++
++    @Test
++    fun localOnlyOwnerRequest_hasNoBatteryPromptOrUploadDrain() {
++        val bootstrap = readMain("com/nexusomega/maps/sensor/ScientificImuBootstrap.kt")
++        val service = readMain("com/nexusomega/maps/sensor/ScientificImuForegroundService.kt")
++        val localStart = bootstrap.substringAfter("fun startLocalCapture").substringBefore("fun stopCapture")
++        assertTrue(localStart.contains("startLocalOnly"))
++        assertFalse(localStart.contains("requestIgnoreBatteryOptimizationsIfNeeded"))
++        assertTrue(service.contains("fun startLocalOnly"))
++        assertTrue(service.contains("putExtra(EXTRA_LOCAL_ONLY, true)"))
++        assertTrue(service.contains("if (snap.uploadConfigurationAllowed)"))
++        assertTrue(service.contains("if (snap.networkDrainAllowed)"))
++        assertTrue(service.contains("if (!snap.localOnly)"))
++    }
++
++    @Test
++    fun sqlitePragmasAndStaleRecovery_useSafeApis() {
++        val mirror = readMain("com/nexusomega/maps/r52/R52AndroidSqliteMirror.kt")
++        val service = readMain("com/nexusomega/maps/sensor/ScientificImuForegroundService.kt")
++        assertFalse(mirror.contains("db.execSQL(\"PRAGMA"))
++        assertTrue(mirror.contains("db.rawQuery(sql, null)"))
++        assertTrue(service.contains("recoverStaleActiveSessionIfNeeded"))
++        assertTrue(service.contains("localSeal(recovery = true)"))
++        assertTrue(service.contains("val sid = requestedSid ?:"))
++    }
++
++    @Test
++    fun leaseB_hasGenerationBoundStopAndDurableCancelContracts() {
++        val probe = readMain("com/nexusomega/maps/visualanchor/VisualAnchorLocalImuProbe.kt")
++        val controller = readMain("com/nexusomega/maps/visualanchor/VisualAnchorLaborOwnerController.kt")
++        val service = readMain("com/nexusomega/maps/sensor/ScientificImuForegroundService.kt")
++        assertTrue(probe.contains("ScientificImuBootstrap.stopLocalCapture"))
++        assertTrue(probe.contains("ScientificImuBootstrap.cancelLocalCapture"))
++        assertTrue(controller.contains("OWNER_SESSION_MISMATCH"))
++        assertTrue(controller.contains("OWNER_GENERATION_INVALID"))
++        assertTrue(service.contains("EXTRA_EXPECTED_OWNER_GENERATION"))
++        assertTrue(service.contains("EXTRA_CANCEL_ONLY"))
++        assertTrue(service.contains("canceledLocalSessions"))
++        assertTrue(service.contains("LOCAL_START_REJECTED_CANCELED_SESSION"))
++        assertTrue(service.contains("persistCanceledSessions"))
++    }
++
++    private fun locateMainJava(): File {
++        val candidates = listOf(
++            File("src/main/java"),
++            File(System.getProperty("user.dir"), "src/main/java"),
++            File(System.getProperty("user.dir"), "app/src/main/java"),
++        )
++        return candidates.firstOrNull { it.isDirectory } ?: File("src/main/java")
++    }
++
++    private fun readMain(relative: String): String {
++        val file = File(locateMainJava(), relative)
++        assertTrue("$relative must be readable", file.isFile)
++        return file.readText()
++    }
++}
+--- /dev/null
++++ b/app/src/test/java/com/nexusomega/maps/r52/R52ConcurrencyTest.kt
+@@ -0,0 +1,140 @@
++package com.nexusomega.maps.r52
++
++import java.util.concurrent.ConcurrentLinkedQueue
++import java.util.concurrent.CountDownLatch
++import kotlin.concurrent.thread
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class R52ConcurrencyTest {
++    @Test
++    fun reorderGate_concurrentRelease_doesNotCorruptPendingList() {
++        val gate = R52ReorderGate()
++        val errors = ConcurrentLinkedQueue<Throwable>()
++        val ready = CountDownLatch(4)
++        val start = CountDownLatch(1)
++        val threads = (0 until 4).map { worker ->
++            thread {
++                ready.countDown()
++                start.await()
++                repeat(1_000) { index ->
++                    try {
++                        gate.release(
++                            listOf(R52Key((worker * 1_000 + index).toLong(), 0, index)),
++                            windowNs = 10L,
++                            flushRemainder = false,
++                        )
++                    } catch (error: Throwable) {
++                        errors += error
++                    }
++                }
++            }
++        }
++        ready.await()
++        start.countDown()
++        threads.forEach { it.join(15_000L) }
++        assertTrue("concurrent release threads did not finish", threads.none { it.isAlive })
++        assertTrue("concurrent release failed: ${errors.peek()?.stackTraceToString()}", errors.isEmpty())
++        gate.release(emptyList(), windowNs = 10L, flushRemainder = true)
++    }
++
++    @Test
++    fun samplePath_concurrentAdmit_doesNotCorruptHeldSamples() {
++        val writer = R52TransactionalWriter()
++        try {
++            writer.migrate()
++            writer.open("concurrency", 10_000_000L)
++            val owner = R52SessionOwner(
++                startNs = 0L,
++                durationNs = 10_000_000L,
++                drainDeadlineNs = 10_000_000L,
++                queueCap = 100_000,
++            )
++            val path = R52AuthoritativeSamplePath(
++                owner = owner,
++                sessionId = "concurrency",
++                reorderWindowNs = 10L,
++                writer = writer,
++            )
++            val errors = ConcurrentLinkedQueue<Throwable>()
++            val ready = CountDownLatch(4)
++            val start = CountDownLatch(1)
++            val threads = (0 until 4).map { worker ->
++                thread {
++                    ready.countDown()
++                    start.await()
++                    repeat(250) { index ->
++                        val sequence = worker * 250 + index
++                        try {
++                            path.admit(
++                                R52PathSample(
++                                    stream = sequence % 2,
++                                    seq = sequence,
++                                    eventNs = sequence.toLong(),
++                                    arrivalNs = sequence.toLong(),
++                                    xBits = 0L,
++                                    yBits = 0L,
++                                    zBits = 0L,
++                                ),
++                            )
++                        } catch (error: Throwable) {
++                            errors += error
++                        }
++                    }
++                }
++            }
++            ready.await()
++            start.countDown()
++            threads.forEach { it.join(15_000L) }
++            assertTrue("concurrent admit threads did not finish", threads.none { it.isAlive })
++            assertTrue("concurrent admit failed: ${errors.peek()?.stackTraceToString()}", errors.isEmpty())
++            path.seal()
++            assertTrue(owner.phase.name.startsWith("SEALED"))
++        } finally {
++            writer.close()
++        }
++    }
++
++    @Test
++    fun samplePath_sealConcurrentWithAdmit_isSerialized() {
++        val writer = R52TransactionalWriter()
++        try {
++            writer.migrate()
++            writer.open("seal-race", 10_000_000L)
++            val owner = R52SessionOwner(0L, 10_000_000L, 10_000_000L, queueCap = 100_000)
++            val path = R52AuthoritativeSamplePath(owner, "seal-race", 10L, writer)
++            val errors = ConcurrentLinkedQueue<Throwable>()
++            val start = CountDownLatch(1)
++            val admitters = (0 until 2).map { worker ->
++                thread {
++                    start.await()
++                    repeat(100) { index ->
++                        val sequence = worker * 100 + index
++                        try {
++                            path.admit(
++                                R52PathSample(sequence % 2, sequence, sequence.toLong(), sequence.toLong(), 0L, 0L, 0L),
++                            )
++                        } catch (error: Throwable) {
++                            errors += error
++                        }
++                    }
++                }
++            }
++            val sealer = thread {
++                start.await()
++                try {
++                    path.seal()
++                } catch (error: Throwable) {
++                    errors += error
++                }
++            }
++            start.countDown()
++            (admitters + sealer).forEach { it.join(15_000L) }
++            assertTrue("seal/admit threads did not finish", (admitters + sealer).none { it.isAlive })
++            assertTrue("seal/admit race failed: ${errors.peek()?.stackTraceToString()}", errors.isEmpty())
++            assertTrue(owner.phase.name.startsWith("SEALED"))
++        } finally {
++            writer.close()
++        }
++    }
++}
+--- /dev/null
++++ b/app/src/test/java/com/nexusomega/maps/sensor/ScientificImuCanonicalStreamTest.kt
+@@ -0,0 +1,41 @@
++package com.nexusomega.maps.sensor
++
++import org.junit.After
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertFalse
++import org.junit.Assert.assertNull
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class ScientificImuCanonicalStreamTest {
++    @After
++    fun resetOwner() {
++        ScientificImuCanonicalStream.markOwnerRunning(false)
++    }
++
++    @Test
++    fun ownerMetadata_tracksSessionAndMonotonicGeneration() {
++        ScientificImuCanonicalStream.markOwnerRunning(false)
++        val initial = ScientificImuCanonicalStream.ownerState()
++        assertFalse(initial.running)
++        assertNull(initial.sessionId)
++
++        ScientificImuCanonicalStream.markOwnerRunning(true, "session-a")
++        val first = ScientificImuCanonicalStream.ownerState()
++        assertTrue(first.running)
++        assertEquals("session-a", first.sessionId)
++        assertTrue(first.generation > initial.generation)
++
++        ScientificImuCanonicalStream.markOwnerRunning(true, "session-b")
++        val second = ScientificImuCanonicalStream.ownerState()
++        assertTrue(second.running)
++        assertEquals("session-b", second.sessionId)
++        assertTrue(second.generation > first.generation)
++
++        ScientificImuCanonicalStream.markOwnerRunning(false)
++        val stopped = ScientificImuCanonicalStream.ownerState()
++        assertFalse(stopped.running)
++        assertNull(stopped.sessionId)
++        assertTrue(stopped.generation > second.generation)
++    }
++}
+--- /dev/null
++++ b/app/src/test/java/com/nexusomega/maps/sensor/ScientificImuLocalOnlyTest.kt
+@@ -0,0 +1,48 @@
++package com.nexusomega.maps.sensor
++
++import com.nexusomega.maps.sensor.ScientificImuSessionMachine.Event
++import com.nexusomega.maps.sensor.ScientificImuSessionMachine.Snapshot
++import org.junit.Assert.assertFalse
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class ScientificImuLocalOnlyTest {
++    @Test
++    fun localOnlySuppressesPersistedUploadConfigurationAndDrain() {
++        val snap = Snapshot(
++            ingestUrl = "https://example.invalid/placeholder",
++            ingestToken = "placeholder-token",
++            localOnly = true,
++        )
++        assertFalse(snap.uploadConfigurationAllowed)
++        assertFalse(snap.networkDrainAllowed)
++    }
++
++    @Test
++    fun normalConfiguredSnapshot_retainsUploadEligibility() {
++        val snap = Snapshot(
++            ingestUrl = "https://example.invalid/placeholder",
++            ingestToken = "placeholder-token",
++        )
++        assertTrue(snap.uploadConfigurationAllowed)
++        assertTrue(snap.networkDrainAllowed)
++    }
++
++    @Test
++    fun localOnlySurvivesInteractiveSensorStart() {
++        val snap = Snapshot(
++            ingestUrl = "https://example.invalid/placeholder",
++            ingestToken = "placeholder-token",
++            localOnly = true,
++        )
++        val transition = ScientificImuSessionMachine.reduce(
++            snap,
++            Event.SENSOR_START,
++            nowElapsedNs = 5_000L,
++            sessionId = "labor-local-test",
++        )
++        assertTrue(transition.next.localOnly)
++        assertFalse(transition.next.uploadConfigurationAllowed)
++        assertFalse(transition.next.networkDrainAllowed)
++    }
++}
+--- /dev/null
++++ b/app/src/test/java/com/nexusomega/maps/sensor/ScientificImuRecoveryTest.kt
+@@ -0,0 +1,43 @@
++package com.nexusomega.maps.sensor
++
++import com.nexusomega.maps.sensor.ScientificImuSessionMachine.Event
++import com.nexusomega.maps.sensor.ScientificImuSessionMachine.Snapshot
++import com.nexusomega.maps.sensor.ScientificImuSessionMachine.State
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertNotEquals
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class ScientificImuRecoveryTest {
++    @Test
++    fun recoveredSealed_acceptsFreshSessionWithoutReusingOldIdentity() {
++        val recovered = Snapshot(
++            state = State.RECOVERED_SEALED,
++            sessionId = "old-session",
++            manifestCommitted = true,
++            stateSealed = true,
++        )
++        val transition = ScientificImuSessionMachine.reduce(
++            recovered,
++            Event.SENSOR_START,
++            nowElapsedNs = 5_000L,
++            sessionId = "new-session",
++        )
++        assertTrue(transition.startCapture)
++        assertEquals("new-session", transition.next.sessionId)
++        assertNotEquals("old-session", transition.next.sessionId)
++    }
++
++    @Test
++    fun activeRecording_stillRejectsDuplicateOwnerStart() {
++        val recording = Snapshot(state = State.RECORDING, sessionId = "active-session")
++        val transition = ScientificImuSessionMachine.reduce(
++            recording,
++            Event.SENSOR_START,
++            nowElapsedNs = 6_000L,
++            sessionId = "second-session",
++        )
++        assertTrue(transition.reject)
++        assertEquals("active-session", transition.next.sessionId)
++    }
++}
+--- /dev/null
++++ b/app/src/test/java/com/nexusomega/maps/visualanchor/VisualAnchorLaborOwnerControllerTest.kt
+@@ -0,0 +1,216 @@
++package com.nexusomega.maps.visualanchor
++
++import com.nexusomega.maps.sensor.ScientificImuCanonicalStream.OwnerState
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class VisualAnchorLaborOwnerControllerTest {
++    private class Harness(
++        initial: OwnerState = OwnerState(false, null, 0L),
++        var subscribeResult: Boolean = true,
++    ) {
++        var owner = initial
++        var now = 0L
++        var requests = 0
++        var requestedSession: String? = null
++        var subscriptions = 0
++        var unsubscriptions = 0
++        val ownerStops = mutableListOf<Pair<String, Long>>()
++        val ownerCancels = mutableListOf<String>()
++        private var generationCounter = initial.generation
++
++        val controller = VisualAnchorLaborOwnerController(
++            ownerState = { owner },
++            requestOwner = {
++                requests += 1
++                requestedSession = it
++            },
++            stopOwner = { session, generation ->
++                ownerStops += session to generation
++                generationCounter += 1L
++                owner = OwnerState(false, null, generationCounter)
++            },
++            cancelOwner = { ownerCancels += it },
++            subscribe = {
++                subscriptions += 1
++                subscribeResult
++            },
++            unsubscribe = { unsubscriptions += 1 },
++            now = { now },
++            timeoutMs = 1_000L,
++        )
++
++        fun activate(session: String = "lease-test") {
++            generationCounter += 1L
++            owner = OwnerState(true, session, generationCounter)
++        }
++
++        fun deactivate() {
++            generationCounter += 1L
++            owner = OwnerState(false, null, generationCounter)
++        }
++    }
++
++    @Test
++    fun ownerBecomesActiveAfterRequest_subscribesExactlyOnce() {
++        val h = Harness()
++        val requested = h.controller.start("lease-test")
++        assertEquals(VisualAnchorLaborOwnerController.State.WAITING_OWNER, requested.state)
++        assertEquals("lease-test", h.requestedSession)
++        h.activate()
++        val subscribed = h.controller.poll(requested.generation)
++        assertEquals(VisualAnchorLaborOwnerController.State.SUBSCRIBED, subscribed.state)
++        assertEquals(1, h.subscriptions)
++        h.controller.poll(requested.generation)
++        assertEquals(1, h.subscriptions)
++    }
++
++    @Test
++    fun ownerTimeout_failsClosedWithoutSubscription() {
++        val h = Harness()
++        val requested = h.controller.start("lease-test")
++        h.now = 1_000L
++        val result = h.controller.poll(requested.generation)
++        assertEquals(VisualAnchorLaborOwnerController.State.FAILED, result.state)
++        assertEquals("OWNER_TIMEOUT", result.reasonCode)
++        assertEquals(0, h.subscriptions)
++    }
++
++    @Test
++    fun doubleStart_requestsAndSubscribesOnlyOnce() {
++        val h = Harness()
++        val first = h.controller.start("lease-test")
++        val second = h.controller.start("other-session")
++        assertEquals(first.generation, second.generation)
++        assertEquals(1, h.requests)
++        assertEquals("lease-test", h.requestedSession)
++        h.activate()
++        h.controller.poll(first.generation)
++        h.controller.start("third-session")
++        assertEquals(1, h.subscriptions)
++    }
++
++    @Test
++    fun stopWhileWaiting_cancelsAndInvalidatesPendingSubscription() {
++        val h = Harness()
++        val requested = h.controller.start("lease-test")
++        h.controller.stop()
++        assertEquals(listOf("lease-test"), h.ownerCancels)
++        h.activate()
++        val result = h.controller.poll(requested.generation)
++        assertEquals(VisualAnchorLaborOwnerController.State.IDLE, result.state)
++        assertEquals(0, h.subscriptions)
++    }
++
++    @Test
++    fun externalOwner_isNeverStoppedByLaborConsumer() {
++        val h = Harness(initial = OwnerState(true, "external", 7L))
++        h.controller.start("labor-session")
++        h.controller.stop()
++        assertTrue(h.owner.running)
++        assertEquals(0, h.ownerStops.size)
++        assertEquals(0, h.ownerCancels.size)
++        assertEquals(1, h.unsubscriptions)
++    }
++
++    @Test
++    fun laborOwnedOwner_stopRequiresValidSessionAndGeneration() {
++        val h = Harness()
++        val requested = h.controller.start("lease-test")
++        h.activate()
++        h.controller.poll(requested.generation)
++        val generation = h.owner.generation
++        h.controller.stop()
++        assertEquals(listOf("lease-test" to generation), h.ownerStops)
++        assertEquals(0, h.ownerCancels.size)
++    }
++
++    @Test
++    fun externalTakeover_isNotStoppedAndFailsClosed() {
++        val h = Harness()
++        val requested = h.controller.start("lease-test")
++        h.activate()
++        h.controller.poll(requested.generation)
++        h.owner = OwnerState(true, "other-owner", h.owner.generation + 1L)
++        val result = h.controller.stop()
++        assertEquals(VisualAnchorLaborOwnerController.State.FAILED, result.state)
++        assertEquals("OWNER_LEASE_LOST", result.reasonCode)
++        assertEquals(0, h.ownerStops.size)
++        assertTrue(h.owner.running)
++    }
++
++    @Test
++    fun ownerInterruptionAndRestart_hasDeterministicState() {
++        val h = Harness()
++        val requested = h.controller.start("lease-test")
++        h.activate()
++        h.controller.poll(requested.generation)
++        h.deactivate()
++        val lost = h.controller.poll(requested.generation)
++        assertEquals(VisualAnchorLaborOwnerController.State.FAILED, lost.state)
++        assertEquals("OWNER_LOST", lost.reasonCode)
++        h.activate("lease-test")
++        val restarted = h.controller.start("lease-test")
++        assertEquals(VisualAnchorLaborOwnerController.State.SUBSCRIBED, restarted.state)
++        assertEquals(2, h.subscriptions)
++    }
++
++    @Test
++    fun sessionMismatch_failsWithoutSubscription() {
++        val h = Harness()
++        val requested = h.controller.start("lease-test")
++        h.activate("other-session")
++        val result = h.controller.poll(requested.generation)
++        assertEquals(VisualAnchorLaborOwnerController.State.FAILED, result.state)
++        assertEquals("OWNER_SESSION_MISMATCH", result.reasonCode)
++        assertEquals(0, h.subscriptions)
++    }
++
++    @Test
++    fun activityRestart_doesNotLeakConsumerListener() {
++        var owner = OwnerState(true, "external", 1L)
++        var activeListeners = 0
++        fun newController() = VisualAnchorLaborOwnerController(
++            ownerState = { owner },
++            requestOwner = {},
++            stopOwner = { _, _ -> },
++            cancelOwner = {},
++            subscribe = {
++                activeListeners += 1
++                true
++            },
++            unsubscribe = { activeListeners -= 1 },
++            now = { 0L },
++        )
++        val old = newController()
++        old.start("old-labor")
++        assertEquals(1, activeListeners)
++        old.stop()
++        assertEquals(0, activeListeners)
++        val newInstance = newController()
++        newInstance.start("new-labor")
++        assertEquals(1, activeListeners)
++        newInstance.stop()
++        assertEquals(0, activeListeners)
++    }
++
++    @Test
++    fun subscribeFailure_unsubscribesAndFailsClosed() {
++        val h = Harness(initial = OwnerState(true, "external", 1L), subscribeResult = false)
++        val result = h.controller.start("labor-session")
++        assertEquals(VisualAnchorLaborOwnerController.State.FAILED, result.state)
++        assertEquals("SUBSCRIBE_FAILED", result.reasonCode)
++        assertEquals(1, h.unsubscriptions)
++        assertEquals(0, h.ownerStops.size)
++    }
++
++    @Test
++    fun blankSession_failsWithoutOwnerRequest() {
++        val h = Harness()
++        val result = h.controller.start("")
++        assertEquals(VisualAnchorLaborOwnerController.State.FAILED, result.state)
++        assertEquals("INVALID_SESSION", result.reasonCode)
++        assertEquals(0, h.requests)
++    }
++}

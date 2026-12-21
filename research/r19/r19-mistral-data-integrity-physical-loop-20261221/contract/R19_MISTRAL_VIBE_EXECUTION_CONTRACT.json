@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "object": "NEXUS_OMEGA_R19_MISTRAL_VIBE_EXECUTION_CONTRACT_20261221_R0",
+  "state": "START_AUTHORIZED",
+  "provider": "MISTRAL_VIBE",
+  "roles": ["EXTERNAL_RESEARCHER", "TEMPORARY_PROGRAMMER", "DEVICE_EXPERIMENT_EXECUTOR"],
+  "operator": "ALEXANDER",
+  "adjudicator": "AXIOM",
+  "excluded_provider_assignments": ["ABACUS"],
+  "other_provider_default": "NONE",
+  "escalation_authority": "AXIOM_ONLY",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "github": {
+    "repository": "nexusomegac27/NEXUS-OMEGA-EVIDENCE",
+    "r18_parent": "970b95f456af6b83de20c3f388709b4814c33cae",
+    "branch": "expert/r19-mistral-vibe-data-integrity-physical-loop-20261221",
+    "direct_main_write": false,
+    "draft_pr_required": true,
+    "self_merge": false
+  },
+  "source": {
+    "baseline_zip_sha256": "ce151d28d9659da28e2ecee7f378763e3fc83264121ea2e8fb42742b3e269c18",
+    "baseline_tree_digest": "9b893a11101cbaccff7898f187b04f8428b61200d5e668eae3684627379291df",
+    "b2_patch_sha256": "97f651f4839aa3963f83a6c097ccc3c46b34129324727d76225c296b2fb17764",
+    "b2_tree_digest": "0a8df2a618571326e1d48314f554d5747015cd097861502e7bcb35e59d332141",
+    "substitution_allowed": false,
+    "identity_model": "COMPOSITE_BASELINE_PATCH_FIXTURES_BUILD_RECIPE"
+  },
+  "required_gates": ["G0_READBACK", "G1_INSTRUMENT", "G2_WRITER_FIX", "G3_MUTANTS", "G4_COMMIT_BUILD", "G5_STATIONARY_INTEGRITY", "G6_T01_T06", "G7_PHYSICAL_B1_B6", "G8_CALIBRATION_RESEARCH"],
+  "locks": {"claim_promotion": false, "calibration_adopt": false, "bodytwin_validated": false, "second_capture_owner": false},
+  "physical_authority": "OPERATOR_ALEXANDER",
+  "provider_escalation_conditions": [
+    "TWO_MATERIALLY_DISTINCT_FULLY_FALSIFIED_REPAIR_PATHS_WITHOUT_NEW_DISCRIMINATING_HYPOTHESIS",
+    "UNRESOLVED_CONTRADICTORY_PRIMARY_EVIDENCE",
+    "MISSING_REQUIRED_TOOL_CAPABILITY",
+    "SPECIALIST_SAFETY_PRIVACY_OR_INTEGRITY_REVIEW_REQUIRED"
+  ],
+  "next": "AXIOM_INDEPENDENT_R19_ADJUDICATION"
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "object": "NEXUS_OMEGA_AXIOM_R18_FINAL_MACHINE_RETURN_20261221_R0",
+  "state": "R18_CLOSED_TO_R19_WITH_IMPLEMENTATION_BREAKTHROUGH_AND_BOUND_OPEN_INTEGRITY_GATES",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "claim_promotion": false,
+  "calibration_adopt": false,
+  "bodytwin_validated": false,
+  "primary_external_provider": "MISTRAL_VIBE",
+  "r19_provider_policy": {"mistral_primary": true, "abacus_assignment": false, "other_provider_default": false, "escalation_authority": "AXIOM"},
+  "github_parents": {
+    "r17": "7bf7a343caf589754de2fada61141afae1082a50",
+    "r18_foundation": "358373c69dff4f0ee363e41d0c10c1511fba3ceb",
+    "r18_m1_order": "970b95f456af6b83de20c3f388709b4814c33cae"
+  },
+  "source": {
+    "baseline_zip_bytes": 4292684,
+    "baseline_zip_sha256": "ce151d28d9659da28e2ecee7f378763e3fc83264121ea2e8fb42742b3e269c18",
+    "baseline_tree_digest": "9b893a11101cbaccff7898f187b04f8428b61200d5e668eae3684627379291df",
+    "b2_tree_digest": "0a8df2a618571326e1d48314f554d5747015cd097861502e7bcb35e59d332141",
+    "b2_patch_bytes": 62161,
+    "b2_patch_sha256": "97f651f4839aa3963f83a6c097ccc3c46b34129324727d76225c296b2fb17764",
+    "b2_patch_apply": "PASS"
+  },
+  "build": {
+    "status": "PASS_TWO_EQUAL_BUILDS_WORKING_TREE_ONLY",
+    "tests": 478,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "apk_bytes": 23278084,
+    "apk_sha256": "4eae92bf53bedd8198a62c2e04262747312d033dbe1b9cf1897c63780d0bd808",
+    "source_commit": null
+  },
+  "devices": {
+    "pixel": {"model": "Pixel 9a", "android": "16", "b2_apk_match": true, "sample_flow": true, "post_stop_active_registrations": 0},
+    "oppo": {"model": "CPH2219", "android": "13", "b2_apk_match": true, "sample_flow": true, "post_stop_active_registrations": 0}
+  },
+  "returns": {
+    "mistral_inner_zip_bytes": 54231,
+    "mistral_inner_zip_sha256": "99ca0478f5eb2bc4829cdf292da5308428bfe1c7dba4b73a78bddb65c9bc3bbf",
+    "operator_wrapper_bytes": 110081,
+    "operator_wrapper_sha256": "11e6a18bb8d681df3703e4cafa3bb8496b4bf990b2467367890b512b7d44faae",
+    "abacus_historical_recheck_zip_bytes": 17907,
+    "abacus_historical_recheck_zip_sha256": "72741d0f66ffd10ce8fcf3a44bcf8e7af370bb0d415efb774fcc9248927f81a7",
+    "abacus_r19_role": "NONE"
+  },
+  "open_findings_transferred_to_r19": [
+    "R19-F01_CALLBACK_COUNTS_VS_WRITTEN_ROWS",
+    "R19-F02_SEGMENT_SIDECAR_GZIP_ATOMICITY",
+    "R19-F03_COMPOSITE_SOURCE_COMMIT_AND_PORTABLE_FIXTURES",
+    "R19-F04_COMPLETE_DUAL_DEVICE_T01_T06",
+    "R19-F05_REAL_ANDROID_RESTART_REIMPORT_REPLAY",
+    "R19-F06_DUAL_DEVICE_CLOCK_MAPPING",
+    "R19-F07_PHYSICAL_BLOCKS_B1_B6",
+    "R19-F08_SOFT_HARD_CALIBRATION_RESEARCH_NO_ADOPTION"
+  ],
+  "r18_terminal": "CLOSED",
+  "next": "R19_MISTRAL_VIBE_DATA_INTEGRITY_PHYSICAL_RESEARCH_AND_IMPLEMENTATION"
+}

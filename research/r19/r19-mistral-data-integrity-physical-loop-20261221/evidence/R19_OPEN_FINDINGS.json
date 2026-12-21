@@ -1,0 +1,16 @@
+{
+  "object": "NEXUS_OMEGA_R19_OPEN_FINDINGS_20261221_R0",
+  "findings": [
+    {"id":"R19-F01","title":"Callback counters differ from written rows in vc30 labor segments","status":"OPEN_CRITICAL_DATA_COMPLETENESS","source":"R18-F01"},
+    {"id":"R19-F02","title":"Pixel segment differs from sidecar and is invalid gzip","status":"OPEN_INTEGRITY","source":"R18-F04"},
+    {"id":"R19-F03","title":"B2 build lacks composite GitHub commit and portable fixtures","status":"OPEN_REPRODUCIBILITY","source":"R18-G5"},
+    {"id":"R19-F04","title":"Complete dual-device T01-T06 not executed","status":"OPEN_PHYSICAL_CAUSALITY","source":"R18-G6"},
+    {"id":"R19-F05","title":"Controlled restart and real Android reimport/replay not executed","status":"OPEN_PERSISTENCE","source":"R18-G7"},
+    {"id":"R19-F06","title":"Dual-device clock mapping not established","status":"OPEN_TEMPORAL","source":"R18"},
+    {"id":"R19-F07","title":"Physical Bodytwin blocks B1-B6 not executed","status":"OPEN_PHYSICAL","source":"R18"},
+    {"id":"R19-F08","title":"Soft/hard calibration research not executed and adoption remains false","status":"OPEN_METROLOGY","source":"R18"}
+  ],
+  "claim_ceiling":"C1_DESCRIPTIVE_ONLY",
+  "calibration_adopt":false,
+  "bodytwin_validated":false
+}

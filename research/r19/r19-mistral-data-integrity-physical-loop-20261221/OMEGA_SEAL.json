@@ -1,0 +1,13 @@
+{
+  "schema_version":"1.0.0",
+  "object":"NEXUS_OMEGA_R19_MISTRAL_VIBE_ORDER_OMEGA_SEAL_20261221_R0",
+  "producer":"AXIOM",
+  "generated_date":"2026-12-21",
+  "subject":{"path":"order/00_NEXUS_OMEGA_AXIOM_R19_MISTRAL_VIBE_DATA_INTEGRITY_PHYSICAL_RESEARCH_AND_IMPLEMENTATION_ORDER_20261221_R0.md","bytes":14738,"sha256":"6f7e8e2331ca0e318b4fc3a41d13be54bed735e4862a9e45c9249731018ffd25"},
+  "parent":{"kind":"R18_FINAL_CAUSAL_CHECKPOINT","sha256":"8dd8a68abee6cc3399f3ce564c7b9196cdb96ef19259caf40dff3ef340f8b151"},
+  "source":{"baseline_sha256":"ce151d28d9659da28e2ecee7f378763e3fc83264121ea2e8fb42742b3e269c18","b2_patch_sha256":"97f651f4839aa3963f83a6c097ccc3c46b34129324727d76225c296b2fb17764"},
+  "primary_provider":"MISTRAL_VIBE",
+  "abacus_assignment":"NONE",
+  "claim_ceiling":"C1_DESCRIPTIVE_ONLY",
+  "signature_type":"DETACHED_HASH_SEAL_NOT_CRYPTOGRAPHIC_SIGNATURE"
+}

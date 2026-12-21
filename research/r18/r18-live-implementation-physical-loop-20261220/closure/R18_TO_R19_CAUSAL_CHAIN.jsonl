@@ -1,0 +1,11 @@
+{"seq":1,"phase":"R17","event":"FINAL_CAUSAL_FOUNDATION","github_commit":"7bf7a343caf589754de2fada61141afae1082a50","claim_ceiling":"C1_DESCRIPTIVE_ONLY"}
+{"seq":2,"phase":"R18","event":"GITHUB_BOUND_LIVE_IMPLEMENTATION_ORDER","github_commit":"358373c69dff4f0ee363e41d0c10c1511fba3ceb"}
+{"seq":3,"phase":"R18_M1","event":"MISTRAL_TEMPORARY_PROGRAMMER_AUTHORITY_AND_SOURCE_CAPSULE","github_commit":"970b95f456af6b83de20c3f388709b4814c33cae"}
+{"seq":4,"phase":"R18_M1","event":"BASELINE_SOURCE_VERIFIED","zip_sha256":"ce151d28d9659da28e2ecee7f378763e3fc83264121ea2e8fb42742b3e269c18","tree_digest":"9b893a11101cbaccff7898f187b04f8428b61200d5e668eae3684627379291df"}
+{"seq":5,"phase":"R18_M1","event":"CANDIDATE_B_RUNTIME_FALSIFIED","cause":"R52_REORDER_AND_AUTHORITATIVE_PATH_CONCURRENCY","disposition":"PRESERVED_AND_REPAIRED"}
+{"seq":6,"phase":"R18_M1","event":"CANDIDATE_B2_BUILT","tree_digest":"0a8df2a618571326e1d48314f554d5747015cd097861502e7bcb35e59d332141","patch_sha256":"97f651f4839aa3963f83a6c097ccc3c46b34129324727d76225c296b2fb17764","apk_sha256":"4eae92bf53bedd8198a62c2e04262747312d033dbe1b9cf1897c63780d0bd808","tests":"478/478"}
+{"seq":7,"phase":"R18_M1","event":"DUAL_DEVICE_OWNER_AND_SAMPLE_FLOW","pixel":"PASS_DESCRIPTIVE","oppo":"PASS_DESCRIPTIVE","post_stop_active_registrations":{"pixel":0,"oppo":0}}
+{"seq":8,"phase":"R18_M1","event":"MISTRAL_RETURN_SEALED","zip_bytes":54231,"zip_sha256":"99ca0478f5eb2bc4829cdf292da5308428bfe1c7dba4b73a78bddb65c9bc3bbf","status":"PARTIAL"}
+{"seq":9,"phase":"R18_M1","event":"HISTORICAL_INDEPENDENT_RECHECK","provider":"ABACUS","r19_assignment":"NONE","zip_sha256":"72741d0f66ffd10ce8fcf3a44bcf8e7af370bb0d415efb774fcc9248927f81a7","findings":["COUNT_VS_ROWS_MISMATCH","PIXEL_SEGMENT_SIDECAR_GZIP_MISMATCH"]}
+{"seq":10,"phase":"R18","event":"AXIOM_FINAL_CHECKPOINT","state":"CLOSED_TO_R19_WITH_OPEN_INTEGRITY_GATES"}
+{"seq":11,"phase":"R19","event":"START_AUTHORIZED","primary_provider":"MISTRAL_VIBE","roles":["EXTERNAL_RESEARCHER","TEMPORARY_PROGRAMMER","DEVICE_EXPERIMENT_EXECUTOR"]}

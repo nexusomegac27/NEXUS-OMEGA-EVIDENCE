@@ -1,0 +1,11 @@
+{
+  "schema_version":"1.0.0",
+  "object":"NEXUS_OMEGA_R18_FINAL_CAUSAL_CHECKPOINT_OMEGA_SEAL_20261221_R0",
+  "producer":"AXIOM",
+  "generated_date":"2026-12-21",
+  "subject":{"path":"00_NEXUS_OMEGA_AXIOM_R18_FINAL_CAUSAL_CHECKPOINT_20261221_R0.md","bytes":9751,"sha256":"8dd8a68abee6cc3399f3ce564c7b9196cdb96ef19259caf40dff3ef340f8b151"},
+  "parent":{"kind":"GITHUB_COMMIT","value":"970b95f456af6b83de20c3f388709b4814c33cae"},
+  "mistral_return":{"bytes":54231,"sha256":"99ca0478f5eb2bc4829cdf292da5308428bfe1c7dba4b73a78bddb65c9bc3bbf"},
+  "claim_ceiling":"C1_DESCRIPTIVE_ONLY",
+  "signature_type":"DETACHED_HASH_SEAL_NOT_CRYPTOGRAPHIC_SIGNATURE"
+}
