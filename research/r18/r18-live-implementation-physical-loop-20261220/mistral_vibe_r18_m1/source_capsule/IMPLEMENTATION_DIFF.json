@@ -1,0 +1,122 @@
+{
+  "object": "NEXUS_OMEGA_CURSOR_R52_2_14_R1_IMPLEMENTATION_DIFF_20261219_R0",
+  "recorded_at_utc": "2026-12-19T19:51:33Z",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "baseline": "VC29_READ_ONLY_MOBILE_TREE",
+  "baseline_tree": "C:/omega_bridge/NEXUS_OMEGA_TRANSFER/20_TO_CURSOR/R52_2_4_NATIVE_WORKTREE_20261217_R0/nexus-real/nexus-mobile",
+  "impl_tree": "C:/omega_bridge/NEXUS_OMEGA_TRANSFER/20_TO_CURSOR/R52_2_14_NATIVE_WORKTREE_20261219_R0/nexus-real/nexus-mobile",
+  "pre_r1_impl_snapshot_present": false,
+  "baseline_tree_digest": "bd00148277fe86d5b5dcfa98d03a7cd87222cffbb859eddf539af1666d303e8b",
+  "impl_tree_digest": "9b893a11101cbaccff7898f187b04f8428b61200d5e668eae3684627379291df",
+  "added_count": 8,
+  "removed_count": 0,
+  "changed_count": 19,
+  "added": [
+    "app/src/main/assets/NEXUS_MEASUREMENT_CALIBRATION_DATA_CONTRACT.json",
+    "app/src/main/java/com/nexusomega/maps/r52/R52AndroidContractBinder.kt",
+    "app/src/main/java/com/nexusomega/maps/r52/R52MeasurementContract.kt",
+    "app/src/main/java/com/nexusomega/maps/r52/R52StreamBarrierAck.kt",
+    "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuCanonicalStream.kt",
+    "app/src/test/java/com/nexusomega/maps/r52/R52ExclusiveCaptureOwnerTest.kt",
+    "app/src/test/java/com/nexusomega/maps/r52/R52KgGateTest.kt",
+    "app/src/test/java/com/nexusomega/maps/r52/R52MeasurementContractTest.kt"
+  ],
+  "removed": [],
+  "changed": [
+    {
+      "path": "app/build.gradle.kts",
+      "baseline_sha256": "f1433fad840cb3237e2b63bab39beedc816af62f76cc8c58fa6e07e07cf477b8",
+      "impl_sha256": "6302105c99fb83737506a944070d38e102085ea5d4fe551d40cce409c6f8feb6"
+    },
+    {
+      "path": "app/src/androidTest/java/com/nexusomega/maps/r52/R52ChainInstrumentedTest.kt",
+      "baseline_sha256": "3f54e5f4bd963936635b8d385c0f191d823ca1e9e331bd035d3b192b1a94b534",
+      "impl_sha256": "c183c4bbfb3f134039a7fd13b78f5a535c4fc7172cb3ba69ac18399e6ab673a3"
+    },
+    {
+      "path": "app/src/main/AndroidManifest.xml",
+      "baseline_sha256": "bf7d205ab88192f71aef8467ae639d9e65d2d18835d2777e01b82959005875ff",
+      "impl_sha256": "d6cd148a2630deaa08cd06b3cc97904dcd5100cf7474e44127ab75ae69ad94bb"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52AndroidSqliteMirror.kt",
+      "baseline_sha256": "4f50101f2d76143e94c1ebeb554406c25582dcf4f506eb742dd114a48e6e8c93",
+      "impl_sha256": "49f1b54d34be10dd9c51e78cf9cf8e3b624eebe473f90773b2782a15a1d44d14"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52AuthoritativeSamplePath.kt",
+      "baseline_sha256": "33cbe0c3ea9865237a8e4e6981789ccc1d89d87a5767142010beedf12af0f0e7",
+      "impl_sha256": "86750f4ec6f7e22acf4cccac969c52e86621ad81a522d49d61f2daa710c6ed3b"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52SessionOwner.kt",
+      "baseline_sha256": "e82205b17c7c082e60e0baf5f09c66c7501c1a0b445174a51bc1d57d3459f593",
+      "impl_sha256": "e2694003921614bfad623d63649593927d4207d8c91285e752012d1fd85326b7"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52SqliteMirror.kt",
+      "baseline_sha256": "33c7418d4e96c3d858bb703b4f63915a637a0713dca1fbc07c994cf2e2aa8e97",
+      "impl_sha256": "117742a1fc1ca362bcca8b85dd15ef85f0ba9a4acda785596dc4d519819099ff"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52TransactionalWriter.kt",
+      "baseline_sha256": "cdd0fd9adc9f6ab2ef0781fcdc5ea10babc8cb8ec4ed662ffc9b6a54550a0084",
+      "impl_sha256": "8f47e1a19c4c249d88979b144887d40624b407d9467e6cc55ec2da125d2c0679"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuCaptureEngine.kt",
+      "baseline_sha256": "0a9f03e92f91157dc4bf3a1314fdf0af85234fe58cc698b83129191d41bb79af",
+      "impl_sha256": "b9f30b38744f79c24c23ac33502df9c937ba1227f9c9bc00ce043a863259dfd0"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuForegroundService.kt",
+      "baseline_sha256": "a47cba74c46a8d1e5fde294ce1774d657c1df29f74429b5f066c2f2bcf0412e4",
+      "impl_sha256": "1b3646789c30cf4f44f7a57d8d555c6e2190b0aebb8590cf41989ff269b2fbb7"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/SensorIngestController.kt",
+      "baseline_sha256": "c9f34d1147d706b5e0ab4a81204d1f4493d00f969c0b1d9d104152e845f2317e",
+      "impl_sha256": "41629b1d9173d78b3cc8aa46ba3b2e3cd66db5dbb14befcd4b6504f23907c756"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/twinlab/TwinLabCaptureService.kt",
+      "baseline_sha256": "49395f28fdc26cc181837e3f957bbfc44d3285c1915a68ff4e02760ff1fedd4e",
+      "impl_sha256": "6a31c915433cbefca967c9018adf508c6415880a4b3ee2192e2fc7e9c3a88b83"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/visualanchor/VisualAnchorLocalImuProbe.kt",
+      "baseline_sha256": "565f86316537edab2bfa7860b1bd120aa40c49ab7551719286e70875bbf4735e",
+      "impl_sha256": "d526e6352503e81c51da8466239376e158a918f47213801a2f1d221654487dc5"
+    },
+    {
+      "path": "app/src/test/java/com/nexusomega/maps/r52/R52ChainDigitalTest.kt",
+      "baseline_sha256": "2b63140c4ef5553f1422168d11440d9ab84d94c94cf722fcdefce2174aa5128d",
+      "impl_sha256": "83e4e846ed3e478f849998a91d262a62eb406d07b20f09b74234c04cd9b66f8a"
+    },
+    {
+      "path": "app/src/test/java/com/nexusomega/maps/r52/R52ChainHardeningTest.kt",
+      "baseline_sha256": "494e5c13d7312f068ac874f127f03a048804027dbba73381e6740b1bfd3b14ab",
+      "impl_sha256": "41d29f1a042d65ae82f7b4827c6972b30846881c39fe060f72a23ea3714e73be"
+    },
+    {
+      "path": "app/src/test/java/com/nexusomega/maps/r52/R52PythonSqliteMirror.kt",
+      "baseline_sha256": "1a976df58f93e21cc2c21d6d9498b687c7e6f581ca0bbfb26d2e6015afbd7a7d",
+      "impl_sha256": "43e3861d0074b7d3659cc32f0fef6b9255248b88c839fc8944923da3ced0c7c5"
+    },
+    {
+      "path": "app/src/test/java/com/nexusomega/maps/r52/R52ResumeContinuationTest.kt",
+      "baseline_sha256": "dc664a0162ba3b1394fd03ac0a9d94671d928484ba79ca495b4511101d0a7351",
+      "impl_sha256": "bf16af9e034bd3cc2a9185564c56580607e4212388e942201b834b81126f7082"
+    },
+    {
+      "path": "app/src/test/resources/r52_sqlite_writer.py",
+      "baseline_sha256": "2fc830bf76147b37fb82d029c3977b4222abb40123ffa641b090eba9d501fced",
+      "impl_sha256": "868d8fd7a837039dce2b909adf76d8cdbaf59bdbb4ad5ee4867d8e793bad53fc"
+    },
+    {
+      "path": "version-register/artifacts.jsonl",
+      "baseline_sha256": "f8cbc071d7beb2e86304a21de71aef70937b0af12581025a8e83f48887e4c1cc",
+      "impl_sha256": "40d3b14c0b94f7da2072a3ed1ef7c1bf65fab14e9eeb3950ad64fac254c66faf"
+    }
+  ]
+}

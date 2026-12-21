@@ -1,0 +1,111 @@
+{
+  "object": "NEXUS_OMEGA_CURSOR_R52_2_14_R1_SOURCE_BINDING_20261219_R0",
+  "recorded_at_utc": "2026-12-19T19:51:33Z",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "impl_tree": "C:/omega_bridge/NEXUS_OMEGA_TRANSFER/20_TO_CURSOR/R52_2_14_NATIVE_WORKTREE_20261219_R0/nexus-real/nexus-mobile",
+  "vc29_readonly_tree": "C:/omega_bridge/NEXUS_OMEGA_TRANSFER/20_TO_CURSOR/R52_2_4_NATIVE_WORKTREE_20261217_R0/nexus-real/nexus-mobile",
+  "file_count": 236,
+  "implementation_tree_digest": "9b893a11101cbaccff7898f187b04f8428b61200d5e668eae3684627379291df",
+  "implementation_revision": {
+    "kind": "SOURCE_SNAPSHOT_DIGEST",
+    "value": "9b893a11101cbaccff7898f187b04f8428b61200d5e668eae3684627379291df",
+    "git_commit_created_this_gate": false,
+    "git_head_observed": "c88690f9852a667f76a7729e4477c347d5b974c9",
+    "git_dirty": true,
+    "note": "Working tree is dirty relative to observed git HEAD; freeze identity is SOURCE_SNAPSHOT_DIGEST, not a new git commit. PFV_COMMIT_PUSH=NO."
+  },
+  "implementation_commit": "9b893a11101cbaccff7898f187b04f8428b61200d5e668eae3684627379291df",
+  "implementation_commit_kind": "SOURCE_SNAPSHOT_DIGEST",
+  "git": {
+    "repo": "C:/omega_bridge/NEXUS_OMEGA_TRANSFER/20_TO_CURSOR/R52_2_14_NATIVE_WORKTREE_20261219_R0",
+    "head": "c88690f9852a667f76a7729e4477c347d5b974c9",
+    "dirty": true,
+    "porcelain_line_count": 98
+  },
+  "source_snapshot_zip": "C:/omega_bridge/NEXUS_OMEGA_TRANSFER/20_TO_CURSOR/R52_2_14_R1_WORKER_20261219_R0/10_SOURCE_CUSTODY/SOURCE_SNAPSHOT_IMPL_SECRET_EXCLUDED.zip",
+  "source_snapshot_bytes": 4292684,
+  "source_snapshot_sha256": "ce151d28d9659da28e2ecee7f378763e3fc83264121ea2e8fb42742b3e269c18",
+  "excluded_dir_names": [
+    ".cxx",
+    ".git",
+    ".gradle",
+    ".idea",
+    "build",
+    "captures",
+    "out"
+  ],
+  "excluded_file_names": [
+    "local.properties",
+    "nexus-release-rotated.jks",
+    "nexus-release.jks",
+    "signing.properties"
+  ],
+  "key_file_rehash": [
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuCaptureEngine.kt",
+      "present": true,
+      "sha256": "b9f30b38744f79c24c23ac33502df9c937ba1227f9c9bc00ce043a863259dfd0",
+      "bytes": 24761
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuForegroundService.kt",
+      "present": true,
+      "sha256": "1b3646789c30cf4f44f7a57d8d555c6e2190b0aebb8590cf41989ff269b2fbb7",
+      "bytes": 39311
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuCanonicalStream.kt",
+      "present": true,
+      "sha256": "0b4bd31b83c68dbcfe9092d99dad65b39960d59fdf52e66b81d3c1995db1fe96",
+      "bytes": 1848
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/SensorIngestController.kt",
+      "present": true,
+      "sha256": "41629b1d9173d78b3cc8aa46ba3b2e3cd66db5dbb14befcd4b6504f23907c756",
+      "bytes": 10220
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/visualanchor/VisualAnchorLocalImuProbe.kt",
+      "present": true,
+      "sha256": "d526e6352503e81c51da8466239376e158a918f47213801a2f1d221654487dc5",
+      "bytes": 3464
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/twinlab/TwinLabCaptureService.kt",
+      "present": true,
+      "sha256": "6a31c915433cbefca967c9018adf508c6415880a4b3ee2192e2fc7e9c3a88b83",
+      "bytes": 22620
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52MeasurementContract.kt",
+      "present": true,
+      "sha256": "a9d68fc374c3828c924dd509a805906fa5a6f1c21e8124dac8eb071ce526fe64",
+      "bytes": 20057
+    },
+    {
+      "path": "app/src/test/java/com/nexusomega/maps/r52/R52ExclusiveCaptureOwnerTest.kt",
+      "present": true,
+      "sha256": "7c67c683cd3af0718d3e8dde868e964a217efd9f73341cbd1267c2a6f316f2aa",
+      "bytes": 3280
+    },
+    {
+      "path": "app/build.gradle.kts",
+      "present": true,
+      "sha256": "6302105c99fb83737506a944070d38e102085ea5d4fe551d40cce409c6f8feb6",
+      "bytes": 5951
+    },
+    {
+      "path": "app/src/main/AndroidManifest.xml",
+      "present": true,
+      "sha256": "d6cd148a2630deaa08cd06b3cc97904dcd5100cf7474e44127ab75ae69ad94bb",
+      "bytes": 6578
+    }
+  ],
+  "single_capture_owner": true,
+  "canonical_owner_symbol": "ScientificImuForegroundService",
+  "calibration_adopt": false,
+  "bodytwin_validated": false,
+  "pfv_commit_push": false,
+  "hash_match_is_not_scientific_truth": true
+}

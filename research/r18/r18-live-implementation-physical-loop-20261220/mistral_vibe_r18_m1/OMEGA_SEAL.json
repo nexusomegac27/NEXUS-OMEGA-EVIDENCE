@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "object": "NEXUS_OMEGA_R18_M1_MISTRAL_VIBE_ORDER_OMEGA_SEAL_20261221_R0",
+  "producer": "AXIOM",
+  "generated_utc": "2026-12-21T04:45:00Z",
+  "subject": {
+    "path": "00_NEXUS_OMEGA_AXIOM_R18_M1_MISTRAL_VIBE_TEMPORARY_IMPLEMENTATION_AND_DUAL_DEVICE_CAUSAL_CLOSURE_ORDER_20261221_R0.md",
+    "bytes": 12302,
+    "sha256": "79501ae2048957e0f77f095f9e08b573ea33f50e4efc6ecd28aafc5a629c6e56"
+  },
+  "parent": {
+    "kind": "GITHUB_COMMIT",
+    "value": "358373c69dff4f0ee363e41d0c10c1511fba3ceb"
+  },
+  "source_snapshot": {
+    "bytes": 4292684,
+    "sha256": "ce151d28d9659da28e2ecee7f378763e3fc83264121ea2e8fb42742b3e269c18",
+    "implementation_digest": "9b893a11101cbaccff7898f187b04f8428b61200d5e668eae3684627379291df"
+  },
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "signature_type": "DETACHED_HASH_SEAL_NOT_CRYPTOGRAPHIC_SIGNATURE"
+}
