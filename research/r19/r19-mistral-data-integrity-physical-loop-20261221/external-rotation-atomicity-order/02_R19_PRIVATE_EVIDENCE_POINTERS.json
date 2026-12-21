@@ -1,0 +1,34 @@
+{
+  "schema": "nexus.omega.r19.r4_private_evidence_pointers.v1",
+  "privacy": "PRIVATE_LOCAL_AXIOM_EVIDENCE_NOT_FOR_PUBLIC_GITHUB_PUBLICATION",
+  "manual_transfer_required": true,
+  "minimum_archives": [
+    {
+      "filename": "NEXUS_OMEGA_R19_MISTRAL_SCOPED_RETURN_R1_20261221.zip",
+      "bytes": 27820,
+      "sha256": "837f19c2278c2331a3ff87d5fda9809643eddb0f5da9ee61f24987f301f6144f",
+      "purpose": "device and duration binding repair; local build and mutant evidence",
+      "sidecar_required": true
+    },
+    {
+      "filename": "NEXUS_OMEGA_R19_MISTRAL_SCOPED_RETURN_R4_20261221.zip",
+      "bytes": 64470,
+      "sha256": "a0b2d903378822203735da024a4fe20a42b396b0a1718d910d5e8090ad6631c9",
+      "purpose": "authoritative 600-second physical run, rotation defect analysis, R2 repair lineage",
+      "sidecar_required": true
+    }
+  ],
+  "optional_history": {
+    "filename": "NEXUS_OMEGA_R19_MISTRAL_SCOPED_RETURN_R2_20261221.zip",
+    "bytes": 57617,
+    "sha256": "c25925c17dcb31f881ac72e59d36863ecce7e59a77fcf49968bc28637578532e",
+    "purpose": "intermediate rotation repair history; superseded by R4 for current evidence",
+    "sidecar_required": true
+  },
+  "verification": {
+    "outer_sha256": "MATCH_ALL",
+    "sidecars": "MATCH_ALL",
+    "zip_crc": "PASS_ALL",
+    "manifested_payload_hashes": "MATCH_ALL"
+  }
+}
