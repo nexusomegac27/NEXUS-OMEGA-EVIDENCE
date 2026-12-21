@@ -1,0 +1,13 @@
+{
+  "object":"NEXUS_OMEGA_R18_CLOSURE_R19_START_GITHUB_CONTENT_RECEIPT_20261221_R0",
+  "repository":"nexusomegac27/NEXUS-OMEGA-EVIDENCE",
+  "parent_main_commit":"970b95f456af6b83de20c3f388709b4814c33cae",
+  "content_commit":"5764d1bbe0febc992db595c6ab3c1e635ebbdaf0",
+  "branch":"axiom/r18-close-r19-start-20261221",
+  "r18_checkpoint_sha256":"8dd8a68abee6cc3399f3ce564c7b9196cdb96ef19259caf40dff3ef340f8b151",
+  "r19_order_sha256":"6f7e8e2331ca0e318b4fc3a41d13be54bed735e4862a9e45c9249731018ffd25",
+  "mistral_return_sha256":"99ca0478f5eb2bc4829cdf292da5308428bfe1c7dba4b73a78bddb65c9bc3bbf",
+  "b2_patch_sha256":"97f651f4839aa3963f83a6c097ccc3c46b34129324727d76225c296b2fb17764",
+  "provider_policy":{"r19_primary":"MISTRAL_VIBE","abacus_assignment":"NONE","other_provider_default":"NONE","escalation_authority":"AXIOM"},
+  "status":"CONTENT_COMMIT_CREATED_AWAITING_PR_VALIDATION_AND_MERGE"
+}
