@@ -1,0 +1,64 @@
+{
+  "schema": "nexus.omega.r19.r4_rotation_atomicity_contract.v1",
+  "object": "NEXUS_OMEGA_AXIOM_R19_R4_ROTATION_ATOMICITY_EXTERNAL_CONTRACT_20261221_R0",
+  "state": "START_AUTHORIZED_CONTINUE_R19_NO_RESET",
+  "provider": "MISTRAL_VIBE",
+  "roles": ["EXTERNAL_RESEARCHER", "TEMPORARY_PROGRAMMER", "PHYSICAL_EXPERIMENT_EXECUTOR"],
+  "abacus_assignment": "NONE",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "r4_observation": {
+    "requested_duration_ms": 600000,
+    "effective_duration_ms": 600000,
+    "manual_stop_taps": 0,
+    "segment_rows": 139442,
+    "sqlite_rows": 139441,
+    "envelope_rows": 139441,
+    "accepted_sample_loss": 1,
+    "lost_key": {"stream": "acc", "sequence": 69727, "segment": 2},
+    "status": "SEALED_INCOMPLETE",
+    "g5": "NOT_PASSED"
+  },
+  "authoritative_durations_seconds": [30, 120, 600, 3600],
+  "manual_runtime_timing": "PROHIBITED_AS_SCIENTIFIC_AUTHORITY",
+  "device_order": [
+    {"serial": "58201JEBF06640", "model": "Pixel 9a", "transport": "USB"},
+    {"serial": "adb-93bd1037-WQ21VM._adb-tls-connect._tcp", "model": "CPH2219", "transport": "CLOSED_HOTSPOT_WLAN_ADB"}
+  ],
+  "strict_escalation": true,
+  "stop_on_first_invariant_failure": true,
+  "required_invariants": [
+    "accepted_key_exactly_one_generation",
+    "accepted_key_exactly_one_segment",
+    "all_durable_stores_or_none",
+    "late_classification_before_segment_write",
+    "rotation_close_after_reorder_flush_and_authoritative_commit",
+    "segment_keys_equal_sqlite_keys_equal_envelope_keys",
+    "accepted_equal_committed_equal_segment_rows",
+    "sticky_loss_forbids_publish_and_pass"
+  ],
+  "continuous_authority": {
+    "temporary_isolated_source_changes": true,
+    "alternative_prototypes": true,
+    "build_test_mutate": true,
+    "reversible_adb_install_replace": true,
+    "eight_serial_button_runs": true,
+    "private_evidence_pull_and_replay": true,
+    "sanitized_github_draft_pr": true
+  },
+  "prohibitions": [
+    "manual scientific stop timing",
+    "parallel dual-device run",
+    "data deletion",
+    "root or bootloader change",
+    "factory reset",
+    "second sensor capture owner",
+    "direct main write",
+    "force push",
+    "self merge",
+    "public raw evidence",
+    "claim promotion",
+    "calibration adoption",
+    "Bodytwin validation claim"
+  ],
+  "terminal_next": "AXIOM_INDEPENDENT_R19_ADJUDICATION"
+}
