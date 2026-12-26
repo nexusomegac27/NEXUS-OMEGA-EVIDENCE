@@ -1,0 +1,12 @@
+# CHRONO_IDENTITY_ANCHOR v0.1 — synthetic work-period definition (flat YAML subset).
+# Parsed strictly by chrono_anchor.work_period.load_work_period_yaml (fail-closed).
+# All values are SYNTHETIC PROTOTYPE VALUES, not production configuration.
+# genesis_key_hex is a public demo key ("nexus-genesis-key-0001"), NOT a secret.
+genesis_key_hex: 6e657875732d67656e657369732d6b65792d30303031
+work_period_start_ts: 1700000000000
+work_period_end_ts: 1700003600000
+work_period_deadline_ts: 1700003000000
+grace_period_ms: 5000
+max_clock_uncertainty_ms: 500
+max_memory_age_ms: 60000
+min_action_budget_ms: 1000

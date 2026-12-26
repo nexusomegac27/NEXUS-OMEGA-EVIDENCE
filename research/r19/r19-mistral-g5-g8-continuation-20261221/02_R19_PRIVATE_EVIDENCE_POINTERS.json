@@ -1,0 +1,40 @@
+{
+  "schema": "nexus.omega.axiom.r19.private_evidence_pointers.v1",
+  "privacy": "PRIVATE_LOCAL_AXIOM_EVIDENCE_NOT_FOR_PUBLIC_GITHUB_PUBLICATION",
+  "manual_transfer_required": true,
+  "manual_transfer_minimum": "NEXUS_OMEGA_AXIOM_R19_PIXEL_G5_SINCE_AUTHORIZATION_20261221.zip",
+  "outer_container": {
+    "filename": "NEXUS_OMEGA_AXIOM_R19_PIXEL_G5_SINCE_AUTHORIZATION_20261221.zip",
+    "bytes": 31571468,
+    "sha256": "1e6764024f363da9c766b5d68c22442aed09478ce0e9ba9f03f7b9e24474daad",
+    "contains": [
+      "NEXUS_OMEGA_AXIOM_R19_SCIENTIFIC_DATA_LOGS_20261221_R1.zip",
+      "NEXUS_OMEGA_AXIOM_R19_PIXEL_G5_SINCE_AUTHORIZATION_20261221_R0.zip"
+    ]
+  },
+  "inner_archives": [
+    {
+      "filename": "NEXUS_OMEGA_AXIOM_R19_SCIENTIFIC_DATA_LOGS_20261221_R1.zip",
+      "bytes": 23820641,
+      "sha256": "18bef40a2cd275acc7aae665d791a613a5e91452d171f9746bcc45d37a1c9480",
+      "scope": "R19 scientific logs through stopfix2 Oppo partial return",
+      "public_github": false
+    },
+    {
+      "filename": "NEXUS_OMEGA_AXIOM_R19_PIXEL_G5_SINCE_AUTHORIZATION_20261221_R0.zip",
+      "bytes": 8613419,
+      "sha256": "751ecefd3c495cfe30545df547cb4df24d1badba29be82eb6f2e4057c14d5124",
+      "payload_files": 231,
+      "payload_bytes": 30964894,
+      "manifest_rehash": "231/231 MATCH",
+      "scope": "only work since Pixel G5 authorization",
+      "public_github": false
+    }
+  ],
+  "transfer_rules": [
+    "Upload the outer container directly to the new private Mistral/Vibe account or workspace.",
+    "Verify outer and inner SHA-256 values before extraction.",
+    "Do not publish raw sensor, UI, SQLite, logcat or device evidence to public GitHub.",
+    "GitHub receives only sanitized aggregates, patches, manifests, contracts and receipts."
+  ]
+}

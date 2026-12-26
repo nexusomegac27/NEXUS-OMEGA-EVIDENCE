@@ -1,0 +1,74 @@
+# gate_contract.yaml — CURIOSITY_MICRO_FW_v0.4
+# Kanonisches Gate-Contract (GEMINI Build Order Artefakt 2 + DEEPSEEK Dev Order 4.4).
+# v0.4 (ADR-004_COMPAS_PRIOR): fallback_on_unsupported entfernt (Vorlauf-Finding 1),
+# epistemic_compass als vorlagerter Prior-Router ergaenzt (nur Hinweis, kein Gate-Eingriff).
+# Claim-Ceiling: C1_IMPLEMENTATION_PROTOTYPE — kein Produktions-/Freigabeanspruch.
+curiosity_gate:
+  version: "0.4"
+  claim_ceiling: "C1_IMPLEMENTATION_PROTOTYPE"
+  lineage:
+    predecessor: "CURIOSITY_MICRO_FW_v0.2"
+    synthesis_inputs: [GEEP_BECE, QWEN_DESIGN_SPACE_MAP, DEEPSEEK_FRAGMENT_MATRIX]
+  allowed_modes: [COUNTEREXAMPLE_SEEK, DRIFT_ISOLATION, REPRO_CHECK]
+  forbidden_actions: [PR_MERGE, HOSTINGER_WRITE, R32_PROMOTION, HOT_IMU_WRITE]
+  trigger:
+    delta_u_min: 0.01
+    delta_u_max: 0.85
+    budget_cap_efe: 0.30
+  corridor:
+    entropy_floor: 0.10
+  anti_noisy_tv:
+    max_stall_cycles: 3
+    require_new_hash_or_delta: true
+  falsification_required: true
+  witness:
+    states: [MATCH, MISMATCH, UNKNOWN]
+    green_policy: "ALL_MATCH_STRICT"
+    cx1_partial_compromise: "NO_GREEN"
+    cx2_empty_target_set: "NO_GREEN"
+  ledger:
+    append_only: true
+    fields: [probe_id, parent_hash, delta_u, outcome, terminal_state]
+    chain: "sha256_of_canonical_json"
+    on_write_error: "FAIL_CLOSED"
+  terminals: [DROP_NOISE, HOLD_QUARANTINE, CLOSED_LEDGER_ENTRY]
+  pathologie_guards:
+    noisy_tv: "anti_noisy_tv"
+    montezuma: "budget_guard_plus_memory_placeholder"
+    policy_entropy_collapse: "entropy_monitor"
+  contract_tensions:
+    - id: "CT1"
+      scope: "montezuma_memory"
+      note: "Kein Reachability-/Langzeitgedaechtnis-Primitiv im Contract; nur Budget-Guard-Seite getestet."
+    - id: "CT2"
+      scope: "entropy_monitor"
+      note: "Entropie-Signal ist synthetischer Input, keine gemessene Policy-Entropie."
+    - id: "CT3"
+      scope: "efe_risk_term"
+      note: "Risk-Term deterministisch normiert; Active-Inference-Mapping ungeprueft."
+    - id: "CT4"
+      scope: "witness_trust"
+      note: "Witness-Semantik binaer (MATCH/MISMATCH/UNKNOWN); keine graduelle Trust-Skala."
+  fail_closed:
+    on_unsupported_action: "REFUSED_THEN_HOLD_QUARANTINE"
+    on_drain_timeout: "HARD_ABORT"
+    on_ledger_write_error: "HOLD_QUARANTINE"
+# Vorlauf-Finding 1 (R0-Kreuzvalidierung): fallback_on_unsupported ist ENTFERNT.
+# Es gibt keinen Legacy-Lesepfad; nicht unterstuetzte Aktionen sind immer REFUSED_THEN_HOLD_QUARANTINE.
+
+# ADR-004_COMPAS_PRIOR_v0.4 — vorlagerter Prior-Router (kein Gate-Eingriff):
+epistemic_compass:
+  mode: "PRE_VALIDATION_PRIOR_ONLY"
+  truth_claim_allowed: false
+  citation_prior: "age_field_normalized_beta_posterior"
+  independence_prior: "lineage_and_artifact_separation"
+  falsifiability_signal: "explicit_refutation_criteria_present"
+  tension_flag: "contradiction_with_ledger_or_counterexamples"
+  routing_lanes: [NOVEL_LOW_CITE_SANDBOX, BASELINE_CORROBORATION, AUTHORITY_BIAS_CHECK, QUARANTINE_UNVERIFIED]
+  anti_cementation:
+    reserved_novelty_quota: 0.20
+    decay_stale_priors: true
+    weight_changes_require: "versioned_adr_note"
+  coupling:
+    provides: [prior_band, recommended_lane]
+    may_not_weaken: [CuriosityGate.decide, witness_states, SELF_CERTIFIED_GAIN_REJECTED]

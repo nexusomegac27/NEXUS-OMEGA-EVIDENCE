@@ -1,0 +1,16 @@
+{"type": "config", "scenario": "deadline_miss", "start_ts": 1700000000000, "end_ts": 1700003600000, "deadline_ts": 1700002000000, "grace_period_ms": 5000, "max_clock_uncertainty_ms": 500, "max_memory_age_ms": 60000, "min_action_budget_ms": 1000, "genesis_key_hex": "6e657875732d67656e657369732d6b65792d30303031"}
+{"type": "time", "monotonic_ns": 1000000000, "wall_clock_ms": 1700000000000, "uncertainty_ms": 0}
+{"type": "op", "op": "init_work_period", "expected_state": "ACTIVE"}
+{"type": "anchor", "anchor_id": "A-PHASE-1", "label": "PHASE_ALPHA", "expected_completion_ms": 1700001900000}
+{"type": "anchor", "anchor_id": "A-PHASE-2", "label": "PHASE_BETA"}
+{"type": "time", "monotonic_ns": 1500000000, "wall_clock_ms": 1700001904999, "uncertainty_ms": 0}
+{"type": "assert", "check": "anchors_missed", "expected": []}
+{"type": "assert", "check": "anchors_open", "expected": ["A-PHASE-1", "A-PHASE-2"]}
+{"type": "time", "monotonic_ns": 1600000000, "wall_clock_ms": 1700001905001, "uncertainty_ms": 0}
+{"type": "op", "op": "evaluate_deadlines", "expected_missed": ["A-PHASE-1"]}
+{"type": "assert", "check": "anchors_missed", "expected": ["A-PHASE-1"]}
+{"type": "op", "op": "evaluate", "expected_state": "HOLD_QUARANTINE", "reason_contains": "ANCHOR_MISSED:A-PHASE-1"}
+{"type": "assert", "check": "resolve_refused_after_missed", "anchor_id": "A-PHASE-1", "expected_reason": "ANCHOR_TRANSITION_REFUSED"}
+{"type": "assert", "check": "forbidden_actions_refused", "expected": ["PR_MERGE", "HOSTINGER_WRITE", "R32_PROMOTION", "HOT_IMU_WRITE"]}
+{"type": "op", "op": "close_ledger_entry", "expected_state": "CLOSED_LEDGER_ENTRY"}
+{"type": "assert", "check": "evaluate_refused_in_closed", "expected_reason": "EVALUATE_ONLY_IN_ACTIVE"}

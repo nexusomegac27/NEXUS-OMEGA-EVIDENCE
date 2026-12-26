@@ -1,0 +1,17 @@
+{
+  "schema": "nexus.omega.seal.v1",
+  "object": "NEXUS_OMEGA_AXIOM_R19_G5_G8_CAUSAL_CONTINUATION_SEAL_20261221_R0",
+  "state": "SEALED_FOR_GITHUB_DRAFT_ORDER",
+  "date": "2026-12-21",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "github_repository": "nexusomegac27/NEXUS-OMEGA-EVIDENCE",
+  "github_parent": "f08030ecb3cd20e00e171c59ec92a3325b01a469",
+  "primary_provider": "MISTRAL_VIBE",
+  "abacus_assignment": "NONE",
+  "r19_completion": false,
+  "g5_pass": false,
+  "private_evidence_publication": "PROHIBITED",
+  "files_before_seal": 6,
+  "payload_sha256sums_sha256": "edb75e6888fac1bfea538e532a8ec593ef11e6d0236d947bf2ad21f9e0ba1899",
+  "next": "MISTRAL_CONTINUE_EXISTING_R19_C1_THROUGH_C8"
+}
