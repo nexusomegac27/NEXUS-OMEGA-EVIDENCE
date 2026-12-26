@@ -1,0 +1,30 @@
+test_bad_cost (test_experience_compass.CompassTest.test_bad_cost) ... ok
+test_duplicate_episode (test_experience_compass.CompassTest.test_duplicate_episode) ... ok
+test_duplicate_json_keys (test_experience_compass.CompassTest.test_duplicate_json_keys) ... ok
+test_duplicate_unit_across_nodes (test_experience_compass.CompassTest.test_duplicate_unit_across_nodes) ... ok
+test_failed_gate_can_be_gain (test_experience_compass.CompassTest.test_failed_gate_can_be_gain) ... ok
+test_global_local_separate (test_experience_compass.CompassTest.test_global_local_separate) ... ok
+test_missing_cost_not_zero (test_experience_compass.CompassTest.test_missing_cost_not_zero) ... ok
+test_negative_experience_changes_score (test_experience_compass.CompassTest.test_negative_experience_changes_score) ... ok
+test_no_transfer_candidate_or_protocol (test_experience_compass.CompassTest.test_no_transfer_candidate_or_protocol) ... ok
+test_not_run_not_gain (test_experience_compass.CompassTest.test_not_run_not_gain) ... ok
+test_open_plan (test_experience_compass.CompassTest.test_open_plan) ... ok
+test_oracle_error_not_negative_hypothesis (test_experience_compass.CompassTest.test_oracle_error_not_negative_hypothesis) ... ok
+test_plan_drift (test_experience_compass.CompassTest.test_plan_drift) ... ok
+test_replay_deterministic (test_experience_compass.CompassTest.test_replay_deterministic) ... ok
+test_retrospective_memory_only (test_experience_compass.CompassTest.test_retrospective_memory_only) ... ok
+test_reused_evidence (test_experience_compass.CompassTest.test_reused_evidence) ... ok
+test_review_before_plan (test_experience_compass.CompassTest.test_review_before_plan) ... ok
+test_self_review (test_experience_compass.CompassTest.test_self_review) ... ok
+test_synthetic_isolation (test_experience_compass.CompassTest.test_synthetic_isolation) ... ok
+test_unreviewed_no_learning (test_experience_compass.CompassTest.test_unreviewed_no_learning) ... ok
+test_precommit (test_refresh.RefreshTest.test_precommit) ... ok
+test_prefix (test_refresh.RefreshTest.test_prefix) ... ok
+test_rewrite (test_refresh.RefreshTest.test_rewrite) ... ok
+test_synthetic_not_global_field (test_refresh.RefreshTest.test_synthetic_not_global_field) ... ok
+test_torn (test_refresh.RefreshTest.test_torn) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.003s
+
+OK
