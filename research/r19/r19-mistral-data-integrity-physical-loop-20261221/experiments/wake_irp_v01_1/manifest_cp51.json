@@ -1,0 +1,51 @@
+{
+  "schema": "nexus.wake.irp.v0.1",
+  "project": "NEXUS_OMEGA",
+  "checkpoint": "CP51/R7.1",
+  "parent": "f30b76e8df976d25ed1543bde5e051e532336947",
+  "claim": "C1_DESCRIPTIVE_ONLY",
+  "refs": {
+    "charter": {
+      "path": "memory/AXIOM_IDENTITY_CONTINUITY_CHARTER_V1_20261225.md",
+      "sha256": "fad3b6d3d2e23cc08ccdc3b368dc3b3bb07b60bdcd8505626b8a47aa9171aa9d",
+      "bytes": 4085
+    },
+    "order": {
+      "path": "checkpoints/51_NEXUS_OMEGA_AXIOM_R52_20_2_R7_1_NATIVE_PROGRESS_AND_BENCHMARK_ORDER_20261226_R0.md",
+      "sha256": "ee24d607e0138f81a256467ecabf1d8266965aa5163734abe1191d1a06f3c4f8",
+      "bytes": 8525
+    },
+    "adjudication": {
+      "path": "checkpoints/CP51_ADJUDICATION.md",
+      "sha256": "681ca24274f31ba8eea8ced18afc737cc5cd099af9c575ef5286c2957377abf2",
+      "bytes": 5069
+    },
+    "index": {
+      "path": "memory/ARTIFACT_INDEX_R52_20_2_R3_V0.jsonl",
+      "sha256": "49adbdad719e3ec664c33f1f8804b47eb30d7b3db2347dbd214df4fda59fb5f5",
+      "bytes": 53324
+    }
+  },
+  "roles": {
+    "AXIOM": "Independent adjudication and evidence review.",
+    "MISTRAL": "Primary external research/candidate engineering; execute pinned CP51 order within scope.",
+    "CURSOR": "Final integration and physical activation owner, separate authority required.",
+    "GLM": "Subordinate chrono research; isolated v0.2 focused repair, no app control."
+  },
+  "status": {
+    "R7": "PARTIAL_CONTINUE",
+    "final_VC61_G600": "PASS_C1_EMULATOR_IDENTITY_RECEIPT_CAVEAT",
+    "G3600": "HISTORICAL_FAIL_NEW_NOT_RUN",
+    "physical": "NOT_AUTHORIZED",
+    "bodytwin_validated": "NO",
+    "calibration_adopt": "FALSE",
+    "R53_start": "NO",
+    "GEEP_IRP": "SHADOW_ONLY"
+  },
+  "lessons": [
+    "Exact VC61 G600 already passed; no rerun for paperwork. Native sample/journal/segment 119997 equal.",
+    "Two custom harness runs admitted zero; actual rotation boundary exceeded deadline. Prefer real native timing, validate preflight.",
+    "Rotation-only 35s monitor misses post-rotation stall; early actual progress and wait observation before writer timeout.",
+    "Record invalid, aborted and repeated attempts, full observed costs or null; no quality tradeoff or automatic authority."
+  ]
+}
