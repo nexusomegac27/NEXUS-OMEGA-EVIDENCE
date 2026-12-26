@@ -1,0 +1,52 @@
+{
+  "schema": "nexus.wake.irp.v0.1",
+  "project": "NEXUS_OMEGA",
+  "checkpoint": "CP52/R7.2",
+  "parent": "725fab1ce45d7598b77ac5b7d3bdfbe3b7da6742",
+  "claim": "C1_DESCRIPTIVE_ONLY",
+  "refs": {
+    "charter": {
+      "path": "memory/AXIOM_IDENTITY_CONTINUITY_CHARTER_V1_20261225.md",
+      "sha256": "fad3b6d3d2e23cc08ccdc3b368dc3b3bb07b60bdcd8505626b8a47aa9171aa9d",
+      "bytes": 4085
+    },
+    "order": {
+      "path": "checkpoints/52_NEXUS_OMEGA_AXIOM_R52_20_2_R7_2_EXPANDED_ENGINEERING_AND_NATIVE_OBSERVER_ORDER_20261226_R0.md",
+      "sha256": "d443d9c81127d10dd05639302b376581aa10ddf497073c0381ffc75750133736",
+      "bytes": 11013
+    },
+    "adjudication": {
+      "path": "checkpoints/CP52_ADJUDICATION.md",
+      "sha256": "945ff15e9de742ea7fc9122af0649455a8f5c96918fde182c6b23ba503478277",
+      "bytes": 5442
+    },
+    "index": {
+      "path": "memory/ARTIFACT_INDEX_R52_20_2_R3_V0.jsonl",
+      "sha256": "fc18934274b36b87b8be08a4ae4456f6d8f54c7068be08330db687b6f110c9f7",
+      "bytes": 58338
+    }
+  },
+  "roles": {
+    "AXIOM": "Independent evidence review and bounded authorization.",
+    "MISTRAL": "Expanded isolated candidate engineering and research; implement actual observer, diagnose, repair and qualify within pinned CP52 scope.",
+    "CURSOR": "Final integration and physical activation owner, separate authority required.",
+    "GLM": "Subordinate chrono research; no app control."
+  },
+  "status": {
+    "R7": "PARTIAL_CONTINUE",
+    "final_VC61_G600": "PASS_C1_EMULATOR_RAW_AND_BINARY_REHASH",
+    "G3600": "HISTORICAL_FAIL_NEW_NOT_RUN",
+    "physical": "NOT_AUTHORIZED",
+    "live_app": "UNTOUCHED",
+    "bodytwin_validated": "NO",
+    "calibration_adopt": "FALSE",
+    "R53_start": "NO",
+    "GEEP_IRP": "SHADOW_ONLY"
+  },
+  "lessons": [
+    "CP50 G600 passed; CP52 independently verified APK bytes and all 119997 raw envelope hashes; no rerun.",
+    "Terminal ingress hook is not live ingress. Dequeue timing not live oldest age; observe durable progress and actual queue metrics.",
+    "CP51 observer/dump missing is explicitly authorized implementation, not permission blocker. Real Android positive/negative then bounded diagnostic.",
+    "Candidate repair/build/emulator qualification authorized; physical devices, installed app and canonical production untouched."
+  ]
+}
