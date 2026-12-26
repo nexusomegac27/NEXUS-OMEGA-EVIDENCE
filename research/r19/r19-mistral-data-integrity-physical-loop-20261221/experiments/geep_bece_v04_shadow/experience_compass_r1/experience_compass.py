@@ -100,7 +100,8 @@ def summarize(rows, context, candidate, node, synthetic=False):
     groups = defaultdict(list)
     memory = []
     for eid, p in plans.items():
-        if p["context"] != context or p["candidate"] != candidate:
+        if (p["context"] != context or p["candidate"] != candidate
+                or (p["mode"] == "SYNTHETIC") != synthetic):
             continue
         r = reviews.get(eid)
         if r is None:
@@ -142,7 +143,8 @@ def summarize(rows, context, candidate, node, synthetic=False):
             "input_sha256": digest(rows), "statistics": results,
             "cost_rank_advisory": orientation, "experience_memory": memory,
             "open_plans": [eid for eid,p in plans.items() if eid not in reviews
-                           and p["context"] == context and p["candidate"] == candidate]}
+                           and p["context"] == context and p["candidate"] == candidate
+                           and (p["mode"] == "SYNTHETIC") == synthetic]}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

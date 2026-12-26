@@ -50,7 +50,9 @@ class CompassTest(unittest.TestCase):
     def test_synthetic_isolation(self):
         rows=episode(1,mode="SYNTHETIC")
         self.assertEqual(report(rows)["statistics"],[])
+        self.assertEqual(report(rows)["experience_memory"],[])
         self.assertEqual(local(report(rows,True))["resolved_n"],1)
+        self.assertEqual(report(episode(2),True)["experience_memory"],[])
     def test_duplicate_episode(self):
         with self.assertRaises(ValueError): replay(episode(1)*2)
     def test_duplicate_unit_across_nodes(self):
