@@ -1,0 +1,52 @@
+{
+  "schema": "nexus.wake.irp.v0.1",
+  "project": "NEXUS_OMEGA",
+  "checkpoint": "CP50/R7",
+  "parent": "d6d914c0cb803db421ef99c6cffdb16f24576055",
+  "claim": "C1_DESCRIPTIVE_ONLY",
+  "refs": {
+    "charter": {
+      "path": "memory/AXIOM_IDENTITY_CONTINUITY_CHARTER_V1_20261225.md",
+      "sha256": "fad3b6d3d2e23cc08ccdc3b368dc3b3bb07b60bdcd8505626b8a47aa9171aa9d",
+      "bytes": 4085
+    },
+    "order": {
+      "path": "checkpoints/50_NEXUS_OMEGA_AXIOM_R52_20_2_R7_WAKE_AND_QUALIFIED_REPAIR_ORDER_20261226_R0.md",
+      "sha256": "d18775815c540a335dd2cdc1d21251380830a47175441ef6ff4bd91074d47d2d",
+      "bytes": 10855
+    },
+    "adjudication": {
+      "path": "checkpoints/CP50_ADJUDICATION.md",
+      "sha256": "e960dd96f2844c6d9cab2881dd65257d69a9ced869d886f6d5d316db86e75ece",
+      "bytes": 6545
+    },
+    "index": {
+      "path": "memory/ARTIFACT_INDEX_R52_20_2_R3_V0.jsonl",
+      "sha256": "46ff3a0c2dccc9b62b95dba3532ab7fe4c4b18c5eb7b8519740b470890f0374a",
+      "bytes": 49553
+    }
+  },
+  "roles": {
+    "AXIOM": "Independent adjudication, evidence review and operator handoffs.",
+    "MISTRAL": "Primary external research/candidate engineering; execute pinned CP50 order within its scope.",
+    "CURSOR": "Final integration and physical activation owner, separate authority required.",
+    "GLM": "Subordinate chrono research; isolated v0.2 focused repairs, no app control."
+  },
+  "status": {
+    "R6": "CLOSED_PARTIAL_WITH_EXACT_ACTION",
+    "R7": "OPEN",
+    "final_VC61_G600": "NOT_RUN",
+    "G3600": "FAIL_WITH_EVIDENCE",
+    "physical": "NOT_AUTHORIZED",
+    "bodytwin_validated": "NO",
+    "calibration_adopt": "FALSE",
+    "R53_start": "NO",
+    "GEEP_IRP": "SHADOW_ONLY"
+  },
+  "lessons": [
+    "CP49 aggregate repair inconclusive; do not promote diagnostic APK or repeat failed series.",
+    "Check exact test class#method and options before instrumentation component; verify one test executed before long gate.",
+    "Use compatible clock domain and actual rotation in paced injection; host timeout covers duration and finalization.",
+    "No pre-STOP pending-zero oracle during reorder hold; preserve terminal conservation; native completion event, no LLM polling."
+  ]
+}
