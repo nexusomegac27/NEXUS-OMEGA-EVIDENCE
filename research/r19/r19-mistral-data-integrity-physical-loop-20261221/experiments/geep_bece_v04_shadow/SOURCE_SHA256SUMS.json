@@ -1,0 +1,175 @@
+{
+  "source_zip_sha256": "ab14205be1207d7e00472830c661ee6c09adabb8b5a9006ca14831bfd6daf85e",
+  "files": {
+    "GEEP_BECE_SPEC_v0.3.md": {
+      "bytes": 9895,
+      "sha256": "459442d0618a33dea4da49d2c024fb048bb2bfc25c48cb5534c9f217fcff9c40",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "README.md": {
+      "bytes": 3086,
+      "sha256": "a16137571fb51514fb7b6fd9affeb259ea21279d89fc47f989cd3fd17e932b6b",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "measure.py": {
+      "bytes": 11283,
+      "sha256": "d274478730108fb77e7342278f8add42830e196c515c97407434a364f7f0ab61",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "nexus_shadow.py": {
+      "bytes": 2869,
+      "sha256": "76e468bdb84c980949a0eb5fdf768b0d977a13fce6650f823ead44f686eed0f7",
+      "origin": "AXIOM_ADDITION"
+    },
+    "curiosity_fw/__init__.py": {
+      "bytes": 118,
+      "sha256": "930d88f925b74f2007c0ceeecb0ff9d7ecdcee9ffcaede00f2672332264c2b4a",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "curiosity_fw/agent_point.py": {
+      "bytes": 3940,
+      "sha256": "d9f9710520b9337dbbc56f9a957513a67e70b9a85c878f0de9bff909ea825b35",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "curiosity_fw/anti_noisy_tv.py": {
+      "bytes": 2512,
+      "sha256": "bb9aa24904a374df3033a081ab7a82f30ca6aa96ab152169f7daccd6d8553811",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "curiosity_fw/budget_guard.py": {
+      "bytes": 1497,
+      "sha256": "95a15871c4825cf5f6cdecf11fe2282b042b5cfc04ec5036664fae04c11e5616",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "curiosity_fw/contract_loader.py": {
+      "bytes": 6731,
+      "sha256": "6b2e0ca9087af4985f84ebe11ede08b769f81f633aa9874dede79900e9303015",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "curiosity_fw/epistemic_compass.py": {
+      "bytes": 10867,
+      "sha256": "e8f967d87d62874bc0e396cc706f43f5638b3ea9704f2a77fff8e492eafcd431",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "curiosity_fw/falsification.py": {
+      "bytes": 1523,
+      "sha256": "6525d6e2d3afb015039548a9dfb0d818881f3b72438dccf75b97aae5ca6491af",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "curiosity_fw/gate_contract.yaml": {
+      "bytes": 3251,
+      "sha256": "fe9c6a05269bf2edf8c12e919c3ed8db45583214271359f8b600dbd5b146ead4",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "curiosity_fw/ledger_adapter.py": {
+      "bytes": 6369,
+      "sha256": "8ff2843d67899dd23707e3e2c89ca4fb9fec61d4c8d71f53514847ee507b4d18",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "curiosity_fw/pipeline.py": {
+      "bytes": 4338,
+      "sha256": "f06e75acff82b5453626cc9d6f5b2395ca8a8d61a1d9e242c2c633846eb59344",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "curiosity_fw/state_machine.py": {
+      "bytes": 7863,
+      "sha256": "75ad6fc5e5fb60fcc1bd949a2c88ffcfac641eb881981490dcb19b8e20312629",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "curiosity_fw/witness.py": {
+      "bytes": 2169,
+      "sha256": "e98df9d5aed12813f5ae43f10462823fe21f1e8e3d87abf1e7fa1200773235aa",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "curiosity_fw/fixtures/compass_cases.jsonl": {
+      "bytes": 1978,
+      "sha256": "318e6b940874efa5d04bcc71d24461757fbbe79ae2c5ea28220be6653541accf",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "curiosity_fw/fixtures/counterexample.jsonl": {
+      "bytes": 914,
+      "sha256": "eddbaa8ef414f794676b6c2f0d3769db1fe4ac9ce65dc805ce57e4e60b1288c8",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "curiosity_fw/fixtures/montezuma.jsonl": {
+      "bytes": 2151,
+      "sha256": "e278e13d2b21c21a5b0bcbad9f2e885f5ae1b93d9a265c6685c3d12c8b4c58d4",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "curiosity_fw/fixtures/noisy_tv.jsonl": {
+      "bytes": 1586,
+      "sha256": "dbb9547943cfe4bf881a88c6b37f88daaa56b6f5f83d00007aaedb4a878ff7b0",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "curiosity_fw/fixtures/policy_collapse.jsonl": {
+      "bytes": 1205,
+      "sha256": "0507ddbb5fd3de6642e988becfc4fad492bed35eaee4f331a0a3c6d8e16fe577",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "curiosity_fw/tests/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "curiosity_fw/tests/test_agent_point.py": {
+      "bytes": 3582,
+      "sha256": "288aac111781fddcd53a69d7bae0a179267eb4bc548e1bad776ec02921dce7b2",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "curiosity_fw/tests/test_anti_noisy_tv.py": {
+      "bytes": 2370,
+      "sha256": "5b37b002e006122e276da168729c3411703ee9116916f1c5258b0e3b2dfd00a2",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "curiosity_fw/tests/test_budget_guard.py": {
+      "bytes": 1779,
+      "sha256": "e8ddf26ae4070fa5f49161f2ab50965821b0580dc2cfb3af101446a14b78c515",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "curiosity_fw/tests/test_contract_guard.py": {
+      "bytes": 4008,
+      "sha256": "b5cf3f8607f0cfef96cf288e4989cdcffbf2a7858e9b3b3c55b4ab086f207bb0",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "curiosity_fw/tests/test_counterprobes.py": {
+      "bytes": 4607,
+      "sha256": "deca67223048e49259eb0a0e6cb125e9ad460671c806895e770a87607b5e3307",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "curiosity_fw/tests/test_epistemic_compass.py": {
+      "bytes": 8461,
+      "sha256": "e62d744d29ecc8fe9901a7e25265b51436b81650320d305b63ae462db43b1070",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "curiosity_fw/tests/test_falsification.py": {
+      "bytes": 2203,
+      "sha256": "6d533653626d3fa7de796dc4512d6dfa5b8b43283c40043f430fa33720640799",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "curiosity_fw/tests/test_ledger_adapter.py": {
+      "bytes": 4566,
+      "sha256": "98f35f3191cb3071bda5c58d05876b5d55c0f3c0c0ba0cad0d6c9d6a93984399",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "curiosity_fw/tests/test_state_machine.py": {
+      "bytes": 4688,
+      "sha256": "9e45307144c6db587f0c47f0a72a2c51e9632faf41664307aab970eed3e6860b",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "reference/ADR-004_COMPAS_PRIOR_v0.4.md": {
+      "bytes": 6177,
+      "sha256": "39611f4fd359055b5ee777a0f7e72eb6c93415231840091b2dc5d29f48960ec0",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "reference/GEEP_BECE_SPEC_v0.4_DELTA.md": {
+      "bytes": 4353,
+      "sha256": "a3ac3d9a2918a8cd16f2daf8a46c92723e6cc86a0fca8b9428774a1b53fbe2de",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    },
+    "reference/STATUS_v0.4.md": {
+      "bytes": 4175,
+      "sha256": "fdb4448e589a403ac318d30e84f46ce7ec53c41b7e905672037b855f75b04b5c",
+      "origin": "USER_PROVIDED_GEEP_V0.4"
+    }
+  }
+}
