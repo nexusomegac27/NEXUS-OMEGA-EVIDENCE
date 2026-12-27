@@ -1,0 +1,57 @@
+{
+  "schema": "nexus.wake.irp.v0.1",
+  "project": "NEXUS_OMEGA",
+  "checkpoint": "CP56/R9",
+  "parent": "5ed54362bacf2c6fc5cf5f5cf5db148313317c35",
+  "claim": "C1_DESCRIPTIVE_ONLY",
+  "refs": {
+    "charter": {
+      "path": "memory/AXIOM_IDENTITY_CONTINUITY_CHARTER_V1_20261225.md",
+      "sha256": "fad3b6d3d2e23cc08ccdc3b368dc3b3bb07b60bdcd8505626b8a47aa9171aa9d",
+      "bytes": 4085
+    },
+    "order": {
+      "path": "checkpoints/56_NEXUS_OMEGA_AXIOM_R52_20_2_R9_VC64_SCALE_CLOSURE_ORDER_20261227_R0.md",
+      "sha256": "7b5ce4405c63729a105aa079b390d828dc535dab257b41b2dfa1b397df15755e",
+      "bytes": 9848
+    },
+    "adjudication": {
+      "path": "checkpoints/CP56_ADJUDICATION.md",
+      "sha256": "e28038dd236d9d7723b41a787050f45873dac4dc404aee29b13b9e93232a80e3",
+      "bytes": 8942
+    },
+    "index": {
+      "path": "memory/ARTIFACT_INDEX_R52_20_2_R3_V0.jsonl",
+      "sha256": "f022c8b79d92e8af89df50c64db9507d2356614a8a2d40122941997beaa5de5e",
+      "bytes": 70686
+    }
+  },
+  "roles": {
+    "AXIOM": "Independent adjudication and synthesis.",
+    "MISTRAL": "Sole primary research and isolated candidate implementation/qualification; CP56 scale closure.",
+    "TRAE": "Prior research only; no new execution authorized.",
+    "ABACUS": "Prior research only; no new execution authorized.",
+    "CURSOR": "Final integration and physical activation; separate authorization.",
+    "GLM": "Prior research only; no new execution authorized.",
+    "QWEN": "Prior research only; no new execution authorized.",
+    "MANUS": "Prior research only; no new execution authorized."
+  },
+  "status": {
+    "R9": "OPEN_SCALE_CLOSURE",
+    "VC63_G30_G120_G600": "REPORTED_PASS_C1_EMULATOR",
+    "VC63_G3600": "FAIL_WITH_EVIDENCE_23_OF_26",
+    "physical": "NOT_AUTHORIZED",
+    "live_app": "UNTOUCHED",
+    "bodytwin_validated": "NO",
+    "calibration_adopt": "FALSE",
+    "R53_start": "NO",
+    "GEEP_IRP": "SHADOW_NEGATIVE_LEARNING_REMOTE_QUARANTINE_PRESERVED",
+    "candidate_next": "EXPECTED_VC64_VERIFY_ACTUAL_MAX_FIRST"
+  },
+  "lessons": [
+    "Preserve 720000-row native integrity report but G3600 terminal FAIL: 243727.9849 ms, JUnit missing, host force stop.",
+    "Focus on exclusive phase attribution and real 720k fixture; 186971.0531 ms before ENGINE_DRAINED marker requires emitter binding.",
+    "8 changed postimages verified; no independent raw APK/DB verification here. GLM model/observer not production evidence.",
+    "Reuse validated evidence; autonomous bounded repair and exact ladder only; Cursor remains final integrator."
+  ]
+}
