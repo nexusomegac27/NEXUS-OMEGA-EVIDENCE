@@ -1,0 +1,142 @@
+{
+  "schema": "nexus.learning.shadow.contract.v1",
+  "checkpoint": "CP58/R53.1",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "workspace": "ISOLATED_LOCAL_SHADOW",
+  "authority": "NONE_FROM_FRAMEWORKS",
+  "primary_goal": "native_stop_scale_closure",
+  "frameworks": {
+    "WAKE": "immutable objective/role/refs rehydration; no authentication or authorization",
+    "ANAGNORISIS": "framework→architecture→source-bound fragment→falsifiable design intent→proposed reusable skill",
+    "GEEP": "prospective experiment logging; empirical cost and actual outcome, shadow only; preserve existing quarantine"
+  },
+  "baseline": {
+    "original_archive_sha256": "e5a86872b5a5c1f89533fd34663ae157136cb67a82152fc4d23883604bd9bc97",
+    "cp57_source_capsule_sha256": "04f301bf4487a87463a9cf52d0af54b4d23dba6bff605391958bd0057ae98bf0",
+    "original_tests_passed": 13,
+    "original_tests_total": 13,
+    "revised_tests_passed": 14,
+    "revised_tests_total": 14,
+    "real_prose_validated_fragments": 0,
+    "real_prose_outcome": "HOLD_QUARANTINE_REPORTED",
+    "measured_system_efficiency": "NOT_ESTABLISHED"
+  },
+  "negative_controls": [
+    {
+      "id": "A1",
+      "case": "valid token + forged mechanism tuple",
+      "observed": "ACCEPT",
+      "required": "REFUSE"
+    },
+    {
+      "id": "A2",
+      "case": "circular forward/backward string equality",
+      "observed": "ACCEPT",
+      "required": "NO_INDEPENDENT_ORACLE→QUARANTINE"
+    },
+    {
+      "id": "A3",
+      "case": "self-declared unauthorized capability also observed",
+      "observed": "ACCEPT",
+      "required": "REFUSE; authority separately issued"
+    },
+    {
+      "id": "A4",
+      "case": "ledger tail truncation",
+      "observed": "INTACT",
+      "required": "REFUSE against pinned head/count"
+    },
+    {
+      "id": "A5",
+      "case": "hash_alg field mutation",
+      "observed": "INTACT",
+      "required": "REFUSE strict schema/domain/version"
+    },
+    {
+      "id": "A6",
+      "case": "append after corrupt prefix",
+      "observed": "APPENDED_THEN_BROKEN",
+      "required": "REFUSE before append"
+    }
+  ],
+  "method": {
+    "scope": "2-3 fragments of current native-stop work; no separate long run",
+    "arms": "A=existing curated CP58 order/WAKE only; B=same plus shadow verified fragment proposals; matched tasks, same facts/model/tools when possible; counterbalanced order, held-out labels registered before trials",
+    "success": "matched outputs preserve every material invariant/claim scope; 0 false cache promotions or authority bypass; measure coverage and actual cost, report not estimate as fact",
+    "fields": [
+      "task_id",
+      "arm",
+      "source_hash",
+      "scope_and_exact_span",
+      "claim_class",
+      "hypothesis",
+      "preregistered_expected_oracle",
+      "observed_outcome",
+      "accepted_verified",
+      "refused_invalid",
+      "false_accept",
+      "false_reject",
+      "elapsed_ms",
+      "tool_calls",
+      "tokens_if_observed_else_null",
+      "account_or_tool_limit",
+      "actual_tests_and_runs",
+      "avoided_runs_estimate_separate",
+      "decision",
+      "evidence_receipt_hash"
+    ],
+    "metrics": [
+      {
+        "m": "retrieval_precision",
+        "formula": "verified relevant fragments / returned fragments"
+      },
+      {
+        "m": "coverage_recall",
+        "formula": "verified ground-truth fragments found / labeled eligible fragments"
+      },
+      {
+        "m": "false_accept_rate",
+        "formula": "invalid accepted / invalid trials"
+      },
+      {
+        "m": "false_reject_rate",
+        "formula": "valid refused / valid trials"
+      },
+      {
+        "m": "provenance_exact",
+        "formula": "exact source+span+hash bound / accepted fragments"
+      },
+      {
+        "m": "output_parity",
+        "formula": "all unchanged functional/integrity contracts / compared tasks"
+      },
+      {
+        "m": "actual_cost_delta",
+        "formula": "paired B-A wall_ms, tool calls, tokens if observed; include intake and verification"
+      },
+      {
+        "m": "rework_rate",
+        "formula": "material redo actions / task trials"
+      }
+    ],
+    "undefined_rule": "denominator zero or no measurement => null; no invented percentage",
+    "promotion": "AXIOM adjudication after independent held-out evidence; no code execution or access changes from skill; local shadow only"
+  },
+  "seed_fragments": [
+    {
+      "id": "R53-F01",
+      "scope": "Mistral CP56 diagnostic measured oracle vs native separate",
+      "problem": "oracle timeout"
+    },
+    {
+      "id": "R53-F02",
+      "scope": "GLM 4096 mirror cap; writer remains 64",
+      "problem": "cross-layer contract mismatch"
+    },
+    {
+      "id": "R53-F03",
+      "scope": "ANAGNORISIS token corroboration and circular oracle",
+      "problem": "false evidence promotion"
+    }
+  ]
+}
