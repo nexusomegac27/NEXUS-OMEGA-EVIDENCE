@@ -29,14 +29,17 @@ jobs:
           adb="$sdk/platform-tools/adb"
           sdkmanager="$sdk/cmdline-tools/latest/bin/sdkmanager"
           avdmanager="$sdk/cmdline-tools/latest/bin/avdmanager"
-          test -x "$emu" && test -x "$adb" && test -x "$sdkmanager" && test -x "$avdmanager"
+          test -x "$sdkmanager"
+          test -x "$avdmanager"
+          image="system-images;android-35;google_apis;x86_64"
+          echo "SDK_INSTALL=emulator,platform-tools,API35-x86_64"
+          timeout 420s "$sdkmanager" --install emulator platform-tools "$image" </dev/null
+          test -x "$emu"
+          test -x "$adb"
+          test -f "$sdk/system-images/android-35/google_apis/x86_64/system.img"
           timeout 20s "$emu" -accel-check
           echo "KVM_ACCEL_CHECK=PASS"
-          "$emu" -version | head -n 8
-          image="system-images;android-35;google_apis;x86_64"
-          if ! test -f "$sdk/system-images/android-35/google_apis/x86_64/system.img"; then
-            timeout 360s "$sdkmanager" --install "$image" </dev/null
-          fi
+          timeout 20s "$emu" -version
           export ANDROID_AVD_HOME="$RUNNER_TEMP/cp63-avd"
           mkdir -p "$ANDROID_AVD_HOME"
           printf 'no\n' | timeout 60s "$avdmanager" create avd --name cp63-synthetic --package "$image" --force
