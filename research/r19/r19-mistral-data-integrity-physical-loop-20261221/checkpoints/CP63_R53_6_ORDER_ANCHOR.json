@@ -1,0 +1,107 @@
+{
+  "schema": "nexus.order.anchor.v1",
+  "id": "R53:CP63:R53_6_ORDER",
+  "revision": 0,
+  "project": "NEXUS_OMEGA",
+  "lineage": {
+    "evidence_parent_commit": "ee0ce53ab10fde7a6b5faef49a814ba4054c1a98",
+    "parent_anchor_ids": [
+      "R53:CP62:R53_4_return_custody_learning"
+    ],
+    "direct_git_parent": "RECORDED_AT_PUBLICATION_NOT_SELF_REFERENTIAL"
+  },
+  "declared_date_local": "2026-12-28",
+  "clock_quality": "DECLARED_NOT_ATTESTED",
+  "roles": {
+    "operator": "Alexander",
+    "coordinator": "AXIOM",
+    "primary": "MISTRAL",
+    "integrator": "CURSOR"
+  },
+  "goal": "Establish explicit authorized custody and independent emulator infrastructure; no more source-only iterations before real runtime.",
+  "scope": "approved isolated synthetic custody provision and qualified disposable emulator only; MISTRAL no private gold; Cursor final integrator; no production app or billable action",
+  "authority": {
+    "physical": false,
+    "live_app": false,
+    "release": false,
+    "merge": false,
+    "source_push": false,
+    "claim_promotion": false,
+    "calibration_adopt": false,
+    "local_isolated_engineering": true,
+    "emulator_gate_conditional": true
+  },
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "refs": {
+    "order": {
+      "path": "checkpoints/63_NEXUS_OMEGA_AXIOM_R53_6_INFRASTRUCTURE_ACTIVATION_ORDER_20261228_R0.md",
+      "sha256": "0cb75dfd9c12ed0fbe9e2617f19b81879b6bf97aefc6bc7d9af0feda621b038d",
+      "bytes": 5090
+    },
+    "adjudication": {
+      "path": "checkpoints/CP63_R53_5_ADJUDICATION_AND_INFRASTRUCTURE.md",
+      "sha256": "7d98815321aaf9bf0a04b6530b180d2402f795d15456fa5adac3841f6eb5820f",
+      "bytes": 6444
+    },
+    "contract": {
+      "path": "experiments/learning/R53_SUBRESEARCH_ORDER_ANCHOR_CONTRACT.json",
+      "sha256": "f80e789d62b5bceec63574844d3fbb4af1ec6eacd426b632dee8ff8498d49902",
+      "bytes": 3990
+    },
+    "validator": {
+      "path": "experiments/learning/validate_order_anchor.py",
+      "sha256": "f8f2ba705630b62402a8855f16cc96f6467560f6b2e1b2a42ac41e7581e001fd",
+      "bytes": 3456
+    },
+    "prior_learning": {
+      "path": "experiments/learning/R53_LEARNING_CONTRACT.json",
+      "sha256": "1a18dfc556156612733ad1aec0a1aaa6769206c04d1dae623389a6644434e6f4",
+      "bytes": 4844
+    }
+  },
+  "input_artifacts": [
+    {
+      "id": "CP62_R53_5_SANITIZED_TERMINAL_RETURN",
+      "bytes": 36725,
+      "sha256": "0a5c198942729d6f9f5fc2ea93f98971b12017502c035d6f567ce6123374c7cd"
+    },
+    {
+      "id": "CP62_PRIVATE_EVIDENCE_CAPSULE_R1",
+      "bytes": 256860,
+      "sha256": "9a08e3762767467484d82c9b36d0eb35b230d1543a6ba77e2fb066e454d0b15e"
+    },
+    {
+      "id": "CP62_CANDIDATE_PATCH",
+      "bytes": 98856,
+      "sha256": "30f791f0f0bbde778de5efcdc331330c2cf771a1d056420348888c987033b255"
+    }
+  ],
+  "preconditions": [
+    "WAKE and exact order anchor",
+    "approved private targets and scoped access before synthetic custody write",
+    "actual approved independent host qualification before any Android runtime or candidate",
+    "no source-only iteration while host missing"
+  ],
+  "oracle": {
+    "gate_limit_ms": 120000,
+    "max_event_gap_ms": 50,
+    "historical_g3600": "FAIL_WITH_EVIDENCE_23_OF_26",
+    "required_gate_checks": 26,
+    "diagnostic_only_not_gate": true
+  },
+  "budget": {
+    "gate_deadline_to_seal_ms": 120000,
+    "alternatives_max": 2,
+    "long_polling": false,
+    "actual_wall_ms": null,
+    "actual_tokens": null,
+    "subresearch_shared_small_decisions": "2-3"
+  },
+  "stop_resume": "Append PARTIAL with immutable refs and exact next action before cutoff; phase failure preserves evidence and stops escalation, continues permitted offline/alternative research; no usage-limit bypass.",
+  "subresearch": {
+    "GEEP": "SHADOW_QUARANTINE_PRESERVED",
+    "ANAGNORISIS": "SHADOW_NO_PROMOTION",
+    "KAIROS": "SHADOW_COUNTERPROBES_OPEN"
+  },
+  "return_contract": "Compact sanitized return per existing contract; no private gold/scores. Public reference pins: checkpoints/CP63_INFRASTRUCTURE_CAPABILITY.json SHA256 4c4a9532233be5c93b6e4920daef29716aec31dcc04e8e3f8e81707c3c689274; experiments/gnomon/CP62_INDEPENDENT_OBSERVATION.json SHA256 890d2ea849531895b1b42317133f1b7a498b0f20cbb22d76947d52e37480a06b; experiments/gnomon/NEXUS_OMEGA_SECRETS_CUSTODY_LEARNING_V1.json SHA256 1c66066733f2feb314a4e8e3731b4461f09ee416d9f61280cbb24ecad878b3e5"
+}
