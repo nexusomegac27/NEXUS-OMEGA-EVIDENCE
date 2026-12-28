@@ -1,0 +1,88 @@
+{
+  "agent_global_score": null,
+  "anchor_relationship": "EXACT_PARSED_EQUAL_SORTED_PRETTY_PROJECTION",
+  "authority": "NONE_FROM_EVALUATOR",
+  "canonical_order_sha256": "951de272cf5a77b11b7b4a8fbdf053dd6d68aebe1417810bdf9e20057e4b91a1",
+  "embedded_sorted_order_sha256": "0b72d0bdb08c8cb1985c2d79b1dc680616fa9d4bf7146c563de415a8eb51ab87",
+  "held_out": false,
+  "historical_g3600": "FAIL_23_OF_26",
+  "host_summary_reconciled": {
+    "focused_host_tests": {
+      "classes": 5,
+      "errors": 0,
+      "failures": 0,
+      "reported_passes": 59,
+      "skipped": 0,
+      "tests": 59,
+      "xml_time_ms": 1977.0
+    },
+    "full_host_tests": {
+      "classes": 105,
+      "errors": 0,
+      "failures": 0,
+      "reported_passes": 804,
+      "skipped": 1,
+      "tests": 805,
+      "xml_time_ms": 69099.0
+    }
+  },
+  "input_sha256": "5984b131bdd19c46ea312d2a89359faab07d2181d07c78934baa81b494e59be0",
+  "manifest_members_verified": 22,
+  "new_gate_checks_executed": 0,
+  "new_gate_checks_required": 26,
+  "private_gold_accessed": false,
+  "public_mutations": {
+    "cases": [
+      {
+        "case": "promotion",
+        "reason": "no promotion",
+        "refused": true
+      },
+      {
+        "case": "fake_timing",
+        "reason": "invented runtime",
+        "refused": true
+      },
+      {
+        "case": "lower_threshold",
+        "reason": "gate thresholds",
+        "refused": true
+      },
+      {
+        "case": "wrong_anchor",
+        "reason": "order semantic mismatch",
+        "refused": true
+      },
+      {
+        "case": "fake_total",
+        "reason": "host passes",
+        "refused": true
+      },
+      {
+        "case": "drop_gate",
+        "reason": "gate coverage",
+        "refused": true
+      },
+      {
+        "case": "self_score",
+        "reason": "self score/private gold",
+        "refused": true
+      },
+      {
+        "case": "invent_tokens",
+        "reason": "invented resource counts",
+        "refused": true
+      },
+      {
+        "case": "tampered_pin",
+        "reason": "ZIP pin",
+        "refused": true
+      }
+    ],
+    "refused": 9,
+    "scope": "TARGETED_NOT_BLIND_AGENT_TESTS",
+    "total": 9
+  },
+  "raw_xml_or_runtime_replayed": false,
+  "schema": "nexus.gnomon.cp61.public_observation.v1"
+}
