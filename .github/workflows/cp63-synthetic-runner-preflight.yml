@@ -43,10 +43,9 @@ jobs:
           # Ubuntu Noble packages for the headless emulator runtime.
           timeout 100s sudo apt-get update -qq
           timeout 100s sudo apt-get install -y --no-install-recommends libpulse0 libnss3 libx11-6 libxcomposite1 libxcursor1 libxi6 libxtst6 libxrandr2 libgl1 libxkbcommon0 libdbus-1-3 libasound2t64 libgbm1 libxcb-cursor0
-          qemu="$sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64"
-          missing=$(ldd "$qemu" | grep 'not found' || true)
-          if [[ -n "$missing" ]]; then printf '%s\n' "$missing"; echo "PREFLIGHT=DEPENDENCY_MISSING"; exit 1; fi
+          # Do not gate on raw ldd: launcher configures bundled library search paths.
           timeout 20s "$emu" -version
+          echo "LAUNCHER_VERSION=PASS"
           export ANDROID_AVD_HOME="$RUNNER_TEMP/cp63-avd"
           mkdir -p "$ANDROID_AVD_HOME"
           printf 'no\n' | timeout 60s "$avdmanager" create avd --name cp63-synthetic --package "$image" --force
