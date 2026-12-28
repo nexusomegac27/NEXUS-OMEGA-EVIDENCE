@@ -1,0 +1,63 @@
+{
+  "agent_global_score": null,
+  "authority": "NONE_FROM_EVALUATOR",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "cp60_start_raw_rehash": "MATCH_DECLARED_LINK",
+  "cp60_start_sanitized_rehash": "MATCH_DISTINCT_REDACTED_PROJECTION_COMMAND_PLAN_REF_REMAINS_UNVERIFIED",
+  "current_gate_checks_executed": 0,
+  "focused_tests": {
+    "original_xml_missing": 5,
+    "proof_scope": "RECEIPT_ONLY",
+    "reported_passes": 61
+  },
+  "held_out": false,
+  "historical_g3600": "FAIL_23_OF_26",
+  "host_regression_original_xml": {
+    "class_summary_exact": 105,
+    "classes": 105,
+    "errors": 0,
+    "failures": 0,
+    "proof_scope": "ORIGINAL_XML_REPARSED_NOT_TESTS_REEXECUTED",
+    "reported_passes": 806,
+    "skipped": 1,
+    "tests": 807,
+    "xml_time_ms": 91754.0
+  },
+  "patch_roundtrip": "PASS_11_OF_11_INFERRED_BASE_NOT_GIT_COMMIT_AUTHENTICATED",
+  "private_capsule": {
+    "bytes": 256860,
+    "manifest_verified": 132,
+    "sha256": "9a08e3762767467484d82c9b36d0eb35b230d1543a6ba77e2fb066e454d0b15e",
+    "storage": "PRIVATE_ONLY_NO_PUBLIC_UPLOAD"
+  },
+  "private_gold_accessed": false,
+  "representation_links": [
+    {
+      "name": "wake_receipt.json",
+      "projection_bytes": 2827,
+      "projection_sha256": "f0eb7c18c222a584b38559c9fdb7a6f1c15c0de5ccf52010b188364ac7af4661",
+      "raw_bytes": 2588,
+      "raw_sha256": "b50d9e930a415dd820fa62f69487fdc46d92ecce7076280a171f87893931d53a",
+      "transformation": "JSON_UTF8_SORT_KEYS_PRETTY_NEWLINE",
+      "verified": true
+    },
+    {
+      "name": "infrastructure_receipt.json",
+      "projection_bytes": 2263,
+      "projection_sha256": "f68f161d0314bd57e96fbb771ebb7f360b39cd0f3bfbe10fb436422f944fbdd4",
+      "raw_bytes": 2314,
+      "raw_sha256": "9e1f9823a232657ba004f32f07a23e196d61cfd1bf00db9f2af7c04ae27f51c0",
+      "transformation": "JSON_UTF8_SORT_KEYS_PRETTY_NEWLINE",
+      "verified": true
+    }
+  ],
+  "required": 26,
+  "sanitized_archive": {
+    "bytes": 36725,
+    "manifest_verified": 25,
+    "sha256": "0a5c198942729d6f9f5fc2ea93f98971b12017502c035d6f567ce6123374c7cd"
+  },
+  "schema": "nexus.gnomon.cp62.independent_observation.v1",
+  "source_postimages_verified": 11,
+  "vc64_reserved": false
+}
