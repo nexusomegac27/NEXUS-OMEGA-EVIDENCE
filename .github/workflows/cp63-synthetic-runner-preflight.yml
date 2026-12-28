@@ -1,0 +1,71 @@
+name: CP63 synthetic Android runner preflight
+on:
+  push:
+    branches: ['axiom/cp63-runner-preflight-20261228-r0']
+    paths: ['.github/workflows/cp63-synthetic-runner-preflight.yml']
+permissions: {}
+jobs:
+  runner-preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Resource census and bounded API35 cold boot
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          echo "SCOPE=SYNTHETIC_INFRASTRUCTURE_ONLY"
+          echo "CPU=$(nproc)"
+          free -m
+          df -Pk "$RUNNER_TEMP"
+          uname -m
+          test "$(uname -m)" = x86_64
+          test -c /dev/kvm
+          if ! test -r /dev/kvm || ! test -w /dev/kvm; then
+            sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          fi
+          test -r /dev/kvm && test -w /dev/kvm
+          sdk="${ANDROID_HOME:?Android SDK missing}"
+          emu="$sdk/emulator/emulator"
+          adb="$sdk/platform-tools/adb"
+          sdkmanager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+          avdmanager="$sdk/cmdline-tools/latest/bin/avdmanager"
+          test -x "$emu" && test -x "$adb" && test -x "$sdkmanager" && test -x "$avdmanager"
+          timeout 20s "$emu" -accel-check
+          echo "KVM_ACCEL_CHECK=PASS"
+          "$emu" -version | head -n 8
+          image="system-images;android-35;google_apis;x86_64"
+          if ! test -f "$sdk/system-images/android-35/google_apis/x86_64/system.img"; then
+            timeout 360s "$sdkmanager" --install "$image" </dev/null
+          fi
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/cp63-avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          printf 'no\n' | timeout 60s "$avdmanager" create avd --name cp63-synthetic --package "$image" --force
+          log="$RUNNER_TEMP/cp63-emulator.log"
+          "$emu" -avd cp63-synthetic -accel on -port 5554 -no-window -no-audio -no-snapshot -wipe-data -gpu swiftshader_indirect -no-boot-anim -memory 2048 -cores 2 >"$log" 2>&1 &
+          pid=$!
+          cleanup() {
+            rc=$?
+            timeout 10s "$adb" -s emulator-5554 emu kill >/dev/null 2>&1 || true
+            kill "$pid" >/dev/null 2>&1 || true
+            if (( rc != 0 )); then tail -n 50 "$log" || true; echo "PREFLIGHT=FAIL"; fi
+          }
+          trap cleanup EXIT
+          start=$SECONDS
+          deadline=$((SECONDS+150))
+          boot=0
+          while (( SECONDS < deadline )); do
+            kill -0 "$pid" || break
+            boot=$(timeout 5s "$adb" -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r\n' || true)
+            if [[ "$boot" == 1 ]]; then break; fi
+            sleep 3
+          done
+          test "$boot" = 1
+          echo "BOOT_SECONDS=$((SECONDS-start))"
+          test "$(timeout 10s "$adb" -s emulator-5554 shell getprop ro.build.version.sdk | tr -d '\r\n')" = 35
+          test "$(timeout 10s "$adb" -s emulator-5554 shell getprop ro.product.cpu.abi | tr -d '\r\n')" = x86_64
+          sleep 30
+          kill -0 "$pid"
+          test "$(timeout 10s "$adb" -s emulator-5554 shell getprop sys.boot_completed | tr -d '\r\n')" = 1
+          echo "API=35 ABI=x86_64 LIVENESS_SECONDS=30"
+          df -Pk "$RUNNER_TEMP"
+          echo "PREFLIGHT=PASS; APP_CAPTURE=NOT_RUN; G600_G3600=NOT_RUN"
