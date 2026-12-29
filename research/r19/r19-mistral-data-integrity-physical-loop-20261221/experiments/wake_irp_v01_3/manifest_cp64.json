@@ -1,0 +1,64 @@
+{
+  "schema": "nexus.wake.irp.v0.1",
+  "project": "NEXUS_OMEGA",
+  "checkpoint": "CP64/R53.7",
+  "parent": "4dc8f5a2d71f0e21c3e9469b53729af95ce06371",
+  "claim": "C1_DESCRIPTIVE_ONLY",
+  "refs": {
+    "charter": {
+      "path": "memory/AXIOM_IDENTITY_CONTINUITY_CHARTER_V1_20261225.md",
+      "bytes": 4085,
+      "sha256": "fad3b6d3d2e23cc08ccdc3b368dc3b3bb07b60bdcd8505626b8a47aa9171aa9d"
+    },
+    "order": {
+      "path": "checkpoints/64_NEXUS_OMEGA_AXIOM_R53_7_MISTRAL_RUNTIME_CLOSURE_ORDER_20261229_R0.md",
+      "bytes": 17461,
+      "sha256": "4878a4d080660594818452f839d625fff4d6913bd48a4f03fcd8782bc003291e"
+    },
+    "adjudication": {
+      "path": "checkpoints/CP64_R53_6_ADJUDICATION_AND_RUNTIME_HANDOFF.md",
+      "bytes": 4745,
+      "sha256": "8c9a6def39fed8c3d1d8f3f2f01ca96f5fc7813f7be775f6488c2fa575cd3b96"
+    },
+    "index": {
+      "path": "memory/ARTIFACT_INDEX_R52_20_2_R3_V0.jsonl",
+      "bytes": 84614,
+      "sha256": "0a587259b8dbc3d7a78a3405bf95e900924df36327c29f6643e2882c8a67adc2"
+    }
+  },
+  "roles": {
+    "AXIOM": "Independent adjudication and synthesis; evaluator accountable.",
+    "MISTRAL": "Primary external research/candidate engineering; isolated qualified private workload only; one conditional full route and ladder.",
+    "CURSOR": "Final integration and physical activation separate; operator-owned production custody.",
+    "TRAE": "Prior research only.",
+    "ABACUS": "Prior research only.",
+    "GLM": "Prior research only.",
+    "QWEN": "Prior research only.",
+    "MANUS": "Prior research only."
+  },
+  "status": {
+    "R52_2_1-20": "CLOSED_RESEARCH_INTERVAL_WITH_CARRYOVER",
+    "R53": "OPEN_RESEARCH_ISOLATED_ENGINEERING",
+    "VC63_G3600": "FAIL_WITH_EVIDENCE_23_OF_26",
+    "current_gates": "0_OF_26_NO_NEW_APP_RUNTIME",
+    "candidate_next": "EXPECTED_VC64_VERIFY_ACTUAL_MAX_FIRST",
+    "physical": "NOT_AUTHORIZED",
+    "live_app": "UNTOUCHED",
+    "bodytwin_validated": "NO",
+    "calibration_adopt": "FALSE",
+    "CP63_public_runner": "PASS_SYNTHETIC_API35_KVM_31S_BOOT_30S_LIVENESS",
+    "CP63_private_workload": "NOT_ESTABLISHED",
+    "NEXUS_OMEGA_SECRETS": "SYNTHETIC_RESTORE_PASS_PRODUCTION_AND_PROVIDER_OUTAGE_NOT_RUN",
+    "GEEP": "SHADOW_QUARANTINE",
+    "ANAGNORISIS": "SHADOW_NO_PROMOTION",
+    "KAIROS": "SHADOW_K1_K6_OPEN",
+    "GNOMON": "PUBLIC_RETROSPECTIVE_INDEPENDENT_NO_GOLD_NO_SCORE",
+    "CP54": "OPEN_PRESERVED"
+  },
+  "lessons": [
+    "Public runner proved SDK+KVM cold boot only; never use public runner for private sources. Missing SDK/libpulse setup and invalid ldd oracle recorded.",
+    "Canonical CP62 patch and original XML are retained; genuine full 720k route and 26-check integration remain open; no more repeated source-only iterations.",
+    "Writer and receipt component gains insufficient; attack post-deadline critical path using exact staged or transaction-bound semantics, not threshold removal.",
+    "Four subordinate lanes share primary evidence; no extra long work, no promotion, no gold to Mistral. Use durable event completion and preserve interruptions."
+  ]
+}
