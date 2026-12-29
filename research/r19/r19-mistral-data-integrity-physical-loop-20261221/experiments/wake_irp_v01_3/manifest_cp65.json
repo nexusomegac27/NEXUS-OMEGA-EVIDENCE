@@ -1,0 +1,67 @@
+{
+  "schema": "nexus.wake.irp.v0.1",
+  "project": "NEXUS_OMEGA",
+  "checkpoint": "CP65/R53.8",
+  "parent": "78f2ebb118528bd8b570f725228a07511d5eabf9",
+  "claim": "C1_DESCRIPTIVE_ONLY",
+  "refs": {
+    "charter": {
+      "path": "memory/AXIOM_IDENTITY_CONTINUITY_CHARTER_V1_20261225.md",
+      "bytes": 4085,
+      "sha256": "fad3b6d3d2e23cc08ccdc3b368dc3b3bb07b60bdcd8505626b8a47aa9171aa9d"
+    },
+    "order": {
+      "path": "checkpoints/65_NEXUS_OMEGA_AXIOM_R53_8_MISTRAL_LOCAL_LAB_CONTINUATION_ORDER_20261229_R0.md",
+      "bytes": 9337,
+      "sha256": "a814c620a3c413c956d5a14093009636f7cc205b4364c15105321448eb69cc13"
+    },
+    "adjudication": {
+      "path": "checkpoints/CP65_R53_7_ADJUDICATION_AND_LOCAL_LAB_HANDOFF.md",
+      "bytes": 4281,
+      "sha256": "99b20a395f610af311e272c62bb1d79051be3dad9026bf74b0cef480e44ea501"
+    },
+    "index": {
+      "path": "memory/ARTIFACT_INDEX_R52_20_2_R3_V0.jsonl",
+      "bytes": 86409,
+      "sha256": "e35c58fb4531ec924801824182e6303ce312f2f9bf5067a524e5a761053efd71"
+    }
+  },
+  "roles": {
+    "AXIOM": "Independent adjudication and synthesis; evaluator accountable.",
+    "MISTRAL": "Primary external research/candidate engineering; designated existing local lab after conditional genuine preflight; no physical or production.",
+    "CURSOR": "Final integration and physical activation separate; operator-owned production custody.",
+    "TRAE": "Prior research only.",
+    "ABACUS": "Prior research only.",
+    "GLM": "Prior research only.",
+    "QWEN": "Prior research only.",
+    "MANUS": "Prior research only."
+  },
+  "status": {
+    "R52_2_1-20": "CLOSED_RESEARCH_INTERVAL_WITH_CARRYOVER",
+    "R53": "OPEN_RESEARCH_ISOLATED_ENGINEERING",
+    "VC63_G3600": "FAIL_WITH_EVIDENCE_23_OF_26",
+    "current_gates": "0_OF_26_NO_NEW_APP_RUNTIME",
+    "candidate_next": "EXPECTED_VC64_VERIFY_ACTUAL_MAX_FIRST",
+    "physical": "NOT_AUTHORIZED",
+    "live_app": "UNTOUCHED",
+    "bodytwin_validated": "NO",
+    "calibration_adopt": "FALSE",
+    "CP63_public_runner": "PASS_SYNTHETIC_API35_KVM_31S_BOOT_30S_LIVENESS",
+    "CP63_private_workload": "NOT_ESTABLISHED",
+    "NEXUS_OMEGA_SECRETS": "SYNTHETIC_RESTORE_PASS_PRODUCTION_AND_PROVIDER_OUTAGE_NOT_RUN",
+    "GEEP": "SHADOW_QUARANTINE",
+    "ANAGNORISIS": "SHADOW_NO_PROMOTION",
+    "KAIROS": "SHADOW_K1_K6_OPEN",
+    "GNOMON": "PUBLIC_RETROSPECTIVE_INDEPENDENT_NO_GOLD_NO_SCORE",
+    "CP54": "OPEN_PRESERVED",
+    "CP64_partial": "ACCEPTED_HOST_AUTHORITY_GAP_NO_RUNTIME",
+    "CP65_local_lab": "CONDITIONAL_PREFLIGHT_NOT_RUN",
+    "independent_host_replication": "NOT_RUN"
+  },
+  "lessons": [
+    "Independent host prerequisite deferred for existing local isolated development; actual privacy/access/resource/preflight required, no paid compute or public private payload.",
+    "CP64 verified order continuity and source bindings locally, no runtime. Resume exact patch, no redundant source-only loop; historical G3600 remains 23/26 FAIL.",
+    "Genuine 720k route with matched B0/experiment and native/Oracle/termination coverage; H3/H4 only with actual counterprobes.",
+    "Four lanes shadow, no scores/gold; preserve CP64 terminal and append RESUME, autonomous long jobs without agent polling."
+  ]
+}
