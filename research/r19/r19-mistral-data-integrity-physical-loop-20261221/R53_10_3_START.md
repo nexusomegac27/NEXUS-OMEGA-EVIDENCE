@@ -1,0 +1,10 @@
+# Ω CP69 / R53.10.3 — MISTRAL single continuation entry
+
+Immutable evidence parent c90960813051177136126593b1d077d34954d5d7. Use the pinned commit containing this START, not moving branch contents. 
+[Execution Order](checkpoints/69_NEXUS_OMEGA_AXIOM_R53_10_3_MISTRAL_P3_BTRF_QUALITY_ORDER_20261230_R0.md) · [CP68 adjudication](checkpoints/CP68_R53_10_2_RETURN_ADJUDICATION_20261230_R0.md) · [Five-lane BTRF evolution and measurement contract](experiments/learning/R53_FIVE_LANE_BTRF_EVOLUTION_CONTRACT_V1.json) · [AXIOM BTRF review](experiments/learning/BTRF_0_1_0_AXIOM_REVIEW_20261230.md) · [Executable negative controls](experiments/learning/BTRF_0_1_0_AXIOM_NEGATIVE_CONTROLS.py) · [GNOMON independent observation](experiments/gnomon/CP68_R53_10_2_RETURN_INDEPENDENT_OBSERVATION.json) · [Anchor](checkpoints/CP69_R53_10_3_ORDER_ANCHOR.json).
+
+In research root (existing local GitHub checkout at pinned order commit):
+```bash
+python experiments/learning/validate_order_five_lanes.py --root . --anchor checkpoints/CP69_R53_10_3_ORDER_ANCHOR.json --expected-sha256 721f7302c86c901aa7e046fa24194348852e998294ce378c690bba851f36b913 --expected-parent c90960813051177136126593b1d077d34954d5d7 --manifest experiments/wake_irp_v01_3/manifest_cp69.json --manifest-sha256 b42b7a8995f9232b7a2e82c47065d7894a2d5ad28f673e1e0798e5e744154e87
+```
+This runs WAKE, inherited strict v1 anchor, all additional references, five lane dispositions, prior index prefix and 26 check-name hash once. It does not grant authorization. Begin authorized genuine engine-generated 720k P3 (no repeated search) and matched bounded BTRF shadow study under ONE order. Conditional P4 only if full route/invariants/native healthy reserve proven. BTRF source package optional for primary; direct local digest 67c6fb19cdbb19556c3c42b746bfdfa9abfc1f280a78dfb8678fcf27f43cb4aa, 56699 B. If missing, state code-study NOT_RUN and continue exact primary. No physical/live/production/private data push. Return terminal or actionable partial once.
