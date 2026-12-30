@@ -1,0 +1,73 @@
+{
+  "schema": "nexus.wake.irp.v0.1",
+  "project": "NEXUS_OMEGA",
+  "checkpoint": "CP70/R53.10.4",
+  "parent": "61bc43e82d76b618fff1e563cf55cb58e43e3813",
+  "claim": "C1_DESCRIPTIVE_ONLY",
+  "refs": {
+    "charter": {
+      "path": "memory/AXIOM_IDENTITY_CONTINUITY_CHARTER_V1_20261225.md",
+      "bytes": 4085,
+      "sha256": "fad3b6d3d2e23cc08ccdc3b368dc3b3bb07b60bdcd8505626b8a47aa9171aa9d"
+    },
+    "order": {
+      "path": "checkpoints/70_NEXUS_OMEGA_AXIOM_R53_10_4_MISTRAL_AND_PARALLEL_EVOLUTION_ORDER_20261230_R0.md",
+      "bytes": 8863,
+      "sha256": "89f163b747602fc372bf8cc942deb69bea6eaa2b5ce017da2e497d11b9f528a7"
+    },
+    "adjudication": {
+      "path": "checkpoints/CP69_R53_10_3_RETURN_ADJUDICATION_20261230_R0.md",
+      "bytes": 3218,
+      "sha256": "aa1c6390b191901696bae68987c5594387ced1a40bcfd56efb42046276031036"
+    },
+    "index": {
+      "path": "memory/ARTIFACT_INDEX_R52_20_2_R3_V0.jsonl",
+      "bytes": 100873,
+      "sha256": "fa611d8ba42a6c7e49622d874d9d14df4c5dda4e5f807748ebaf2521d1e3f345"
+    }
+  },
+  "roles": {
+    "AXIOM": "Independent adjudication and synthesis; evaluator accountable.",
+    "MISTRAL": "Primary causal offload repair, conditional P2/P3/P4; BTRF actual pilot only, no production.",
+    "CURSOR": "Final integration and physical activation separate; operator-owned production custody.",
+    "TRAE": "Proposed GEEP independent shadow lead; no app writes.",
+    "ABACUS": "Prior research only; not assigned.",
+    "GLM": "Proposed GNOMON prototype lead, no official scoring or GOLD; no app writes.",
+    "QWEN": "Proposed ANAGNORISIS independent shadow lead; no app writes.",
+    "MANUS": "Proposed KAIROS independent shadow lead; no app writes."
+  },
+  "status": {
+    "R52_2_1-20": "CLOSED_RESEARCH_INTERVAL_WITH_CARRYOVER",
+    "R53": "OPEN_RESEARCH_ISOLATED_ENGINEERING",
+    "VC63_G3600": "FAIL_WITH_EVIDENCE_23_OF_26",
+    "current_gates": "CP69_A_23_26_DIAGNOSTIC_B_FAIL_HISTORICAL_G3600_FAIL",
+    "candidate_next": "EXPECTED_VC64_VERIFY_ACTUAL_MAX_FIRST",
+    "physical": "NOT_AUTHORIZED",
+    "live_app": "UNTOUCHED",
+    "bodytwin_validated": "NO",
+    "calibration_adopt": "FALSE",
+    "CP63_public_runner": "PASS_SYNTHETIC_API35_KVM_31S_BOOT_30S_LIVENESS",
+    "CP63_private_workload": "NOT_ESTABLISHED",
+    "NEXUS_OMEGA_SECRETS": "SYNTHETIC_RESTORE_PASS_PRODUCTION_AND_PROVIDER_OUTAGE_NOT_RUN",
+    "GEEP": "SHADOW_QUARANTINE_PRESERVED",
+    "ANAGNORISIS": "SHADOW_NO_PROMOTION",
+    "KAIROS": "SHADOW_APPEND_ONLY_COUNTERPROBES_OPEN",
+    "GNOMON": "PROTOTYPE_95_TESTS_REPLAYED_4_COUNTEREXAMPLES_NO_SCORE_NO_GOLD",
+    "CP54": "OPEN_PRESERVED",
+    "CP64_partial": "ACCEPTED_HOST_AUTHORITY_GAP_NO_RUNTIME",
+    "CP65_local_lab": "G30_FAIL_TWICE_NO_QUALIFICATION",
+    "independent_host_replication": "NOT_RUN",
+    "CP66": "TARGETED_B1_B2_PASS_G30_NOT_RUN_RESOURCE_HOLD",
+    "CP67": "REPORTED_G30_PASS_CP47_3_OF_4_FULL_P2_OPEN_P3_P4_NOT_RUN",
+    "CP68": "PARTIAL_WITH_MATERIAL_PROGRESS_P2_SCOPED_P3_NOT_RUN",
+    "CP69": "ADJUDICATED_SHORT_B_FAIL_A_DIAGNOSTIC_P3_P4_NOT_RUN",
+    "BTRF": "V0_1_1_REPORTED_NEGATIVE_CONTROLS_MET_MATCHED_NOT_RUN",
+    "CP70": "PRIMARY_CAUSAL_OFFLOAD_REPAIR_PLUS_PERMANENT_PARALLEL_EVOLUTION"
+  },
+  "lessons": [
+    "CP69 A240 sealed, B240 failed with pending/loss; first sustained wait requires causal discrimination, no source attribution from single confounded pair.",
+    "Use cheap genuine admission/liveness and early abort before expensive 720k; preserve all 26 names and original thresholds; no unchanged retries.",
+    "Five named shadow lanes now evolve independently via evidence, bounded tests, public-safe compact receipts, independent AXIOM promotion, no primary gating.",
+    "BTRF 0.1.1 reported not independently replayed; GNOMON 95 tests independently replayed, four negative controls confirmed. No quality gain or score asserted."
+  ]
+}

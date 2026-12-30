@@ -1,0 +1,10 @@
+# Ω CP70 / R53.10.4 — universal START (one pinned order for all)
+Immutable evidence parent 61bc43e82d76b618fff1e563cf55cb58e43e3813. Use the commit containing this START, not moving branch contents.
+[Execution order](checkpoints/70_NEXUS_OMEGA_AXIOM_R53_10_4_MISTRAL_AND_PARALLEL_EVOLUTION_ORDER_20261230_R0.md) · [CP69 adjudication](checkpoints/CP69_R53_10_3_RETURN_ADJUDICATION_20261230_R0.md) · [five-lane parallel evolution protocol](experiments/learning/R53_FIVE_LANE_PARALLEL_EVOLUTION_PROTOCOL_V1.md) · [independent GNOMON review](experiments/gnomon/GNOMON_BENCH_C1_AXIOM_REVIEW_20261230.md) · [machine observation](experiments/gnomon/CP69_R53_10_3_AXIOM_OBSERVATION.json) · [anchor](checkpoints/CP70_R53_10_4_ORDER_ANCHOR.json).
+
+In research root (existing checkout of pinned commit):
+```bash
+python experiments/learning/validate_order_five_lanes.py --root . --anchor checkpoints/CP70_R53_10_4_ORDER_ANCHOR.json --expected-sha256 8ad08d03d352c38a1ee93f98a4e87b4d04cd268d75c88b4111db6be8eb533a3c --expected-parent 61bc43e82d76b618fff1e563cf55cb58e43e3813 --manifest experiments/wake_irp_v01_3/manifest_cp70.json --manifest-sha256 0ff5198086bec1b91cad811ff0f1b79967c98f688625dd6766a3155c68e735b5
+```
+Shared validator verifies the Mistral primary order and inherited five-lane contract, not external identity; no authority granted by validator. External leads read named lane authorization in protocol; optional WAKE role-specific only for actually supported roles. DEEPSEEK has no legacy WAKE identity; disclose and use pinned reference validation without claiming someone else's role. Same START, distinct worktree/receipt. MISTRAL primary app engineering and optional BTRF pilot; TRAE GEEP, QWEN ANAGNORISIS, MANUS KAIROS, GLM GNOMON prototype, DEEPSEEK BTRF independent research. Assignments proposed pending operator dispatch/actual provider availability. No provider start is implied. No main research wait on external shadow lanes. Do not copy raw data or source publicly. No physical/live/production actions. Return exactly as scoped, no false success.
+
