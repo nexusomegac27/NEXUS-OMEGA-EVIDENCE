@@ -1,0 +1,69 @@
+{
+  "schema": "nexus.wake.irp.v0.1",
+  "project": "NEXUS_OMEGA",
+  "checkpoint": "CP67/R53.10",
+  "parent": "8387df123604190ead836c29a293097a5c24b868",
+  "claim": "C1_DESCRIPTIVE_ONLY",
+  "refs": {
+    "charter": {
+      "path": "memory/AXIOM_IDENTITY_CONTINUITY_CHARTER_V1_20261225.md",
+      "bytes": 4085,
+      "sha256": "fad3b6d3d2e23cc08ccdc3b368dc3b3bb07b60bdcd8505626b8a47aa9171aa9d"
+    },
+    "order": {
+      "path": "checkpoints/67_NEXUS_OMEGA_AXIOM_R53_10_MISTRAL_RUNTIME_QUALIFICATION_ORDER_20261230_R0.md",
+      "bytes": 10878,
+      "sha256": "b8f076a2d03ff1c12edef61e2e33ac327af0ea54301845acc994a504dadcbc4b"
+    },
+    "adjudication": {
+      "path": "checkpoints/CP67_R53_9_ADJUDICATION_AND_RUNTIME_HANDOFF.md",
+      "bytes": 6537,
+      "sha256": "078a8f2add7d0bfe3780925a92212995a657b85cc47be95d599b04818dc038c3"
+    },
+    "index": {
+      "path": "memory/ARTIFACT_INDEX_R52_20_2_R3_V0.jsonl",
+      "bytes": 90347,
+      "sha256": "5cf2be224e53c74bed432c71a0eb8a243081da748ba18d10fade557616847f17"
+    }
+  },
+  "roles": {
+    "AXIOM": "Independent adjudication and synthesis; evaluator accountable.",
+    "MISTRAL": "Primary external research/candidate engineering; reuse CP66 controls, qualify existing isolated resource slot, one genuine G30 then conditional P2/P3/P4; no physical or production.",
+    "CURSOR": "Final integration and physical activation separate; operator-owned production custody.",
+    "TRAE": "Prior research only.",
+    "ABACUS": "Prior research only.",
+    "GLM": "Prior research only.",
+    "QWEN": "Prior research only.",
+    "MANUS": "Prior research only."
+  },
+  "status": {
+    "R52_2_1-20": "CLOSED_RESEARCH_INTERVAL_WITH_CARRYOVER",
+    "R53": "OPEN_RESEARCH_ISOLATED_ENGINEERING",
+    "VC63_G3600": "FAIL_WITH_EVIDENCE_23_OF_26",
+    "current_gates": "0_OF_26_CP66_TARGETED_PASS_G30_NOT_RUN",
+    "candidate_next": "EXPECTED_VC64_VERIFY_ACTUAL_MAX_FIRST",
+    "physical": "NOT_AUTHORIZED",
+    "live_app": "UNTOUCHED",
+    "bodytwin_validated": "NO",
+    "calibration_adopt": "FALSE",
+    "CP63_public_runner": "PASS_SYNTHETIC_API35_KVM_31S_BOOT_30S_LIVENESS",
+    "CP63_private_workload": "NOT_ESTABLISHED",
+    "NEXUS_OMEGA_SECRETS": "SYNTHETIC_RESTORE_PASS_PRODUCTION_AND_PROVIDER_OUTAGE_NOT_RUN",
+    "GEEP": "SHADOW_QUARANTINE",
+    "ANAGNORISIS": "SHADOW_NO_PROMOTION",
+    "KAIROS": "SHADOW_K1_K6_OPEN",
+    "GNOMON": "PUBLIC_RETROSPECTIVE_INDEPENDENT_NO_GOLD_NO_SCORE",
+    "CP54": "OPEN_PRESERVED",
+    "CP64_partial": "ACCEPTED_HOST_AUTHORITY_GAP_NO_RUNTIME",
+    "CP65_local_lab": "G30_FAIL_TWICE_NO_QUALIFICATION",
+    "independent_host_replication": "NOT_RUN",
+    "CP66": "TARGETED_B1_B2_PASS_G30_NOT_RUN_RESOURCE_HOLD",
+    "CP67": "CONDITIONAL_CONTROLLED_LOCAL_RUNTIME_ORDER"
+  },
+  "lessons": [
+    "CP66 targeted Android controls verify bounded no-clobber/lease and staged identity; no full route or power-loss proof. Preserve CP65 failures.",
+    "Negative STOP retained 57 live pending with INVALID_INCOMPLETE; no clean-seal claim. No redundant re-tests on exact unchanged bytes.",
+    "Owner release or verified distinct approved resource allocation; measured pressure/headroom, aggregate CPU alone not root cause/qualification. No foreign actions or paid compute.",
+    "Four lanes shadow; KAIROS exact detached predecessor, GNOMON independent no score/gold; no synthetic gate/promotion."
+  ]
+}

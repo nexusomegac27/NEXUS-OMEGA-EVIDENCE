@@ -1,0 +1,103 @@
+{
+  "schema": "nexus.gnomon.public_retrospective.v1",
+  "checkpoint": "CP67/R53.10",
+  "evaluates": "CP66/R53.9",
+  "evaluator": "AXIOM",
+  "evaluator_epoch": "CP67_V1",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "source_return": {
+    "id": "CP66_R53_9_SANITIZED_TERMINAL_RETURN",
+    "bytes": 29291,
+    "sha256": "5ddc1657a3f623153ea4a17b25713a5e7f661e76a158f9af73b8a7c98a203861"
+  },
+  "outer_delivery": {
+    "bytes": 62499,
+    "sha256": "98090f56d2a0884205fbc92c8b9d1bf275675eb9f191c8edcc5423e589009a26"
+  },
+  "stack": {
+    "id": "CP66_R53_9_AXIOM_ZIP_STACK",
+    "bytes": 31261,
+    "sha256": "dfe7171a01f9a3627565147c9ac14e9eab53a52e28665687bcbdf1c27a1eb7cb"
+  },
+  "checks": {
+    "three_crc": "PASS",
+    "inner_manifest": "30_OF_30_MATCH",
+    "stack_manifest": "4_OF_4_MATCH",
+    "duplicate_members_sidecars_receipt_verifier": "MATCH",
+    "cp66_anchor_and_wake_refs": "MATCH_25_RECORDS_23_DISTINCT",
+    "public_index": "56_ROWS_55_PREFIX_MATCH",
+    "canonical_tree": "e0a6fa35d25078e8381c505c0dac19e37a95045d",
+    "gate_names": "26_EXACT",
+    "private_source_binary_xml_reexecution": "NOT_RUN",
+    "attested_host_tests": 117,
+    "attested_android_logical_controls": 25,
+    "new_g30": 0,
+    "reported_packaging_checks": "38_OF_38_AND_15_OF_15_NOT_APP_TESTS"
+  },
+  "original_26_names": [
+    "tar_members_match_extracted",
+    "independent_pull_matches_tar",
+    "sqlite_integrity_check",
+    "session_selected_and_sealed_clean",
+    "sample_journal_counts",
+    "sample_journal_field_identity",
+    "accepted_disposition_identity",
+    "no_pending_or_unresolved",
+    "disposition_conservation",
+    "explicit_rejection_durable",
+    "publication_receipt",
+    "target_segment_and_envelope_present",
+    "segment_sample_identity",
+    "segment_boundaries_and_counts",
+    "independent_event_time_gap_le_50ms",
+    "envelope_structure_and_file_identity",
+    "envelope_raw_record_hash_identity",
+    "publication_package_and_local_seal",
+    "publication_package_segment_coverage",
+    "monotonic_deadline_to_seal_ok_le_120000ms",
+    "prefs_terminal_state",
+    "native_metrics_and_conservation",
+    "rotation_staging_finalized",
+    "instrumentation_junit_pass",
+    "device_process_terminated_after_test",
+    "no_post_seal_target_write_events"
+  ],
+  "original_26_names_sha256": "72bb6e8a0c6a77e8335b327e90d97f8989eb87922d48200de91e8a20cf7a88c6",
+  "historical_vc63_g3600": {
+    "state": "FAIL_WITH_EVIDENCE",
+    "passed_checks": 23,
+    "total_checks": 26,
+    "deadline_to_seal_ms": 243727.9849
+  },
+  "diagnostic_artifacts": [
+    {
+      "id": "CP66_COMPLETE_CANDIDATE_PATCH",
+      "bytes": 173552,
+      "sha256": "394e90aaa89a7344cdae04dfffbeb200cbdd8890ac775704dd2a22c58e9f3182"
+    },
+    {
+      "id": "CP66_FINAL_DIAGNOSTIC_APP_APK",
+      "bytes": 24116712,
+      "sha256": "f31050783f59f254178cf4cd231fe02d6799e2fa2a6e83089884e7ebec23057a"
+    },
+    {
+      "id": "CP66_FINAL_DIAGNOSTIC_TEST_APK",
+      "bytes": 758239,
+      "sha256": "ec3b27ecd51cf7bfa0418e42008b8f996e7a221969a71b15124939c211d0cad0"
+    }
+  ],
+  "material_caveats": [
+    "Targeted B1/B2 behavioral proof scope only; underlying APK/test XML/SQLite/helper outputs not delivered to AXIOM.",
+    "An adversarial STOP can retain 57 live-pending callbacks in INVALID_INCOMPLETE; correct refusal not a clean terminal seal.",
+    "Power-loss durability NOT_ESTABLISHED.",
+    "CPU series sampled under variable workload; CPU percent alone neither causal root nor idle slot proof.",
+    "G30, P2 residual controls, P3 route, P4 exact release candidate, independent replication NOT_RUN.",
+    "Registry census historical, not freshly observed. Initial historical CP65 APK missing; not mandatory for forward changed candidate."
+  ],
+  "operational_correction": "Do not infer low contention exclusively from aggregate CPU; preregister a bounded slot qualification with owner release or verified resource allocation and actual pressure/latency evidence, keep original oracle intact. Schedule using own runner completion events rather than LLM polling.",
+  "costs": null,
+  "score": null,
+  "gold_access": false,
+  "held_out": "NOT_RUN",
+  "promotion": false
+}
