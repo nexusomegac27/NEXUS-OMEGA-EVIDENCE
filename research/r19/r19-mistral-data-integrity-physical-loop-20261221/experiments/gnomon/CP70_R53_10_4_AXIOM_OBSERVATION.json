@@ -1,0 +1,843 @@
+{
+  "schema": "nexus.axiom.cp70.observation.v1",
+  "scope": "independent archive manifests/counts and synthetic Python execution only; app/runtime reports not raw re-executed",
+  "cp70_outer": {
+    "bytes": 40142,
+    "sha256": "e77afe39f410757e75dc1769f3c3ea7126f5c4537bb3fb13636a7a3461e8a1ff"
+  },
+  "cp70_stack": {
+    "bytes": 22007,
+    "sha256": "29b6b9e9c89e365d4198598d53e0b114ac17c7586713f5c4dbe377581cbb8183"
+  },
+  "cp70_inner": {
+    "bytes": 18272,
+    "sha256": "240f43f5356e14512681e80b39ae5de8039d87def3fe3723fa9dcee281eb336a"
+  },
+  "gnomon_outer": {
+    "bytes": 116474,
+    "sha256": "9d34e53506ba848000a2be5e7b7968f08066b570ee5cd411e7580aa357890e48"
+  },
+  "gnomon_r1": {
+    "bytes": 114277,
+    "sha256": "3c61f746baa1c33c126f5abffe4f7d24600cff460b2055bbef7c6fc9fbe197f8"
+  },
+  "abacus_outer": {
+    "bytes": 4650220,
+    "sha256": "8c091342959bdc974f770522f7097da70b505f6485e570f74f57f3fe158fb028"
+  },
+  "abacus_inner": {
+    "bytes": 31482,
+    "sha256": "45cef5bcb5c9e7e851f2885ebb7d2967b744c83d95e6c8c31f58f278b365283e"
+  },
+  "manifests": {
+    "cp70_stack": 4,
+    "cp70_inner": 20,
+    "gnomon_r1": 49,
+    "abacus_inner": 17
+  },
+  "crc": "PASS",
+  "gate_names_and_counts": "MATCH",
+  "source_identity": {
+    "schema": "CP70_SANITIZED_SOURCE_IDENTITY_V1",
+    "order_id": "R53:CP70:R53_10_4_ORDER",
+    "canonical_order_commit": "9961ab2fe6818d37c892598b9890dbdb0afc6055",
+    "evidence_parent_commit": "61bc43e82d76b618fff1e563cf55cb58e43e3813",
+    "source_base_commit": "3396899db57e64eb9719dfc86c1faf34c3093703",
+    "v1_trace": {
+      "source_manifest_sha256": "a81190372cf3a6f1cd24e3a4d8fbdc1ab1572f7209bd7da46d41c4d49ef50184",
+      "tracked_diff_binary_sha256": "a60c95c039b40a78c04eda8945eb98e39feb64cd5194932d4e6227b0df55d3c6",
+      "app": {
+        "bytes": 23769700,
+        "sha256": "bddc2e01653ff58f0a312ce6d57d34b54e2077dbfd19f767d8df7549dd4b5486"
+      },
+      "test": {
+        "bytes": 634181,
+        "sha256": "b078203e45dea96ff4181a3a2fd60887b476a784d896687346464cb9054ba2e4"
+      }
+    },
+    "v2_service_routed_observer": {
+      "source_manifest_sha256": "28b169c2d3c5cae9e982dbd86689ed3b19318877e163fa9dbe1ff8e1da0f2e92",
+      "tracked_diff_binary_sha256": "2e38e88dbd6dd53fa7d8481324a3d898026cf64e0cf14cfd6fa3e10fa26f88bf",
+      "app": {
+        "bytes": 24121567,
+        "sha256": "7e19d67c13d02361deb91a1a9d7c4209d474f24f663923106dc786486c356ee7"
+      },
+      "test": {
+        "bytes": 815172,
+        "sha256": "61448b1830a446f15050997c46d6880c7d1f15aafab0fd5d6065cfdc76c6d8cb"
+      }
+    },
+    "matched_control_identities": {
+      "baseline_app": {
+        "bytes": 23769700,
+        "sha256": "286c1bd2a1d0e4ea8ffd5bf8e073fa99dab7a7f8f361e6c727d1c8f5e3a426be"
+      },
+      "shared_test": {
+        "bytes": 814827,
+        "sha256": "1ebf20ecaa20fa5fa551ea54a003812b1b8b68b70204523e149e9d0c17518bc8"
+      },
+      "historical_failed_candidate_app": {
+        "bytes": 23769700,
+        "sha256": "bd53d4adcfeb18fa9ee53e37095c7ac53b09c493f5589ef49ffe22d7a0dc6215"
+      }
+    },
+    "host_tests": {
+      "v1": "13/13 PASS",
+      "v2": "15/15 PASS"
+    },
+    "source_push": false,
+    "merge": false,
+    "release": false,
+    "claim_promotion": false
+  },
+  "causal_analysis": {
+    "schema": "CP70_SANITIZED_CAUSAL_ANALYSIS_V1",
+    "order_id": "R53:CP70:R53_10_4_ORDER",
+    "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+    "hypotheses": {
+      "H5": {
+        "status": "NOT_DOMINANT_IN_V2_FIRST_WAIT",
+        "evidence": "Segment lock acquire maximum was 9 ms; the offload thread waited on the writer future."
+      },
+      "H6": {
+        "status": "SUPPORTED_DESCRIPTIVELY_NOT_ROOT_CAUSE_PROOF",
+        "evidence": "At the first sustained wait, the SQLite writer was in nativeExecute/endTransaction and the offload thread was in CompletableFuture.get through R52TransactionalWriter.commitBatch."
+      },
+      "H7": {
+        "status": "NOT_FULLY_EXCLUDED",
+        "evidence": "Order and emulator-state confounding remain; the V1 terminal failure is explained by a diagnostic direct-stop harness artifact."
+      }
+    },
+    "first_sustained_wait": {
+      "V1_B_watchdog_wait_ms": 5155,
+      "V2_watchdog_wait_ms": 5066,
+      "V2_first_threshold_wait_ms": 5010,
+      "V2_max_oldest_wait_ms": 6856,
+      "V2_sqlite_disposition_batch_max_ms": 497,
+      "V2_writer_job_execute_max_ms": 235,
+      "V2_offload_task_process_max_ms": 874,
+      "V2_segment_lock_acquire_max_ms": 9,
+      "clock_scope": "Trace elapsed values are monotonic diagnostic observations; wall-clock log timestamps are not an exclusive native-span oracle."
+    },
+    "harness_artifact": {
+      "V1_direct_engine_stop": true,
+      "V1_terminal_state": "RECOVERY_PENDING",
+      "V1_local_seal_count": 0,
+      "V2_observer_requests": 1,
+      "V2_seal_ok_observed": true,
+      "V2_final_state": "SEALED",
+      "V2_local_seal_count": 1,
+      "conclusion": "V1 B is not valid app repair evidence; V2 supports the harness-artifact explanation only."
+    },
+    "arraydeque_attribution": "NOT_ASSIGNED_AS_ROOT_CAUSE; method-level binary difference is not causal proof.",
+    "repair_gate": "No production repair promotion without a new authorized fail-before/pass-after candidate and affected P2/P3 evidence."
+  },
+  "attempts": {
+    "schema": "CP70_SANITIZED_ATTEMPT_REGISTER_V1",
+    "order_id": "R53:CP70:R53_10_4_ORDER",
+    "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+    "actual_tokens": null,
+    "paid_resources": false,
+    "remote_mutation": false,
+    "attempts": [
+      {
+        "id": "OFFLINE_INTAKE",
+        "status": "PASS",
+        "host_elapsed_ms": null,
+        "reason": "Anchor and five-lane validator passed; 26/26 gate names matched."
+      },
+      {
+        "id": "V1_HOST_TESTS",
+        "status": "PASS",
+        "host_elapsed_ms": null,
+        "reason": "13/13 targeted host tests passed."
+      },
+      {
+        "id": "G30_TRACE_V1",
+        "status": "PASS_SHORT_DESCRIPTIVE",
+        "host_elapsed_ms": 53672.0,
+        "committed_samples": 5998,
+        "reason": "Clean short trace control; no sustained wait and not P3."
+      },
+      {
+        "id": "MATCHED_A_120_V1",
+        "status": "PASS_SHORT_DESCRIPTIVE",
+        "host_elapsed_ms": 144141.0,
+        "committed_samples": 23994,
+        "reason": "Baseline sealed; short diagnostic only."
+      },
+      {
+        "id": "MATCHED_B_120_V1_DIRECT_STOP",
+        "status": "HARNESS_ARTIFACT_FAIL",
+        "host_elapsed_ms": 128875.0,
+        "committed_samples": 4287,
+        "reason": "Direct engine.stop bypassed service finalization; not valid app repair evidence."
+      },
+      {
+        "id": "V2_HOST_TESTS",
+        "status": "PASS",
+        "host_elapsed_ms": null,
+        "reason": "15/15 targeted host tests passed, including observer and independent mutant controls."
+      },
+      {
+        "id": "V2_PRE_RUN_RUNNER_ERROR",
+        "status": "HARNESS_ERROR_BEFORE_INSTRUMENTATION",
+        "host_elapsed_ms": null,
+        "reason": "String/Path runner bug; no device capture or budget-consuming run occurred."
+      },
+      {
+        "id": "V2_ALTERNATIVE_120",
+        "status": "PASS_HARNESS_ARTIFACT_CONFIRMED",
+        "host_elapsed_ms": 128109.0,
+        "committed_samples": 6315,
+        "reason": "Service-routed observer produced SEAL_OK and final SEALED; diagnostic only."
+      }
+    ],
+    "short_matched_sets": {
+      "used": 1,
+      "max": 1
+    },
+    "materially_distinct_alternatives": {
+      "used": 1,
+      "max": 1
+    },
+    "genuine_long_diagnostic_route": {
+      "status": "NOT_RUN"
+    },
+    "official_G3600": {
+      "status": "NOT_RUN",
+      "reason": "P3/P4 prerequisites are not met."
+    },
+    "historical_not_repeated": [
+      {
+        "id": "CP69_FULL_BASELINE",
+        "status": "EXCLUDED_UNCHANGED_RETRY"
+      },
+      {
+        "id": "CP69_FAILED_CANDIDATE",
+        "status": "EXCLUDED_UNCHANGED_RETRY"
+      },
+      {
+        "id": "CP67_G30",
+        "status": "HISTORICAL_PASS_NOT_REPEATED_UNCHANGED"
+      }
+    ]
+  },
+  "coverage": {
+    "schema": "CP70_SANITIZED_P2_P3_P4_COVERAGE_V1",
+    "order_id": "R53:CP70:R53_10_4_ORDER",
+    "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+    "P2": {
+      "targeted_host_tests": {
+        "v1": "13/13 PASS",
+        "v2": "15/15 PASS"
+      },
+      "affected_candidate_acceptance": "NOT_RUN",
+      "reason": "No validated production repair candidate; diagnostic observer routing is not a repair promotion."
+    },
+    "P3": {
+      "status": "NOT_RUN",
+      "required": "Genuine engine-origin 720000 accepted samples and complete native/service/oracle/termination evidence.",
+      "reason": "No eligible genuine 720000-sample route or validated repair candidate exists."
+    },
+    "P4": {
+      "status": "BLOCKED_NOT_RUN",
+      "reason": "Requires genuine P3 success, healthy reserve, affected P2 acceptance, and independent reproduction.",
+      "official_G3600": "NOT_RUN",
+      "physical_activation": "NOT_AUTHORIZED_NOT_RUN",
+      "independent_host_reproduction": "NOT_RUN"
+    },
+    "historical_evidence_preserved": {
+      "CP67_G30": "PASS_26_OF_26_NOT_REPEATED",
+      "CP55_G3600": "FAIL_23_OF_26_PRESERVED",
+      "CP69_SHORT_CONTROLS": "DESCRIPTIVE_ONLY_NOT_PROMOTED"
+    }
+  },
+  "controls": [
+    {
+      "label": "G30_TRACE_V1",
+      "classification": "DIAGNOSTIC_SHORT_ROUTE_NOT_P3",
+      "pass_count": 25,
+      "fail_count": 0,
+      "not_run_count": 1,
+      "checks": [
+        {
+          "name": "tar_members_match_extracted",
+          "status": "PASS"
+        },
+        {
+          "name": "independent_pull_matches_tar",
+          "status": "PASS"
+        },
+        {
+          "name": "sqlite_integrity_check",
+          "status": "PASS"
+        },
+        {
+          "name": "session_selected_and_sealed_clean",
+          "status": "PASS"
+        },
+        {
+          "name": "sample_journal_counts",
+          "status": "PASS"
+        },
+        {
+          "name": "sample_journal_field_identity",
+          "status": "PASS"
+        },
+        {
+          "name": "accepted_disposition_identity",
+          "status": "PASS"
+        },
+        {
+          "name": "no_pending_or_unresolved",
+          "status": "PASS"
+        },
+        {
+          "name": "disposition_conservation",
+          "status": "PASS"
+        },
+        {
+          "name": "explicit_rejection_durable",
+          "status": "PASS"
+        },
+        {
+          "name": "publication_receipt",
+          "status": "PASS"
+        },
+        {
+          "name": "target_segment_and_envelope_present",
+          "status": "PASS"
+        },
+        {
+          "name": "segment_sample_identity",
+          "status": "PASS"
+        },
+        {
+          "name": "segment_boundaries_and_counts",
+          "status": "PASS"
+        },
+        {
+          "name": "independent_event_time_gap_le_50ms",
+          "status": "PASS"
+        },
+        {
+          "name": "envelope_structure_and_file_identity",
+          "status": "PASS"
+        },
+        {
+          "name": "envelope_raw_record_hash_identity",
+          "status": "PASS"
+        },
+        {
+          "name": "publication_package_and_local_seal",
+          "status": "PASS"
+        },
+        {
+          "name": "publication_package_segment_coverage",
+          "status": "PASS"
+        },
+        {
+          "name": "monotonic_deadline_to_seal_ok_le_120000ms",
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "prefs_terminal_state",
+          "status": "PASS"
+        },
+        {
+          "name": "native_metrics_and_conservation",
+          "status": "PASS"
+        },
+        {
+          "name": "rotation_staging_finalized",
+          "status": "PASS"
+        },
+        {
+          "name": "instrumentation_junit_pass",
+          "status": "PASS"
+        },
+        {
+          "name": "device_process_terminated_after_test",
+          "status": "PASS"
+        },
+        {
+          "name": "no_post_seal_target_write_events",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "label": "MATCHED_A_120_V1",
+      "classification": "DIAGNOSTIC_SHORT_ROUTE_NOT_P3",
+      "pass_count": 23,
+      "fail_count": 0,
+      "not_run_count": 3,
+      "checks": [
+        {
+          "name": "tar_members_match_extracted",
+          "status": "PASS"
+        },
+        {
+          "name": "independent_pull_matches_tar",
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "sqlite_integrity_check",
+          "status": "PASS"
+        },
+        {
+          "name": "session_selected_and_sealed_clean",
+          "status": "PASS"
+        },
+        {
+          "name": "sample_journal_counts",
+          "status": "PASS"
+        },
+        {
+          "name": "sample_journal_field_identity",
+          "status": "PASS"
+        },
+        {
+          "name": "accepted_disposition_identity",
+          "status": "PASS"
+        },
+        {
+          "name": "no_pending_or_unresolved",
+          "status": "PASS"
+        },
+        {
+          "name": "disposition_conservation",
+          "status": "PASS"
+        },
+        {
+          "name": "explicit_rejection_durable",
+          "status": "PASS"
+        },
+        {
+          "name": "publication_receipt",
+          "status": "PASS"
+        },
+        {
+          "name": "target_segment_and_envelope_present",
+          "status": "PASS"
+        },
+        {
+          "name": "segment_sample_identity",
+          "status": "PASS"
+        },
+        {
+          "name": "segment_boundaries_and_counts",
+          "status": "PASS"
+        },
+        {
+          "name": "independent_event_time_gap_le_50ms",
+          "status": "PASS"
+        },
+        {
+          "name": "envelope_structure_and_file_identity",
+          "status": "PASS"
+        },
+        {
+          "name": "envelope_raw_record_hash_identity",
+          "status": "PASS"
+        },
+        {
+          "name": "publication_package_and_local_seal",
+          "status": "PASS"
+        },
+        {
+          "name": "publication_package_segment_coverage",
+          "status": "PASS"
+        },
+        {
+          "name": "monotonic_deadline_to_seal_ok_le_120000ms",
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "prefs_terminal_state",
+          "status": "PASS"
+        },
+        {
+          "name": "native_metrics_and_conservation",
+          "status": "PASS"
+        },
+        {
+          "name": "rotation_staging_finalized",
+          "status": "PASS"
+        },
+        {
+          "name": "instrumentation_junit_pass",
+          "status": "PASS"
+        },
+        {
+          "name": "device_process_terminated_after_test",
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "no_post_seal_target_write_events",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "label": "MATCHED_B_120_V1_DIRECT_STOP_HARNESS",
+      "classification": "HARNESS_ARTIFACT_NOT_APP_REPAIR_EVIDENCE",
+      "pass_count": 20,
+      "fail_count": 6,
+      "not_run_count": 0,
+      "checks": [
+        {
+          "name": "tar_members_match_extracted",
+          "status": "PASS"
+        },
+        {
+          "name": "independent_pull_matches_tar",
+          "status": "PASS"
+        },
+        {
+          "name": "sqlite_integrity_check",
+          "status": "PASS"
+        },
+        {
+          "name": "session_selected_and_sealed_clean",
+          "status": "PASS"
+        },
+        {
+          "name": "sample_journal_counts",
+          "status": "PASS"
+        },
+        {
+          "name": "sample_journal_field_identity",
+          "status": "PASS"
+        },
+        {
+          "name": "accepted_disposition_identity",
+          "status": "PASS"
+        },
+        {
+          "name": "no_pending_or_unresolved",
+          "status": "PASS"
+        },
+        {
+          "name": "disposition_conservation",
+          "status": "PASS"
+        },
+        {
+          "name": "explicit_rejection_durable",
+          "status": "PASS"
+        },
+        {
+          "name": "publication_receipt",
+          "status": "FAIL"
+        },
+        {
+          "name": "target_segment_and_envelope_present",
+          "status": "PASS"
+        },
+        {
+          "name": "segment_sample_identity",
+          "status": "PASS"
+        },
+        {
+          "name": "segment_boundaries_and_counts",
+          "status": "PASS"
+        },
+        {
+          "name": "independent_event_time_gap_le_50ms",
+          "status": "PASS"
+        },
+        {
+          "name": "envelope_structure_and_file_identity",
+          "status": "PASS"
+        },
+        {
+          "name": "envelope_raw_record_hash_identity",
+          "status": "PASS"
+        },
+        {
+          "name": "publication_package_and_local_seal",
+          "status": "FAIL"
+        },
+        {
+          "name": "publication_package_segment_coverage",
+          "status": "FAIL"
+        },
+        {
+          "name": "monotonic_deadline_to_seal_ok_le_120000ms",
+          "status": "FAIL"
+        },
+        {
+          "name": "prefs_terminal_state",
+          "status": "FAIL"
+        },
+        {
+          "name": "native_metrics_and_conservation",
+          "status": "PASS"
+        },
+        {
+          "name": "rotation_staging_finalized",
+          "status": "PASS"
+        },
+        {
+          "name": "instrumentation_junit_pass",
+          "status": "FAIL"
+        },
+        {
+          "name": "device_process_terminated_after_test",
+          "status": "PASS"
+        },
+        {
+          "name": "no_post_seal_target_write_events",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "label": "V2_ALTERNATIVE_120",
+      "classification": "DIAGNOSTIC_SHORT_ROUTE_NOT_P3",
+      "pass_count": 25,
+      "fail_count": 0,
+      "not_run_count": 1,
+      "checks": [
+        {
+          "name": "tar_members_match_extracted",
+          "status": "PASS"
+        },
+        {
+          "name": "independent_pull_matches_tar",
+          "status": "PASS"
+        },
+        {
+          "name": "sqlite_integrity_check",
+          "status": "PASS"
+        },
+        {
+          "name": "session_selected_and_sealed_clean",
+          "status": "PASS"
+        },
+        {
+          "name": "sample_journal_counts",
+          "status": "PASS"
+        },
+        {
+          "name": "sample_journal_field_identity",
+          "status": "PASS"
+        },
+        {
+          "name": "accepted_disposition_identity",
+          "status": "PASS"
+        },
+        {
+          "name": "no_pending_or_unresolved",
+          "status": "PASS"
+        },
+        {
+          "name": "disposition_conservation",
+          "status": "PASS"
+        },
+        {
+          "name": "explicit_rejection_durable",
+          "status": "PASS"
+        },
+        {
+          "name": "publication_receipt",
+          "status": "PASS"
+        },
+        {
+          "name": "target_segment_and_envelope_present",
+          "status": "PASS"
+        },
+        {
+          "name": "segment_sample_identity",
+          "status": "PASS"
+        },
+        {
+          "name": "segment_boundaries_and_counts",
+          "status": "PASS"
+        },
+        {
+          "name": "independent_event_time_gap_le_50ms",
+          "status": "PASS"
+        },
+        {
+          "name": "envelope_structure_and_file_identity",
+          "status": "PASS"
+        },
+        {
+          "name": "envelope_raw_record_hash_identity",
+          "status": "PASS"
+        },
+        {
+          "name": "publication_package_and_local_seal",
+          "status": "PASS"
+        },
+        {
+          "name": "publication_package_segment_coverage",
+          "status": "PASS"
+        },
+        {
+          "name": "monotonic_deadline_to_seal_ok_le_120000ms",
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "prefs_terminal_state",
+          "status": "PASS"
+        },
+        {
+          "name": "native_metrics_and_conservation",
+          "status": "PASS"
+        },
+        {
+          "name": "rotation_staging_finalized",
+          "status": "PASS"
+        },
+        {
+          "name": "instrumentation_junit_pass",
+          "status": "PASS"
+        },
+        {
+          "name": "device_process_terminated_after_test",
+          "status": "PASS"
+        },
+        {
+          "name": "no_post_seal_target_write_events",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "gnomon_suite": {
+    "actual": 121,
+    "failed": 0,
+    "seconds": 20.629,
+    "original_axiom_probes": {
+      "results": [
+        {
+          "expected": "HOLD: identical content/group cannot prove independence",
+          "id": "GN-N01",
+          "observed": {
+            "consistent": true,
+            "distinct_roots": 1,
+            "gate": 0,
+            "reports": 2,
+            "status": "HOLD",
+            "verdict": "CONSISTENT_BUT_UNVERIFIED"
+          },
+          "result": "NEGATIVE_CONTROL_PASSED"
+        },
+        {
+          "expected": "no commit of unacknowledged mutated payload",
+          "id": "GN-N02",
+          "observed": {
+            "ack_status": "COMMITTED",
+            "read": "before"
+          },
+          "result": "NEGATIVE_CONTROL_PASSED"
+        },
+        {
+          "expected": "untrusted purported certificate must not verify as certified",
+          "id": "GN-N03",
+          "observed": {
+            "modified_bounds_verification": "INVALID",
+            "original": "HOLD"
+          },
+          "result": "NEGATIVE_CONTROL_PASSED"
+        },
+        {
+          "expected": "insufficient/empty deployment window must not return MATCH",
+          "id": "GN-N04",
+          "observed": {
+            "status": "UNKNOWN"
+          },
+          "result": "NEGATIVE_CONTROL_PASSED"
+        }
+      ],
+      "scope": "SYNTHETIC_PROTOTYPE_ONLY"
+    },
+    "new_counterexamples": [
+      {
+        "counterexample": true,
+        "expected": "incomplete, self-asserted roots cannot corroborate",
+        "id": "GN-R1-N01",
+        "observed": {
+          "consistent": true,
+          "distinct_roots": 2,
+          "gate": 1,
+          "reports": 2,
+          "status": "CORROBORATED",
+          "verdict": "CORROBORATED"
+        }
+      },
+      {
+        "counterexample": true,
+        "expected": "cannot certify a declared group universe after deleting a failing group",
+        "id": "GN-R1-N02",
+        "observed": {
+          "after_removing_bad": "CERTIFIED",
+          "original": "HOLD"
+        }
+      },
+      {
+        "counterexample": true,
+        "expected": "assess absent expected group A; disappearance beyond detection radius not nominal",
+        "id": "GN-R1-N03",
+        "observed": {
+          "assessable": true,
+          "delta": 0.01,
+          "flagged": {},
+          "min_window": 50,
+          "missing_group_calibration_share": 0.4,
+          "n_window": 120,
+          "shifted": false
+        }
+      },
+      {
+        "counterexample": true,
+        "expected": "nonfinite statistic is invalid",
+        "id": "GN-R1-N04",
+        "observed": {
+          "actual": "CERTIFIED"
+        }
+      }
+    ],
+    "reported_rows": 120,
+    "tests_reported": 121,
+    "promotion": false
+  },
+  "btrf": {
+    "schema": "CP70_SANITIZED_BTRF_EVIDENCE_V1",
+    "order_id": "R53:CP70:R53_10_4_ORDER",
+    "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+    "prototype_v0_1_1": {
+      "source_manifest_sha256": "bfdb9b429d788d7f92ec1c2856e206b2ba031f17a00a025c43318080bf95d5b9",
+      "patch_sha256": "a0644f3d5c54149baaaab4a2c77484f3cd93c87c9be861d7587cc57c9f749d90",
+      "tests": "89 passed",
+      "bounded_exploration": "3885 runs, 0 invariant violations",
+      "axiom_negative_controls": "N01-N04 required_met=true",
+      "TLC": "NOT_RUN_MISSING_JAR"
+    },
+    "original_v0_1_0_validation": {
+      "tests": "78 passed",
+      "bounded_exploration": "3885 runs, 0 invariant violations"
+    },
+    "matched_study": {
+      "study_id": "CP69_MISTRAL_BTRF_MATCHED_REPAIR_QUALITY_V1",
+      "status": "INCONCLUSIVE_NOT_RUN",
+      "tokens_observed": null,
+      "paired_delta": null,
+      "reason": "No independent fresh answer-leakage-controlled contexts; no quality or cost claim."
+    },
+    "lane_disposition": "SHADOW_REPAIR_ENGINEERING_VERSIONED_NO_APP_DEPENDENCY",
+    "promotion": false
+  },
+  "abacus": {
+    "scope": "CP69+C1 predecessor only; not R1 or CP70 Android",
+    "reported_windows_tests_after_local_patch": "95/95",
+    "reported_TLC": "clean 45 distinct; both mutants violated invariant at 19",
+    "coverage_inequality_correction": "REJECT_ABACUS_REVERSAL: LCB <= true mean is correct",
+    "gate_pass_claim_correction": "CP69 B disposition_conservation and native_metrics_and_conservation both FAIL",
+    "counts": "counter arithmetic requires source-bound type/multiplicity/overlap; not assertion of disjoint counters"
+  },
+  "disposition": "CP70_PARTIAL_H6_DESCRIPTIVE_TARGETED_REPAIR; GNOMON_R1_ORIGINAL_4_CLOSED_NEW_4_OPEN_SHADOW"
+}
