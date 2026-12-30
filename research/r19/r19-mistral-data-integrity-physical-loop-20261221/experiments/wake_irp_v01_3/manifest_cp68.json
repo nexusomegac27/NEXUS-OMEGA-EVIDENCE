@@ -1,0 +1,70 @@
+{
+  "schema": "nexus.wake.irp.v0.1",
+  "project": "NEXUS_OMEGA",
+  "checkpoint": "CP68/R53.10.2",
+  "parent": "e81aa6b60ce6c3f16b160a86e9de6138105d2262",
+  "claim": "C1_DESCRIPTIVE_ONLY",
+  "refs": {
+    "charter": {
+      "path": "memory/AXIOM_IDENTITY_CONTINUITY_CHARTER_V1_20261225.md",
+      "bytes": 4085,
+      "sha256": "fad3b6d3d2e23cc08ccdc3b368dc3b3bb07b60bdcd8505626b8a47aa9171aa9d"
+    },
+    "order": {
+      "path": "checkpoints/68_NEXUS_OMEGA_AXIOM_R53_10_2_MISTRAL_CP47_P2_P3_CLOSURE_ORDER_20261230_R0.md",
+      "bytes": 18922,
+      "sha256": "67196cebb93e0a02cc5bdd12eec6fe5b9fe990574e17b6fd783c962e45be5ade"
+    },
+    "adjudication": {
+      "path": "checkpoints/CP67_R53_10_RETURN_ADJUDICATION_20261230_R0.md",
+      "bytes": 6197,
+      "sha256": "d1893da3e162fc84a88e364882e471fcbb43bcc889df656421b6e17eb603814d"
+    },
+    "index": {
+      "path": "memory/ARTIFACT_INDEX_R52_20_2_R3_V0.jsonl",
+      "bytes": 94083,
+      "sha256": "f2367f13cc02372c3bd6e57e2a3a06d69dd65533990b21c696feda206fb972b7"
+    }
+  },
+  "roles": {
+    "AXIOM": "Independent adjudication and synthesis; evaluator accountable.",
+    "MISTRAL": "Primary external research/candidate engineering; targeted CP47 source/test correction and CP67 reconciliation then P2/P3 and conditional P4; no physical or production.",
+    "CURSOR": "Final integration and physical activation separate; operator-owned production custody.",
+    "TRAE": "Prior research only.",
+    "ABACUS": "Prior research only.",
+    "GLM": "Prior research only.",
+    "QWEN": "Prior research only.",
+    "MANUS": "Prior research only."
+  },
+  "status": {
+    "R52_2_1-20": "CLOSED_RESEARCH_INTERVAL_WITH_CARRYOVER",
+    "R53": "OPEN_RESEARCH_ISOLATED_ENGINEERING",
+    "VC63_G3600": "FAIL_WITH_EVIDENCE_23_OF_26",
+    "current_gates": "CP67_REPORTED_G30_PASS_26_OF_26_WITH_ACCOUNTING_CAVEATS",
+    "candidate_next": "EXPECTED_VC64_VERIFY_ACTUAL_MAX_FIRST",
+    "physical": "NOT_AUTHORIZED",
+    "live_app": "UNTOUCHED",
+    "bodytwin_validated": "NO",
+    "calibration_adopt": "FALSE",
+    "CP63_public_runner": "PASS_SYNTHETIC_API35_KVM_31S_BOOT_30S_LIVENESS",
+    "CP63_private_workload": "NOT_ESTABLISHED",
+    "NEXUS_OMEGA_SECRETS": "SYNTHETIC_RESTORE_PASS_PRODUCTION_AND_PROVIDER_OUTAGE_NOT_RUN",
+    "GEEP": "SHADOW_QUARANTINE",
+    "ANAGNORISIS": "SHADOW_NO_PROMOTION",
+    "KAIROS": "SHADOW_K1_K6_OPEN",
+    "GNOMON": "PUBLIC_RETROSPECTIVE_INDEPENDENT_NO_GOLD_NO_SCORE",
+    "CP54": "OPEN_PRESERVED",
+    "CP64_partial": "ACCEPTED_HOST_AUTHORITY_GAP_NO_RUNTIME",
+    "CP65_local_lab": "G30_FAIL_TWICE_NO_QUALIFICATION",
+    "independent_host_replication": "NOT_RUN",
+    "CP66": "TARGETED_B1_B2_PASS_G30_NOT_RUN_RESOURCE_HOLD",
+    "CP67": "REPORTED_G30_PASS_CP47_3_OF_4_FULL_P2_OPEN_P3_P4_NOT_RUN",
+    "CP68": "R53_10_2_CONDITIONAL_CP47_P2_P3_P4_EXECUTION_ORDER"
+  },
+  "lessons": [
+    "Preserve exact CP66/CP67 binary/source and G30 proof; CP47 typed SEALED_WRITE_REFUSED vs assertFalse needs real contract/caller/no-write proof, not suppression.",
+    "Reconcile 6016 rows vs 6015 callback count; event max10ms vs gyro arrival55.7229ms requires metric contract, not relaxed threshold.",
+    "Existing resource allocation worked; refresh bounded actual eligibility, no unowned/physical/paid actions. P2 closure then measured genuine 720k P3 and conditional P4.",
+    "Four lanes shadow; KAIROS detached previous return and time domains; GNOMON independent no gold or score; no redundant builds or tests."
+  ]
+}
