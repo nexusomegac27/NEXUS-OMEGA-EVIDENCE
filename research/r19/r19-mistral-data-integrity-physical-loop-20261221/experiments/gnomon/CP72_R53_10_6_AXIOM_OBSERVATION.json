@@ -1,0 +1,288 @@
+{
+  "schema": "CP72_AXIOM_OBSERVATION_V1",
+  "claim": "C1_DESCRIPTIVE_ONLY",
+  "status": "PARTIAL_WITH_MATERIAL_NEGATIVE_EVIDENCE",
+  "archive_verification": {
+    "outer": {
+      "bytes": 12492,
+      "sha256": "062e1d2d74b03aa0774fc2c0c6677a445a598709c55d52cd7b28fb6ca50ec675"
+    },
+    "inner": {
+      "bytes": 10009,
+      "sha256": "7d442a2afe9c6cab209126226f5d01d10f1ef94d190327b1cac9a158bc156441"
+    },
+    "manifest_payloads": "4/4 inner and 4/4 outer",
+    "crc": "PASS_BOTH",
+    "duplicate_inner": "BYTE_IDENTICAL",
+    "delivery_verifier": {
+      "bytes": 6203,
+      "sha256": "62edb1d50db05db6b50221efc04c0bb2ad96d112e830d0595036c06dc69f158b"
+    },
+    "receipt_summary": {
+      "bytes": 1486,
+      "sha256": "0fe600e971cc4595e71a92c05c7bba06d3f8432bc804ad994192748df062f8f7"
+    },
+    "machine_summary_consistent": true,
+    "machine_check_counts": {
+      "DIAGNOSTIC_ONLY": 2,
+      "EXPECTED_CONTROL_FAIL": 2,
+      "FAIL": 6,
+      "NOT_RUN": 7,
+      "PASS": 4
+    },
+    "scope": "AXIOM recomputed archive identities and consistency; raw materials not supplied; detailed per-arm original 26 checks not delivered",
+    "lf_sidecar": "TEXT_MARKER_NOT_DETACHED_SHA256"
+  },
+  "intake": {
+    "state": "ORDER_ANCHOR_VALID_FIVE_LANES",
+    "prefix": "MATCH",
+    "gate_names": "26/26_MATCH",
+    "index_rows": 64,
+    "additional_refs": 32,
+    "identity_authenticated": false
+  },
+  "initial_A": {
+    "classification": "HARNESS_INVALID_DIAGNOSTIC",
+    "state": "SEALED",
+    "observed_duration_ms": 120000,
+    "monotonic_deadline_to_seal_ok_ms": 16233.6387,
+    "reconciliation": {
+      "pass": 25,
+      "fail": 1,
+      "not_run": 0
+    },
+    "artifacts": {
+      "route": {
+        "id": "initial_A_route",
+        "bytes": 200992,
+        "sha256": "f104364b0c7d3d634ccfa4e7233001406ded4048f79e6cc435e6ff7faac99e20"
+      },
+      "runner": {
+        "id": "initial_A_runner",
+        "bytes": 4712,
+        "sha256": "3c16c0db8960cc273ac265c563d47558d1b375337d60020285c67fe4cca9f8eb"
+      },
+      "reconciliation": {
+        "id": "initial_A_reconciliation",
+        "bytes": 13681,
+        "sha256": "2d6ffeabb0829afb2a7617721eefe4af95ac602f257499986ee3ba9f68d0c633"
+      }
+    }
+  },
+  "corrected_A": {
+    "classification": "FAIL_RECOVERY_PENDING_RESOURCE_CONFOUNDED",
+    "state": "RECOVERY_PENDING",
+    "seal_event": "SEAL_FAIL",
+    "observed_duration_ms": 120000,
+    "monotonic_deadline_to_seal_ok_ms": null,
+    "selected_metrics": {
+      "callback_received": 24018,
+      "deadline_accepted": 1472,
+      "sqlite_committed": 1472,
+      "stopped_before_admission": 18795,
+      "callback_unresolved_offload": 3139,
+      "offload_rejected": 1091,
+      "offload_backpressure_runs": 1092,
+      "pending_offload_current": 612,
+      "pending_at_stop": 2660,
+      "drain_timed_out": 1,
+      "rejection_queue_overflow": 14822,
+      "durable_rejection_evidence_missing": 14823,
+      "callback_conservation_gap": 612,
+      "writer_batch_count": 107,
+      "batch_reservation_batches": 107,
+      "sqlite_commit_batches": 23,
+      "writer_queue_high_water": 1
+    },
+    "reconciliation": {
+      "pass": 7,
+      "fail": 17,
+      "not_run": 2,
+      "samples": 1472,
+      "pending": 612,
+      "unresolved": 1090
+    },
+    "resources": {
+      "samples": 31,
+      "cpu_max_percent": 100.0,
+      "cpu_mean_percent": 40.997,
+      "available_physical_min_mb": 8467.7,
+      "disk_free_min_gb": 44.254
+    },
+    "artifacts": {
+      "route": {
+        "id": "corrected_A_route",
+        "bytes": 21944,
+        "sha256": "eb1a1b9f0bac0765fe076e882329f434307d7b52d1c02261b1464cdbd775fc3e"
+      },
+      "runner": {
+        "id": "corrected_A_runner",
+        "bytes": 4784,
+        "sha256": "cf7980540d804008f2221601dc9679c4eab8449f1419e87f0dc1f4c351f18a25"
+      },
+      "logcat": {
+        "id": "corrected_A_logcat",
+        "bytes": 1781076,
+        "sha256": "e6a85ffd8e4062e9ff7e36c20bff9b408fbd042dabb4b18b4aee2b07a7ff306a"
+      },
+      "resources": {
+        "id": "corrected_A_resources",
+        "bytes": 19012,
+        "sha256": "9ff2d1af9f8350e16a7e0b04c8435b9978eae9d54e69713b814b4307c0349c99"
+      },
+      "reconciliation": {
+        "id": "corrected_A_reconciliation",
+        "bytes": 12512,
+        "sha256": "614fe692a31a151a879cf41552aa1971fdf3c6e8ee7caf8a67e6c24a3d990d63"
+      },
+      "probe_analysis": {
+        "id": "corrected_A_probe_analysis",
+        "bytes": 26552,
+        "sha256": "20be8a5b66f5a04185633cbfef557e0d50553f5fded1b916ffb23fe76d77b4ca"
+      }
+    }
+  },
+  "probe_summary": {
+    "selection_samples": 107,
+    "queue_before_max": 1755,
+    "queue_after_max": 1692,
+    "oldest_age_max_ms": 12411,
+    "exit_cap_reached": 18
+  },
+  "host_tests": {
+    "tests": 53,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "source_bindings": {
+    "schema": "CP72_SOURCE_BINDINGS_V1",
+    "order_id": "R53:CP72:R53_10_6_ORDER",
+    "source_diff": {
+      "bytes": 35296,
+      "sha256": "993375da3b9236b5b6e395a181238c29a45ab5030b94cc65b8cc36ee4c84438b"
+    },
+    "source_manifest_sha256": "c55a005ed4c6b4c95720f17556c45fc547d27c9b89ba669376075fc054ebb4a8",
+    "host_receipt": {
+      "id": "B_host_receipt",
+      "bytes": 3504,
+      "sha256": "c26e2a7c26312dcbce83ac2116881ac333578b14c3d024b10a6a9d0a868d06d5"
+    },
+    "control_identities_sha256": "3ad4aa2139f677bcd7797745a90f73500aa8ad68ddb365de19cb29af3e41cfff",
+    "private_evidence_index_sha256": "994eb15a63e25274fdedf10f19420e9fa8a683c5b28ec23e327ef61493ff5f5f",
+    "binary_identities": {
+      "arm_order": [
+        "A_CORRECTED_BASELINE",
+        "B_COMBINED_ADMISSION_PROOF"
+      ],
+      "shared_test_apk_sha256": "f4b9c87ffac436cc4ad87c356bd1839f7b245e5ecf51bb2df037e0438b302e53",
+      "android_test_source_sha256": "f6ed9199f5a044885cde894d75447c854c0541a1fd5c83e609ce3e2a83365a85",
+      "probe_source_sha256": "a1da7e4ebeb46f35ae27574c7d8b22e0cad073712f038e9a7c49456d38ffa283",
+      "arms": {
+        "A_CORRECTED_BASELINE": {
+          "app": {
+            "id": "A_app",
+            "bytes": 23753316,
+            "sha256": "b08e045719299e2e708ae946ab7250f08bd09ca8aaeeefd9ff520d286c594cbe",
+            "dex_markers": {
+              "R52Cp72OffloadProbe": true,
+              "deadlineToSealOkMs": true,
+              "callbackAdmissionProof": false,
+              "R52Cp72Matched120InstrumentedTest": false,
+              "cp72_matched_route.json": false
+            }
+          },
+          "test": {
+            "id": "shared_test",
+            "bytes": 603529,
+            "sha256": "f4b9c87ffac436cc4ad87c356bd1839f7b245e5ecf51bb2df037e0438b302e53",
+            "dex_markers": {
+              "R52Cp72OffloadProbe": true,
+              "deadlineToSealOkMs": true,
+              "callbackAdmissionProof": false,
+              "R52Cp72Matched120InstrumentedTest": true,
+              "cp72_matched_route.json": true
+            }
+          },
+          "production_repair": "none; CP71 C1 plus CP72 diagnostics and corrected harness"
+        },
+        "B_COMBINED_ADMISSION_PROOF": {
+          "app": {
+            "id": "B_app",
+            "bytes": 24104401,
+            "sha256": "b6f81607221be188997855b79dae418ed4201b7fd16b5b53dba919d0428189b7",
+            "dex_markers": {
+              "R52Cp72OffloadProbe": true,
+              "deadlineToSealOkMs": true,
+              "callbackAdmissionProof": true,
+              "R52Cp72Matched120InstrumentedTest": false,
+              "cp72_matched_route.json": false
+            }
+          },
+          "test": {
+            "id": "shared_test",
+            "bytes": 603529,
+            "sha256": "f4b9c87ffac436cc4ad87c356bd1839f7b245e5ecf51bb2df037e0438b302e53",
+            "dex_markers": {
+              "R52Cp72OffloadProbe": true,
+              "deadlineToSealOkMs": true,
+              "callbackAdmissionProof": false,
+              "R52Cp72Matched120InstrumentedTest": true,
+              "cp72_matched_route.json": true
+            }
+          },
+          "production_repair": "combined admission proof in one Android SQLite transaction"
+        }
+      }
+    },
+    "note": "Hashes and opaque artifact IDs only; raw evidence, locator map and source capsule are private."
+  },
+  "B_device": "NOT_RUN",
+  "matched_pair": "NOT_QUALIFIED",
+  "independent_counter_arithmetic": {
+    "received": 24018,
+    "accepted_committed": 1472,
+    "stopped_before_admission": 18795,
+    "unresolved_offload": 3139,
+    "arithmetic_remainder": 612,
+    "caveat": "Do not add overlapping/subset rejection metrics to conservation or infer cause of gap."
+  },
+  "failures": [
+    "initial A harness Boolean/String exception",
+    "corrected A SEAL_FAIL/RECOVERY_PENDING",
+    "corrected A OFFLOAD_QUEUE_FULL and drain timeout",
+    "corrected A resource admission CPU max 100 percent",
+    "full host suite has one pre-existing HEAD ledger failure"
+  ],
+  "not_run": [
+    "B device run",
+    "valid matched A/B pair",
+    "G600 real rotation",
+    "genuine 720000-sample P3",
+    "P4/API33/independent host reproduction",
+    "official G3600",
+    "all external shadow lane returns"
+  ],
+  "lanes": {
+    "GEEP": {
+      "disposition": "SHADOW_QUARANTINE_PRESERVED",
+      "result": "NOT_RUN"
+    },
+    "ANAGNORISIS": {
+      "disposition": "SHADOW_NO_PROMOTION",
+      "result": "NOT_RUN"
+    },
+    "KAIROS": {
+      "disposition": "SHADOW_APPEND_ONLY",
+      "result": "NOT_RUN"
+    },
+    "GNOMON": {
+      "disposition": "AXIOM_INDEPENDENT_NO_SELF_SCORE_NO_GOLD",
+      "result": "NOT_RUN"
+    },
+    "BTRF": {
+      "disposition": "SHADOW_REPAIR_ENGINEERING_VERSIONED_NO_APP_DEPENDENCY",
+      "result": "INCONCLUSIVE_NOT_RUN"
+    }
+  }
+}
