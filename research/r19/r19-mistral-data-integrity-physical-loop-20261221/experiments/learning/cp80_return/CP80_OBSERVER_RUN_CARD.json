@@ -1,0 +1,132 @@
+{
+  "schema": "CP80_OBSERVER_RUN_CARD_V1",
+  "scope": "HOST_PREPARATION_ONLY_NO_DEVICE_CAPTURE_NO_INSTALL_NO_CANDIDATE_BUILD",
+  "candidate": {
+    "package_id": "com.nexusomega.maps.oppoqualr2",
+    "version_code": 67,
+    "apk_sha256": "162fc9c573b665d54be58eb54b328e90e8a745c19835753a637676b7ccaa8d81",
+    "source_manifest_sha256": "16617c2bc298f3e54e4a390e810b4f2dff770a1a63b3ebb3ccae383ad5ccca61"
+  },
+  "source_refs": [
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/SmtTimerActivity.kt",
+      "sha256": "42cab7e6b07ca5a4d043fa6bf3f579045da0ec30a8453122668ae4415b507ade",
+      "anchor": "onCreate@49"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuLaunchActivity.kt",
+      "sha256": "5351ec6a644a0367c77bbd83804dd112392d38e8433aeca59c21aae7992f4989",
+      "anchor": "onCreate@16"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuBootstrap.kt",
+      "sha256": "ee17572c2bdb669985e1f0f90d3fbcb4184b6e8d1d6914e3a071e7d9d158d3dc",
+      "anchor": "startLocalCapture@39"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuForegroundService.kt",
+      "sha256": "68441e9e10a7575838831eaf5586b0842b56f6f4a147f4147173e29357b57978",
+      "anchor": "startLocalOnly@188"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuCaptureEngine.kt",
+      "sha256": "cbcd96dfb377ac3b09b27070480142b55f0f1f8b095d226e0860e9098814874c",
+      "anchor": "captureCallbackHandler@892"
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "A_CONTROLLED_INSTRUMENTATION_LIFECYCLE",
+      "status": "NOT_IMPLEMENTED_NOT_AUTHORIZED",
+      "description": "One controlled runner owns start, capture, deadline/stop and quiescence.",
+      "source_observation": "Android am instrument startup can stop the already running target activity; CP79 observer 1 demonstrated the conflict.",
+      "required_future_evidence": "New explicitly authorized runner/build, real JUnit XML, target readback and normal runner termination.",
+      "physical_execution": "NOT_RUN"
+    },
+    {
+      "id": "B_NORMAL_UI_PLUS_NON_INVASIVE_OBSERVER",
+      "status": "HOST_MODEL_PREFERRED_FOR_PREPARATION",
+      "description": "Normal app UI starts the existing local capture; a separate observer only reads independent runtime evidence.",
+      "source_observation": "SmtTimerActivity calls startLocalCapture with AUTOMATIC_RETRY=NO; launch and timer components are non-exported.",
+      "required_future_evidence": "Foreground/destination/profile preflight, owner acquisition, session nonce, capture-start receipt, independent service/sensor/writer/quiescence witnesses.",
+      "physical_execution": "NOT_RUN"
+    }
+  ],
+  "preflight": {
+    "exact_package": "com.nexusomega.maps.oppoqualr2",
+    "foreground_activity": "com.nexusomega.maps.sensor.SmtTimerActivity",
+    "user_id": 0,
+    "notification_shade_closed": true,
+    "owner_acquisition_required": true,
+    "session_nonce_required": true,
+    "capture_start_receipt_deadline_ms": 5000,
+    "deadline_scope": "LAB_ONLY_PROSPECTIVE_PARAMETER_NOT_PHYSICAL_GATE",
+    "failure_action": "TERMINAL_FAIL_WITHOUT_TAP_OR_RETRY"
+  },
+  "oracle": {
+    "original_26_names_sha256": "72bb6e8a0c6a77e8335b327e90d97f8989eb87922d48200de91e8a20cf7a88c6",
+    "max_event_gap_ms": 50,
+    "native_deadline_to_seal_ok_ms": 120000,
+    "engineering_reserve_target_ms": 96000,
+    "runner_termination_separate_from_resident_pid": true,
+    "physical_counterpart_required": true,
+    "no_artificial_seal": true
+  },
+  "profiles": [
+    {
+      "seconds": 30,
+      "status": "NOT_RUN",
+      "reason": "NEW_EXPLICIT_PHYSICAL_AUTHORIZATION_REQUIRED",
+      "official_3600": false
+    },
+    {
+      "seconds": 120,
+      "status": "NOT_RUN",
+      "reason": "NEW_EXPLICIT_PHYSICAL_AUTHORIZATION_REQUIRED",
+      "official_3600": false
+    },
+    {
+      "seconds": 600,
+      "status": "NOT_RUN",
+      "reason": "NEW_EXPLICIT_PHYSICAL_AUTHORIZATION_REQUIRED",
+      "official_3600": false
+    },
+    {
+      "seconds": 3600,
+      "status": "NOT_RUN",
+      "reason": "NEW_EXPLICIT_PHYSICAL_AUTHORIZATION_REQUIRED",
+      "official_3600": false
+    }
+  ],
+  "execution": {
+    "device_capture": false,
+    "install": false,
+    "candidate_build": false,
+    "tap_retry": false,
+    "physical_authorization_required": true,
+    "stop_on_failure": true
+  },
+  "host_tests": {
+    "receipt": "CP80_OBSERVER_HOST_TEST_RECEIPT.json",
+    "tests_requested": 10,
+    "tests_actual": 10,
+    "tests_passed": 10,
+    "tests_failed": 0,
+    "scope": "HOST_PYTHON_SYNTHETIC_FIXTURE_NOT_ANDROID_JUNIT_NOT_DEVICE_PROOF",
+    "android_junit_xml": false,
+    "receipt_sha256": "5222a9294098be45bee5d9931d3db20753437f9864830a48f94b0953d227316c"
+  },
+  "negative_controls": [
+    "INSTRUMENTATION_START_TARGET_CONFLICT",
+    "NOTIFICATION_SHADE_FOCUS",
+    "WRONG_PACKAGE",
+    "WRONG_USER_PROFILE",
+    "CAPTURE_START_TIMEOUT",
+    "SESSION_NONCE_MISMATCH",
+    "EXPECTED_EXACTLY_ONE_TAP",
+    "RUNNER_OR_OWNER_QUIESCENCE_NOT_PROVEN",
+    "LADDER_STOP_ON_FAILURE"
+  ],
+  "physical_qualification": false,
+  "next_action": "AXIOM review of host model; any physical execution requires a separate explicit bounded authorization."
+}

@@ -1,0 +1,458 @@
+{
+  "schema": "CP80_DEVICE_GATE_MATRIX_NOT_RUN_V1",
+  "original_26_names": [
+    "tar_members_match_extracted",
+    "independent_pull_matches_tar",
+    "sqlite_integrity_check",
+    "session_selected_and_sealed_clean",
+    "sample_journal_counts",
+    "sample_journal_field_identity",
+    "accepted_disposition_identity",
+    "no_pending_or_unresolved",
+    "disposition_conservation",
+    "explicit_rejection_durable",
+    "publication_receipt",
+    "target_segment_and_envelope_present",
+    "segment_sample_identity",
+    "segment_boundaries_and_counts",
+    "independent_event_time_gap_le_50ms",
+    "envelope_structure_and_file_identity",
+    "envelope_raw_record_hash_identity",
+    "publication_package_and_local_seal",
+    "publication_package_segment_coverage",
+    "monotonic_deadline_to_seal_ok_le_120000ms",
+    "prefs_terminal_state",
+    "native_metrics_and_conservation",
+    "rotation_staging_finalized",
+    "instrumentation_junit_pass",
+    "device_process_terminated_after_test",
+    "no_post_seal_target_write_events"
+  ],
+  "original_26_names_sha256": "72bb6e8a0c6a77e8335b327e90d97f8989eb87922d48200de91e8a20cf7a88c6",
+  "original_gate_definitions": [
+    {
+      "order": 1,
+      "name": "tar_members_match_extracted",
+      "predicate": "TAR regular-file member set equals fresh inventory; no missing sidecars"
+    },
+    {
+      "order": 2,
+      "name": "independent_pull_matches_tar",
+      "predicate": "Every TAR member equals independent direct sandbox read in bytes and SHA-256"
+    },
+    {
+      "order": 3,
+      "name": "sqlite_integrity_check",
+      "predicate": "integrity_check == ok"
+    },
+    {
+      "order": 4,
+      "name": "session_selected_and_sealed_clean",
+      "predicate": "final_seal=1, sticky_loss=0, commit_in_progress=0, seal_status=SEALED"
+    },
+    {
+      "order": 5,
+      "name": "sample_journal_counts",
+      "predicate": "samples=journal=unique keys=6002"
+    },
+    {
+      "order": 6,
+      "name": "sample_journal_field_identity",
+      "predicate": "sample/journal field mismatches=0"
+    },
+    {
+      "order": 7,
+      "name": "accepted_disposition_identity",
+      "predicate": "accepted keys equal sample keys and timestamps match"
+    },
+    {
+      "order": 8,
+      "name": "no_pending_or_unresolved",
+      "predicate": "pending=0 and unresolved=0 after drain"
+    },
+    {
+      "order": 9,
+      "name": "disposition_conservation",
+      "predicate": "6010 rows=6002 accepted+7 rejected+1 control; attempts=6010; duplicates=0"
+    },
+    {
+      "order": 10,
+      "name": "explicit_rejection_durable",
+      "predicate": "all 7 rejected rows are durable OUTSIDE_WINDOW with reservation_pending=0"
+    },
+    {
+      "order": 11,
+      "name": "publication_receipt",
+      "predicate": "publication_state=PUBLISHED and entry_count/hash/bytes match envelope"
+    },
+    {
+      "order": 12,
+      "name": "target_segment_and_envelope_present",
+      "predicate": "segment and envelope present with matching receipt hashes"
+    },
+    {
+      "order": 13,
+      "name": "segment_sample_identity",
+      "predicate": "6002 unique segment/sample identities; mismatches=0"
+    },
+    {
+      "order": 14,
+      "name": "segment_boundaries_and_counts",
+      "predicate": "open/close present; 3005 ACC/2997 GYRO; L1 gaps/duplicates/overflow=0; drain COMPLETED"
+    },
+    {
+      "order": 15,
+      "name": "independent_event_time_gap_le_50ms",
+      "predicate": "maximum per-stream event gap <=50 ms and no negative gaps; arrival reported separately"
+    },
+    {
+      "order": 16,
+      "name": "envelope_structure_and_file_identity",
+      "predicate": "10 parts, 6002 raw entries, envelope byte count and SHA-256 match receipt"
+    },
+    {
+      "order": 17,
+      "name": "envelope_raw_record_hash_identity",
+      "predicate": "6002/6002 Java hashes match; signed-zero/exponent/changed-field/missing-key/digest controls pass"
+    },
+    {
+      "order": 18,
+      "name": "publication_package_and_local_seal",
+      "predicate": "state_before_seal=STOPPING, recovery=false, ZIP and segment hashes match"
+    },
+    {
+      "order": 19,
+      "name": "publication_package_segment_coverage",
+      "predicate": "manifest segment_count=1 and one matching NDJSON.GZ ZIP member"
+    },
+    {
+      "order": 20,
+      "name": "monotonic_deadline_to_seal_ok_le_120000ms",
+      "predicate": "phase order exact; SEAL_OK>=deadline; deadline-to-seal<=120000 ms; reserve<=96000 ms separately"
+    },
+    {
+      "order": 21,
+      "name": "prefs_terminal_state",
+      "predicate": "state=SEALED, manifest_committed=true, generation_bootstrap_consumed=true, local_only=true"
+    },
+    {
+      "order": 22,
+      "name": "native_metrics_and_conservation",
+      "predicate": "callback conservation gap=0; committed/segment=6002; drain completed; uncertainty/abandonment/post-seal=0"
+    },
+    {
+      "order": 23,
+      "name": "rotation_staging_finalized",
+      "predicate": "staged pending/high-water=0; segment SEALED; drain COMPLETED"
+    },
+    {
+      "order": 24,
+      "name": "instrumentation_junit_pass",
+      "predicate": "physical JUnit XML present for the actual run"
+    },
+    {
+      "order": 25,
+      "name": "device_process_terminated_after_test",
+      "predicate": "legacy actual process termination fact remains FAIL"
+    },
+    {
+      "order": 26,
+      "name": "no_post_seal_target_write_events",
+      "predicate": "no target write events after SEAL_OK and native post-seal attempts=0"
+    }
+  ],
+  "historical_reference": {
+    "name": "CP79_R53_12_VC67_P01_CORRECTED_GATE_MATRIX.json",
+    "bytes": 26219,
+    "sha256": "190bbddec1d323f4f041dbaf24c201eae2cde519ec34d70cecc7a8847edb5a68",
+    "archived_summary": {
+      "PASS": 22,
+      "FAIL": 1,
+      "NOT_RUN": 3
+    },
+    "corrected_derivative_summary": {
+      "PASS": 24,
+      "FAIL": 1,
+      "NOT_RUN": 1
+    },
+    "late_readback_gates": [
+      1,
+      2
+    ],
+    "note": "Historical evidence only; late readback gates 1/2 are not a physical counterpart or a CP80 run."
+  },
+  "cp80_device_gates": [
+    {
+      "order": 1,
+      "name": "tar_members_match_extracted",
+      "status": "NOT_RUN",
+      "reason": "CP80 is read-only/host-only; no new capture or physical gate execution is authorized.",
+      "result": null,
+      "row_origin": "CP80_PREREGISTERED_NOT_RUN"
+    },
+    {
+      "order": 2,
+      "name": "independent_pull_matches_tar",
+      "status": "NOT_RUN",
+      "reason": "CP80 is read-only/host-only; no new capture or physical gate execution is authorized.",
+      "result": null,
+      "row_origin": "CP80_PREREGISTERED_NOT_RUN"
+    },
+    {
+      "order": 3,
+      "name": "sqlite_integrity_check",
+      "status": "NOT_RUN",
+      "reason": "CP80 is read-only/host-only; no new capture or physical gate execution is authorized.",
+      "result": null,
+      "row_origin": "CP80_PREREGISTERED_NOT_RUN"
+    },
+    {
+      "order": 4,
+      "name": "session_selected_and_sealed_clean",
+      "status": "NOT_RUN",
+      "reason": "CP80 is read-only/host-only; no new capture or physical gate execution is authorized.",
+      "result": null,
+      "row_origin": "CP80_PREREGISTERED_NOT_RUN"
+    },
+    {
+      "order": 5,
+      "name": "sample_journal_counts",
+      "status": "NOT_RUN",
+      "reason": "CP80 is read-only/host-only; no new capture or physical gate execution is authorized.",
+      "result": null,
+      "row_origin": "CP80_PREREGISTERED_NOT_RUN"
+    },
+    {
+      "order": 6,
+      "name": "sample_journal_field_identity",
+      "status": "NOT_RUN",
+      "reason": "CP80 is read-only/host-only; no new capture or physical gate execution is authorized.",
+      "result": null,
+      "row_origin": "CP80_PREREGISTERED_NOT_RUN"
+    },
+    {
+      "order": 7,
+      "name": "accepted_disposition_identity",
+      "status": "NOT_RUN",
+      "reason": "CP80 is read-only/host-only; no new capture or physical gate execution is authorized.",
+      "result": null,
+      "row_origin": "CP80_PREREGISTERED_NOT_RUN"
+    },
+    {
+      "order": 8,
+      "name": "no_pending_or_unresolved",
+      "status": "NOT_RUN",
+      "reason": "CP80 is read-only/host-only; no new capture or physical gate execution is authorized.",
+      "result": null,
+      "row_origin": "CP80_PREREGISTERED_NOT_RUN"
+    },
+    {
+      "order": 9,
+      "name": "disposition_conservation",
+      "status": "NOT_RUN",
+      "reason": "CP80 is read-only/host-only; no new capture or physical gate execution is authorized.",
+      "result": null,
+      "row_origin": "CP80_PREREGISTERED_NOT_RUN"
+    },
+    {
+      "order": 10,
+      "name": "explicit_rejection_durable",
+      "status": "NOT_RUN",
+      "reason": "CP80 is read-only/host-only; no new capture or physical gate execution is authorized.",
+      "result": null,
+      "row_origin": "CP80_PREREGISTERED_NOT_RUN"
+    },
+    {
+      "order": 11,
+      "name": "publication_receipt",
+      "status": "NOT_RUN",
+      "reason": "CP80 is read-only/host-only; no new capture or physical gate execution is authorized.",
+      "result": null,
+      "row_origin": "CP80_PREREGISTERED_NOT_RUN"
+    },
+    {
+      "order": 12,
+      "name": "target_segment_and_envelope_present",
+      "status": "NOT_RUN",
+      "reason": "CP80 is read-only/host-only; no new capture or physical gate execution is authorized.",
+      "result": null,
+      "row_origin": "CP80_PREREGISTERED_NOT_RUN"
+    },
+    {
+      "order": 13,
+      "name": "segment_sample_identity",
+      "status": "NOT_RUN",
+      "reason": "CP80 is read-only/host-only; no new capture or physical gate execution is authorized.",
+      "result": null,
+      "row_origin": "CP80_PREREGISTERED_NOT_RUN"
+    },
+    {
+      "order": 14,
+      "name": "segment_boundaries_and_counts",
+      "status": "NOT_RUN",
+      "reason": "CP80 is read-only/host-only; no new capture or physical gate execution is authorized.",
+      "result": null,
+      "row_origin": "CP80_PREREGISTERED_NOT_RUN"
+    },
+    {
+      "order": 15,
+      "name": "independent_event_time_gap_le_50ms",
+      "status": "NOT_RUN",
+      "reason": "CP80 is read-only/host-only; no new capture or physical gate execution is authorized.",
+      "result": null,
+      "row_origin": "CP80_PREREGISTERED_NOT_RUN"
+    },
+    {
+      "order": 16,
+      "name": "envelope_structure_and_file_identity",
+      "status": "NOT_RUN",
+      "reason": "CP80 is read-only/host-only; no new capture or physical gate execution is authorized.",
+      "result": null,
+      "row_origin": "CP80_PREREGISTERED_NOT_RUN"
+    },
+    {
+      "order": 17,
+      "name": "envelope_raw_record_hash_identity",
+      "status": "NOT_RUN",
+      "reason": "CP80 is read-only/host-only; no new capture or physical gate execution is authorized.",
+      "result": null,
+      "row_origin": "CP80_PREREGISTERED_NOT_RUN"
+    },
+    {
+      "order": 18,
+      "name": "publication_package_and_local_seal",
+      "status": "NOT_RUN",
+      "reason": "CP80 is read-only/host-only; no new capture or physical gate execution is authorized.",
+      "result": null,
+      "row_origin": "CP80_PREREGISTERED_NOT_RUN"
+    },
+    {
+      "order": 19,
+      "name": "publication_package_segment_coverage",
+      "status": "NOT_RUN",
+      "reason": "CP80 is read-only/host-only; no new capture or physical gate execution is authorized.",
+      "result": null,
+      "row_origin": "CP80_PREREGISTERED_NOT_RUN"
+    },
+    {
+      "order": 20,
+      "name": "monotonic_deadline_to_seal_ok_le_120000ms",
+      "status": "NOT_RUN",
+      "reason": "CP80 is read-only/host-only; no new capture or physical gate execution is authorized.",
+      "result": null,
+      "row_origin": "CP80_PREREGISTERED_NOT_RUN"
+    },
+    {
+      "order": 21,
+      "name": "prefs_terminal_state",
+      "status": "NOT_RUN",
+      "reason": "CP80 is read-only/host-only; no new capture or physical gate execution is authorized.",
+      "result": null,
+      "row_origin": "CP80_PREREGISTERED_NOT_RUN"
+    },
+    {
+      "order": 22,
+      "name": "native_metrics_and_conservation",
+      "status": "NOT_RUN",
+      "reason": "CP80 is read-only/host-only; no new capture or physical gate execution is authorized.",
+      "result": null,
+      "row_origin": "CP80_PREREGISTERED_NOT_RUN"
+    },
+    {
+      "order": 23,
+      "name": "rotation_staging_finalized",
+      "status": "NOT_RUN",
+      "reason": "CP80 is read-only/host-only; no new capture or physical gate execution is authorized.",
+      "result": null,
+      "row_origin": "CP80_PREREGISTERED_NOT_RUN"
+    },
+    {
+      "order": 24,
+      "name": "instrumentation_junit_pass",
+      "status": "NOT_RUN",
+      "reason": "CP80 is read-only/host-only; no new capture or physical gate execution is authorized.",
+      "result": null,
+      "row_origin": "CP80_PREREGISTERED_NOT_RUN"
+    },
+    {
+      "order": 25,
+      "name": "device_process_terminated_after_test",
+      "status": "NOT_RUN",
+      "reason": "CP80 is read-only/host-only; no new capture or physical gate execution is authorized.",
+      "result": null,
+      "row_origin": "CP80_PREREGISTERED_NOT_RUN"
+    },
+    {
+      "order": 26,
+      "name": "no_post_seal_target_write_events",
+      "status": "NOT_RUN",
+      "reason": "CP80 is read-only/host-only; no new capture or physical gate execution is authorized.",
+      "result": null,
+      "row_origin": "CP80_PREREGISTERED_NOT_RUN"
+    }
+  ],
+  "summary": {
+    "PASS": 0,
+    "FAIL": 0,
+    "NOT_RUN": 26
+  },
+  "ladder": [
+    {
+      "seconds": 30,
+      "status": "NOT_RUN",
+      "official_3600": false
+    },
+    {
+      "seconds": 120,
+      "status": "NOT_RUN",
+      "official_3600": false
+    },
+    {
+      "seconds": 600,
+      "status": "NOT_RUN",
+      "official_3600": false
+    },
+    {
+      "seconds": 3600,
+      "status": "NOT_RUN",
+      "official_3600": false
+    }
+  ],
+  "physical_additional_checks": [
+    {
+      "name": "normal_test_runner_termination",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "true_owner_release",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "capture_foreground_service_absent",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "candidate_sensor_registrations_absent",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "no_pending_writer_reservations_or_unresolved",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "no_durable_post_seal_writes",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "no_queued_upload_work_or_restart_trigger",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "idle_state_stable_readbacks",
+      "status": "NOT_RUN"
+    }
+  ],
+  "archived_history_immutable": true,
+  "not_run_is_not_pass": true,
+  "physical_qualification": false
+}

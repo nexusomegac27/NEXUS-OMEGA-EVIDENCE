@@ -1,0 +1,175 @@
+{
+  "schema": "CP80_PACKAGE_CENSUS_PUBLIC_V1",
+  "scope": "LIVE_OBSERVED_READ_ONLY_NO_PHYSICAL_QUALIFICATION",
+  "expected_vs_actual": [
+    {
+      "package_id": "com.nexusomega.maps",
+      "expected": {
+        "package_id": "com.nexusomega.maps",
+        "role": "LEGACY_EVIDENCE",
+        "version_code": 64,
+        "apk_sha256": "b1f0ed9079de58684373a502776fd3bf02cb6e1381f434efe1020d070eb36559"
+      },
+      "observed": true,
+      "identity_match": true,
+      "version_match": true
+    },
+    {
+      "package_id": "com.nexusomega.maps.oppoqual",
+      "expected": {
+        "package_id": "com.nexusomega.maps.oppoqual",
+        "role": "SUPERSEDED_EVIDENCE",
+        "version_code": 66,
+        "apk_sha256": "7542ad8e522194efa940977e4e2ec258385800ec8a9146217542b5587e58f5c6"
+      },
+      "observed": true,
+      "identity_match": true,
+      "version_match": true
+    },
+    {
+      "package_id": "com.nexusomega.maps.oppoqualr2",
+      "expected": {
+        "package_id": "com.nexusomega.maps.oppoqualr2",
+        "role": "ACTIVE_CANDIDATE",
+        "version_code": 67,
+        "apk_sha256": "162fc9c573b665d54be58eb54b328e90e8a745c19835753a637676b7ccaa8d81"
+      },
+      "observed": true,
+      "identity_match": true,
+      "version_match": true
+    },
+    {
+      "package_id": "com.nexusomega.maps.oppoqualr2.test",
+      "expected": {
+        "package_id": "com.nexusomega.maps.oppoqualr2.test",
+        "role": "INSTRUMENTATION",
+        "version_code": null,
+        "apk_sha256": "6b7e48131e70572a810b9ac21c8bd6bb99156ab298f84022d37c4c520701155a"
+      },
+      "observed": true,
+      "identity_match": true,
+      "version_match": null
+    }
+  ],
+  "additional_observed_packages": [
+    "com.nexusomega.maps.test"
+  ],
+  "packages": [
+    {
+      "package_id": "com.nexusomega.maps",
+      "role": "LEGACY_EVIDENCE",
+      "user_id": 0,
+      "version_code": 64,
+      "apk_bytes": 23769696,
+      "apk_sha256": "b1f0ed9079de58684373a502776fd3bf02cb6e1381f434efe1020d070eb36559",
+      "certificate_sha256": "034a69d80f766e48ea68768f124af7294f35da48f7e065cef15bf2a5c2d44a23",
+      "apksigner_crosscheck": true,
+      "launcher_entries": 1,
+      "capture_owner": null,
+      "archive_verified": true,
+      "selected_archive_verified": false,
+      "restore_verified": false,
+      "replica_verified": false,
+      "archive_status": "ARCHIVE_NOT_VERIFIED",
+      "service_records": 0,
+      "sensor_registration_records": 0,
+      "identity_match": true,
+      "version_match": true
+    },
+    {
+      "package_id": "com.nexusomega.maps.oppoqual",
+      "role": "SUPERSEDED_EVIDENCE",
+      "user_id": 0,
+      "version_code": 66,
+      "apk_bytes": 23769672,
+      "apk_sha256": "7542ad8e522194efa940977e4e2ec258385800ec8a9146217542b5587e58f5c6",
+      "certificate_sha256": "034a69d80f766e48ea68768f124af7294f35da48f7e065cef15bf2a5c2d44a23",
+      "apksigner_crosscheck": true,
+      "launcher_entries": 1,
+      "capture_owner": null,
+      "archive_verified": false,
+      "selected_archive_verified": false,
+      "restore_verified": false,
+      "replica_verified": false,
+      "archive_status": "ARCHIVE_NOT_VERIFIED",
+      "service_records": 0,
+      "sensor_registration_records": 0,
+      "identity_match": true,
+      "version_match": true
+    },
+    {
+      "package_id": "com.nexusomega.maps.oppoqualr2",
+      "role": "ACTIVE_CANDIDATE",
+      "user_id": 0,
+      "version_code": 67,
+      "apk_bytes": 23769668,
+      "apk_sha256": "162fc9c573b665d54be58eb54b328e90e8a745c19835753a637676b7ccaa8d81",
+      "certificate_sha256": "034a69d80f766e48ea68768f124af7294f35da48f7e065cef15bf2a5c2d44a23",
+      "apksigner_crosscheck": true,
+      "launcher_entries": 1,
+      "capture_owner": null,
+      "archive_verified": false,
+      "selected_archive_verified": false,
+      "restore_verified": false,
+      "replica_verified": false,
+      "archive_status": "ARCHIVE_NOT_VERIFIED",
+      "service_records": 0,
+      "sensor_registration_records": 0,
+      "identity_match": true,
+      "version_match": true
+    },
+    {
+      "package_id": "com.nexusomega.maps.oppoqualr2.test",
+      "role": "INSTRUMENTATION",
+      "user_id": 0,
+      "version_code": 0,
+      "apk_bytes": 1126374,
+      "apk_sha256": "6b7e48131e70572a810b9ac21c8bd6bb99156ab298f84022d37c4c520701155a",
+      "certificate_sha256": "034a69d80f766e48ea68768f124af7294f35da48f7e065cef15bf2a5c2d44a23",
+      "apksigner_crosscheck": true,
+      "launcher_entries": 0,
+      "capture_owner": null,
+      "archive_verified": false,
+      "selected_archive_verified": false,
+      "restore_verified": false,
+      "replica_verified": false,
+      "archive_status": "ARCHIVE_NOT_VERIFIED",
+      "service_records": 0,
+      "sensor_registration_records": 0,
+      "identity_match": true,
+      "version_match": null
+    },
+    {
+      "package_id": "com.nexusomega.maps.test",
+      "role": "UNCLASSIFIED",
+      "user_id": 0,
+      "version_code": 0,
+      "apk_bytes": 479799,
+      "apk_sha256": "e3495eb29a58124152980f9d551d1fd7762a48a01afedc1e75c9ae6108e2f670",
+      "certificate_sha256": "034a69d80f766e48ea68768f124af7294f35da48f7e065cef15bf2a5c2d44a23",
+      "apksigner_crosscheck": null,
+      "launcher_entries": 0,
+      "capture_owner": null,
+      "archive_verified": false,
+      "selected_archive_verified": false,
+      "restore_verified": false,
+      "replica_verified": false,
+      "archive_status": "ARCHIVE_NOT_VERIFIED",
+      "service_records": 0,
+      "sensor_registration_records": 0,
+      "identity_match": null,
+      "version_match": null
+    }
+  ],
+  "observed_users": [
+    0
+  ],
+  "observed_package_count": 5,
+  "launcher_application_count": 3,
+  "test_package_count": 2,
+  "capture_owner": null,
+  "unknown_owner_policy": "NULL_WITHOUT_OWNER_EVIDENCE",
+  "process_presence_is_not_owner": true,
+  "physical_qualification": false,
+  "device_gates": "NOT_RUN"
+}

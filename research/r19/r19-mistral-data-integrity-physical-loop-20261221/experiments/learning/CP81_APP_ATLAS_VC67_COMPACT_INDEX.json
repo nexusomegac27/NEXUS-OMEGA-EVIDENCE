@@ -1,0 +1,562 @@
+{
+  "schema": "nexus.app.source_atlas.compact_index.v1",
+  "source_scope": "REPORT_METADATA_REHASHED_NOT_ACTUAL_SOURCE_BYTES",
+  "full_atlas_sha256": "af6471e80e4e8cba35b442c27e836953e0e56a74977282f953498d908bb7f163",
+  "source_manifest_recalculated_from_364_file_records": "16617c2bc298f3e54e4a390e810b4f2dff770a1a63b3ebb3ccae383ad5ccca61",
+  "candidate": {
+    "package_id": "com.nexusomega.maps.oppoqualr2",
+    "version_code": 67,
+    "apk": {
+      "bytes": 23769668,
+      "sha256": "162fc9c573b665d54be58eb54b328e90e8a745c19835753a637676b7ccaa8d81"
+    }
+  },
+  "module_stats": {
+    "(root)": 5,
+    "cognitive": 8,
+    "diagnostics": 5,
+    "domain": 2,
+    "fusion": 1,
+    "h0": 10,
+    "hci": 13,
+    "intro": 2,
+    "live": 16,
+    "metadata": 9,
+    "nativetransfer": 15,
+    "r52": 45,
+    "safety": 2,
+    "sensor": 37,
+    "settings": 1,
+    "traceability": 1,
+    "twinlab": 11,
+    "ui": 4,
+    "visualanchor": 6
+  },
+  "source_set_stats": {
+    "androidTest": 28,
+    "main": 193,
+    "test": 116
+  },
+  "manifest_components": [
+    {
+      "type": "activity",
+      "name": ".intro.IntroActivity",
+      "exported": "true",
+      "foregroundServiceType": null,
+      "intent_filters": [
+        {
+          "actions": [
+            "android.intent.action.MAIN"
+          ],
+          "categories": [
+            "android.intent.category.LAUNCHER"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": ".visualanchor.VisualAnchorActivity",
+      "exported": "false",
+      "foregroundServiceType": null,
+      "intent_filters": []
+    },
+    {
+      "type": "activity",
+      "name": ".MainActivity",
+      "exported": "true",
+      "foregroundServiceType": null,
+      "intent_filters": []
+    },
+    {
+      "type": "activity",
+      "name": ".hci.slice1.HciSlice1Activity",
+      "exported": "true",
+      "foregroundServiceType": null,
+      "intent_filters": []
+    },
+    {
+      "type": "service",
+      "name": ".sensor.ScientificImuForegroundService",
+      "exported": "false",
+      "foregroundServiceType": "specialUse",
+      "intent_filters": []
+    },
+    {
+      "type": "activity",
+      "name": ".sensor.ScientificImuLaunchActivity",
+      "exported": "false",
+      "foregroundServiceType": null,
+      "intent_filters": [
+        {
+          "actions": [
+            "com.nexusomega.maps.action.SCIENTIFIC_IMU_START"
+          ],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ]
+        },
+        {
+          "actions": [
+            "com.nexusomega.maps.action.SCIENTIFIC_IMU_STOP"
+          ],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ]
+        },
+        {
+          "actions": [
+            "com.nexusomega.maps.action.SCIENTIFIC_IMU_ARM"
+          ],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": ".sensor.R52OperatorApprovalActivity",
+      "exported": "false",
+      "foregroundServiceType": null,
+      "intent_filters": []
+    },
+    {
+      "type": "service",
+      "name": ".twinlab.TwinLabCaptureService",
+      "exported": "false",
+      "foregroundServiceType": "specialUse",
+      "intent_filters": []
+    },
+    {
+      "type": "activity",
+      "name": ".twinlab.TwinLabLaunchActivity",
+      "exported": "false",
+      "foregroundServiceType": null,
+      "intent_filters": [
+        {
+          "actions": [
+            "com.nexusomega.maps.action.TWINLAB_START"
+          ],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ]
+        },
+        {
+          "actions": [
+            "com.nexusomega.maps.action.TWINLAB_STOP"
+          ],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "activity",
+      "name": ".twinlab.CalibrationShadowActivity",
+      "exported": "false",
+      "foregroundServiceType": null,
+      "intent_filters": []
+    },
+    {
+      "type": "activity",
+      "name": ".sensor.SmtTimerActivity",
+      "exported": "false",
+      "foregroundServiceType": null,
+      "intent_filters": []
+    }
+  ],
+  "critical_files": [
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/MainActivity.kt",
+      "sha256": "994995e63000d1faacae869eb78a8dedcddadbd51c112b744bdbaec5aa416723",
+      "bytes": 35930,
+      "lines": 867,
+      "flow": "entry_and_profile",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuBootstrap.kt",
+      "sha256": "ee17572c2bdb669985e1f0f90d3fbcb4184b6e8d1d6914e3a071e7d9d158d3dc",
+      "bytes": 5324,
+      "lines": 140,
+      "flow": "entry_and_profile",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuDurationBinding.kt",
+      "sha256": "9f141504b60157ffb402ebbff9f684ed9ffea9035d361af0021881bc27ceea10",
+      "bytes": 3479,
+      "lines": 94,
+      "flow": "entry_and_profile",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuLaunchActivity.kt",
+      "sha256": "5351ec6a644a0367c77bbd83804dd112392d38e8433aeca59c21aae7992f4989",
+      "bytes": 6004,
+      "lines": 109,
+      "flow": "entry_and_profile",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/SmtTimerActivity.kt",
+      "sha256": "42cab7e6b07ca5a4d043fa6bf3f579045da0ec30a8453122668ae4415b507ade",
+      "bytes": 6031,
+      "lines": 159,
+      "flow": "entry_and_profile",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52AndroidDispositionAuthority.kt",
+      "sha256": "4355daef5c75595f86e4499ca2b3f070a9eed5ca994ef50d0e319d307a92e1b6",
+      "bytes": 3398,
+      "lines": 87,
+      "flow": "owner_admission",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52OperatorApproval.kt",
+      "sha256": "33d970a986887f7d537e51913a71ca26b77efd3a344f2f6eec7ba5bf7709b2c7",
+      "bytes": 14536,
+      "lines": 310,
+      "flow": "owner_admission",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52PreservationStore.kt",
+      "sha256": "bd874461b00e6db7ae71925100c3a60421ace2eada0a7171e279d3364a2b937d",
+      "bytes": 8546,
+      "lines": 198,
+      "flow": "owner_admission",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52ProductionCaptureAdmission.kt",
+      "sha256": "5d53b05f33eba5950d60f4b93b8fed1ec1f40047a3c264a27090c57ff2e80f22",
+      "bytes": 8422,
+      "lines": 179,
+      "flow": "owner_admission",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52SessionOwner.kt",
+      "sha256": "fa7d8836bcf5eea9c18ff483429246b2b584379d8bf01874f9e0feb8096e6f09",
+      "bytes": 6337,
+      "lines": 183,
+      "flow": "owner_admission",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuForegroundService.kt",
+      "sha256": "68441e9e10a7575838831eaf5586b0842b56f6f4a147f4147173e29357b57978",
+      "bytes": 174806,
+      "lines": 3768,
+      "flow": "owner_admission",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuSessionMachine.kt",
+      "sha256": "a916f1110644c35dec9a93a696be54a41127c5f9be7195feea016c294097b3e3",
+      "bytes": 22706,
+      "lines": 548,
+      "flow": "owner_admission",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52AuthoritativeSamplePath.kt",
+      "sha256": "e9b2f3f5df3b80d9a4aeed41eb3d130b9fff79e43319bbc2cd471762a17f2dea",
+      "bytes": 22584,
+      "lines": 523,
+      "flow": "capture_rotation",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52ReorderGate.kt",
+      "sha256": "f0b078ffd4226efbef5d7b714ea1453af36b1452a1a26ef3acdf681a3ab499c9",
+      "bytes": 3109,
+      "lines": 96,
+      "flow": "capture_rotation",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52RotationMath.kt",
+      "sha256": "b60ba9bc9ab7d828b1abb4378b6c1b2c0b5a458a8c4e83cf4ef485dbd7efd308",
+      "bytes": 1446,
+      "lines": 33,
+      "flow": "capture_rotation",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52WriteGeneration.kt",
+      "sha256": "734a8a6af0364d888483fb23dc7457d41aebfa7efe3465ab29190d7d860320f0",
+      "bytes": 439,
+      "lines": 14,
+      "flow": "capture_rotation",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuCanonicalStream.kt",
+      "sha256": "c8ac1732e06fb3276e1701d7b143916a1ee9a71ced08d7220ed4f27a3147d0ad",
+      "bytes": 4041,
+      "lines": 120,
+      "flow": "capture_rotation",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuCaptureEngine.kt",
+      "sha256": "cbcd96dfb377ac3b09b27070480142b55f0f1f8b095d226e0860e9098814874c",
+      "bytes": 243594,
+      "lines": 5349,
+      "flow": "capture_rotation",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuDeadlineCallbackPolicy.kt",
+      "sha256": "40299e16d1185f8c40bcd1559be2248003cd9be0b493dffe87dff4e32e7c5630",
+      "bytes": 2146,
+      "lines": 62,
+      "flow": "capture_rotation",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuSampleLedger.kt",
+      "sha256": "0f589edd3083c1a4b8b6dcd595483d61589c1bad8bb19eb5e7cc27d5ccfe9f18",
+      "bytes": 10924,
+      "lines": 294,
+      "flow": "capture_rotation",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52AndroidSqliteMirror.kt",
+      "sha256": "b19cc1b20a6a438b0d83122cd53f7f79871d6a00188781ed0fdcf2474a5fecfb",
+      "bytes": 123180,
+      "lines": 2706,
+      "flow": "durable_sqlite",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52DispositionStore.kt",
+      "sha256": "6f1b976c4829529b1a9c29181354ed1383210b65134fc5cc5d4a34d760e594af",
+      "bytes": 15394,
+      "lines": 273,
+      "flow": "durable_sqlite",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52SessionEvidenceCommitter.kt",
+      "sha256": "dbed3ed53ec7720b39d8a78b31ec0f814b4406df2b8a981ba9142cc0c3db08e8",
+      "bytes": 11605,
+      "lines": 268,
+      "flow": "durable_sqlite",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52SqliteCanonicalBounded.kt",
+      "sha256": "43cde36558d350b91a00965fdfde86ae22e7f435bc413b68f51f2671b26f71bd",
+      "bytes": 16996,
+      "lines": 347,
+      "flow": "durable_sqlite",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52SqliteSchemaGuard.kt",
+      "sha256": "9ac05d31bfb4194ffe2d80082ac64022c80e5e83dfde5cf0eae136149015c9a6",
+      "bytes": 45576,
+      "lines": 953,
+      "flow": "durable_sqlite",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52SqliteStreamHash.kt",
+      "sha256": "db94f4bf5f8b3ebc72133a6527541d1039edf19ff120d294c221144833295aa2",
+      "bytes": 5159,
+      "lines": 112,
+      "flow": "durable_sqlite",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52TransactionalWriter.kt",
+      "sha256": "1ddcfab0bd8ca65d7b8b980cf1b63d35fcce7ab0a258f256ce4f39e250586d38",
+      "bytes": 80556,
+      "lines": 1960,
+      "flow": "durable_sqlite",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R19PublicationCoordinator.kt",
+      "sha256": "8c0852c8897f6707cecaa415220cc3e8e36afe873718af77e562b87b2b98162e",
+      "bytes": 633,
+      "lines": 22,
+      "flow": "seal_export",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52EnvelopeStream.kt",
+      "sha256": "2edb48e43087cf01de53b407ccda04399087a788c222639cae206947a3dbdc0c",
+      "bytes": 8104,
+      "lines": 195,
+      "flow": "seal_export",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52FinalizationPhase.kt",
+      "sha256": "c17c937b08f1ca7565858fa229d930d7b30424f8fd675fe8ab94e6d87da9660c",
+      "bytes": 3130,
+      "lines": 79,
+      "flow": "seal_export",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52MeasurementContract.kt",
+      "sha256": "6091c84a034fcb9e5eb5c0f5c218141ca0a2404cda40a14ec7269c461639c40c",
+      "bytes": 25724,
+      "lines": 669,
+      "flow": "seal_export",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52PublicationAckVerifier.kt",
+      "sha256": "6f0214705c7f38fb3d943cb19f81af0058ab03b675254bc28be6c4bc2af34459",
+      "bytes": 5920,
+      "lines": 141,
+      "flow": "seal_export",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52PublicationReceipt.kt",
+      "sha256": "9ef72e55d627854d23bbb6e9ece9255421d1efe013f5eca807d53d26933ad1e3",
+      "bytes": 1030,
+      "lines": 30,
+      "flow": "seal_export",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuPackager.kt",
+      "sha256": "e65f1fe922feb8e7846705dde54ccde0cc6562587957c2f2cb2c9b11aa63a53f",
+      "bytes": 21304,
+      "lines": 407,
+      "flow": "seal_export",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52LegacyMigration.kt",
+      "sha256": "c2854359ae484ce0b33fbd5704c324d8aa5f5628ae7e3ed098fa8c3cf595380a",
+      "bytes": 37173,
+      "lines": 801,
+      "flow": "recovery_migration",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52LegacyMigrationReceiptStore.kt",
+      "sha256": "9c477906394a42f75ff623355d0a5c345bd15ddd7a4db674572bb292e2dc3681",
+      "bytes": 6461,
+      "lines": 137,
+      "flow": "recovery_migration",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52SessionPreservation.kt",
+      "sha256": "26a8c26266488d96d979e24d699b199aa0512d6d9d1df0bd773ea2cfe0a5feab",
+      "bytes": 16220,
+      "lines": 366,
+      "flow": "recovery_migration",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52SqliteFileGuard.kt",
+      "sha256": "de001dff8a1e5eaf4c88a621cd33c171fa9665950e1f9a5b84787eec62b957b9",
+      "bytes": 6253,
+      "lines": 152,
+      "flow": "recovery_migration",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuDeadlineAbort.kt",
+      "sha256": "e92e50ac9d7a6afffbaf1143f061600e3fdcc2c9e9a364ec943eaccacf008c48",
+      "bytes": 518,
+      "lines": 15,
+      "flow": "recovery_migration",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/SensorIngestController.kt",
+      "sha256": "41629b1d9173d78b3cc8aa46ba3b2e3cd66db5dbb14befcd4b6504f23907c756",
+      "bytes": 10220,
+      "lines": 290,
+      "flow": "visual_and_secondary",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/twinlab/TwinLabCaptureService.kt",
+      "sha256": "6a31c915433cbefca967c9018adf508c6415880a4b3ee2192e2fc7e9c3a88b83",
+      "bytes": 22620,
+      "lines": 562,
+      "flow": "visual_and_secondary",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/twinlab/TwinLabLaunchActivity.kt",
+      "sha256": "8f7f27459770f79ff68e68a38b782d2cc6f830ff0a9c495549d6f94804d09a5d",
+      "bytes": 1363,
+      "lines": 36,
+      "flow": "visual_and_secondary",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/visualanchor/VisualAnchorActivity.kt",
+      "sha256": "b9bb3de64bcf97783706dc1406d665e08aa44c9485d2733940d2499f0d9d1d50",
+      "bytes": 2885,
+      "lines": 70,
+      "flow": "visual_and_secondary",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/visualanchor/VisualAnchorLaborOwnerController.kt",
+      "sha256": "193f8a71c0efe88665984923a6d2cea1f5b573c450422ff663767f5d53c339a6",
+      "bytes": 9082,
+      "lines": 265,
+      "flow": "visual_and_secondary",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/visualanchor/VisualAnchorLocalImuProbe.kt",
+      "sha256": "21e114fb308e1a24cbdd65910f493294010e8fd35bc7796ce3309edaf9da7097",
+      "bytes": 12810,
+      "lines": 313,
+      "flow": "visual_and_secondary",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/NexusMapsApplication.kt",
+      "sha256": "ec31794c0367393f2c3c948d693373b427548e45b5ebae31a81ffb4823ca1176",
+      "bytes": 1239,
+      "lines": 31,
+      "flow": "upload_and_remote",
+      "status": "CURRENT"
+    },
+    {
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuUploader.kt",
+      "sha256": "3fe5282403a2d421f7b8883a73873fd8e485ae9f1d2ab56049cbd02af8be947a",
+      "bytes": 20445,
+      "lines": 502,
+      "flow": "upload_and_remote",
+      "status": "CURRENT"
+    }
+  ],
+  "edge_stats": {
+    "unresolved_external_or_dynamic_count": 4251,
+    "ambiguous_edge_count": 818,
+    "edge_count": 2581,
+    "coverage": "CRITICAL_FILES_STATIC_CANDIDATES_WITH_AMBIGUOUS_EXAMPLES_ONLY"
+  },
+  "edge_limit": "Lexical static candidates only; single name is not type-resolved. Build matches can be false links. Do not treat as call graph. Confirm critical call edges from actual Kotlin and Android runtime.",
+  "route_invariants_ref": "CP80_APP_ROUTE_INVARIANTS.md",
+  "gaps": [
+    "Actual dependency graph/SBOM/lockfile not established",
+    "Runtime call edges and owner exclusivity not established",
+    "Update/remote path not established",
+    "Declared source commit is not independently Git-verified"
+  ]
+}
