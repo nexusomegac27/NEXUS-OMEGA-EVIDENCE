@@ -1,0 +1,34 @@
+{
+  "schema": "nexus.scoped.operator_authority.v1",
+  "checkpoint": "CP79/R53.12",
+  "source": "OPERATOR_EXPLICIT_CURRENT_TURN_VIA_AXIOM",
+  "declared_local_date": "2026-12-31",
+  "identity_authenticated_cryptographically": false,
+  "operator": "Alexander",
+  "explicit_operator_text": "Ja, du hast unser ausdrückliches Go.",
+  "context": "Prior CP78 request for explicit GO for separate Oppo local test instance installation and phased physical capture; current user instructs Mistral builds app, Cursor only joint final acceptance and private Hostinger/secrets custody; R11 closed R12 open. Scoped to scientific Nexus_App and Bodytwin research.",
+  "executor": "MISTRAL",
+  "target": {
+    "alias": "OPPO_ONLY",
+    "expected_model": "CPH2219",
+    "transport": "existing authorized WLAN ADB",
+    "serial": null,
+    "bind_locally_at_execution": true,
+    "lab_package": "com.nexusomega.maps.oppoqualr2",
+    "historical_package": "com.nexusomega.maps",
+    "historical_package_mutation": false,
+    "VC66_package_mutation": false
+  },
+  "allowed": [
+    "read-only exact target and artifact inspection, private scientific engineering, focused testing and minimal physical-safe instrumentation",
+    "one materially distinct witnessed P01 if required and phased 30/120/600/3600 s actual local-only capture with genuine app consent, qualified prior stage and independently bound witnesses",
+    "at most one causally evidenced lab-app-only repair and compatible non-destructive same package upgrade, exact monotone candidate identity; retain prior evidence, requalify ladder",
+    "read-only current app/dependency/SDK audit; VIGIL isolated host-only dry-run and negative controls with synthetic keys"
+  ],
+  "excluded": [
+    "original or VC66 writes; Pixel; foreign processes; emulator; uninstall/clear/wipe/downgrade; root; force-stop to pass gate; bypassing real consent; unapproved remote upload; credentials/private keys; production update authority; Hostinger or www writes; release/merge/source push; paid compute; new package ID without scoped approval"
+  ],
+  "cursor": "EXCLUDED_CURRENT_RESEARCH; joint independent final acceptance and separately authorized Hostinger/secrets custody with AXIOM only",
+  "authority_from_WAKE": "NONE",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY"
+}

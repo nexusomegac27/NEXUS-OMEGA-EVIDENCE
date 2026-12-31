@@ -1,0 +1,14 @@
+{
+  "schema": "nexus.subresearch.sixth_lane.extension.v1",
+  "extends": "R53_FIVE_LANE_BTRF_EVOLUTION_CONTRACT_V1",
+  "effective": "C1_DESCRIPTIVE_ONLY",
+  "sixth_lane": "VIGIL",
+  "mode": "SHADOW_VERSIONED_VERIFIED_UPDATE_ADMISSION_NO_PRODUCTION_AUTHORITY",
+  "companion": "OMEGA_IMMUNIS_EXPERIMENTAL_SHADOW_ONLY",
+  "primary_app_dependency": false,
+  "authority": "NONE_FROM_FRAMEWORKS",
+  "required_terminal_fields": ["source_ref", "scope", "test_results_or_NOT_RUN", "measured_gain_or_null", "counterevidence", "next_action"],
+  "candidate_admission": ["immutable exact artifact provenance", "independent canonical distinct public-key fingerprints and authorized principals", "full scope digest/version/channel decision binding", "anti-replay and durable state", "idle and migration preservation", "operator-approved release and OS consent semantics", "post-install readback and verified recovery"],
+  "counterexamples": ["same key multiple aliases", "revoked key reactivation", "signature and vote domain mismatch", "untrusted metadata or digest substitution", "stale or expired metadata", "current capture or unresolved recovery", "interrupted stage or restart", "incompatible package or signer", "rollback or migration failure"],
+  "no_claim": ["C2 promotion", "unattended install guaranteed", "physical validation inferred from host simulation", "new private key access", "arbitrary automatic code execution", "self-promotion or self-score"]
+}
