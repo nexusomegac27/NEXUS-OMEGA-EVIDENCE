@@ -1,0 +1,496 @@
+{
+  "wrapper": {
+    "bytes": 49253,
+    "sha256": "108fb6ff467c8cf66797ccf3b17d41c0a7740e45e286c5d3278f2ea9cc82b000"
+  },
+  "outer": {
+    "name": "CP76_R53_11_3_AXIOM_ZIP_STACK.zip",
+    "bytes": 23192,
+    "sha256": "37537cc6e35d55b81a1c08d18639b74b35cdbf71a4b1bfe426d1aa765bae5cd2"
+  },
+  "inner": {
+    "name": "CP76_R53_11_3_SANITIZED_TERMINAL_RETURN.zip",
+    "bytes": 22292,
+    "sha256": "4e79ce4898bf73d5b7276f99c40d9bec0e3fe741b460849dc9369065f0daee88"
+  },
+  "package_checks": {
+    "crc": "3/3",
+    "unique_members": "MATCH",
+    "duplicate_inner_and_blueprint": "MATCH",
+    "delivery_bindings": "5/5",
+    "inner_manifest": "16/16",
+    "inner_sidecar": "17/17",
+    "outer_sidecar": "MATCH",
+    "canonical_gate_names": "26/26 per each of 3 matrices",
+    "gate_matrices": [
+      {
+        "run_id": "HISTORICAL_CP72_CORRECTED_A",
+        "counts": {
+          "PASS": 7,
+          "FAIL": 17,
+          "NOT_RUN": 2
+        }
+      },
+      {
+        "run_id": "CP76_P01_OBSERVER_READONLY_BASELINE",
+        "counts": {
+          "NOT_RUN": 20,
+          "PASS": 1,
+          "FAIL": 5
+        }
+      },
+      {
+        "run_id": "CP76_VC65_PHYSICAL_QUALIFICATION",
+        "counts": {
+          "NOT_RUN": 26
+        }
+      }
+    ],
+    "machine_receipt_refs": "4/4",
+    "cross_report_candidate_and_tests": "MATCH",
+    "registry_summary_link": "283->290->293 (reported, cross-linked)",
+    "order_document_sha256": "MATCH",
+    "producer_verifier": "50/50 reported, not runtime"
+  },
+  "private_raw_reexecution": "NOT_RUN",
+  "machine_receipt": {
+    "schema": "CP76_MACHINE_RECEIPT_V1",
+    "order_id": "R53:CP76:R53_11_3_ORDER",
+    "status": "TERMINAL_HOST_ONLY_REPAIR_COMPLETE_PHYSICAL_BLOCKED",
+    "terminal_machine_state": "OPPO_SCOPE_BLOCKED_WITH_EXACT_ACTION",
+    "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+    "qualification": "NOT_QUALIFIED",
+    "physical_execution": "NOT_RUN",
+    "host_repair": {
+      "state": "PASS",
+      "focused": {
+        "tests": 29,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "classes": 4
+      },
+      "full_host_suite": {
+        "tests": 819,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1,
+        "classes": 112,
+        "skipped_tests": [
+          {
+            "class": "com.nexusomega.maps.r52.R52NativeContinuityTest",
+            "name": "historicalPixelAndOppoIdentitiesMatch"
+          }
+        ]
+      },
+      "android_test_kotlin_compile": "PASS",
+      "patch_apply_verification": "PASS",
+      "apk_readback": "PASS",
+      "registry_append": "PASS_PREFIX_PRESERVED"
+    },
+    "candidate": {
+      "version_code": 65,
+      "version_name": "1.3.24-r52-2-14-measurement-calibration-r0-r52-20-2-vc65-cp76-api33-rollback-snapshot-r0",
+      "package_id": "com.nexusomega.maps",
+      "apk_sha256": "7d0342263d0bc4817e8a252a8a17bb8d957ab820718ea69320fecfab8c364e23",
+      "apk_bytes": 23769712,
+      "signer_sha256": "034a69d80f766e48ea68768f124af7294f35da48f7e065cef15bf2a5c2d44a23",
+      "min_sdk": 26,
+      "target_sdk": 35,
+      "physical_install": "NOT_RUN",
+      "capture": "NOT_RUN"
+    },
+    "historical_preserved": {
+      "cp72_corrected_a": {
+        "PASS": 7,
+        "FAIL": 17,
+        "NOT_RUN": 2
+      },
+      "cp73_host": "803_COMPLETED_1_FAILURE_1_SKIP",
+      "vc63_g3600": "FAIL_WITH_EVIDENCE_23_OF_26",
+      "cp75_android_execution": "NOT_RUN_26_OF_26"
+    },
+    "p01_observer": {
+      "state": "OBSERVER_NOT_RUN_OPERATOR_START_NOT_OBSERVED",
+      "capture_started": false,
+      "sensor_ready_observed": false,
+      "seal_ok_observed": false,
+      "error": "OPERATOR_START_NOT_OBSERVED_WITHIN_300S",
+      "first_admission_error": "R52_ADMISSION_SNAPSHOT_TRANSACTION_REQUIRED"
+    },
+    "independent_historical_blocker": {
+      "state": "SOURCE_AND_CURRENT_DB_PROVE_TWO_INDEPENDENT_BLOCKERS",
+      "unresolved_sessions": 13,
+      "commit_in_progress": 13,
+      "v1_preservation_table_present": false,
+      "v2_disposition_table_present": false,
+      "required_operator_action": "Provide exact valid signed V2 dispositions/preservation attestations for the historical sessions, explicitly authorize a separate preserved fresh data instance, or accept a partial terminal return without capture."
+    },
+    "physical_ladder": {
+      "30_s": "NOT_RUN",
+      "120_s": "NOT_RUN",
+      "600_s": "NOT_RUN",
+      "3600_s": "NOT_RUN"
+    },
+    "gate_rows": {
+      "bytes": 33653,
+      "sha256": "62e72332a4f9d1a76372b1a6c98f0dcd0a98067a1afb2d575ba873053d047381"
+    },
+    "source_bindings": {
+      "bytes": 2873,
+      "sha256": "09b284754143e44dd87519277cc780ad1a825891e4c90224aa5c33bc787792d8"
+    },
+    "retention_proof": {
+      "bytes": 1911,
+      "sha256": "403d0dc26d01b4411272212e4255b06186f37121c0561955ba2a3972bd2be364"
+    },
+    "five_lanes": {
+      "bytes": 1453,
+      "sha256": "b043362f792d5f85f0bf880fa10bed825d3543244529249fe4e332b457314e73"
+    },
+    "actual_wall_ms": null,
+    "actual_tokens": null,
+    "cursor_ack": "NOT_REQUIRED_DURING_RESEARCH",
+    "cursor_participation": "EXCLUDED_BY_OPERATOR",
+    "pixel_participation": "EXCLUDED_BY_OPERATOR",
+    "private_raw_retained": true,
+    "public_derivative": "PATH_PROCESS_IDENTIFIER_FREE",
+    "bodytwin_validated": false,
+    "calibration_adopt": false,
+    "global_r53_complete": false
+  },
+  "source_bindings": {
+    "schema": "CP76_SOURCE_AND_BINARY_BINDINGS_V1",
+    "order_id": "R53:CP76:R53_11_3_ORDER",
+    "order_document_sha256": "7245891034db413bfd30150a1946dbb9fa1d7d705a0fae52cbf7d52652bf6f9f",
+    "source_parent_commit": "3396899db57e64eb9719dfc86c1faf34c3093703",
+    "source_parent_tree": "41a3e428eabe461c392d8a6e6b2bbbbcac6f73db",
+    "source_parent_app_src_tree_sha256": "85ce718d08adbfc91eacb83b6f96d6e749becb4f5c7633906cc5cc7bdf4f2a71",
+    "isolated_repair_source": {
+      "app_src_files": 363,
+      "app_src_manifest_algorithm": "SHA256 over sorted UTF-8 relative-path + NUL + lowercase file-SHA256 + LF for every app/src file",
+      "app_src_manifest_sha256": "35e6c7f92b059de4608294ef1f3d8cbd2b5c71b9101d0a6146d29b8d793466fc",
+      "git_commit_claimed": false
+    },
+    "api33_patch": {
+      "bytes": 26670,
+      "sha256": "758e8c66b44fce2d7097a30b461a82be5167395cb1790f3d555fd6de79f3b0f1",
+      "apply_verification": "PASS"
+    },
+    "cp76_wiring_patch_sha256": "fd3ef5ffaa9a01372c11a5856363f404755550628b1a965f7b5b7550d3f75bc2",
+    "cp75_test_patch_sha256": "502011821c674338a18373fb4b06f32ad4b7c63159956ecf8f53e1e203f35be1",
+    "vc64_historical_apk": {
+      "bytes": 23769696,
+      "sha256": "b1f0ed9079de58684373a502776fd3bf02cb6e1381f434efe1020d070eb36559",
+      "installation": "HISTORICAL_READBACK_PRESERVED"
+    },
+    "vc65_candidate_apk": {
+      "bytes": 23769712,
+      "sha256": "7d0342263d0bc4817e8a252a8a17bb8d957ab820718ea69320fecfab8c364e23",
+      "package_id": "com.nexusomega.maps",
+      "version_code": 65,
+      "version_name": "1.3.24-r52-2-14-measurement-calibration-r0-r52-20-2-vc65-cp76-api33-rollback-snapshot-r0",
+      "min_sdk": 26,
+      "target_sdk": 35,
+      "signer_sha256": "034a69d80f766e48ea68768f124af7294f35da48f7e065cef15bf2a5c2d44a23",
+      "signature_scheme_v2": true,
+      "abi_directories": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "zip_crc_ok": true
+    },
+    "vc65_physical_install": "NOT_RUN",
+    "registry": {
+      "rows_before": 283,
+      "rows_after": 290,
+      "prefix_byte_identical": true,
+      "ledger_sha256_before": "e0043b842a6305c8667504f9e3cd9a114fb84203baeb70a3573a2e7ae9b1711d",
+      "ledger_sha256_after": "44cfb7032691c385b8447bb5cd51d250354ba3b1ea44ecd579205771ec82c605",
+      "new_artifact_ids": [
+        "sha256:758e8c66b44fce2d7097a30b461a82be5167395cb1790f3d555fd6de79f3b0f1",
+        "sha256:4fcb5760cdc4ea20c6416e171a1ca94e83c302bc94c50333e9aa547ace93d2b1",
+        "sha256:07c94e417da896fc4eb15da4d16029d6f072fadbf8e0623d32d721d5e19240b3",
+        "sha256:530b06e00f6df8da5690cfc95f0143935cfacfc08d99a16deb282bb794b6f5e3",
+        "sha256:cf7cde1a12c4fd6fd988038975de7b51f1f6a2f4d9ed57a566460768e9a0e9d0",
+        "sha256:b8dc65e76df609cd9fcc2a4c3a2abd683548fc674c28c9971265312e3ad30e9c",
+        "sha256:7d0342263d0bc4817e8a252a8a17bb8d957ab820718ea69320fecfab8c364e23"
+      ],
+      "historical_defects_preserved": true
+    }
+  },
+  "apk_readback_summary": {
+    "schema": "CP76_APK_READBACK_SUMMARY_PUBLIC_V1",
+    "apk": {
+      "bytes": 23769712,
+      "sha256": "7d0342263d0bc4817e8a252a8a17bb8d957ab820718ea69320fecfab8c364e23",
+      "package_id": "com.nexusomega.maps",
+      "version_code": 65,
+      "version_name": "1.3.24-r52-2-14-measurement-calibration-r0-r52-20-2-vc65-cp76-api33-rollback-snapshot-r0",
+      "min_sdk": 26,
+      "target_sdk": 35,
+      "signer_sha256": "034a69d80f766e48ea68768f124af7294f35da48f7e065cef15bf2a5c2d44a23",
+      "signature_scheme_v2": true,
+      "abi_directories": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "zip_crc_ok": true
+    },
+    "aapt_readback": "PASS",
+    "apksigner_v2_verify": "PASS",
+    "zip_crc": "PASS",
+    "physical_install": "NOT_RUN",
+    "android_runtime": "NOT_RUN"
+  },
+  "host_test_summary": {
+    "schema": "CP76_HOST_TEST_SUMMARY_PUBLIC_V1",
+    "focused": {
+      "tests": 29,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "classes": 4
+    },
+    "full_host_suite": {
+      "tests": 819,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "classes": 112,
+      "skipped_tests": [
+        {
+          "class": "com.nexusomega.maps.r52.R52NativeContinuityTest",
+          "name": "historicalPixelAndOppoIdentitiesMatch"
+        }
+      ]
+    },
+    "android_test_kotlin_compile": "PASS",
+    "fail_before": {
+      "state": "EXPECTED_FAIL_BEFORE",
+      "tests": 10,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 0,
+      "actual_matches_expected": true,
+      "failed_test_names": [
+        "productionAndArchivedAdmissionUseSharedSnapshot",
+        "androidRecoveryFixtureUsesTheSameSnapshotBoundary",
+        "sharedSnapshotHelperIsPresentAndRollbackOnly",
+        "smallWriteFallbackPreservesExactProjectionFilter"
+      ]
+    },
+    "query_only_negative_control": {
+      "state": "PASS",
+      "write_refused": true,
+      "android_runtime_qualification": "NOT_RUN"
+    },
+    "gradle_reported_durations_seconds": {
+      "focused_first_invocation": 292,
+      "android_test_compile": 110,
+      "full_suite_and_apk_build": 200
+    },
+    "actual_wall_ms": null,
+    "actual_tokens": null
+  },
+  "retention_migration_proof": {
+    "schema": "CP76_RETENTION_MIGRATION_PROOF_SUMMARY_V1",
+    "preservation": {
+      "archive_label": "baseline_preservation_tar",
+      "bytes": 3742159360,
+      "sha256": "75f56239af1014378ca43788475d392cb107fad25fe371903f035c9dc5f8c2f4",
+      "members": 9482,
+      "sqlite_integrity": "ok",
+      "verification": "PRIOR_VERIFIED_PRESERVATION_NOT_REBUILT"
+    },
+    "current_readonly_baseline": {
+      "bytes": 12173312,
+      "sha256": "eb0ac00b1fbe41961466136bcc7f6f44ace2ffddcf7f9f240f9b34b7310eedd6",
+      "sqlite_integrity": "ok",
+      "journal_mode": "delete",
+      "baseline_byte_identical": true,
+      "table_counts": {
+        "r52_callback_disposition": 0,
+        "r52_callback_disposition_stats": 13,
+        "r52_commit_journal": 39781,
+        "r52_sample": 39781,
+        "r52_session": 13
+      },
+      "session_state_counts": [
+        [
+          0,
+          0,
+          1,
+          "",
+          5
+        ],
+        [
+          1,
+          0,
+          1,
+          "SEALED",
+          7
+        ],
+        [
+          1,
+          1,
+          1,
+          "SEALED_INCOMPLETE",
+          1
+        ]
+      ],
+      "v1_preservation_table_present": false,
+      "v2_disposition_table_present": false
+    },
+    "preserved_database_backup": {
+      "bytes": 7868416,
+      "sha256": "55d3eeb6d2ad9f431eaf9a1dc1ab8da30f7b4cf4acd2f1cb6956f6783ef10f64",
+      "sqlite_integrity": "ok"
+    },
+    "vc64_historical_install": {
+      "apk_sha256": "b1f0ed9079de58684373a502776fd3bf02cb6e1381f434efe1020d070eb36559",
+      "bytes": 23769696,
+      "install_readback": "PRESERVED",
+      "startup_ui": "PASS_NO_CAPTURE"
+    },
+    "vc65": {
+      "installation": "NOT_RUN",
+      "migration": "NOT_RUN",
+      "capture": "NOT_RUN",
+      "physical_qualification": "NOT_RUN"
+    },
+    "unsafe_actions_not_taken": [
+      "clear commit markers",
+      "delete or rewrite history",
+      "inject synthetic dispositions",
+      "disable admission guards",
+      "unchanged P01 retry"
+    ],
+    "raw_data_in_public_zip": false
+  },
+  "custody_summary": {
+    "schema": "CP76_CUSTODY_SUMMARY_PUBLIC_V1",
+    "private_raw_retained": true,
+    "private_locators_in_public_zip": false,
+    "raw_data_source_apk_logs_in_public_zip": false,
+    "private_retrieval_record": {
+      "bytes": 2358,
+      "sha256": "ae6ac0e19c2d71dfef7e9f2a0a57c12971f5a1256d1888efbdc316937be87a64"
+    },
+    "artifacts": [
+      {
+        "label": "baseline_preservation_tar",
+        "bytes": 3742159360,
+        "sha256": "75f56239af1014378ca43788475d392cb107fad25fe371903f035c9dc5f8c2f4",
+        "availability": "PRIVATE_LOCAL_ONLY"
+      },
+      {
+        "label": "current_readonly_sqlite",
+        "bytes": 12173312,
+        "sha256": "eb0ac00b1fbe41961466136bcc7f6f44ace2ffddcf7f9f240f9b34b7310eedd6",
+        "availability": "PRIVATE_LOCAL_ONLY"
+      },
+      {
+        "label": "api33_patch",
+        "bytes": 26670,
+        "sha256": "758e8c66b44fce2d7097a30b461a82be5167395cb1790f3d555fd6de79f3b0f1",
+        "availability": "PRIVATE_LOCAL_ONLY"
+      },
+      {
+        "label": "vc65_apk",
+        "bytes": 23769712,
+        "sha256": "7d0342263d0bc4817e8a252a8a17bb8d957ab820718ea69320fecfab8c364e23",
+        "availability": "PRIVATE_LOCAL_ONLY"
+      },
+      {
+        "label": "vc65_registry_ledger",
+        "bytes": 516477,
+        "sha256": "44cfb7032691c385b8447bb5cd51d250354ba3b1ea44ecd579205771ec82c605",
+        "availability": "PRIVATE_LOCAL_ONLY"
+      }
+    ],
+    "authorized_local_recovery": "AVAILABLE",
+    "remote_upload": "NOT_PERFORMED"
+  },
+  "five_lanes": {
+    "schema": "CP76_FIVE_LANE_RECORDS_V1",
+    "GEEP": {
+      "disposition": "SHADOW_QUARANTINE_PRESERVED",
+      "result": "DUPLICATE_LONG_WORK_AVOIDED; API33_ROOT_CAUSE_AND_HISTORICAL_BLOCKER_RECORDED",
+      "actual_time_or_poll_count": null,
+      "quarantined_evidence_changed": false
+    },
+    "ANAGNORISIS": {
+      "disposition": "SHADOW_NO_PROMOTION",
+      "result": "PRIOR_RESTORED_SOURCE_HASH_VERIFICATION_REFERENCED; NO_NEW_RETRIEVAL_CYCLE",
+      "missing_apk_distinguished": true
+    },
+    "KAIROS": {
+      "disposition": "SHADOW_APPEND_ONLY",
+      "result": "MONOTONIC_DURATION_CLOCK_RESET_AND_INTERRUPTION_RECEIPTS_NOT_RUN",
+      "persistence_claim": false
+    },
+    "GNOMON": {
+      "disposition": "AXIOM_INDEPENDENT_NO_SELF_SCORE_NO_GOLD",
+      "result": "HOST_TEST_AND_BUILD_OUTCOMES_REPORTED; AXIOM_INDEPENDENT_EVALUATION_NOT_OBSERVED",
+      "self_score": null,
+      "gold": null,
+      "actual_wall_ms": null,
+      "actual_tokens": null,
+      "failure_taxonomy": [
+        "API33_READONLY_TRANSACTION_REQUIRED",
+        "HISTORICAL_UNRESOLVED_COMMIT_IN_PROGRESS"
+      ]
+    },
+    "BTRF": {
+      "disposition": "SHADOW_REPAIR_ENGINEERING_VERSIONED_NO_APP_DEPENDENCY",
+      "result": "INCONCLUSIVE_NOT_RUN",
+      "fail_before_control": "EXPECTED_4_FAILURES_ON_UNCHANGED_VC64",
+      "query_only_negative_control": "PASS_SQLITE_ENGINE_ONLY",
+      "matched_repair_quality_pair": "NOT_RUN",
+      "measured_paired_gain": null,
+      "actual_wall_ms": null,
+      "actual_tokens": null
+    }
+  },
+  "final_registry_append_summary": {
+    "schema": "CP76_FINAL_REGISTRY_APPEND_SUMMARY_PUBLIC_V1",
+    "scope": "RETURN_ARTIFACTS_APPENDED_AFTER_INNER_PACKAGE; REPAIR_SNAPSHOT_ROWS_WERE_290",
+    "rows_before": 290,
+    "rows_after": 293,
+    "appended_rows": [
+      291,
+      292,
+      293
+    ],
+    "prefix_byte_identical": true,
+    "ledger_sha256_before": "44cfb7032691c385b8447bb5cd51d250354ba3b1ea44ecd579205771ec82c605",
+    "ledger_sha256_after": "8938344138fb761b74fee7ae3f1dffd7d4f5e85b4adc652d796ff443b5f2eaae",
+    "meta_sha256_before": "167c6652e0d1523019292a467060f958c660f799477d96cda0fc99eb0af775c0",
+    "meta_sha256_after": "d063d3fc670c514ad4db6f0a7fb5a71010b230412c4b09626d53a84229e4c174",
+    "new_artifact_ids": [
+      "sha256:4e79ce4898bf73d5b7276f99c40d9bec0e3fe741b460849dc9369065f0daee88",
+      "sha256:309ea548bce7d5dbfce59f6eafc128f22e81f2b04dd7f191e36ad0217ccbe6a1",
+      "sha256:3bfff6aefb6fa484f6fb0b9029ed4ef321be7e70a0afdaec86f07e2c1d467fb3"
+    ],
+    "return_artifact_id": "sha256:4e79ce4898bf73d5b7276f99c40d9bec0e3fe741b460849dc9369065f0daee88",
+    "historical_defects_preserved": true,
+    "physical_execution": "NOT_RUN",
+    "remote_push": "NOT_PERFORMED"
+  },
+  "schema": "nexus.gnomon.public_retrospective.v1",
+  "checkpoint": "CP77/R53.11.4",
+  "evaluates": "CP76/R53.11.3",
+  "evaluator": "AXIOM",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "decision": "ACCEPT_REPORTED_HOST_REPAIR_DISTINCT_HISTORICAL_BLOCKER_CAVEATS",
+  "historical_admission_disposition_distinct_from_callback_disposition": true,
+  "official_score": null,
+  "gold": null,
+  "actual_wall_time": null,
+  "actual_tokens": null
+}

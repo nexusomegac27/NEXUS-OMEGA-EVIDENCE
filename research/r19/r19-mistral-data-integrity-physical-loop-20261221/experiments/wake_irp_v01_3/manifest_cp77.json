@@ -1,0 +1,86 @@
+{
+  "schema": "nexus.wake.irp.v0.1",
+  "project": "NEXUS_OMEGA",
+  "checkpoint": "CP77/R53.11.4",
+  "parent": "d3dee98fdef86a2d37c04906045d3ef9186227a9",
+  "claim": "C1_DESCRIPTIVE_ONLY",
+  "refs": {
+    "charter": {
+      "path": "memory/AXIOM_IDENTITY_CONTINUITY_CHARTER_V1_20261225.md",
+      "bytes": 4085,
+      "sha256": "fad3b6d3d2e23cc08ccdc3b368dc3b3bb07b60bdcd8505626b8a47aa9171aa9d"
+    },
+    "order": {
+      "path": "checkpoints/77_NEXUS_OMEGA_AXIOM_R53_11_4_MISTRAL_HISTORICAL_ADMISSION_CLOSURE_ORDER.md",
+      "bytes": 13490,
+      "sha256": "615369b7c18d5717e3afc67f125f058b30a7d436dc8411bf0f13d9d8bbdc0918"
+    },
+    "adjudication": {
+      "path": "checkpoints/CP76_R53_11_3_RETURN_ADJUDICATION.md",
+      "bytes": 5872,
+      "sha256": "c4daaa8d19e12edbbeeb0cb712632d38da1ac711cc22bc3e14250ef144111bd5"
+    },
+    "index": {
+      "path": "memory/ARTIFACT_INDEX_R52_20_2_R3_V0.jsonl",
+      "bytes": 116577,
+      "sha256": "7f2adc0002c2e8435b789e1878a024f16938d926bab841c3ba11c06453f108d2"
+    }
+  },
+  "roles": {
+    "AXIOM": "Independent adjudication and synthesis; evaluator accountable.",
+    "MISTRAL": "Sole primary engineering, precise 13-session V2 review dossier on local evidence/copies; physical only with separate explicit authority, no Pixel/Cursor.",
+    "CURSOR": "EXCLUDED; no action or ACK dependency.",
+    "TRAE": "Proposed GEEP independent shadow lead; no app writes.",
+    "ABACUS": "Independent review if assigned by operator; no app writes, no official scoring.",
+    "GLM": "Proposed GNOMON prototype lead, no official scoring or GOLD; no app writes.",
+    "QWEN": "Proposed ANAGNORISIS independent shadow lead; no app writes.",
+    "MANUS": "Proposed KAIROS independent shadow lead; no app writes."
+  },
+  "status": {
+    "R52_2_1-20": "CLOSED_RESEARCH_INTERVAL_WITH_CARRYOVER",
+    "R53": "OPEN_RESEARCH_ISOLATED_ENGINEERING",
+    "VC63_G3600": "FAIL_WITH_EVIDENCE_23_OF_26",
+    "current_gates": "P2_AFFECTED_OPEN_P3_P4_NOT_RUN_HISTORICAL_G3600_FAIL",
+    "candidate_next": "REUSE_EXACT_VC65_IF_APPROVED_NO_REBUILD_WITHOUT_EVIDENCE",
+    "physical": "NOT_AUTHORIZED",
+    "live_app": "UNTOUCHED_AT_ORDER_CREATION",
+    "bodytwin_validated": "NO",
+    "calibration_adopt": "FALSE",
+    "CP63_public_runner": "PASS_SYNTHETIC_API35_KVM_31S_BOOT_30S_LIVENESS",
+    "CP63_private_workload": "NOT_ESTABLISHED",
+    "NEXUS_OMEGA_SECRETS": "SYNTHETIC_RESTORE_PASS_PRODUCTION_AND_PROVIDER_OUTAGE_NOT_RUN",
+    "GEEP": "SHADOW_QUARANTINE_PRESERVED",
+    "ANAGNORISIS": "SHADOW_NO_PROMOTION",
+    "KAIROS": "SHADOW_APPEND_ONLY_COUNTERPROBES_OPEN",
+    "GNOMON": "R1_121_TESTS_4_ORIGINAL_PROBES_PASS_4_NEW_COUNTEREXAMPLES_SHADOW_NO_SCORE",
+    "CP54": "OPEN_PRESERVED",
+    "CP64_partial": "ACCEPTED_HOST_AUTHORITY_GAP_NO_RUNTIME",
+    "CP65_local_lab": "G30_FAIL_TWICE_NO_QUALIFICATION",
+    "independent_host_replication": "NOT_RUN",
+    "CP66": "TARGETED_B1_B2_PASS_G30_NOT_RUN_RESOURCE_HOLD",
+    "CP67": "REPORTED_G30_PASS_CP47_3_OF_4_FULL_P2_OPEN_P3_P4_NOT_RUN",
+    "CP68": "PARTIAL_WITH_MATERIAL_PROGRESS_P2_SCOPED_P3_NOT_RUN",
+    "CP69": "ADJUDICATED_SHORT_B_FAIL_A_DIAGNOSTIC_P3_P4_NOT_RUN",
+    "BTRF": "V0_1_1_REPORTED_NEGATIVE_CONTROLS_MET_MATCHED_NOT_RUN",
+    "CP70": "ADJUDICATED_H6_DESCRIPTIVE_EARLY_ABORT_SEALED_NOT_DURATION_PASS_P3_P4_NOT_RUN",
+    "CP71": "ACCEPT_SHORT_ATOMIC_ONLY_NO_LATENCY_GAIN_ESTABLISHED",
+    "CP72": "PARTIAL_WITH_MATERIAL_NEGATIVE_EVIDENCE_A_FAIL_RESOURCE_CONFOUNDED_B_HOST_ONLY",
+    "CP73": "HOST_ENGINEERING_ACCEPTED_DEVICE_NOT_RUN_CURSOR_INTAKE_ACK",
+    "cursor_checkpoint": "CP73_ACK_PRESERVED_CP74_PRIVATE_SOURCE_RECOVERY_VERIFIED_BY_AXIOM_CURSOR_RESEARCH_EXCLUDED",
+    "R53_10": "CLOSED_RESEARCH_INTERVAL",
+    "R53_11": "OPEN",
+    "CP74": "EXACT_SOURCE_INDEPENDENT_RESTORE_PASS_RESOURCE_OBSERVABILITY_RESTORED_RESOURCE_NOT_READY",
+    "CP75": "HOST_DIAGNOSTIC_ACCEPTED_RESOURCE_NOT_READY_ANDROID_NOT_RUN",
+    "CP76": "REPORTED_HOST_ONLY_API33_REPAIR_VC65_NOT_INSTALLED_13_HISTORICAL_UNRESOLVED",
+    "oppo_physical": "NOT_AUTHORIZED_CP77_PREPARATION_NEW_APPROVAL_REQUIRED",
+    "pixel": "EXCLUDED",
+    "cursor": "EXCLUDED",
+    "CP77": "PREPARE_V2_V3_DOSSIER_OPERATOR_REVIEW"
+  },
+  "lessons": [
+    "A green host test suite does not establish API33 Android behavior; query_only is defense-in-depth, not read-only.",
+    "Historical session dispositions are not per-callback accounting; 13 commit-in-progress sessions remain not clean.",
+    "Use existing genuine signed V2 and V3 custody path; no synthetic authority or historical rewrite.",
+    "Prepare one concrete operator review packet; no Pixel/Cursor, no speculative new framework."
+  ]
+}
