@@ -1,0 +1,1292 @@
+{
+  "schema": "nexus.app.source_atlas.v1",
+  "scope": "HISTORICAL_CP74_A_BASELINE_NOT_EXACT_VC67",
+  "source_capsule_sha256": "5e140710f864507d1e048b5de7071d67c930fdfa197962e6f0ea7501adb3dc89",
+  "source_capsule_locator": "CP74_PRIVATE_SOURCE_CAPSULE",
+  "source_fields": "File sha256 and line anchors are read from actual historical source; groups are navigation aids, not verified call edges. Mistral must refresh with exact current source; do not copy old lines blindly.",
+  "main_kotlin_files": 191,
+  "modules": {
+    "(root)": 2,
+    "app": 3,
+    "cognitive": 8,
+    "diagnostics": 5,
+    "domain": 2,
+    "fusion": 1,
+    "h0": 10,
+    "hci": 13,
+    "intro": 2,
+    "live": 16,
+    "metadata": 9,
+    "nativetransfer": 15,
+    "r52": 43,
+    "safety": 2,
+    "sensor": 37,
+    "settings": 1,
+    "traceability": 1,
+    "twinlab": 11,
+    "ui": 4,
+    "visualanchor": 6
+  },
+  "manifest_sha256": "8d782ad3c5c25a97dcc307189c825f669b2679636920304908dd2605288f86e9",
+  "manifest_components": [
+    {
+      "type": "activity",
+      "name": ".intro.IntroActivity",
+      "exported": "true"
+    },
+    {
+      "type": "activity",
+      "name": ".visualanchor.VisualAnchorActivity",
+      "exported": "false"
+    },
+    {
+      "type": "activity",
+      "name": ".MainActivity",
+      "exported": "true"
+    },
+    {
+      "type": "activity",
+      "name": ".hci.slice1.HciSlice1Activity",
+      "exported": "true"
+    },
+    {
+      "type": "service",
+      "name": ".sensor.ScientificImuForegroundService",
+      "exported": "false"
+    },
+    {
+      "type": "activity",
+      "name": ".sensor.ScientificImuLaunchActivity",
+      "exported": "false"
+    },
+    {
+      "type": "activity",
+      "name": ".sensor.R52OperatorApprovalActivity",
+      "exported": "false"
+    },
+    {
+      "type": "service",
+      "name": ".twinlab.TwinLabCaptureService",
+      "exported": "false"
+    },
+    {
+      "type": "activity",
+      "name": ".twinlab.TwinLabLaunchActivity",
+      "exported": "false"
+    },
+    {
+      "type": "activity",
+      "name": ".twinlab.CalibrationShadowActivity",
+      "exported": "false"
+    },
+    {
+      "type": "activity",
+      "name": ".sensor.SmtTimerActivity",
+      "exported": "true"
+    }
+  ],
+  "critical_files": [
+    {
+      "flow": "entry_and_profile",
+      "path": "app/src/main/java/com/nexusomega/maps/MainActivity.kt",
+      "sha256": "994995e63000d1faacae869eb78a8dedcddadbd51c112b744bdbaec5aa416723",
+      "bytes": 35930,
+      "lines": 867,
+      "search_anchors": [
+        {
+          "name": "onCreate",
+          "line": 233
+        }
+      ]
+    },
+    {
+      "flow": "entry_and_profile",
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuBootstrap.kt",
+      "sha256": "ee17572c2bdb669985e1f0f90d3fbcb4184b6e8d1d6914e3a071e7d9d158d3dc",
+      "bytes": 5324,
+      "lines": 140,
+      "search_anchors": [
+        {
+          "name": "startCapture",
+          "line": 19
+        },
+        {
+          "name": "startLocalCapture",
+          "line": 39
+        },
+        {
+          "name": "stopLocalCapture",
+          "line": 62
+        },
+        {
+          "name": "cancelLocalCapture",
+          "line": 75
+        },
+        {
+          "name": "stopCapture",
+          "line": 86
+        },
+        {
+          "name": "requestIgnoreBatteryOptimizationsIfNeeded",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "flow": "entry_and_profile",
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuDurationBinding.kt",
+      "sha256": "9f141504b60157ffb402ebbff9f684ed9ffea9035d361af0021881bc27ceea10",
+      "bytes": 3479,
+      "lines": 94,
+      "search_anchors": [
+        {
+          "name": "terminalRunCardChangeAllowed",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "flow": "entry_and_profile",
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuLaunchActivity.kt",
+      "sha256": "5351ec6a644a0367c77bbd83804dd112392d38e8433aeca59c21aae7992f4989",
+      "bytes": 6004,
+      "lines": 109,
+      "search_anchors": [
+        {
+          "name": "onCreate",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "flow": "entry_and_profile",
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/SmtTimerActivity.kt",
+      "sha256": "ccc21d46235d9e20ae3a0e0e52f085f2529c4bcacbff99effcd70f988ab4d2c4",
+      "bytes": 5617,
+      "lines": 151,
+      "search_anchors": [
+        {
+          "name": "onCreate",
+          "line": 44
+        }
+      ]
+    },
+    {
+      "flow": "owner_admission",
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52AndroidDispositionAuthority.kt",
+      "sha256": "4355daef5c75595f86e4499ca2b3f070a9eed5ca994ef50d0e319d307a92e1b6",
+      "bytes": 3398,
+      "lines": 87,
+      "search_anchors": [
+        {
+          "name": "verify",
+          "line": 64
+        }
+      ]
+    },
+    {
+      "flow": "owner_admission",
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52OperatorApproval.kt",
+      "sha256": "33d970a986887f7d537e51913a71ca26b77efd3a344f2f6eec7ba5bf7709b2c7",
+      "bytes": 14536,
+      "lines": 310,
+      "search_anchors": [
+        {
+          "name": "verify",
+          "line": 113
+        },
+        {
+          "name": "validateBinding",
+          "line": 185
+        },
+        {
+          "name": "writeText",
+          "line": 295
+        },
+        {
+          "name": "writeNullableText",
+          "line": 301
+        }
+      ]
+    },
+    {
+      "flow": "owner_admission",
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52PreservationStore.kt",
+      "sha256": "bd874461b00e6db7ae71925100c3a60421ace2eada0a7171e279d3364a2b937d",
+      "bytes": 8546,
+      "lines": 198,
+      "search_anchors": []
+    },
+    {
+      "flow": "owner_admission",
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52ProductionCaptureAdmission.kt",
+      "sha256": "c7aae2594ba07d4e6f2c1d0108e16dc67bb82298680629bb59a3ebe9a21aab3b",
+      "bytes": 8926,
+      "lines": 191,
+      "search_anchors": [
+        {
+          "name": "verifyAdmissionRecord",
+          "line": 52
+        },
+        {
+          "name": "verifyArchivedSnapshotCommitment",
+          "line": 122
+        }
+      ]
+    },
+    {
+      "flow": "owner_admission",
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52SessionOwner.kt",
+      "sha256": "fa7d8836bcf5eea9c18ff483429246b2b584379d8bf01874f9e0feb8096e6f09",
+      "bytes": 6337,
+      "lines": 183,
+      "search_anchors": [
+        {
+          "name": "requestStop",
+          "line": 93
+        },
+        {
+          "name": "seal",
+          "line": 102
+        },
+        {
+          "name": "bind",
+          "line": 131
+        },
+        {
+          "name": "tryBind",
+          "line": 152
+        },
+        {
+          "name": "unbind",
+          "line": 166
+        }
+      ]
+    },
+    {
+      "flow": "owner_admission",
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuForegroundService.kt",
+      "sha256": "68441e9e10a7575838831eaf5586b0842b56f6f4a147f4147173e29357b57978",
+      "bytes": 174806,
+      "lines": 3768,
+      "search_anchors": [
+        {
+          "name": "setAdmissionStopObserverHookForTest",
+          "line": 68
+        },
+        {
+          "name": "start",
+          "line": 161
+        },
+        {
+          "name": "startLocalOnly",
+          "line": 188
+        },
+        {
+          "name": "stopLocalOnly",
+          "line": 221
+        },
+        {
+          "name": "stop",
+          "line": 282
+        },
+        {
+          "name": "onBind",
+          "line": 383
+        },
+        {
+          "name": "onCreate",
+          "line": 385
+        },
+        {
+          "name": "onStartCommand",
+          "line": 412
+        },
+        {
+          "name": "onDestroy",
+          "line": 545
+        },
+        {
+          "name": "withVerifiedDisposition",
+          "line": 640
+        },
+        {
+          "name": "clearPreservationBinding",
+          "line": 658
+        },
+        {
+          "name": "reconcileProductionPreservationOnRestart",
+          "line": 681
+        },
+        {
+          "name": "requestAdmissionStop",
+          "line": 782
+        },
+        {
+          "name": "cancelAdmissionOnDestroy",
+          "line": 915
+        },
+        {
+          "name": "finishAdmission",
+          "line": 934
+        },
+        {
+          "name": "abortAdmissionBeforeSubmission",
+          "line": 941
+        },
+        {
+          "name": "reloadDeferredStateAfterAdmission",
+          "line": 955
+        },
+        {
+          "name": "requestGenerationAdmission",
+          "line": 976
+        },
+        {
+          "name": "runAdmissionPreflight",
+          "line": 1110
+        },
+        {
+          "name": "completeAdmissionPreflight",
+          "line": 1164
+        }
+      ]
+    },
+    {
+      "flow": "owner_admission",
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuSessionMachine.kt",
+      "sha256": "a916f1110644c35dec9a93a696be54a41127c5f9be7195feea016c294097b3e3",
+      "bytes": 22706,
+      "lines": 548,
+      "search_anchors": [
+        {
+          "name": "computeStopDeadlineNs",
+          "line": 112
+        },
+        {
+          "name": "onSensorStart",
+          "line": 322
+        },
+        {
+          "name": "onStop",
+          "line": 406
+        },
+        {
+          "name": "onSealOk",
+          "line": 506
+        },
+        {
+          "name": "onSealFail",
+          "line": 528
+        }
+      ]
+    },
+    {
+      "flow": "capture_rotation",
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52AuthoritativeSamplePath.kt",
+      "sha256": "dd0379baa311a53e52854a8275ab9119724c33b3afc2c8f47a89d63398697178",
+      "bytes": 22492,
+      "lines": 522,
+      "search_anchors": [
+        {
+          "name": "admit",
+          "line": 59
+        },
+        {
+          "name": "admitBatch",
+          "line": 184
+        },
+        {
+          "name": "flushForSegmentSeal",
+          "line": 293
+        },
+        {
+          "name": "requestStop",
+          "line": 306
+        },
+        {
+          "name": "seal",
+          "line": 315
+        },
+        {
+          "name": "exportReadback",
+          "line": 344
+        }
+      ]
+    },
+    {
+      "flow": "capture_rotation",
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52ReorderGate.kt",
+      "sha256": "f0b078ffd4226efbef5d7b714ea1453af36b1452a1a26ef3acdf681a3ab499c9",
+      "bytes": 3109,
+      "lines": 96,
+      "search_anchors": []
+    },
+    {
+      "flow": "capture_rotation",
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52RotationMath.kt",
+      "sha256": "b60ba9bc9ab7d828b1abb4378b6c1b2c0b5a458a8c4e83cf4ef485dbd7efd308",
+      "bytes": 1446,
+      "lines": 33,
+      "search_anchors": []
+    },
+    {
+      "flow": "capture_rotation",
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52WriteGeneration.kt",
+      "sha256": "734a8a6af0364d888483fb23dc7457d41aebfa7efe3465ab29190d7d860320f0",
+      "bytes": 439,
+      "lines": 14,
+      "search_anchors": []
+    },
+    {
+      "flow": "capture_rotation",
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuCanonicalStream.kt",
+      "sha256": "c8ac1732e06fb3276e1701d7b143916a1ee9a71ced08d7220ed4f27a3147d0ad",
+      "bytes": 4041,
+      "lines": 120,
+      "search_anchors": [
+        {
+          "name": "onCanonicalSample",
+          "line": 26
+        },
+        {
+          "name": "isOwnerRunning",
+          "line": 42
+        },
+        {
+          "name": "ownerState",
+          "line": 44
+        },
+        {
+          "name": "markOwnerRunning",
+          "line": 47
+        },
+        {
+          "name": "tryMarkOwnerRunning",
+          "line": 66
+        },
+        {
+          "name": "tryMarkOwnerRunningWithGeneration",
+          "line": 74
+        },
+        {
+          "name": "markOwnerRunningIfLease",
+          "line": 82
+        },
+        {
+          "name": "publishGyro",
+          "line": 97
+        },
+        {
+          "name": "publishAccel",
+          "line": 103
+        }
+      ]
+    },
+    {
+      "flow": "capture_rotation",
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuCaptureEngine.kt",
+      "sha256": "331826dd2ba5cf0f9bed493b273e7aeed56fd8b62963dbd7b19422e82484f0ca",
+      "bytes": 242551,
+      "lines": 5328,
+      "search_anchors": [
+        {
+          "name": "run",
+          "line": 433
+        },
+        {
+          "name": "sampleLedger",
+          "line": 566
+        },
+        {
+          "name": "writeMetricsSnapshot",
+          "line": 569
+        },
+        {
+          "name": "configureRotationForTest",
+          "line": 648
+        },
+        {
+          "name": "requestRotationCutForTest",
+          "line": 666
+        },
+        {
+          "name": "closeAdmissionForTest",
+          "line": 671
+        },
+        {
+          "name": "rotationDebugSnapshotForTest",
+          "line": 677
+        },
+        {
+          "name": "publishSmtSessionMetricsForTest",
+          "line": 706
+        },
+        {
+          "name": "writeMetricsJson",
+          "line": 783
+        },
+        {
+          "name": "persistWriteMetrics",
+          "line": 799
+        },
+        {
+          "name": "setStopDeadlineElapsedNs",
+          "line": 809
+        },
+        {
+          "name": "start",
+          "line": 827
+        },
+        {
+          "name": "captureCallbackHandler",
+          "line": 889
+        },
+        {
+          "name": "shutdownCaptureCallback",
+          "line": 899
+        },
+        {
+          "name": "configureDeferredStart",
+          "line": 911
+        },
+        {
+          "name": "activateFromCanonicalOwner",
+          "line": 921
+        },
+        {
+          "name": "startFromCanonicalOwner",
+          "line": 1039
+        },
+        {
+          "name": "startFromCanonicalOwnerLocked",
+          "line": 1051
+        },
+        {
+          "name": "markOwnerStopped",
+          "line": 1189
+        },
+        {
+          "name": "closeAfterFailedStart",
+          "line": 1205
+        }
+      ]
+    },
+    {
+      "flow": "capture_rotation",
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuDeadlineCallbackPolicy.kt",
+      "sha256": "40299e16d1185f8c40bcd1559be2248003cd9be0b493dffe87dff4e32e7c5630",
+      "bytes": 2146,
+      "lines": 62,
+      "search_anchors": [
+        {
+          "name": "legacyFailOpenTreatsAsAbort",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "flow": "capture_rotation",
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuSampleLedger.kt",
+      "sha256": "0f589edd3083c1a4b8b6dcd595483d61589c1bad8bb19eb5e7cc27d5ccfe9f18",
+      "bytes": 10924,
+      "lines": 294,
+      "search_anchors": [
+        {
+          "name": "stopAck",
+          "line": 259
+        },
+        {
+          "name": "committedStops",
+          "line": 275
+        },
+        {
+          "name": "stopAckApiCalls",
+          "line": 278
+        },
+        {
+          "name": "stopAckSideEffects",
+          "line": 281
+        }
+      ]
+    },
+    {
+      "flow": "durable_sqlite",
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52AndroidSqliteMirror.kt",
+      "sha256": "811eff25d009249b48ad6b94693f90bcf40cfb218698636a87d20fd56d730eb5",
+      "bytes": 121791,
+      "lines": 2661,
+      "search_anchors": [
+        {
+          "name": "bindSessionStart",
+          "line": 234
+        },
+        {
+          "name": "openDatabaseSafely",
+          "line": 350
+        },
+        {
+          "name": "persistSealReceipt",
+          "line": 671
+        },
+        {
+          "name": "readSealStatus",
+          "line": 696
+        },
+        {
+          "name": "readAckDigest",
+          "line": 707
+        },
+        {
+          "name": "sealSession",
+          "line": 718
+        },
+        {
+          "name": "exportOrdered",
+          "line": 733
+        },
+        {
+          "name": "forEachStoredSample",
+          "line": 1565
+        },
+        {
+          "name": "exportSnapshot",
+          "line": 1591
+        },
+        {
+          "name": "exportPage",
+          "line": 1637
+        },
+        {
+          "name": "requireExportOrderIndex",
+          "line": 1699
+        },
+        {
+          "name": "exportDataVersion",
+          "line": 1707
+        },
+        {
+          "name": "queryExportKey",
+          "line": 1709
+        },
+        {
+          "name": "productionAdmissionEvaluation",
+          "line": 1862
+        },
+        {
+          "name": "preservationBindingValid",
+          "line": 2075
+        },
+        {
+          "name": "markPublicationPublished",
+          "line": 2430
+        },
+        {
+          "name": "openExistingForWrite",
+          "line": 2543
+        }
+      ]
+    },
+    {
+      "flow": "durable_sqlite",
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52DispositionStore.kt",
+      "sha256": "6f1b976c4829529b1a9c29181354ed1383210b65134fc5cc5d4a34d760e594af",
+      "bytes": 15394,
+      "lines": 273,
+      "search_anchors": [
+        {
+          "name": "appendVerified",
+          "line": 86
+        },
+        {
+          "name": "verified",
+          "line": 112
+        }
+      ]
+    },
+    {
+      "flow": "durable_sqlite",
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52SessionEvidenceCommitter.kt",
+      "sha256": "dbed3ed53ec7720b39d8a78b31ec0f814b4406df2b8a981ba9142cc0c3db08e8",
+      "bytes": 11605,
+      "lines": 268,
+      "search_anchors": [
+        {
+          "name": "verifyCommitment",
+          "line": 89
+        },
+        {
+          "name": "verify",
+          "line": 189
+        },
+        {
+          "name": "verifyCustody",
+          "line": 197
+        },
+        {
+          "name": "verifyArtifacts",
+          "line": 208
+        }
+      ]
+    },
+    {
+      "flow": "durable_sqlite",
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52SqliteCanonicalBounded.kt",
+      "sha256": "b79f5c6253a1195c74d025f6bf38f3470edefc968626ed994575ffef5655b792",
+      "bytes": 16421,
+      "lines": 337,
+      "search_anchors": [
+        {
+          "name": "rowsDigest",
+          "line": 41
+        },
+        {
+          "name": "writeRaw",
+          "line": 197
+        }
+      ]
+    },
+    {
+      "flow": "durable_sqlite",
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52SqliteSchemaGuard.kt",
+      "sha256": "9ac05d31bfb4194ffe2d80082ac64022c80e5e83dfde5cf0eae136149015c9a6",
+      "bytes": 45576,
+      "lines": 953,
+      "search_anchors": [
+        {
+          "name": "requireSampleIdentity",
+          "line": 724
+        }
+      ]
+    },
+    {
+      "flow": "durable_sqlite",
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52SqliteStreamHash.kt",
+      "sha256": "db94f4bf5f8b3ebc72133a6527541d1039edf19ff120d294c221144833295aa2",
+      "bytes": 5159,
+      "lines": 112,
+      "search_anchors": []
+    },
+    {
+      "flow": "durable_sqlite",
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52TransactionalWriter.kt",
+      "sha256": "8b092f2b15f7a8a9b8ff29dcf67cf533693ad70c31e7c4ffa4ba7d711f628ab6",
+      "bytes": 75074,
+      "lines": 1850,
+      "search_anchors": [
+        {
+          "name": "updateWriterQueueHighWater",
+          "line": 238
+        },
+        {
+          "name": "enqueueWriterJob",
+          "line": 293
+        },
+        {
+          "name": "persistTimeoutRecoveryIfCancelled",
+          "line": 436
+        },
+        {
+          "name": "fenceWriterTimeout",
+          "line": 446
+        },
+        {
+          "name": "fenceWriterTransaction",
+          "line": 466
+        },
+        {
+          "name": "hasDispositionOnWriter",
+          "line": 486
+        },
+        {
+          "name": "callbackBatchAdmissionProof",
+          "line": 931
+        },
+        {
+          "name": "open",
+          "line": 988
+        },
+        {
+          "name": "bindStop",
+          "line": 1269
+        },
+        {
+          "name": "seal",
+          "line": 1361
+        },
+        {
+          "name": "seal",
+          "line": 1370
+        },
+        {
+          "name": "exportReadback",
+          "line": 1552
+        },
+        {
+          "name": "verifyExportIdentity",
+          "line": 1715
+        },
+        {
+          "name": "requireRawEnvelopeExportIdentity",
+          "line": 1746
+        },
+        {
+          "name": "exportStickyLoss",
+          "line": 1798
+        },
+        {
+          "name": "setSealAckObserverHookForTest",
+          "line": 1846
+        }
+      ]
+    },
+    {
+      "flow": "seal_export",
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R19PublicationCoordinator.kt",
+      "sha256": "8c0852c8897f6707cecaa415220cc3e8e36afe873718af77e562b87b2b98162e",
+      "bytes": 633,
+      "lines": 22,
+      "search_anchors": []
+    },
+    {
+      "flow": "seal_export",
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52EnvelopeStream.kt",
+      "sha256": "2edb48e43087cf01de53b407ccda04399087a788c222639cae206947a3dbdc0c",
+      "bytes": 8104,
+      "lines": 195,
+      "search_anchors": [
+        {
+          "name": "writeCanonical",
+          "line": 29
+        },
+        {
+          "name": "write",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "flow": "seal_export",
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52FinalizationPhase.kt",
+      "sha256": "c17c937b08f1ca7565858fa229d930d7b30424f8fd675fe8ab94e6d87da9660c",
+      "bytes": 3130,
+      "lines": 79,
+      "search_anchors": []
+    },
+    {
+      "flow": "seal_export",
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52MeasurementContract.kt",
+      "sha256": "6091c84a034fcb9e5eb5c0f5c218141ca0a2404cda40a14ec7269c461639c40c",
+      "bytes": 25724,
+      "lines": 669,
+      "search_anchors": [
+        {
+          "name": "rawSampleId",
+          "line": 43
+        },
+        {
+          "name": "callbackSampleId",
+          "line": 49
+        },
+        {
+          "name": "bindStart",
+          "line": 256
+        },
+        {
+          "name": "bindSeal",
+          "line": 515
+        },
+        {
+          "name": "bindExport",
+          "line": 559
+        },
+        {
+          "name": "verifyExportDigest",
+          "line": 577
+        },
+        {
+          "name": "rawSamples",
+          "line": 603
+        },
+        {
+          "name": "forEachRawSample",
+          "line": 609
+        },
+        {
+          "name": "derivedSamples",
+          "line": 632
+        },
+        {
+          "name": "seal",
+          "line": 634
+        },
+        {
+          "name": "export",
+          "line": 635
+        }
+      ]
+    },
+    {
+      "flow": "seal_export",
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52PublicationAckVerifier.kt",
+      "sha256": "6f0214705c7f38fb3d943cb19f81af0058ab03b675254bc28be6c4bc2af34459",
+      "bytes": 5920,
+      "lines": 141,
+      "search_anchors": [
+        {
+          "name": "recomputeAckDigest",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "flow": "seal_export",
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52PublicationReceipt.kt",
+      "sha256": "9ef72e55d627854d23bbb6e9ece9255421d1efe013f5eca807d53d26933ad1e3",
+      "bytes": 1030,
+      "lines": 30,
+      "search_anchors": []
+    },
+    {
+      "flow": "seal_export",
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuPackager.kt",
+      "sha256": "e65f1fe922feb8e7846705dde54ccde0cc6562587957c2f2cb2c9b11aa63a53f",
+      "bytes": 21304,
+      "lines": 407,
+      "search_anchors": [
+        {
+          "name": "verifyExistingPackage",
+          "line": 228
+        },
+        {
+          "name": "verifySegmentBinding",
+          "line": 350
+        }
+      ]
+    },
+    {
+      "flow": "recovery_migration",
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52LegacyMigration.kt",
+      "sha256": "c2854359ae484ce0b33fbd5704c324d8aa5f5628ae7e3ed098fa8c3cf595380a",
+      "bytes": 37173,
+      "lines": 801,
+      "search_anchors": [
+        {
+          "name": "capturePostMigrationEvidence",
+          "line": 532
+        },
+        {
+          "name": "tableDigest",
+          "line": 704
+        },
+        {
+          "name": "sessionDigest",
+          "line": 707
+        },
+        {
+          "name": "rowsDigest",
+          "line": 710
+        },
+        {
+          "name": "schemaDigest",
+          "line": 717
+        },
+        {
+          "name": "digestStrings",
+          "line": 719
+        },
+        {
+          "name": "copyVerifiedBackup",
+          "line": 745
+        }
+      ]
+    },
+    {
+      "flow": "recovery_migration",
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52LegacyMigrationReceiptStore.kt",
+      "sha256": "9c477906394a42f75ff623355d0a5c345bd15ddd7a4db674572bb292e2dc3681",
+      "bytes": 6461,
+      "lines": 137,
+      "search_anchors": [
+        {
+          "name": "write",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "flow": "recovery_migration",
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52SessionPreservation.kt",
+      "sha256": "26a8c26266488d96d979e24d699b199aa0512d6d9d1df0bd773ea2cfe0a5feab",
+      "bytes": 16220,
+      "lines": 366,
+      "search_anchors": [
+        {
+          "name": "databaseBindingMatches",
+          "line": 156
+        },
+        {
+          "name": "reconcileRestart",
+          "line": 258
+        },
+        {
+          "name": "canStartNewCapture",
+          "line": 322
+        }
+      ]
+    },
+    {
+      "flow": "recovery_migration",
+      "path": "app/src/main/java/com/nexusomega/maps/r52/R52SqliteFileGuard.kt",
+      "sha256": "de001dff8a1e5eaf4c88a621cd33c171fa9665950e1f9a5b84787eec62b957b9",
+      "bytes": 6253,
+      "lines": 152,
+      "search_anchors": [
+        {
+          "name": "requireNoSidecarsDuringWriteTransaction",
+          "line": 53
+        },
+        {
+          "name": "openWrite",
+          "line": 114
+        },
+        {
+          "name": "openReadOnly",
+          "line": 128
+        }
+      ]
+    },
+    {
+      "flow": "recovery_migration",
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuDeadlineAbort.kt",
+      "sha256": "e92e50ac9d7a6afffbaf1143f061600e3fdcc2c9e9a364ec943eaccacf008c48",
+      "bytes": 518,
+      "lines": 15,
+      "search_anchors": []
+    },
+    {
+      "flow": "visual_and_secondary",
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/SensorIngestController.kt",
+      "sha256": "41629b1d9173d78b3cc8aa46ba3b2e3cd66db5dbb14befcd4b6504f23907c756",
+      "bytes": 10220,
+      "lines": 290,
+      "search_anchors": [
+        {
+          "name": "run",
+          "line": 108
+        },
+        {
+          "name": "start",
+          "line": 141
+        },
+        {
+          "name": "stop",
+          "line": 159
+        },
+        {
+          "name": "resetSampleCounterForNewBlock",
+          "line": 176
+        },
+        {
+          "name": "onCanonicalSample",
+          "line": 180
+        }
+      ]
+    },
+    {
+      "flow": "visual_and_secondary",
+      "path": "app/src/main/java/com/nexusomega/maps/twinlab/TwinLabCaptureService.kt",
+      "sha256": "6a31c915433cbefca967c9018adf508c6415880a4b3ee2192e2fc7e9c3a88b83",
+      "bytes": 22620,
+      "lines": 562,
+      "search_anchors": [
+        {
+          "name": "onBind",
+          "line": 71
+        },
+        {
+          "name": "onCreate",
+          "line": 73
+        },
+        {
+          "name": "onStartCommand",
+          "line": 82
+        },
+        {
+          "name": "onDestroy",
+          "line": 131
+        },
+        {
+          "name": "stopAndSeal",
+          "line": 246
+        },
+        {
+          "name": "sealCalibration",
+          "line": 390
+        },
+        {
+          "name": "writeCalibrationReceipt",
+          "line": 416
+        },
+        {
+          "name": "writeFailReceipt",
+          "line": 440
+        },
+        {
+          "name": "stopSelfSafe",
+          "line": 512
+        },
+        {
+          "name": "start",
+          "line": 538
+        },
+        {
+          "name": "stop",
+          "line": 546
+        },
+        {
+          "name": "startCalibration",
+          "line": 553
+        }
+      ]
+    },
+    {
+      "flow": "visual_and_secondary",
+      "path": "app/src/main/java/com/nexusomega/maps/twinlab/TwinLabLaunchActivity.kt",
+      "sha256": "8f7f27459770f79ff68e68a38b782d2cc6f830ff0a9c495549d6f94804d09a5d",
+      "bytes": 1363,
+      "lines": 36,
+      "search_anchors": [
+        {
+          "name": "onCreate",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "flow": "visual_and_secondary",
+      "path": "app/src/main/java/com/nexusomega/maps/visualanchor/VisualAnchorActivity.kt",
+      "sha256": "b9bb3de64bcf97783706dc1406d665e08aa44c9485d2733940d2499f0d9d1d50",
+      "bytes": 2885,
+      "lines": 70,
+      "search_anchors": [
+        {
+          "name": "onCreate",
+          "line": 25
+        },
+        {
+          "name": "updateRunCard",
+          "line": 54
+        }
+      ]
+    },
+    {
+      "flow": "visual_and_secondary",
+      "path": "app/src/main/java/com/nexusomega/maps/visualanchor/VisualAnchorLaborOwnerController.kt",
+      "sha256": "193f8a71c0efe88665984923a6d2cea1f5b573c450422ff663767f5d53c339a6",
+      "bytes": 9082,
+      "lines": 265,
+      "search_anchors": [
+        {
+          "name": "start",
+          "line": 52
+        },
+        {
+          "name": "stop",
+          "line": 142
+        }
+      ]
+    },
+    {
+      "flow": "visual_and_secondary",
+      "path": "app/src/main/java/com/nexusomega/maps/visualanchor/VisualAnchorLocalImuProbe.kt",
+      "sha256": "21e114fb308e1a24cbdd65910f493294010e8fd35bc7796ce3309edaf9da7097",
+      "bytes": 12810,
+      "lines": 313,
+      "search_anchors": [
+        {
+          "name": "start",
+          "line": 149
+        },
+        {
+          "name": "configureLaborRun",
+          "line": 153
+        },
+        {
+          "name": "startLabor",
+          "line": 201
+        },
+        {
+          "name": "startLabor",
+          "line": 207
+        },
+        {
+          "name": "stop",
+          "line": 259
+        },
+        {
+          "name": "startConsumer",
+          "line": 272
+        },
+        {
+          "name": "stopConsumer",
+          "line": 282
+        },
+        {
+          "name": "onCanonicalSample",
+          "line": 287
+        }
+      ]
+    },
+    {
+      "flow": "upload_and_remote",
+      "path": "app/src/main/java/com/nexusomega/maps/NexusMapsApplication.kt",
+      "sha256": "ec31794c0367393f2c3c948d693373b427548e45b5ebae31a81ffb4823ca1176",
+      "bytes": 1239,
+      "lines": 31,
+      "search_anchors": [
+        {
+          "name": "onCreate",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "flow": "upload_and_remote",
+      "path": "app/src/main/java/com/nexusomega/maps/sensor/ScientificImuUploader.kt",
+      "sha256": "3fe5282403a2d421f7b8883a73873fd8e485ae9f1d2ab56049cbd02af8be947a",
+      "bytes": 20445,
+      "lines": 502,
+      "search_anchors": [
+        {
+          "name": "provisionDeviceBinding",
+          "line": 78
+        },
+        {
+          "name": "deviceBinding",
+          "line": 109
+        },
+        {
+          "name": "upload",
+          "line": 241
+        },
+        {
+          "name": "isVerifiedServerReceipt",
+          "line": 418
+        },
+        {
+          "name": "bindReceiptIdentity",
+          "line": 428
+        },
+        {
+          "name": "atomicWriteText",
+          "line": 470
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "VC67 exact source bytes not delivered in CP79 sanitized packet",
+    "Actual dependency graph, current call edges, owner exclusivity across package UIDs, current manifest/exported flags, update path and remote control not independently established"
+  ]
+}
