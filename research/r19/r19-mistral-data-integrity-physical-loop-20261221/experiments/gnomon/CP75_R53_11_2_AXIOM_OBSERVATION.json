@@ -1,0 +1,428 @@
+{
+  "schema": "nexus.gnomon.public_retrospective.v1",
+  "checkpoint": "CP76/R53.11.3",
+  "evaluates": "CP75/R53.11.2",
+  "evaluator": "AXIOM",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "source_artifacts": [
+    {
+      "id": "CP75_DELIVERY_WRAPPER",
+      "bytes": 23585,
+      "sha256": "68b976192d84e64cea5fc98c69112f3b892466cf87a08c595fb2ae89c8e29dc8"
+    },
+    {
+      "id": "CP75_STACK",
+      "bytes": 11393,
+      "sha256": "9d6bb84f106f3d2bacd98444db466127ddd9e0e7317ae723edf4ca8cf52d483a"
+    },
+    {
+      "id": "CP75_INNER",
+      "bytes": 10880,
+      "sha256": "bfdc48132e13ae7a79445df3106a290c550db2183fbc5c8467cd8634af6c7bae"
+    }
+  ],
+  "package_independent_checks": {
+    "CRC": "PASS",
+    "inner_manifest": "7/7_MATCH",
+    "checksums": "8/8_MATCH",
+    "duplicate_inner": "MATCH",
+    "ordered_gate_names": "26/26_MATCH",
+    "binary_references": "4/4_MATCH",
+    "producer_inner_verification": "REPORTED_28/28",
+    "producer_delivery_verification": "REPORTED_10/10",
+    "raw_host_reexecution": "NOT_RUN"
+  },
+  "producer_receipt": {
+    "schema": "CP75_MACHINE_RECEIPT_V1",
+    "order_id": "R53:CP75:R53_11_2_ORDER",
+    "status": "TERMINAL_BLOCKED_RESOURCE_NOT_READY",
+    "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+    "qualification": "NOT_QUALIFIED",
+    "check_count": 26,
+    "historical_status_counts": {
+      "PASS": 7,
+      "FAIL": 17,
+      "NOT_RUN": 2
+    },
+    "cp75_execution_status_counts": {
+      "NOT_RUN": 26
+    },
+    "gate_rows": {
+      "name": "CP75_GATE_ROWS.json",
+      "bytes": 23569,
+      "sha256": "8be9d429319ed064d40d4fb88f9b4c73354785547231a03290240d00327ef4a5"
+    },
+    "p0": {
+      "scope": "separate immutable test-only diagnostic scope; production and sealed A/B/shared APK identities unchanged",
+      "provenance": {
+        "ledger_sha256": "0f589edd3083c1a4b8b6dcd595483d61589c1bad8bb19eb5e7cc27d5ccfe9f18",
+        "original_test_sha256": "7eecb4103f0ffe246c53dedb975b85ada2c5d3db396ca1060330996b725a10cb",
+        "modified_test_sha256": "9809f69549c86f344a257adef30fc104f69613a5f87d4e5f6b16ac3aec31f0a1",
+        "production_source_changed": false
+      },
+      "focused": {
+        "tests": 81,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit_code": 0
+      },
+      "full_host": {
+        "tests": 805,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1,
+        "exit_code": 0,
+        "classes": 109
+      },
+      "historical_cp73_preserved": {
+        "tests_completed": 803,
+        "failed": 1,
+        "skipped": 1,
+        "exit_code": 1,
+        "failure_test": "n42_r2_02_PASSED_AFTER_firstDispositionImmutable",
+        "failure_reason": "DISPOSITION_IDENTITY_CONFLICT",
+        "preserved_not_rewritten": true
+      }
+    },
+    "p1": {
+      "status": "NOT_READY_BOUNDED_WAIT_EXPIRED",
+      "resource_admission": "NOT_READY",
+      "capture_authorized": false,
+      "bounded_wait": {
+        "started_utc": "2026-12-30T21:44:40.463667+00:00",
+        "deadline_utc": "2026-12-30T22:14:40.463667+00:00",
+        "finished_utc": "2026-12-30T22:15:10.527504+00:00",
+        "elapsed_wait_s": 1830.021,
+        "poll_interval_s": 30,
+        "grant": false
+      },
+      "unmet_conditions": [
+        "COMPETING_EMULATOR_ACTIVE"
+      ],
+      "p0_lock_present": false,
+      "gradle_build_active": false,
+      "baseline": "NOT_RUN",
+      "formal_30s_window": "NOT_RUN",
+      "guest_iowait": "NOT_RUN",
+      "instrumentation_dropped_events": null,
+      "instrumentation_dropped_events_status": "NOT_RUN_NO_IMU_CAPTURE",
+      "expected_operator_action": "Operator must voluntarily free the active competing emulator workload, or provide one distinct already-approved zero-overage host with ACL and API35 x86_64 equivalence, then request one new bounded CP75 slot assessment. The agent must not stop or reconfigure foreign processes."
+    },
+    "device_execution": {
+      "focused_android_preflight": "NOT_RUN",
+      "matched_120_pair": "NOT_RUN",
+      "G600_real_rotation": "NOT_RUN",
+      "genuine_P3_720000": "NOT_RUN",
+      "P4_API33_and_independent_host": "NOT_RUN",
+      "official_G3600": "NOT_RUN"
+    },
+    "five_lane_dispositions": {
+      "GEEP": {
+        "disposition": "SHADOW_QUARANTINE_PRESERVED",
+        "result": "BOUNDED_WAIT_OBSERVED_DUPLICATE_ARCHIVE_WORK_NOT_RUN",
+        "waiting_polling_telemetry": {
+          "poll_interval_s": 30,
+          "elapsed_wait_s": 1830.021,
+          "grant": false
+        },
+        "duplicate_archive_work": "NOT_RUN"
+      },
+      "ANAGNORISIS": {
+        "disposition": "SHADOW_NO_PROMOTION",
+        "result": "AXIOM_CP74_RESTORED_SOURCE_VERIFIED_NO_NEW_RETRIEVAL_CYCLE",
+        "actual_axiom_restored_source": "404/404 manifest entries and 359 B scoped hashes independently verified by AXIOM CP74",
+        "historical_hash_only_retrieval": "SUPERSEDED_FOR_THIS_CHECK"
+      },
+      "KAIROS": {
+        "disposition": "SHADOW_APPEND_ONLY",
+        "result": "BOUNDED_QUIET_SLOT_EXPIRED_NO_BOOT",
+        "boot": "NOT_RUN",
+        "scheduled_deterministic_bounded_process": "OBSERVED; original deadline preserved; no foreign process modified",
+        "subresearch_contract": "SHADOW_COUNTERPROBES_OPEN"
+      },
+      "GNOMON": {
+        "disposition": "AXIOM_INDEPENDENT_NO_SELF_SCORE_NO_GOLD",
+        "result": "AXIOM_INDEPENDENT_EVALUATION_NOT_OBSERVED",
+        "self_score": null,
+        "gold": null,
+        "host": "P0 host test evidence only; P1 resource admission NOT_READY",
+        "android": "NOT_RUN"
+      },
+      "BTRF": {
+        "disposition": "SHADOW_REPAIR_ENGINEERING_VERSIONED_NO_APP_DEPENDENCY",
+        "result": "INCONCLUSIVE_NOT_RUN",
+        "old_test_oracle_mismatch": "CONFIRMED_TEST_ONLY_IN_SEPARATE_DIAGNOSTIC_SCOPE",
+        "production_repair": "NOT_MEASURED",
+        "measured_paired_gain": null
+      }
+    },
+    "first_divergence": "NOT_RUN_NO_MATCHED_ARM",
+    "actual_wall_ms": null,
+    "actual_tokens": null,
+    "cursor_ack": "NOT_REQUIRED_DURING_RESEARCH",
+    "cursor_participation": "EXCLUDED_BY_OPERATOR_CP75",
+    "private_raw_retained": true,
+    "public_derivative": "PATH_PROCESS_IDENTIFIER_FREE"
+  },
+  "source_bindings": {
+    "schema": "CP75_SOURCE_AND_BINARY_BINDINGS_V1",
+    "A_app_sha256": "b08e045719299e2e708ae946ab7250f08bd09ca8aaeeefd9ff520d286c594cbe",
+    "B_app_sha256": "8148c8db5f6aaa26769336c36658b0e50a5e40ad76a2c40912eea386a136e5bd",
+    "shared_matched_test_sha256": "f4b9c87ffac436cc4ad87c356bd1839f7b245e5ecf51bb2df037e0438b302e53",
+    "B_focused_preflight_test_sha256": "9974b565061eb511e86d36a5bba4e649a9a4810018ebd78788ae1166c0001fe9",
+    "p0_original_test_sha256": "7eecb4103f0ffe246c53dedb975b85ada2c5d3db396ca1060330996b725a10cb",
+    "p0_modified_test_sha256": "9809f69549c86f344a257adef30fc104f69613a5f87d4e5f6b16ac3aec31f0a1",
+    "production_source_changed": false,
+    "sealed_apk_identities_changed": false,
+    "private_binary_custody_manifest_sha256": "5bc916861f2837098752506f4d0fd3e2db168a160866c5b9f008ecfae0097db5"
+  },
+  "original_26_names": [
+    "tar_members_match_extracted",
+    "independent_pull_matches_tar",
+    "sqlite_integrity_check",
+    "session_selected_and_sealed_clean",
+    "sample_journal_counts",
+    "sample_journal_field_identity",
+    "accepted_disposition_identity",
+    "no_pending_or_unresolved",
+    "disposition_conservation",
+    "explicit_rejection_durable",
+    "publication_receipt",
+    "target_segment_and_envelope_present",
+    "segment_sample_identity",
+    "segment_boundaries_and_counts",
+    "independent_event_time_gap_le_50ms",
+    "envelope_structure_and_file_identity",
+    "envelope_raw_record_hash_identity",
+    "publication_package_and_local_seal",
+    "publication_package_segment_coverage",
+    "monotonic_deadline_to_seal_ok_le_120000ms",
+    "prefs_terminal_state",
+    "native_metrics_and_conservation",
+    "rotation_staging_finalized",
+    "instrumentation_junit_pass",
+    "device_process_terminated_after_test",
+    "no_post_seal_target_write_events"
+  ],
+  "historical_and_current_rows": [
+    {
+      "order": 1,
+      "name": "tar_members_match_extracted",
+      "historical_status": "PASS",
+      "cp75_execution": "NOT_RUN",
+      "predicate": "extracted tar members equal archived members",
+      "unit": "members"
+    },
+    {
+      "order": 2,
+      "name": "independent_pull_matches_tar",
+      "historical_status": "PASS",
+      "cp75_execution": "NOT_RUN",
+      "predicate": "independent pull tar SHA256 equals first tar SHA256",
+      "unit": "sha256"
+    },
+    {
+      "order": 3,
+      "name": "sqlite_integrity_check",
+      "historical_status": "PASS",
+      "cp75_execution": "NOT_RUN",
+      "predicate": "SQLite integrity_check equals ok",
+      "unit": "enum"
+    },
+    {
+      "order": 4,
+      "name": "session_selected_and_sealed_clean",
+      "historical_status": "FAIL",
+      "cp75_execution": "NOT_RUN",
+      "predicate": "selected session is cleanly sealed with no sticky/commit-in-progress state",
+      "unit": "session_state"
+    },
+    {
+      "order": 5,
+      "name": "sample_journal_counts",
+      "historical_status": "PASS",
+      "cp75_execution": "NOT_RUN",
+      "predicate": "SQLite samples, journal rows and unique keys are equal",
+      "unit": "rows"
+    },
+    {
+      "order": 6,
+      "name": "sample_journal_field_identity",
+      "historical_status": "PASS",
+      "cp75_execution": "NOT_RUN",
+      "predicate": "sample/journal field identity mismatches equal zero",
+      "unit": "mismatches"
+    },
+    {
+      "order": 7,
+      "name": "accepted_disposition_identity",
+      "historical_status": "FAIL",
+      "cp75_execution": "NOT_RUN",
+      "predicate": "accepted identities equal committed sample identities with zero mismatches",
+      "unit": "rows"
+    },
+    {
+      "order": 8,
+      "name": "no_pending_or_unresolved",
+      "historical_status": "FAIL",
+      "cp75_execution": "NOT_RUN",
+      "predicate": "pending and unresolved durable rows equal zero",
+      "unit": "rows"
+    },
+    {
+      "order": 9,
+      "name": "disposition_conservation",
+      "historical_status": "FAIL",
+      "cp75_execution": "NOT_RUN",
+      "predicate": "disposition conservation gap and missing rejection evidence equal zero",
+      "unit": "rows"
+    },
+    {
+      "order": 10,
+      "name": "explicit_rejection_durable",
+      "historical_status": "FAIL",
+      "cp75_execution": "NOT_RUN",
+      "predicate": "every explicit rejection has durable evidence",
+      "unit": "rows"
+    },
+    {
+      "order": 11,
+      "name": "publication_receipt",
+      "historical_status": "FAIL",
+      "cp75_execution": "NOT_RUN",
+      "predicate": "valid publication receipt is present",
+      "unit": "receipt"
+    },
+    {
+      "order": 12,
+      "name": "target_segment_and_envelope_present",
+      "historical_status": "FAIL",
+      "cp75_execution": "NOT_RUN",
+      "predicate": "target segment and envelope are present and valid",
+      "unit": "files"
+    },
+    {
+      "order": 13,
+      "name": "segment_sample_identity",
+      "historical_status": "FAIL",
+      "cp75_execution": "NOT_RUN",
+      "predicate": "segment/sample identity mismatches equal zero",
+      "unit": "mismatches"
+    },
+    {
+      "order": 14,
+      "name": "segment_boundaries_and_counts",
+      "historical_status": "FAIL",
+      "cp75_execution": "NOT_RUN",
+      "predicate": "segment boundaries and counts are valid",
+      "unit": "segments"
+    },
+    {
+      "order": 15,
+      "name": "independent_event_time_gap_le_50ms",
+      "historical_status": "PASS",
+      "cp75_execution": "NOT_RUN",
+      "predicate": "independent per-stream event-time maximum gap is <=50 ms",
+      "unit": "ms"
+    },
+    {
+      "order": 16,
+      "name": "envelope_structure_and_file_identity",
+      "historical_status": "FAIL",
+      "cp75_execution": "NOT_RUN",
+      "predicate": "envelope structure and file identity are valid",
+      "unit": "state"
+    },
+    {
+      "order": 17,
+      "name": "envelope_raw_record_hash_identity",
+      "historical_status": "FAIL",
+      "cp75_execution": "NOT_RUN",
+      "predicate": "envelope raw-record hash identity is valid",
+      "unit": "hash_identity"
+    },
+    {
+      "order": 18,
+      "name": "publication_package_and_local_seal",
+      "historical_status": "FAIL",
+      "cp75_execution": "NOT_RUN",
+      "predicate": "publication package and local seal are present",
+      "unit": "packages"
+    },
+    {
+      "order": 19,
+      "name": "publication_package_segment_coverage",
+      "historical_status": "FAIL",
+      "cp75_execution": "NOT_RUN",
+      "predicate": "publication package covers every sealed segment",
+      "unit": "segments"
+    },
+    {
+      "order": 20,
+      "name": "monotonic_deadline_to_seal_ok_le_120000ms",
+      "historical_status": "NOT_RUN",
+      "cp75_execution": "NOT_RUN",
+      "predicate": "native monotonic deadline-to-SEAL_OK is present and <=120000 ms",
+      "unit": "ms"
+    },
+    {
+      "order": 21,
+      "name": "prefs_terminal_state",
+      "historical_status": "FAIL",
+      "cp75_execution": "NOT_RUN",
+      "predicate": "preferences terminal state is SEALED with sealed/manifest witnesses true",
+      "unit": "state"
+    },
+    {
+      "order": 22,
+      "name": "native_metrics_and_conservation",
+      "historical_status": "FAIL",
+      "cp75_execution": "NOT_RUN",
+      "predicate": "native metrics and callback/durable conservation are complete",
+      "unit": "metrics"
+    },
+    {
+      "order": 23,
+      "name": "rotation_staging_finalized",
+      "historical_status": "FAIL",
+      "cp75_execution": "NOT_RUN",
+      "predicate": "rotation staging is finalized with valid segments",
+      "unit": "segments"
+    },
+    {
+      "order": 24,
+      "name": "instrumentation_junit_pass",
+      "historical_status": "FAIL",
+      "cp75_execution": "NOT_RUN",
+      "predicate": "instrumentation JUnit result is PASS, separately from transport exit 0",
+      "unit": "enum"
+    },
+    {
+      "order": 25,
+      "name": "device_process_terminated_after_test",
+      "historical_status": "PASS",
+      "cp75_execution": "NOT_RUN",
+      "predicate": "owned app and test processes are terminated after the test",
+      "unit": "processes"
+    },
+    {
+      "order": 26,
+      "name": "no_post_seal_target_write_events",
+      "historical_status": "NOT_RUN",
+      "cp75_execution": "NOT_RUN",
+      "predicate": "no post-seal target write events occur",
+      "unit": "events"
+    }
+  ],
+  "official_score": null,
+  "gold": null,
+  "actual_wall_time": null,
+  "actual_tokens": null,
+  "decision": "HOST_DIAGNOSTIC_ACCEPTED_NO_DEVICE_QUALIFICATION_CP76_OPPO_ONLY_DISTINCT_SCOPE",
+  "scope": {
+    "path": "checkpoints/CP76_OPPO_ONLY_OPERATOR_SCOPE.json",
+    "bytes": 2667,
+    "sha256": "b5169c9d984306d4ec188290dcb07a09c77bace1655b916e8949feb93778a3bc"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "nexus.scoped.operator_authority.v1",
+  "checkpoint": "CP76/R53.11.3",
+  "source": "OPERATOR_EXPLICIT_CURRENT_TURN_VIA_AXIOM",
+  "declared_local_date": "2026-12-31",
+  "identity_authenticated_cryptographically": false,
+  "operator": "Alexander",
+  "executor": "MISTRAL",
+  "operator_instruction_summary": "Final implementation checkpoint and development of Nexus_App blueprint, initially exclusively on the weaker Oppo; WLAN ADB debug enabled; Pixel excluded.",
+  "target": {"alias": "OPPO_ONLY", "expected_manufacturer": "OPPO", "expected_model": "CPH2219", "transport": "existing authorized WLAN ADB", "actual_serial": null, "must_bind_at_execution": true, "package": "com.nexusomega.maps"},
+  "conditional_allowed": ["read-only ADB inventory then exact selected Oppo only", "private scoped source engineering with existing signing configuration", "read-only private backup/restore verification and package identity", "non-destructive compatible install -r of exact source-bound local candidate after checks", "operator-visible local-only genuine IMU sessions 30,120,600,3600 seconds in sequence with app-owned timer and evidence", "one materially distinct source-supported repair branch if needed and requalification", "read-only local collection and sanitized checkpoint metadata"],
+  "excluded": ["Pixel", "Cursor", "all other devices and emulator actions", "generic ADB or global server mutation", "foreign processes", "uninstall, clear, wipe, downgrade, synthetic fixture marker or fake measurements", "private key/credential access export or mutation", "unconsented sensor capture or unnecessary sensor/location access", "remote data upload, new endpoints or production server changes", "release, main merge, source push, paid infrastructure", "calibration adoption, bodytwin validation or claim promotion"],
+  "wake_authority_semantics": "Legacy WAKE and v1 validator do not grant any execution authority. Physical=false and live_app=false are unscoped blanket holds; only this explicitly bounded physical Oppo scope is authorized. No broad unlock or claim promotion.",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "stop_if": ["ambiguous model or transport", "unsafe or unverifiable data retention / recovery / signer / version compatibility", "capture or conflicting owner already active", "uncontrolled external upload", "failed mandatory safety/integrity gate or user stop", "no evidence-backed repair within one alternative"],
+  "user_interaction": "Operator conscious start/approval when required by existing app flow; do not programmatically impersonate consent. No generic reauthorization for each already scoped non-destructive step."
+}

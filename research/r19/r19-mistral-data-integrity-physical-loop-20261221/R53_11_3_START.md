@@ -1,0 +1,7 @@
+# Ω CP76 / R53.11.3 · MISTRAL ONLY · OPPO FIRST
+Start from immutable commit containing this START, from research root. Operator explicitly authorizes bounded genuine physical local-debug work on Oppo CPH2219 via existing WLAN ADB. Pixel excluded; no Cursor. Prior blanket physical and production locks remain, and read-only validator yields no authority. The explicit narrow scope document together with this order is the applicable authorization for Oppo.
+ 
+    python experiments/learning/validate_order_five_lanes.py --root . --anchor checkpoints/CP76_R53_11_3_ORDER_ANCHOR.json --expected-sha256 0e654f2b40f740dfcf4635fa0e518e3c12ef9bd4ac1894346f4acc2f3dfc2828 --expected-parent fc4e76fc3d8a633011e94ee547d915e8f9390d34 --manifest experiments/wake_irp_v01_3/manifest_cp76.json --manifest-sha256 e73ab2f63d02c05c0fe12f3b14ea466f12390369f1701705f046e2062b62bd90
+
+[Order](checkpoints/76_NEXUS_OMEGA_AXIOM_R53_11_3_MISTRAL_OPPO_FINAL_IMPLEMENTATION_ORDER.md) · [CP76 Oppo-only operator scope](checkpoints/CP76_OPPO_ONLY_OPERATOR_SCOPE.json) · [CP75 adjudication](checkpoints/CP75_R53_11_2_RETURN_ADJUDICATION.md) · [machine observation](experiments/gnomon/CP75_R53_11_2_AXIOM_OBSERVATION.json).
+Execute eligible phases in one run. No emulator wait. First bind actual device and preservation; local-only actual app timers 30/120/600/3600. No broad release or remote upload. Source repo distinct from evidence.
