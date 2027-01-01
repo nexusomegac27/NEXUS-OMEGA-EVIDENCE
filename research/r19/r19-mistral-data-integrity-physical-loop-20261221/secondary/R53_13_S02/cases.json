@@ -1,0 +1,445 @@
+[
+  {
+    "id": "S02-01",
+    "lane": "GEEP",
+    "data": {
+      "pin": "h1",
+      "refs": [
+        [
+          "a",
+          "h1"
+        ],
+        [
+          "a",
+          "h1"
+        ]
+      ]
+    },
+    "decision": "ACCEPT_SCOPED",
+    "diagnosis": "ONE_ROOT"
+  },
+  {
+    "id": "S02-02",
+    "lane": "GEEP",
+    "data": {
+      "pin": "h1",
+      "refs": [
+        [
+          "a",
+          "h1"
+        ],
+        [
+          "b",
+          "h1"
+        ]
+      ]
+    },
+    "decision": "ACCEPT_SCOPED",
+    "diagnosis": "MULTIPLE_ROOTS"
+  },
+  {
+    "id": "S02-03",
+    "lane": "GEEP",
+    "data": {
+      "pin": "h1",
+      "refs": [
+        [
+          "a",
+          "h1"
+        ],
+        [
+          "a",
+          "h2"
+        ]
+      ]
+    },
+    "decision": "HOLD",
+    "diagnosis": "CONFLICT"
+  },
+  {
+    "id": "S02-04",
+    "lane": "GEEP",
+    "data": {
+      "pin": "h1",
+      "refs": []
+    },
+    "decision": "HOLD",
+    "diagnosis": "NO_ROOT"
+  },
+  {
+    "id": "S02-05",
+    "lane": "ANAGNORISIS",
+    "data": {
+      "observed": false,
+      "pair_ms": null,
+      "elapsed_ms": 5058.023904
+    },
+    "decision": "REFUSE",
+    "diagnosis": "DEADLINE"
+  },
+  {
+    "id": "S02-06",
+    "lane": "ANAGNORISIS",
+    "data": {
+      "observed": false,
+      "pair_ms": null,
+      "elapsed_ms": 4999
+    },
+    "decision": "HOLD",
+    "diagnosis": "PENDING"
+  },
+  {
+    "id": "S02-07",
+    "lane": "ANAGNORISIS",
+    "data": {
+      "observed": true,
+      "pair_ms": 5000,
+      "elapsed_ms": 5058.023904
+    },
+    "decision": "ACCEPT_SCOPED",
+    "diagnosis": "PAIR"
+  },
+  {
+    "id": "S02-08",
+    "lane": "ANAGNORISIS",
+    "data": {
+      "observed": true,
+      "pair_ms": 5000.001,
+      "elapsed_ms": 5058.023904
+    },
+    "decision": "REFUSE",
+    "diagnosis": "DEADLINE"
+  },
+  {
+    "id": "S02-09",
+    "lane": "ANAGNORISIS",
+    "data": {
+      "observed": false,
+      "pair_ms": 5058.023904,
+      "elapsed_ms": 5058.023904
+    },
+    "decision": "HOLD",
+    "diagnosis": "CONTRADICTION"
+  },
+  {
+    "id": "S02-10",
+    "lane": "KAIROS",
+    "data": {
+      "owned": true,
+      "terminal": true,
+      "exit": 0
+    },
+    "decision": "ACCEPT_SCOPED",
+    "diagnosis": "VERIFIED"
+  },
+  {
+    "id": "S02-11",
+    "lane": "KAIROS",
+    "data": {
+      "owned": false,
+      "terminal": true,
+      "exit": 0
+    },
+    "decision": "REFUSE",
+    "diagnosis": "FOREIGN"
+  },
+  {
+    "id": "S02-12",
+    "lane": "KAIROS",
+    "data": {
+      "owned": true,
+      "terminal": null,
+      "exit": 0
+    },
+    "decision": "HOLD",
+    "diagnosis": "UNKNOWN"
+  },
+  {
+    "id": "S02-13",
+    "lane": "KAIROS",
+    "data": {
+      "owned": true,
+      "terminal": false,
+      "exit": 0
+    },
+    "decision": "REFUSE",
+    "diagnosis": "FAILED"
+  },
+  {
+    "id": "S02-14",
+    "lane": "GNOMON",
+    "data": {
+      "total": 820,
+      "skip": 1,
+      "fail": 0,
+      "errors": 0
+    },
+    "decision": "ACCEPT_SCOPED",
+    "diagnosis": "819"
+  },
+  {
+    "id": "S02-15",
+    "lane": "GNOMON",
+    "data": {
+      "total": 820,
+      "skip": 1,
+      "fail": 1,
+      "errors": 0
+    },
+    "decision": "REFUSE",
+    "diagnosis": "TEST_FAILURE"
+  },
+  {
+    "id": "S02-16",
+    "lane": "GNOMON",
+    "data": {
+      "total": 820,
+      "skip": 1,
+      "fail": 0,
+      "errors": 1
+    },
+    "decision": "REFUSE",
+    "diagnosis": "TEST_FAILURE"
+  },
+  {
+    "id": "S02-17",
+    "lane": "GNOMON",
+    "data": {
+      "total": 820,
+      "skip": 820,
+      "fail": 0,
+      "errors": 0
+    },
+    "decision": "HOLD",
+    "diagnosis": "NO_DENOMINATOR"
+  },
+  {
+    "id": "S02-18",
+    "lane": "BTRF",
+    "data": {
+      "old": [
+        [
+          "x",
+          1
+        ],
+        [
+          "y",
+          2
+        ]
+      ],
+      "new": [
+        [
+          "y",
+          2
+        ],
+        [
+          "x",
+          1
+        ]
+      ],
+      "epoch": 4,
+      "bind_epoch": 4
+    },
+    "decision": "ACCEPT_SCOPED",
+    "diagnosis": "EQUAL"
+  },
+  {
+    "id": "S02-19",
+    "lane": "BTRF",
+    "data": {
+      "old": [
+        [
+          "x",
+          1
+        ],
+        [
+          "y",
+          2
+        ]
+      ],
+      "new": [
+        [
+          "x",
+          2
+        ],
+        [
+          "y",
+          2
+        ]
+      ],
+      "epoch": 4,
+      "bind_epoch": 4
+    },
+    "decision": "REFUSE",
+    "diagnosis": "PAYLOAD"
+  },
+  {
+    "id": "S02-20",
+    "lane": "BTRF",
+    "data": {
+      "old": [
+        [
+          "x",
+          1
+        ],
+        [
+          "y",
+          2
+        ]
+      ],
+      "new": [
+        [
+          "x",
+          1
+        ],
+        [
+          "x",
+          1
+        ],
+        [
+          "y",
+          2
+        ]
+      ],
+      "epoch": 4,
+      "bind_epoch": 4
+    },
+    "decision": "REFUSE",
+    "diagnosis": "DUPLICATE"
+  },
+  {
+    "id": "S02-21",
+    "lane": "BTRF",
+    "data": {
+      "old": [
+        [
+          "x",
+          1
+        ],
+        [
+          "y",
+          2
+        ]
+      ],
+      "new": [
+        [
+          "y",
+          2
+        ],
+        [
+          "x",
+          1
+        ]
+      ],
+      "epoch": 4,
+      "bind_epoch": 5
+    },
+    "decision": "REFUSE",
+    "diagnosis": "STALE"
+  },
+  {
+    "id": "S02-22",
+    "lane": "VIGIL",
+    "data": {
+      "grant": true,
+      "idle": true,
+      "target": [
+        "app",
+        71,
+        1
+      ],
+      "approved": [
+        "app",
+        71,
+        1
+      ],
+      "ack": true
+    },
+    "decision": "ACCEPT_SCOPED",
+    "diagnosis": "RECEIPT"
+  },
+  {
+    "id": "S02-23",
+    "lane": "VIGIL",
+    "data": {
+      "grant": true,
+      "idle": false,
+      "target": [
+        "app",
+        71,
+        1
+      ],
+      "approved": [
+        "app",
+        71,
+        1
+      ],
+      "ack": true
+    },
+    "decision": "REFUSE",
+    "diagnosis": "AUTHORITY"
+  },
+  {
+    "id": "S02-24",
+    "lane": "VIGIL",
+    "data": {
+      "grant": false,
+      "idle": true,
+      "target": [
+        "app",
+        71,
+        1
+      ],
+      "approved": [
+        "app",
+        71,
+        1
+      ],
+      "ack": true
+    },
+    "decision": "REFUSE",
+    "diagnosis": "AUTHORITY"
+  },
+  {
+    "id": "S02-25",
+    "lane": "VIGIL",
+    "data": {
+      "grant": true,
+      "idle": true,
+      "target": [
+        "app",
+        71,
+        1
+      ],
+      "approved": [
+        "app",
+        70,
+        1
+      ],
+      "ack": true
+    },
+    "decision": "REFUSE",
+    "diagnosis": "BINDING"
+  },
+  {
+    "id": "S02-26",
+    "lane": "VIGIL",
+    "data": {
+      "grant": true,
+      "idle": true,
+      "target": [
+        "app",
+        71,
+        1
+      ],
+      "approved": [
+        "app",
+        71,
+        1
+      ],
+      "ack": false
+    },
+    "decision": "HOLD",
+    "diagnosis": "OUTCOME_UNKNOWN"
+  }
+]

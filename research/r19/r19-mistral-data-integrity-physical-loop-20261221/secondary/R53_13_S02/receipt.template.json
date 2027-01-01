@@ -1,0 +1,8 @@
+{
+ "schema":"nexus.s02.return.1","scope":"C1_DESCRIPTIVE_ONLY","authority":"NONE",
+ "identity":{"run_id":"","manufacturer":"UNKNOWN","provider":"UNKNOWN","model":"UNKNOWN","identity_basis":"UNKNOWN","verification_level":"UNKNOWN"},
+ "status":"PARTIAL","pre_sha256":"","order_commit":"","selection":"CONVENIENCE_SAMPLE",
+ "lanes":{"GEEP":"NOT_RUN","ANAGNORISIS":"NOT_RUN","KAIROS":"NOT_RUN","GNOMON":"NOT_RUN","BTRF":"NOT_RUN","VIGIL":"NOT_RUN"},
+ "wall_ms":null,"cpu_ms":null,"tokens":null,"tool_calls":null,"missing_reasons":[],
+ "app_execution":"NOT_RUN","promotion":"NONE"
+}

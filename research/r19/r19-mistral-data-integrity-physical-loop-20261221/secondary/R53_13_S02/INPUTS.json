@@ -1,0 +1,18 @@
+{
+  "schema": "nexus.S02.inputs.1",
+  "parent": "b70bfb08334563a13720589fcdb25cd405c0d8fe",
+  "primary_context": "ae2547688a5cf5d491ca0740b9a05d57945778c0",
+  "files": {
+    "CONTEXT.md": "022684778fa60da61b7f1578b0668264e118f354ac16b41f8585f7257fc7fa21",
+    "ORDER.md": "62f552b78043308332b185533d74d50c55d6215fdde4353ca561e9778f88ad56",
+    "START.md": "0b3b37fbae687fe632c4a429b98eda8840a9536be76221a7b1b9487b614301bd",
+    "TRANSFER.md": "01c6edc869133c21d99729061e4856bdea7da0c440dcfa92913a0bf2e4482796",
+    "baseline.py": "686fda59394f2080747b6c783a28b88d5af46d0116a9fc6bfe5f4b8e8a8e5c61",
+    "cases.json": "7acee0edfd797293b58328bd0a5c7a4e71eede2950a84f18e4fc8ef93a6264a8",
+    "check_return.py": "469b6c87910df670ea115e1a5cdfa5766fd671d61d3e20548264d92ad7bb5621",
+    "draw.py": "fd41318929dce6b20156ea3455d038b3b39abe279b2aef414cf4befd81824113",
+    "measure.py": "283070e7bcf8f414b6dbb589c527aff56ee5569f5e95af4edfc0c2712fe20b2e",
+    "receipt.template.json": "97f8f206d4345de9ea005ab6bfd4609ef0c8de4e7376084d29987a191ed3ecb0",
+    "verify_inputs.py": "0f1abb601cf44f7c3aaeabdafd2dd8b14f0c26cead53dae1cadf4245164e60e6"
+  }
+}
