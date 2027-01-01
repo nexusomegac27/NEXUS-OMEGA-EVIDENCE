@@ -1,0 +1,73 @@
+{
+  "scope": "LOCAL_READONLY_ONLY",
+  "catalog_sha256": "7a71c8bd58571a11af44f628e1516ed64438afa5ee0d81ee62bf9ac8f9a4b88f",
+  "nodes": 13,
+  "lanes": 6,
+  "routes": {
+    "app-start": [
+      "AUTHORITY",
+      "EVIDENCE",
+      "GEEP",
+      "KAIROS",
+      "WAKE",
+      "APP",
+      "ANAGNORISIS",
+      "BTRF",
+      "VIGIL"
+    ],
+    "artifact-recovery": [
+      "AUTHORITY",
+      "EVIDENCE",
+      "GEEP",
+      "VIGIL"
+    ],
+    "hypothesis": [
+      "AUTHORITY",
+      "EVIDENCE",
+      "ANAGNORISIS",
+      "GNOMON",
+      "BTRF",
+      "VIGIL",
+      "IMMUNIS",
+      "COLLECTIVE"
+    ],
+    "rollback": [
+      "AUTHORITY",
+      "EVIDENCE",
+      "ANAGNORISIS",
+      "GNOMON",
+      "BTRF",
+      "VIGIL",
+      "IMMUNIS",
+      "COLLECTIVE",
+      "ASCA"
+    ],
+    "orientation": [
+      "AUTHORITY",
+      "EVIDENCE",
+      "GEEP",
+      "KAIROS",
+      "WAKE",
+      "APP",
+      "ANAGNORISIS",
+      "GNOMON",
+      "BTRF",
+      "VIGIL",
+      "IMMUNIS",
+      "COLLECTIVE",
+      "ASCA"
+    ]
+  },
+  "negative_controls": {
+    "duplicate_id": true,
+    "wrong_hash": true,
+    "scope_promotion": true,
+    "missing_dependency": true,
+    "cycle": true,
+    "alias_collision": true,
+    "path_escape": true
+  },
+  "actions_executed": 0,
+  "authority": "NONE",
+  "tests_passed": 12
+}

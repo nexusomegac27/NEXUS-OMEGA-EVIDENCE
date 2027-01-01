@@ -1,0 +1,377 @@
+{
+  "schema": "nexus.knowledge.hive.v1",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "authority": "NONE",
+  "coverage": "CURRENT_CANONICAL_LANES_AND_PROVIDED_CP84_ASCA_NOT_COMPLETE_HISTORICAL_INVENTORY",
+  "nodes": [
+    {
+      "id": "AUTHORITY",
+      "layer": 0,
+      "kind": "foundation",
+      "maturity": "CONTRACT",
+      "activation": "READ_ONLY",
+      "authority": "NONE",
+      "depends": [],
+      "refs": [
+        {
+          "path": "memory/AXIOM_IDENTITY_CONTINUITY_CHARTER_V1_20261225.md",
+          "bytes": 4085,
+          "sha256": "fad3b6d3d2e23cc08ccdc3b368dc3b3bb07b60bdcd8505626b8a47aa9171aa9d"
+        },
+        {
+          "path": "experiments/learning/R53_SUBRESEARCH_ORDER_ANCHOR_CONTRACT.json",
+          "bytes": 3990,
+          "sha256": "f80e789d62b5bceec63574844d3fbb4af1ec6eacd426b632dee8ff8498d49902"
+        }
+      ],
+      "limits": [
+        "Catalog does not grant identity or execution authority; actual scope and evidence required."
+      ],
+      "aliases": []
+    },
+    {
+      "id": "EVIDENCE",
+      "layer": 1,
+      "kind": "foundation",
+      "maturity": "CONTRACT",
+      "activation": "READ_ONLY",
+      "authority": "NONE",
+      "depends": [
+        "AUTHORITY"
+      ],
+      "refs": [
+        {
+          "path": "experiments/learning/R53_LEARNING_CONTRACT.json",
+          "bytes": 4844,
+          "sha256": "1a18dfc556156612733ad1aec0a1aaa6769206c04d1dae623389a6644434e6f4"
+        }
+      ],
+      "limits": [
+        "Hash proves byte identity, not scientific truth; append-only ledger is separately pinned by WAKE."
+      ],
+      "aliases": []
+    },
+    {
+      "id": "APP",
+      "layer": 1,
+      "kind": "product",
+      "maturity": "RECEIPT_ONLY",
+      "activation": "REFERENCE_ONLY",
+      "authority": "NONE",
+      "depends": [
+        "AUTHORITY",
+        "EVIDENCE"
+      ],
+      "refs": [
+        {
+          "path": "checkpoints/CP84_R53_12_5_AXIOM_ADJUDICATION.md",
+          "bytes": 4344,
+          "sha256": "404153b3dfd951daf6c8283841559f1aec136a8b468d6ef54786bfc931ff9e76"
+        },
+        {
+          "path": "experiments/learning/CP80_NEXUS_APP_SOURCE_ATLAS_BASELINE.json",
+          "bytes": 31944,
+          "sha256": "3509219178cab1bac1a63f49389d5d6fcdda82bbbbc2e56ebdbcc297adf3a706"
+        }
+      ],
+      "limits": [
+        "VC69 snapshot diagnostic only; physical P01/120/600/3600 NOT_RUN; current source atlas must be refreshed from real source."
+      ],
+      "aliases": []
+    },
+    {
+      "id": "GEEP",
+      "layer": 2,
+      "kind": "lane",
+      "maturity": "RESEARCH_OPEN",
+      "activation": "SHADOW_ONLY",
+      "authority": "NONE",
+      "depends": [
+        "EVIDENCE"
+      ],
+      "refs": [
+        {
+          "path": "experiments/learning/R53_FIVE_LANE_BTRF_EVOLUTION_CONTRACT_V1.json",
+          "bytes": 8264,
+          "sha256": "c5cbec6bec5d76a4c41ee29773060a2019a7481187168c4c3ca14df5cfbae540"
+        }
+      ],
+      "limits": [
+        "Quarantine preserved; prospective held-out retrieval comparison; no gain claim."
+      ],
+      "aliases": []
+    },
+    {
+      "id": "ANAGNORISIS",
+      "layer": 2,
+      "kind": "lane",
+      "maturity": "RESEARCH_OPEN",
+      "activation": "SHADOW_ONLY",
+      "authority": "NONE",
+      "depends": [
+        "EVIDENCE"
+      ],
+      "refs": [
+        {
+          "path": "experiments/learning/R53_FIVE_LANE_BTRF_EVOLUTION_CONTRACT_V1.json",
+          "bytes": 8264,
+          "sha256": "c5cbec6bec5d76a4c41ee29773060a2019a7481187168c4c3ca14df5cfbae540"
+        }
+      ],
+      "limits": [
+        "Bind first divergence to actual source/clock; no guessed cause."
+      ],
+      "aliases": []
+    },
+    {
+      "id": "KAIROS",
+      "layer": 2,
+      "kind": "lane",
+      "maturity": "RESEARCH_OPEN",
+      "activation": "SHADOW_ONLY",
+      "authority": "NONE",
+      "depends": [
+        "EVIDENCE"
+      ],
+      "refs": [
+        {
+          "path": "experiments/learning/R53_FIVE_LANE_BTRF_EVOLUTION_CONTRACT_V1.json",
+          "bytes": 8264,
+          "sha256": "c5cbec6bec5d76a4c41ee29773060a2019a7481187168c4c3ca14df5cfbae540"
+        },
+        {
+          "path": "protocols/AGENT_AUTONOMOUS_LONGRUN_EXECUTION_STANDARD_V1.md",
+          "bytes": 3688,
+          "sha256": "c30507a9946d51edfab200fbc847bfa73cae93c0a633400a6c351f19d1ddc97c"
+        }
+      ],
+      "limits": [
+        "Use managed completion triggers only if capability checked; real wall/time token null when absent."
+      ],
+      "aliases": []
+    },
+    {
+      "id": "GNOMON",
+      "layer": 2,
+      "kind": "lane",
+      "maturity": "RESEARCH_OPEN",
+      "activation": "SHADOW_ONLY",
+      "authority": "NONE",
+      "depends": [
+        "EVIDENCE"
+      ],
+      "refs": [
+        {
+          "path": "experiments/learning/R53_FIVE_LANE_BTRF_EVOLUTION_CONTRACT_V1.json",
+          "bytes": 8264,
+          "sha256": "c5cbec6bec5d76a4c41ee29773060a2019a7481187168c4c3ca14df5cfbae540"
+        }
+      ],
+      "limits": [
+        "AXIOM-independent scoring only; no agent self-score or Gold access; unknown remains unknown."
+      ],
+      "aliases": []
+    },
+    {
+      "id": "BTRF",
+      "layer": 2,
+      "kind": "lane",
+      "maturity": "SHADOW_REPRODUCED",
+      "activation": "SHADOW_ONLY",
+      "authority": "NONE",
+      "depends": [
+        "EVIDENCE",
+        "ANAGNORISIS"
+      ],
+      "refs": [
+        {
+          "path": "experiments/learning/R53_FIVE_LANE_BTRF_EVOLUTION_CONTRACT_V1.json",
+          "bytes": 8264,
+          "sha256": "c5cbec6bec5d76a4c41ee29773060a2019a7481187168c4c3ca14df5cfbae540"
+        },
+        {
+          "path": "experiments/learning/CP83_BTRF_IMMUNE_ADAPTER_RECEIPT.json",
+          "bytes": 1943,
+          "sha256": "1c39a30acfe629ada88a2c0c9045fa9a4af2a6e367d4223d44cf7c2e6a60ef4a"
+        }
+      ],
+      "limits": [
+        "Synthetic/diagnostic triage only; matched effectiveness NOT established."
+      ],
+      "aliases": []
+    },
+    {
+      "id": "VIGIL",
+      "layer": 2,
+      "kind": "lane",
+      "maturity": "RESEARCH_OPEN",
+      "activation": "SHADOW_ONLY",
+      "authority": "NONE",
+      "depends": [
+        "EVIDENCE"
+      ],
+      "refs": [
+        {
+          "path": "experiments/learning/R53_VIGIL_SIXTH_LANE_CONTRACT_V1.json",
+          "bytes": 1452,
+          "sha256": "ddf627a7ac28334a47398725b8d628b561e4e4a2427299898b99bb6353c20877"
+        },
+        {
+          "path": "experiments/learning/CP79_VIGIL_IMMUNIS_AXIOM_REVIEW.md",
+          "bytes": 5633,
+          "sha256": "8214d4295899e1a32df898651fe474c370585d38d3974c367574ff16d37037b2"
+        }
+      ],
+      "limits": [
+        "Lifecycle, signed identity, custody and rollback; no auto install; replica/restore unresolved."
+      ],
+      "aliases": []
+    },
+    {
+      "id": "IMMUNIS",
+      "layer": 3,
+      "kind": "pattern",
+      "maturity": "SHADOW_REPRODUCED",
+      "activation": "SHADOW_ONLY",
+      "authority": "NONE",
+      "depends": [
+        "BTRF",
+        "VIGIL"
+      ],
+      "refs": [
+        {
+          "path": "experiments/learning/CP83_NX_SIRA_IMMUNE_REPAIR_FOUNDATION.md",
+          "bytes": 8595,
+          "sha256": "23ecbd74a1ceb8972f61e50ac2465298a8e6b7e637c5dfa05f47481a7e310984"
+        }
+      ],
+      "limits": [
+        "Immune metaphor is not biological or field validation; route repair triage to BTRF."
+      ],
+      "aliases": [
+        "OMEGA-IMMUNIS",
+        "NX-SIRA"
+      ]
+    },
+    {
+      "id": "COLLECTIVE",
+      "layer": 3,
+      "kind": "pattern",
+      "maturity": "SHADOW_REPRODUCED",
+      "activation": "SHADOW_ONLY",
+      "authority": "NONE",
+      "depends": [
+        "ANAGNORISIS",
+        "GNOMON",
+        "IMMUNIS"
+      ],
+      "refs": [
+        {
+          "path": "experiments/learning/CP84_NX_SIRA_COLLECTIVE_EVIDENCE_FOUNDATION.md",
+          "bytes": 6442,
+          "sha256": "3f02dda7cbbe32f8d73dd602922c8d489a2383d22322105b199b96f99d771e19"
+        },
+        {
+          "path": "experiments/learning/CP84_CE1_AXIOM_RECEIPT.json",
+          "bytes": 1421,
+          "sha256": "a4926f41ad2a0fe4a2d88a861cf488e1b3bb9f8df05dfc1d4bd38a7392141157"
+        }
+      ],
+      "limits": [
+        "CE1 3 counterexamples preserved; independent origins not self-attested; advisory only."
+      ],
+      "aliases": [
+        "CE1"
+      ]
+    },
+    {
+      "id": "ASCA",
+      "layer": 3,
+      "kind": "pattern",
+      "maturity": "SHADOW_REPRODUCED",
+      "activation": "SHADOW_ONLY",
+      "authority": "NONE",
+      "depends": [
+        "COLLECTIVE",
+        "VIGIL"
+      ],
+      "refs": [
+        {
+          "path": "experiments/learning/CP85_ASCA_AXIOM_RECEIPT.json",
+          "bytes": 1442,
+          "sha256": "f004e17cfe48ea9ca08f837ba660d67e7088b67e4d9035a4915d5c984755f8b6"
+        },
+        {
+          "path": "experiments/learning/cp85_asca_counterexamples.py",
+          "bytes": 2273,
+          "sha256": "49ccc323ebb783280ec1de5ece8278bdf019956e178704557f5b848b04872000"
+        }
+      ],
+      "limits": [
+        "29 unit tests and 300 scenario objects reproduced; five new counterexamples; no external effects, operational gate or self-grant."
+      ],
+      "aliases": [
+        "SYMBIOSIS_GATE",
+        "BOUNDED_MUTATION_CANARY"
+      ]
+    },
+    {
+      "id": "WAKE",
+      "layer": 4,
+      "kind": "workflow",
+      "maturity": "CONTRACT",
+      "activation": "READ_ONLY",
+      "authority": "NONE",
+      "depends": [
+        "AUTHORITY",
+        "EVIDENCE",
+        "GEEP",
+        "KAIROS"
+      ],
+      "refs": [
+        {
+          "path": "experiments/learning/validate_order_six_lanes.py",
+          "bytes": 2712,
+          "sha256": "0158c1bc4b2ab91b78e96c99dddc70f5019563249640adc3478f62e4b76d14e0"
+        },
+        {
+          "path": "experiments/wake_irp_v01_3/wake.py",
+          "bytes": 4645,
+          "sha256": "7d1f6ddab2023bf70d4a4148a253ed47ff6f205cf1423de488c4c4cac49eaa78"
+        }
+      ],
+      "limits": [
+        "Resolve relevant evidence on every new account; independent scope approval and exact current branch separately verified."
+      ],
+      "aliases": []
+    }
+  ],
+  "routes": {
+    "app-start": [
+      "WAKE",
+      "APP",
+      "BTRF",
+      "VIGIL"
+    ],
+    "artifact-recovery": [
+      "AUTHORITY",
+      "EVIDENCE",
+      "GEEP",
+      "VIGIL"
+    ],
+    "hypothesis": [
+      "COLLECTIVE",
+      "BTRF",
+      "GNOMON"
+    ],
+    "rollback": [
+      "ASCA",
+      "VIGIL"
+    ],
+    "orientation": [
+      "WAKE",
+      "APP",
+      "ASCA"
+    ]
+  }
+}
