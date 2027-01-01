@@ -1,0 +1,51 @@
+{
+  "schema": "nexus.wake.irp.v0.1",
+  "project": "NEXUS_OMEGA",
+  "checkpoint": "CP87/R53.13.1.2",
+  "parent": "092e2b7a3546c2133bd5ae6b0a4402bad2457c11",
+  "claim": "C1_DESCRIPTIVE_ONLY",
+  "refs": {
+    "charter": {
+      "path": "memory/AXIOM_IDENTITY_CONTINUITY_CHARTER_V1_20261225.md",
+      "bytes": 4085,
+      "sha256": "fad3b6d3d2e23cc08ccdc3b368dc3b3bb07b60bdcd8505626b8a47aa9171aa9d"
+    },
+    "order": {
+      "path": "checkpoints/87_NEXUS_OMEGA_AXIOM_R53_13_1_2_MISTRAL_OPPO_LIVE_ORDER.md",
+      "bytes": 19387,
+      "sha256": "fd81d5e37da18dc2b50be646a9528ebc934520d7c1c7d9025fc99ceb88b8f9be"
+    },
+    "adjudication": {
+      "path": "checkpoints/CP86_R53_13_AXIOM_ADJUDICATION.md",
+      "bytes": 1065,
+      "sha256": "e840ac49110d2320ffe3d304172434d922e906601c54be1f5da40dd668321137"
+    },
+    "index": {
+      "path": "memory/ARTIFACT_INDEX_R52_20_2_R3_V0.jsonl",
+      "bytes": 162577,
+      "sha256": "7f030aeea6fb9672f087bc5433bd805942ae886e0cd63ed4becc044acef64a36"
+    }
+  },
+  "roles": {
+    "AXIOM": "Independent adjudication and synthesis; evaluator accountable.",
+    "MISTRAL": "MISTRAL only. Local engineering now. Single current scoped CP87 operator instruction for physical work. Pixel separate explicit need and authority.",
+    "CURSOR": "Excluded during current research; separate AXIOM joint final acceptance and private Hostinger/secrets oversight only.",
+    "TRAE": "NOT_ASSIGNED",
+    "ABACUS": "NOT_ASSIGNED",
+    "GLM": "NOT_ASSIGNED",
+    "QWEN": "NOT_ASSIGNED",
+    "MANUS": "NOT_ASSIGNED"
+  },
+  "status": {
+    "physical": "NOT_AUTHORIZED",
+    "CP86": "PARTIAL_NOT_QUALIFIED",
+    "CP87": "LOCAL_READY_DEVICE_REQUIRES_ACTUAL_SCOPE",
+    "secondary_research": "S01_METHODS_ONLY"
+  },
+  "lessons": [
+    "Timeout is not first pair latency.",
+    "Preserve all safety predicates.",
+    "S01 methods only.",
+    "Bodytwin descriptive only."
+  ]
+}
