@@ -1,0 +1,32 @@
+{
+  "scope": "ISOLATED_HOST_MODEL_METHODS_ONLY_NOT_ANDROID_NOT_APP",
+  "probes": [
+    {
+      "id": "M1",
+      "source_sha256": "0263933703b6bae951a45193f5461dff20c6a1a4243c369c467cd5c214244d60",
+      "case": "old token release after same-holder new epoch",
+      "observed": true,
+      "expected": false
+    },
+    {
+      "id": "M2",
+      "source_sha256": "0263933703b6bae951a45193f5461dff20c6a1a4243c369c467cd5c214244d60",
+      "case": "owner revoked between preliminary owner check and BEGIN IMMEDIATE; actual SQLite freshness check unchanged",
+      "observed": "VERIFIED_FIRST_WRITE",
+      "durable_rows": 1,
+      "owner_present": false,
+      "expected": "REFUSED"
+    },
+    {
+      "id": "M3",
+      "source_sha256": "890c03c6cebeccf386d66f4ad9543460289a3d3e1de85a7e55d1aa6272ff56ca",
+      "case": "release after bind before registration; reuse returned BOUND tuple",
+      "observed": [
+        true,
+        "REGISTERED_AFTER_BOUND_OWNER"
+      ],
+      "owner_present": false,
+      "expected": "REFUSED"
+    }
+  ]
+}
