@@ -1,0 +1,22 @@
+{
+  "schema": "nexus.secondary.tool_preflight.v1",
+  "scope": "SYNTHETIC_FORMAT_RANDOMIZATION_TEST_ONLY_NOT_EXPERT_ENROLLMENT_OR_BENCHMARK",
+  "checks": {
+    "draw_deterministic": true,
+    "draw_unique": true,
+    "arm_balance": true,
+    "duplicate_pool_refused": true,
+    "template_format_only": true,
+    "self_score_refused": true,
+    "missing_case_refused": true,
+    "duplicate_case_refused": true,
+    "wrong_case_hash_refused": true,
+    "invalid_evidence_refused": true,
+    "negative_measurement_refused": true
+  },
+  "passed": 11,
+  "total": 11,
+  "actual_experts_selected": 0,
+  "actual_returns": 0,
+  "actual_effect_measured": false
+}

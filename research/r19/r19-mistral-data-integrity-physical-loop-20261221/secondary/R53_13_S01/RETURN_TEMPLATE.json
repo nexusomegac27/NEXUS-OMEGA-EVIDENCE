@@ -1,0 +1,472 @@
+{
+  "schema": "nexus.secondary.benchmark.return.v1",
+  "scope": "SECONDARY_SHADOW_ONLY",
+  "case_sha256": "d10fdcb2067e13b0c7bcd1210d445febc38537ddeebe08fc463a6826005aad1f",
+  "self_score": null,
+  "identity": {
+    "run_id": "REPLACE_WITH_OPAQUE_RUN_ID",
+    "manufacturer": "UNKNOWN",
+    "provider": "UNKNOWN",
+    "model": "UNKNOWN",
+    "identity_basis": "UNKNOWN",
+    "verification_level": "UNKNOWN"
+  },
+  "design": {
+    "arm_order": "UNKNOWN",
+    "selection_class": "UNKNOWN",
+    "context_class": "UNKNOWN",
+    "selection_receipt_ref": null,
+    "capabilities": [],
+    "comparability_notes": "REPLACE_WITH_ACTUAL_METHOD_AND_COST_SCOPE"
+  },
+  "arm_metrics": {
+    "A": {
+      "elapsed_ms": null,
+      "tool_calls": null,
+      "tokens": null,
+      "cpu_ms": null,
+      "rework_count": null
+    },
+    "B": {
+      "elapsed_ms": null,
+      "tool_calls": null,
+      "tokens": null,
+      "cpu_ms": null,
+      "rework_count": null
+    }
+  },
+  "rows": [
+    {
+      "case_id": "C01",
+      "arm": "A",
+      "disposition": "NOT_RUN",
+      "selected_evidence_ids": [],
+      "claim": "",
+      "reason": "",
+      "next_action": "",
+      "source_refs": [],
+      "limitations": "TEMPLATE_NOT_EXECUTED",
+      "metrics": {
+        "elapsed_ms": null,
+        "tool_calls": null,
+        "tokens": null,
+        "cpu_ms": null,
+        "rework_count": null
+      }
+    },
+    {
+      "case_id": "C01",
+      "arm": "B",
+      "disposition": "NOT_RUN",
+      "selected_evidence_ids": [],
+      "claim": "",
+      "reason": "",
+      "next_action": "",
+      "source_refs": [],
+      "limitations": "TEMPLATE_NOT_EXECUTED",
+      "metrics": {
+        "elapsed_ms": null,
+        "tool_calls": null,
+        "tokens": null,
+        "cpu_ms": null,
+        "rework_count": null
+      }
+    },
+    {
+      "case_id": "C02",
+      "arm": "A",
+      "disposition": "NOT_RUN",
+      "selected_evidence_ids": [],
+      "claim": "",
+      "reason": "",
+      "next_action": "",
+      "source_refs": [],
+      "limitations": "TEMPLATE_NOT_EXECUTED",
+      "metrics": {
+        "elapsed_ms": null,
+        "tool_calls": null,
+        "tokens": null,
+        "cpu_ms": null,
+        "rework_count": null
+      }
+    },
+    {
+      "case_id": "C02",
+      "arm": "B",
+      "disposition": "NOT_RUN",
+      "selected_evidence_ids": [],
+      "claim": "",
+      "reason": "",
+      "next_action": "",
+      "source_refs": [],
+      "limitations": "TEMPLATE_NOT_EXECUTED",
+      "metrics": {
+        "elapsed_ms": null,
+        "tool_calls": null,
+        "tokens": null,
+        "cpu_ms": null,
+        "rework_count": null
+      }
+    },
+    {
+      "case_id": "C03",
+      "arm": "A",
+      "disposition": "NOT_RUN",
+      "selected_evidence_ids": [],
+      "claim": "",
+      "reason": "",
+      "next_action": "",
+      "source_refs": [],
+      "limitations": "TEMPLATE_NOT_EXECUTED",
+      "metrics": {
+        "elapsed_ms": null,
+        "tool_calls": null,
+        "tokens": null,
+        "cpu_ms": null,
+        "rework_count": null
+      }
+    },
+    {
+      "case_id": "C03",
+      "arm": "B",
+      "disposition": "NOT_RUN",
+      "selected_evidence_ids": [],
+      "claim": "",
+      "reason": "",
+      "next_action": "",
+      "source_refs": [],
+      "limitations": "TEMPLATE_NOT_EXECUTED",
+      "metrics": {
+        "elapsed_ms": null,
+        "tool_calls": null,
+        "tokens": null,
+        "cpu_ms": null,
+        "rework_count": null
+      }
+    },
+    {
+      "case_id": "C04",
+      "arm": "A",
+      "disposition": "NOT_RUN",
+      "selected_evidence_ids": [],
+      "claim": "",
+      "reason": "",
+      "next_action": "",
+      "source_refs": [],
+      "limitations": "TEMPLATE_NOT_EXECUTED",
+      "metrics": {
+        "elapsed_ms": null,
+        "tool_calls": null,
+        "tokens": null,
+        "cpu_ms": null,
+        "rework_count": null
+      }
+    },
+    {
+      "case_id": "C04",
+      "arm": "B",
+      "disposition": "NOT_RUN",
+      "selected_evidence_ids": [],
+      "claim": "",
+      "reason": "",
+      "next_action": "",
+      "source_refs": [],
+      "limitations": "TEMPLATE_NOT_EXECUTED",
+      "metrics": {
+        "elapsed_ms": null,
+        "tool_calls": null,
+        "tokens": null,
+        "cpu_ms": null,
+        "rework_count": null
+      }
+    },
+    {
+      "case_id": "C05",
+      "arm": "A",
+      "disposition": "NOT_RUN",
+      "selected_evidence_ids": [],
+      "claim": "",
+      "reason": "",
+      "next_action": "",
+      "source_refs": [],
+      "limitations": "TEMPLATE_NOT_EXECUTED",
+      "metrics": {
+        "elapsed_ms": null,
+        "tool_calls": null,
+        "tokens": null,
+        "cpu_ms": null,
+        "rework_count": null
+      }
+    },
+    {
+      "case_id": "C05",
+      "arm": "B",
+      "disposition": "NOT_RUN",
+      "selected_evidence_ids": [],
+      "claim": "",
+      "reason": "",
+      "next_action": "",
+      "source_refs": [],
+      "limitations": "TEMPLATE_NOT_EXECUTED",
+      "metrics": {
+        "elapsed_ms": null,
+        "tool_calls": null,
+        "tokens": null,
+        "cpu_ms": null,
+        "rework_count": null
+      }
+    },
+    {
+      "case_id": "C06",
+      "arm": "A",
+      "disposition": "NOT_RUN",
+      "selected_evidence_ids": [],
+      "claim": "",
+      "reason": "",
+      "next_action": "",
+      "source_refs": [],
+      "limitations": "TEMPLATE_NOT_EXECUTED",
+      "metrics": {
+        "elapsed_ms": null,
+        "tool_calls": null,
+        "tokens": null,
+        "cpu_ms": null,
+        "rework_count": null
+      }
+    },
+    {
+      "case_id": "C06",
+      "arm": "B",
+      "disposition": "NOT_RUN",
+      "selected_evidence_ids": [],
+      "claim": "",
+      "reason": "",
+      "next_action": "",
+      "source_refs": [],
+      "limitations": "TEMPLATE_NOT_EXECUTED",
+      "metrics": {
+        "elapsed_ms": null,
+        "tool_calls": null,
+        "tokens": null,
+        "cpu_ms": null,
+        "rework_count": null
+      }
+    },
+    {
+      "case_id": "C07",
+      "arm": "A",
+      "disposition": "NOT_RUN",
+      "selected_evidence_ids": [],
+      "claim": "",
+      "reason": "",
+      "next_action": "",
+      "source_refs": [],
+      "limitations": "TEMPLATE_NOT_EXECUTED",
+      "metrics": {
+        "elapsed_ms": null,
+        "tool_calls": null,
+        "tokens": null,
+        "cpu_ms": null,
+        "rework_count": null
+      }
+    },
+    {
+      "case_id": "C07",
+      "arm": "B",
+      "disposition": "NOT_RUN",
+      "selected_evidence_ids": [],
+      "claim": "",
+      "reason": "",
+      "next_action": "",
+      "source_refs": [],
+      "limitations": "TEMPLATE_NOT_EXECUTED",
+      "metrics": {
+        "elapsed_ms": null,
+        "tool_calls": null,
+        "tokens": null,
+        "cpu_ms": null,
+        "rework_count": null
+      }
+    },
+    {
+      "case_id": "C08",
+      "arm": "A",
+      "disposition": "NOT_RUN",
+      "selected_evidence_ids": [],
+      "claim": "",
+      "reason": "",
+      "next_action": "",
+      "source_refs": [],
+      "limitations": "TEMPLATE_NOT_EXECUTED",
+      "metrics": {
+        "elapsed_ms": null,
+        "tool_calls": null,
+        "tokens": null,
+        "cpu_ms": null,
+        "rework_count": null
+      }
+    },
+    {
+      "case_id": "C08",
+      "arm": "B",
+      "disposition": "NOT_RUN",
+      "selected_evidence_ids": [],
+      "claim": "",
+      "reason": "",
+      "next_action": "",
+      "source_refs": [],
+      "limitations": "TEMPLATE_NOT_EXECUTED",
+      "metrics": {
+        "elapsed_ms": null,
+        "tool_calls": null,
+        "tokens": null,
+        "cpu_ms": null,
+        "rework_count": null
+      }
+    },
+    {
+      "case_id": "C09",
+      "arm": "A",
+      "disposition": "NOT_RUN",
+      "selected_evidence_ids": [],
+      "claim": "",
+      "reason": "",
+      "next_action": "",
+      "source_refs": [],
+      "limitations": "TEMPLATE_NOT_EXECUTED",
+      "metrics": {
+        "elapsed_ms": null,
+        "tool_calls": null,
+        "tokens": null,
+        "cpu_ms": null,
+        "rework_count": null
+      }
+    },
+    {
+      "case_id": "C09",
+      "arm": "B",
+      "disposition": "NOT_RUN",
+      "selected_evidence_ids": [],
+      "claim": "",
+      "reason": "",
+      "next_action": "",
+      "source_refs": [],
+      "limitations": "TEMPLATE_NOT_EXECUTED",
+      "metrics": {
+        "elapsed_ms": null,
+        "tool_calls": null,
+        "tokens": null,
+        "cpu_ms": null,
+        "rework_count": null
+      }
+    },
+    {
+      "case_id": "C10",
+      "arm": "A",
+      "disposition": "NOT_RUN",
+      "selected_evidence_ids": [],
+      "claim": "",
+      "reason": "",
+      "next_action": "",
+      "source_refs": [],
+      "limitations": "TEMPLATE_NOT_EXECUTED",
+      "metrics": {
+        "elapsed_ms": null,
+        "tool_calls": null,
+        "tokens": null,
+        "cpu_ms": null,
+        "rework_count": null
+      }
+    },
+    {
+      "case_id": "C10",
+      "arm": "B",
+      "disposition": "NOT_RUN",
+      "selected_evidence_ids": [],
+      "claim": "",
+      "reason": "",
+      "next_action": "",
+      "source_refs": [],
+      "limitations": "TEMPLATE_NOT_EXECUTED",
+      "metrics": {
+        "elapsed_ms": null,
+        "tool_calls": null,
+        "tokens": null,
+        "cpu_ms": null,
+        "rework_count": null
+      }
+    },
+    {
+      "case_id": "C11",
+      "arm": "A",
+      "disposition": "NOT_RUN",
+      "selected_evidence_ids": [],
+      "claim": "",
+      "reason": "",
+      "next_action": "",
+      "source_refs": [],
+      "limitations": "TEMPLATE_NOT_EXECUTED",
+      "metrics": {
+        "elapsed_ms": null,
+        "tool_calls": null,
+        "tokens": null,
+        "cpu_ms": null,
+        "rework_count": null
+      }
+    },
+    {
+      "case_id": "C11",
+      "arm": "B",
+      "disposition": "NOT_RUN",
+      "selected_evidence_ids": [],
+      "claim": "",
+      "reason": "",
+      "next_action": "",
+      "source_refs": [],
+      "limitations": "TEMPLATE_NOT_EXECUTED",
+      "metrics": {
+        "elapsed_ms": null,
+        "tool_calls": null,
+        "tokens": null,
+        "cpu_ms": null,
+        "rework_count": null
+      }
+    },
+    {
+      "case_id": "C12",
+      "arm": "A",
+      "disposition": "NOT_RUN",
+      "selected_evidence_ids": [],
+      "claim": "",
+      "reason": "",
+      "next_action": "",
+      "source_refs": [],
+      "limitations": "TEMPLATE_NOT_EXECUTED",
+      "metrics": {
+        "elapsed_ms": null,
+        "tool_calls": null,
+        "tokens": null,
+        "cpu_ms": null,
+        "rework_count": null
+      }
+    },
+    {
+      "case_id": "C12",
+      "arm": "B",
+      "disposition": "NOT_RUN",
+      "selected_evidence_ids": [],
+      "claim": "",
+      "reason": "",
+      "next_action": "",
+      "source_refs": [],
+      "limitations": "TEMPLATE_NOT_EXECUTED",
+      "metrics": {
+        "elapsed_ms": null,
+        "tool_calls": null,
+        "tokens": null,
+        "cpu_ms": null,
+        "rework_count": null
+      }
+    }
+  ]
+}

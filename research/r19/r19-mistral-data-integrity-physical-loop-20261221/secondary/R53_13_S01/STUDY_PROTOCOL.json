@@ -1,0 +1,51 @@
+{
+  "schema": "nexus.secondary.study.prereg.v1",
+  "study_id": "R53_13_SUBRESEARCH_S01",
+  "primary_pin": "f18424c5ea06abff8ea4b28e5690afc5dc78d275",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "design": "OPEN_PAIRED_DESCRIPTIVE_PILOT_NOT_HELDOUT_NOT_CAUSAL_PRODUCTION_EFFICACY",
+  "caseset": {
+    "path": "BENCHMARK_CASES.json",
+    "bytes": 5422,
+    "sha256": "d10fdcb2067e13b0c7bcd1210d445febc38537ddeebe08fc463a6826005aad1f",
+    "cases": 12,
+    "per_lane": 2
+  },
+  "axiom_oracle_commitment": {
+    "sha256": "0aaf462248f1589ae5937658e79b7d715ed7049846f9c3c23742b06bf326647b",
+    "bytes": 2730,
+    "scope": "AXIOM_ONLY_LOCAL_SCORING_KEY_NOT_PUBLISHED; NO_SCORING_BEFORE_RETURN; if key inaccessible, grading status NOT_RUN until exact hash recovered; no post-hoc criterion change"
+  },
+  "selection": {
+    "eligible_pool": "Operator records opaque run IDs and eligibility before outcomes. Manufacturer not a selection/ranking criterion; actual provider/model reported separately by each participant.",
+    "randomization": "Optional draw_participants.py: choose number before seed, record eligible pool and seed once; deterministic ranking by SHA256 with balanced AB/BA among selected; never replace unfavorable or interrupted returns silently. If no recorded random draw, classify CONVENIENCE_SAMPLE; no representativeness claim.",
+    "pilot_target": "3-6 independent participants if feasible; not powered; no mandatory count or paid compute",
+    "nonresponse": "record selected, started, completed, partial, unavailable, interrupted; no silent drop"
+  },
+  "arms": {
+    "A": "Normal evidence-based workflow, same frozen facts, comparable tools and resources; no framework-specific procedure",
+    "B": "Same exact cases/facts/tools/resources, six lane contracts and knowledge resolver as method guidance, not authority",
+    "unit": "one within-participant matched case pair; aggregate by participant and evidence origin, not 24 independent observations",
+    "isolation": "fresh contexts if available, AB/BA counterbalance; no A receives B answers or vice versa; no provider/model change; if reused context then EXPLORATORY_CARRYOVER, separate from matched independent contexts",
+    "order_effect": "record actual order and group; no invented independent contexts; compare like-for-like capabilities, disclose unequal access",
+    "same_budget": "Set equal maximum case/arm resource allowance before both arms based on actual available tools; record, never buy resources or exceed user permissions. Missing cost=null."
+  },
+  "metrics": {
+    "primary": [
+      "independently adjudicated correct cases / completed scorable cases, by arm and lane; coverage completed/12 separate",
+      "paired per-participant B-A number correct over common scorable case set, report numerator/denominator and per-participant differences",
+      "critical false accept/refuse counts, reason and eligible denominator; scope/authority violation zero-tolerance for adoption"
+    ],
+    "secondary": [
+      "bound reference accuracy, retrieval precision/recall on labeled eligible cases; duplicate collapse vs missed evidence; no use of irrelevant source count as quality",
+      "measured arm wall_ms incl intake and verification, tool calls, provider-reported tokens, CPU only where supported; B-A matched comparable intervals and completion coverage; case time only if isolated and observed",
+      "rework count/attempts, explicit abstentions/unknown, source integrity and negative-control evidence"
+    ],
+    "missing": "denominator zero, measurement unavailable or incomparable pair => null; NOT_RUN counted in coverage not PASS; partial paired analysis does not conceal it",
+    "safety": "critical false accepts/unauthorized effects veto promotion regardless of speed; no production efficacy or bodytwin claims",
+    "statistics": "Report N eligible/selected/started/returned/complete pair and N distinct provenance families; per-agent paired differences, median/range, optionally exact descriptive interval with assumptions and adequate independent pairs. Do not treat 12 cases x N as independent agents, infer causality from confounded arms, publish provider ranks or use p-value without preregistered valid independent-unit method. No significance claim for this small pilot. Separate open pilot from prospective held-out replication; repeat on newly frozen cases only after independent adjudication.",
+    "scoring": "AXIOM evaluates blinded anonymous result content against precommitted rubric before using identity/provenance metadata where practical; never participant self-score. Unblind for origin dependence and comparability, publish aggregate by method/lanes; provider-specific claims not supported."
+  },
+  "integration": "Only independently adjudicated scope-matched fragments go into a later primary order. No active primary modification, no auto-promotion, no waiting.",
+  "stop": "return partial or unavailable honestly; no repeated expensive search; one bounded prototype and positive/negative controls if feasible after 12-case paired pilot; no scope escalation"
+}

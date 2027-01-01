@@ -1,0 +1,158 @@
+{
+  "schema": "nexus.secondary.input_manifest.v1",
+  "order_id": "R53:SUBRESEARCH:S01",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "authority": "NONE",
+  "primary_pin": "f18424c5ea06abff8ea4b28e5690afc5dc78d275",
+  "primary_index": {
+    "path": "research/r19/r19-mistral-data-integrity-physical-loop-20261221/memory/ARTIFACT_INDEX_R52_20_2_R3_V0.jsonl",
+    "rows": 95,
+    "bytes": 158921,
+    "sha256": "875214505fd865ee2e6f118557859393898071d81a378da6bb530e13f3f6cd30"
+  },
+  "primary_index_scope": "IMMUTABLE_CUSTODY_ANCHOR_ONLY_NOT_FULL_HISTORY_REQUIRED",
+  "source_refs": [
+    {
+      "path": "research/r19/r19-mistral-data-integrity-physical-loop-20261221/checkpoints/CP85_R53_12_6_AXIOM_RETURN_ADJUDICATION.md",
+      "commit": "f18424c5ea06abff8ea4b28e5690afc5dc78d275",
+      "bytes": 6644,
+      "sha256": "00737d9f3ec5c7dfff3de71602f6432d67ae103bd7a40e8ac055b6ce81a52b10",
+      "scope": "PINNED_READ_ONLY_PUBLIC_SAFE_REFERENCE"
+    },
+    {
+      "path": "research/r19/r19-mistral-data-integrity-physical-loop-20261221/memory/NEXUS_KNOWLEDGE_HIVE_V1.md",
+      "commit": "f18424c5ea06abff8ea4b28e5690afc5dc78d275",
+      "bytes": 3124,
+      "sha256": "0b8d99fcdc8333de0e65513f6d98e1879f0d47673d8c8466aab3380b5ab38242",
+      "scope": "PINNED_READ_ONLY_PUBLIC_SAFE_REFERENCE"
+    },
+    {
+      "path": "research/r19/r19-mistral-data-integrity-physical-loop-20261221/memory/NEXUS_KNOWLEDGE_HIVE_V1.json",
+      "commit": "f18424c5ea06abff8ea4b28e5690afc5dc78d275",
+      "bytes": 10514,
+      "sha256": "7a71c8bd58571a11af44f628e1516ed64438afa5ee0d81ee62bf9ac8f9a4b88f",
+      "scope": "PINNED_READ_ONLY_PUBLIC_SAFE_REFERENCE"
+    },
+    {
+      "path": "research/r19/r19-mistral-data-integrity-physical-loop-20261221/memory/AXIOM_IDENTITY_CONTINUITY_CHARTER_V1_20261225.md",
+      "commit": "f18424c5ea06abff8ea4b28e5690afc5dc78d275",
+      "bytes": 4085,
+      "sha256": "fad3b6d3d2e23cc08ccdc3b368dc3b3bb07b60bdcd8505626b8a47aa9171aa9d",
+      "scope": "PINNED_READ_ONLY_PUBLIC_SAFE_REFERENCE"
+    },
+    {
+      "path": "research/r19/r19-mistral-data-integrity-physical-loop-20261221/experiments/learning/R53_LEARNING_CONTRACT.json",
+      "commit": "f18424c5ea06abff8ea4b28e5690afc5dc78d275",
+      "bytes": 4844,
+      "sha256": "1a18dfc556156612733ad1aec0a1aaa6769206c04d1dae623389a6644434e6f4",
+      "scope": "PINNED_READ_ONLY_PUBLIC_SAFE_REFERENCE"
+    },
+    {
+      "path": "research/r19/r19-mistral-data-integrity-physical-loop-20261221/experiments/learning/R53_FIVE_LANE_BTRF_EVOLUTION_CONTRACT_V1.json",
+      "commit": "f18424c5ea06abff8ea4b28e5690afc5dc78d275",
+      "bytes": 8264,
+      "sha256": "c5cbec6bec5d76a4c41ee29773060a2019a7481187168c4c3ca14df5cfbae540",
+      "scope": "PINNED_READ_ONLY_PUBLIC_SAFE_REFERENCE"
+    },
+    {
+      "path": "research/r19/r19-mistral-data-integrity-physical-loop-20261221/experiments/learning/R53_VIGIL_SIXTH_LANE_CONTRACT_V1.json",
+      "commit": "f18424c5ea06abff8ea4b28e5690afc5dc78d275",
+      "bytes": 1452,
+      "sha256": "ddf627a7ac28334a47398725b8d628b561e4e4a2427299898b99bb6353c20877",
+      "scope": "PINNED_READ_ONLY_PUBLIC_SAFE_REFERENCE"
+    },
+    {
+      "path": "research/r19/r19-mistral-data-integrity-physical-loop-20261221/experiments/learning/CP83_NX_SIRA_IMMUNE_REPAIR_FOUNDATION.md",
+      "commit": "f18424c5ea06abff8ea4b28e5690afc5dc78d275",
+      "bytes": 8595,
+      "sha256": "23ecbd74a1ceb8972f61e50ac2465298a8e6b7e637c5dfa05f47481a7e310984",
+      "scope": "PINNED_READ_ONLY_PUBLIC_SAFE_REFERENCE"
+    },
+    {
+      "path": "research/r19/r19-mistral-data-integrity-physical-loop-20261221/experiments/learning/CP84_NX_SIRA_COLLECTIVE_EVIDENCE_FOUNDATION.md",
+      "commit": "f18424c5ea06abff8ea4b28e5690afc5dc78d275",
+      "bytes": 6442,
+      "sha256": "3f02dda7cbbe32f8d73dd602922c8d489a2383d22322105b199b96f99d771e19",
+      "scope": "PINNED_READ_ONLY_PUBLIC_SAFE_REFERENCE"
+    },
+    {
+      "path": "research/r19/r19-mistral-data-integrity-physical-loop-20261221/experiments/learning/CP84_CE1_AXIOM_RECEIPT.json",
+      "commit": "f18424c5ea06abff8ea4b28e5690afc5dc78d275",
+      "bytes": 1421,
+      "sha256": "a4926f41ad2a0fe4a2d88a861cf488e1b3bb9f8df05dfc1d4bd38a7392141157",
+      "scope": "PINNED_READ_ONLY_PUBLIC_SAFE_REFERENCE"
+    },
+    {
+      "path": "research/r19/r19-mistral-data-integrity-physical-loop-20261221/experiments/learning/CP85_ASCA_AXIOM_RECEIPT.json",
+      "commit": "f18424c5ea06abff8ea4b28e5690afc5dc78d275",
+      "bytes": 1442,
+      "sha256": "f004e17cfe48ea9ca08f837ba660d67e7088b67e4d9035a4915d5c984755f8b6",
+      "scope": "PINNED_READ_ONLY_PUBLIC_SAFE_REFERENCE"
+    },
+    {
+      "path": "research/r19/r19-mistral-data-integrity-physical-loop-20261221/experiments/learning/CP85_HIVE_ACTIVATION_RECEIPT.json",
+      "commit": "f18424c5ea06abff8ea4b28e5690afc5dc78d275",
+      "bytes": 1305,
+      "sha256": "24676f16c28af798d0e364ba17e62337b0210f85753b4d2b5deec7a1ff344e7e",
+      "scope": "PINNED_READ_ONLY_PUBLIC_SAFE_REFERENCE"
+    },
+    {
+      "path": "research/r19/r19-mistral-data-integrity-physical-loop-20261221/experiments/learning/nexus_knowledge_hive.py",
+      "commit": "f18424c5ea06abff8ea4b28e5690afc5dc78d275",
+      "bytes": 3489,
+      "sha256": "292e6a9a8dfd0a787272323ee611337cb46dc23c61f6a41ee112de7a1689b6d8",
+      "scope": "PINNED_READ_ONLY_PUBLIC_SAFE_REFERENCE"
+    },
+    {
+      "path": "research/r19/r19-mistral-data-integrity-physical-loop-20261221/protocols/AGENT_AUTONOMOUS_LONGRUN_EXECUTION_STANDARD_V1.md",
+      "commit": "f18424c5ea06abff8ea4b28e5690afc5dc78d275",
+      "bytes": 3688,
+      "sha256": "c30507a9946d51edfab200fbc847bfa73cae93c0a633400a6c351f19d1ddc97c",
+      "scope": "PINNED_READ_ONLY_PUBLIC_SAFE_REFERENCE"
+    }
+  ],
+  "secondary_packet": [
+    {
+      "path": "SUBRESEARCH_ORDER_R53_13.md",
+      "bytes": 11802,
+      "sha256": "4cbea3433880ff33d9a666c7f20e4e038caf24f1bc8ab5b38e013ba9d5c32771"
+    },
+    {
+      "path": "PRIMARY_SECONDARY_POLICY_V1.json",
+      "bytes": 1515,
+      "sha256": "17f1d4c262868eff74fc93710d55d7bbe12932fe2ed7e6770d0074d8e34c2dc6"
+    },
+    {
+      "path": "BENCHMARK_CASES.json",
+      "bytes": 5422,
+      "sha256": "d10fdcb2067e13b0c7bcd1210d445febc38537ddeebe08fc463a6826005aad1f"
+    },
+    {
+      "path": "STUDY_PROTOCOL.json",
+      "bytes": 5091,
+      "sha256": "98985bb8587905bbc913db1d2410a369dc91a3c585aaf5b6a7b47d3e36e8be01"
+    },
+    {
+      "path": "RETURN_TEMPLATE.json",
+      "bytes": 10985,
+      "sha256": "5887beea1e8e3fc36a631d39cb95907dfe7d0e0bcbddd0e67988abceddde2389"
+    },
+    {
+      "path": "draw_participants.py",
+      "bytes": 1528,
+      "sha256": "113ebeebc958b3b9ce1e6e217cf1513a1962b13cc17cbe75173a7c3b9ff4cfd8"
+    },
+    {
+      "path": "validate_return.py",
+      "bytes": 3454,
+      "sha256": "997fbf0d515a6cd8812765a848ba2a0d426ef1f21e8096cf6d413f13346e3e80"
+    },
+    {
+      "path": "LOCAL_PREFLIGHT_RECEIPT.json",
+      "bytes": 652,
+      "sha256": "1501ee99a2a8bde33bd0053ef542d2678ae0866f5a24f7352cfcbc50660d89f0"
+    }
+  ],
+  "excluded": "PRIVATE_AXIOM_SCORING_KEY_NOT_PUBLISHED; NO RAW SOURCES OR DEVICES",
+  "manifest_self_excluded": true
+}
