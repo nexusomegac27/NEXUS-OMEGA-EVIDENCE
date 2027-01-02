@@ -1,0 +1,178 @@
+{
+  "schema": "nexus.secondary.axiom-adjudication.v1",
+  "date": "2027-01-02",
+  "scope": "R53.13/S03",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "state": "S03_RESEARCH_INTERVAL_CLOSED_PARTIAL_NO_PROMOTION",
+  "parent": "c50ab30632dd89d14bd279865d91c86366e9ebe0",
+  "primary_context": "70e3681a40c2227a74f6aa7f0b1209c07196f1c8",
+  "artifacts": [
+    {
+      "label": "Manus staged Linux v1-v7",
+      "bytes": 642369,
+      "sha256": "1bb2dc8611a7c38eb451558c67d9af71278561c608bd36b1aa815f9f4e4e4aaa",
+      "final_inner": {
+        "bytes": 87680,
+        "sha256": "ad46e9d7968eddc0d66eeadecf4f92057aec64d9b5915f43250cbefdbef93ef6",
+        "manifest": "31/31"
+      },
+      "disposition": "REPLAYED_HOST_MODEL; v2 historical checksum exception preserved; final summary fields partly stale"
+    },
+    {
+      "label": "Manus Windows followup",
+      "bytes": 179919,
+      "sha256": "e8bf8fe5ae776b1aab65b9fbbdba5448310f0311dcdf4446b5b314f8bc9ae916",
+      "manifest": "46/46",
+      "disposition": "DOCUMENTARY_ONLY; Windows integration and v8 absent; no detached outer sidecar supplied"
+    },
+    {
+      "label": "Abacus S03",
+      "sha256": "a7e468e6742e0db3e42e7cf9667e9eddd846aef78eea5fe018fd57662f9f7e1d",
+      "actual_inner": {
+        "bytes": 57347,
+        "sha256": "8e8e49e0a597beb30879c8571ca9c36c4db4800b8b416b6dd2b05cbfc7a559dd",
+        "members": 36
+      },
+      "disposition": "REPLAYED_HOST_MODEL; 34 checksums correct; extra anchor not covered; remote anchor refers to different earlier ZIP"
+    },
+    {
+      "label": "LSK role-labelled MISTRAL",
+      "sha256": "2d2ba23216a189e5449d44527d5d894a8245394f5fbbf643aceec32da7dfa8c8",
+      "inner_sha256": "8056b04e150f394b76abaa39b73d0ecd8f021b57ce16df72d8082e22077a2223",
+      "disposition": "48/48 HOST_SYNTHETIC; no real executor/device; model glm-5.4 SELF_REPORTED"
+    },
+    {
+      "label": "CP89 primary return",
+      "sha256": "24923e44e49c14540f283efebe969530069f997882deb5a559b674f5e9ef0e5b",
+      "remote_stack_sha256": "6c15c154a0cc1aaa8008922936352f6fad281b7a71a031271b53964afe53dcef",
+      "inner_sha256": "d2dc275cdc799f48647c277930d81fc91d1d6157ea8eed4aa24ea2a611f74179",
+      "disposition": "METADATA_CHAIN_MATCH; separate primary adjudication; no runtime qualification"
+    },
+    {
+      "label": "CP89F",
+      "sha256": "5e38ca4467ce8e0c98baf4508efdc4ace96804e791d00cb14f3e0efc0ede82e4",
+      "inner_sha256": "eed9a7202621a254ff1f7f37bf08f3742aa04da16ed3a5814a6f2d9c7238f018",
+      "disposition": "REPLAYED_HOST_ORACLE_AND_VRB_ONLY"
+    },
+    {
+      "label": "transcript",
+      "sha256": "7d66537b3fd87b32973db212b050ccad8ddf1e1faedd0782cba1f7ed19361e54",
+      "disposition": "CONTEXT_NOT_INDEPENDENT_EVIDENCE"
+    }
+  ],
+  "replay": {
+    "manus": {
+      "resolver_sha256": "70c693c36347c31e77a1aaccdf85a5216123aec0ef2e211eee85fe27e2096340",
+      "suite": "26/26",
+      "fencing": "8/8 each WAL and rollback",
+      "hardening": "14/14 each WAL and rollback",
+      "ledger": "7/7",
+      "paired_delta_ms_B_minus_A": {
+        "n50": 30.531,
+        "n500": 59.75
+      },
+      "pairs_per_size": 6,
+      "scope": "HOST_SYNTHETIC"
+    },
+    "abacus": {
+      "unit": "22/22",
+      "candidate": "14/14",
+      "baseline": "8/14",
+      "scope": "HOST_SYNTHETIC",
+      "gate_note": "R1 status/effect oracle does not establish durable PENDING"
+    },
+    "lsk": {
+      "unit": "48/48",
+      "scope": "HOST_SYNTHETIC"
+    },
+    "cp89f": {
+      "oracle": "18/18 AND 11/11 mutants each WAL and DELETE",
+      "vrb": {
+        "database_bytes": 140312576,
+        "identity_detection": "8/8",
+        "weak_missed": "3 material changes plus identical-byte custody case",
+        "full_snapshot_component_sum_ms": 263.476,
+        "sha256_median_ms": 164.874,
+        "scope": "HOST SYNTHETIC ONLY; not end-to-end admission or Oppo timing"
+      }
+    }
+  },
+  "invariant_gaps": [
+    {
+      "id": "M01",
+      "requirement": "Monotonically increasing version order consistent between comparison and persistence",
+      "observed": "persisted highest 1.9 after accepting 1.10; stale candidate not refused",
+      "result": "FAIL"
+    },
+    {
+      "id": "M02",
+      "requirement": "Idempotency binds the full immutable request; distinguish actual replay from conflict",
+      "observed": "different request returned earlier request receipt",
+      "result": "FAIL"
+    },
+    {
+      "id": "M03",
+      "requirement": "Authority originates outside mutable candidate metadata and is independently witnessed",
+      "observed": "same artifact/version metadata changed local eligibility; external authority provenance absent",
+      "result": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "M04",
+      "requirement": "Reservation before execution; report attempts separately from durable commits",
+      "observed": "two pure task executions with one ledger row",
+      "result": "FAIL_EXACTLY_ONCE_EXECUTION_CLAIM"
+    },
+    {
+      "id": "A01",
+      "requirement": "Artifact presence and exact witness required outside explicit test fixtures",
+      "observed": "candidate with durable effect without artifact witness",
+      "result": "FAIL"
+    },
+    {
+      "id": "A02",
+      "requirement": "Returned uncertainty matches durable pending state and owner lifecycle",
+      "observed": "UNKNOWN returned; durable QUARANTINE with bound owner",
+      "result": "FAIL"
+    },
+    {
+      "id": "A03",
+      "requirement": "Owner/epoch/authority and local state change evaluated in one valid transaction boundary",
+      "observed": "state/effect committed despite refusal and changed ownership",
+      "result": "FAIL"
+    },
+    {
+      "id": "A04",
+      "requirement": "Replay changes neither immutable request identity nor ownership",
+      "observed": "changed request accepted as replay; owner remained bound",
+      "result": "FAIL"
+    }
+  ],
+  "index": {
+    "secondary_before": 4,
+    "secondary_observed": 5,
+    "prior_prefix_match": true,
+    "remote_write_outside_order": true,
+    "remote_return_anchor": {
+      "bytes": 49970,
+      "sha256": "fc13bef3689d816a5cabb25655436fa926057d4c96b249ec861f915378658096",
+      "members": 32
+    },
+    "attached_return_equals_remote": false,
+    "primary_rows": 101,
+    "primary_index_blob": "8ba75fe9286a1e497050a8bdc9585e5e9e9e6594",
+    "primary_return_anchor_present": true,
+    "primary_return_row_absent": true,
+    "cp87_cp88_return_rows_absent": true,
+    "primary_mutation": false
+  },
+  "decision": {
+    "promotion": "NONE",
+    "device": "NOT_RUN",
+    "production": "NO",
+    "hostinger": "NO_MUTATION",
+    "primary_instruction": "NONE_THIS_TURN",
+    "next": "S04_NEUTRAL_BOUNDED_IMPLEMENTATION_AND_ADJUDICATION",
+    "provider_independence": "NOT_ESTABLISHED",
+    "token_cost": null
+  }
+}

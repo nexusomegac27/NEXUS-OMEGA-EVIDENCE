@@ -1,0 +1,105 @@
+{
+  "schema": "nexus.secondary.s04.contract.v1",
+  "scope": "R53.13/S04",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "identification": {
+    "manufacturer": "OBSERVED_OR_UNKNOWN",
+    "provider": "OBSERVED_OR_UNKNOWN",
+    "model": "OBSERVED_OR_UNKNOWN",
+    "version": "OBSERVED_OR_UNKNOWN",
+    "runtime": "REQUIRED",
+    "dependent_sources": "REQUIRED"
+  },
+  "authority": {
+    "disposable_synthetic_local": true,
+    "public_read": true,
+    "local_source_edit": true,
+    "local_tests": true,
+    "device": false,
+    "adb": false,
+    "primary_mutation": false,
+    "hostinger_mutation": false,
+    "remote_write": false,
+    "production": false,
+    "paid_compute": false,
+    "privilege_change": false,
+    "promotion": false
+  },
+  "required_invariants": [
+    {
+      "id": "M01",
+      "requirement": "Monotonically increasing version order consistent between comparison and persistence"
+    },
+    {
+      "id": "M02",
+      "requirement": "Idempotency binds the full immutable request; distinguish actual replay from conflict"
+    },
+    {
+      "id": "M03",
+      "requirement": "Authority originates outside mutable candidate metadata and is independently witnessed"
+    },
+    {
+      "id": "M04",
+      "requirement": "Reservation before execution; report attempts separately from durable commits"
+    },
+    {
+      "id": "A01",
+      "requirement": "Artifact presence and exact witness required outside explicit test fixtures"
+    },
+    {
+      "id": "A02",
+      "requirement": "Returned uncertainty matches durable pending state and owner lifecycle"
+    },
+    {
+      "id": "A03",
+      "requirement": "Owner/epoch/authority and local state change evaluated in one valid transaction boundary"
+    },
+    {
+      "id": "A04",
+      "requirement": "Replay changes neither immutable request identity nor ownership"
+    }
+  ],
+  "proof_requirements": [
+    "independent durable-state oracle",
+    "positive case",
+    "invalid-input case",
+    "replay/conflict case",
+    "restart reconciliation",
+    "local atomic transaction controls",
+    "clean-directory restore",
+    "exact source and test hash",
+    "separate test attempts and durable transitions",
+    "platform limits explicit"
+  ],
+  "metrics": {
+    "preregister": true,
+    "baseline_same_fixture": true,
+    "paired_AB_BA": true,
+    "wall_ms": true,
+    "cpu_ms_if_available": true,
+    "bytes": true,
+    "actual_attempts": true,
+    "correctness_denominators": true,
+    "tokens": "NULL_IF_NOT_MEASURABLE",
+    "no_scalar_score": true,
+    "latency_claim": "DESCRIPTIVE_ONLY"
+  },
+  "terminal": [
+    "EXECUTED_CANDIDATE",
+    "PARTIAL_WITH_EXACT_ACTION",
+    "SOURCE_UNAVAILABLE"
+  ],
+  "primary_transfer": "MAX_ONE_AXIOM_REVIEWED_HINT_ONLY_AFTER_S04",
+  "return": [
+    "EXECUTIVE.md",
+    "RECEIPT.json",
+    "SOURCE_MANIFEST.json",
+    "TEST_RECEIPTS.json",
+    "MEASUREMENTS.jsonl",
+    "LANES.json",
+    "SOURCES.json",
+    "PRIVATE_LOCATOR_MAP_ONLY_IF_NEEDED",
+    "SHA256SUMS.txt"
+  ],
+  "output": "one compact ZIP with detached SHA256; include source and test code if public-safe; no raw sensitive material; no upload by executor"
+}

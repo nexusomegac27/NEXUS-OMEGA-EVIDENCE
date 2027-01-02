@@ -1,0 +1,64 @@
+{
+  "schema": "nexus.secondary.s04.inputs.v1",
+  "parent": "c50ab30632dd89d14bd279865d91c86366e9ebe0",
+  "root": "research/r19/r19-mistral-data-integrity-physical-loop-20261221/",
+  "primary_context": "70e3681a40c2227a74f6aa7f0b1209c07196f1c8",
+  "local_files": {
+    "secondary/R53_13_S03/AXIOM_ADJUDICATION.md": {
+      "bytes": 8612,
+      "sha256": "aa7f3e60180922eeff85c3e88480f576ff19462c488b1a03967bb9e1ca2f278e"
+    },
+    "secondary/R53_13_S03/AXIOM_REVIEW_RECEIPT.json": {
+      "bytes": 6784,
+      "sha256": "dbcdb017787438cccc3f1bdaa7f257abbb6bf59e94afbafc147ed47039b0cd25"
+    },
+    "secondary/R53_13_S04/CONTRACT.json": {
+      "bytes": 3131,
+      "sha256": "38824f43553739e2253cb475416897cdf5a847895e2a2245673223499c690e65"
+    },
+    "secondary/R53_13_S04/ORDER.md": {
+      "bytes": 6444,
+      "sha256": "6d89810a65977dbe8a7804dc9dcad9f8151984701f77a658bf5aad5a89d027e6"
+    }
+  },
+  "pinned_primary": [
+    {
+      "path": "R53_13_3_START.md",
+      "ref": "12c61c1cf8eb4f5a6f372b7e045772446885a6c1",
+      "sha": "eb29761936329d5ed5d13126700dc30efb05fea7",
+      "bytes": 2221,
+      "sha256": "631c9460e11ecf9d027c6f244e1ced06b7bd5a8ed9c776b4a7d27486ec62e7c4"
+    },
+    {
+      "path": "checkpoints/89_NEXUS_OMEGA_AXIOM_R53_13_3_MISTRAL_DURABLE_ADMISSION_INTEGRATION_ORDER.md",
+      "ref": "12c61c1cf8eb4f5a6f372b7e045772446885a6c1",
+      "sha": "e8664be75cc6f557216d10bcd6840b8fbcc2eae2",
+      "bytes": 24865,
+      "sha256": "290bb5b51349d8b24aa717c0df9d829bb02135d5efb9ee16ece44ee699d66189"
+    }
+  ],
+  "optional_source_slices": [
+    {
+      "role": "terminal S03 resolver",
+      "member": "capability/resolver.py",
+      "sha256": "70c693c36347c31e77a1aaccdf85a5216123aec0ef2e211eee85fe27e2096340"
+    },
+    {
+      "role": "S03 alternate core",
+      "member": "capability/core.py",
+      "sha256": "8fa1b099453ccebdcc24dd5e9c5b291f8fdca5f4e6eb0ba0cae9e83f2d95b742"
+    },
+    {
+      "role": "S03 alternate store",
+      "member": "capability/store.py",
+      "sha256": "dc59dab6f2c83fd3e8813cb5261ee5df1946a7f86dfd97c730e61e392c85b901"
+    },
+    {
+      "role": "S03 alternate fence",
+      "member": "capability/fence.py",
+      "sha256": "4c1e88b88721f6c3e79ed87be00510b65c1854a86ad66eee1f93605b5e3e0535"
+    }
+  ],
+  "source_access": "original supplied returns remain private operator custody; optional source unavailable => request exact small slice or implement independent synthetic reference from contract; no false source match",
+  "scope": "SECONDARY_ONLY"
+}
