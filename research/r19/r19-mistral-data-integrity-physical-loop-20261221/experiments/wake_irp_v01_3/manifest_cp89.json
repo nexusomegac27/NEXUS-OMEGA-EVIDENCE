@@ -1,0 +1,51 @@
+{
+  "schema": "nexus.wake.irp.v0.1",
+  "project": "NEXUS_OMEGA",
+  "checkpoint": "CP89/R53.13.3",
+  "parent": "514c77ed7a6e02ed2f69dc586e0d81401723a613",
+  "claim": "C1_DESCRIPTIVE_ONLY",
+  "refs": {
+    "charter": {
+      "path": "memory/AXIOM_IDENTITY_CONTINUITY_CHARTER_V1_20261225.md",
+      "bytes": 4085,
+      "sha256": "fad3b6d3d2e23cc08ccdc3b368dc3b3bb07b60bdcd8505626b8a47aa9171aa9d"
+    },
+    "order": {
+      "path": "checkpoints/89_NEXUS_OMEGA_AXIOM_R53_13_3_MISTRAL_DURABLE_ADMISSION_INTEGRATION_ORDER.md",
+      "bytes": 24865,
+      "sha256": "290bb5b51349d8b24aa717c0df9d829bb02135d5efb9ee16ece44ee699d66189"
+    },
+    "adjudication": {
+      "path": "checkpoints/CP88_R53_13_2_AXIOM_RETURN_ADJUDICATION.md",
+      "bytes": 11015,
+      "sha256": "e18b687909dbe22d16c4fed7ea1ac6ccde496d0e5f80b196cbb2da35baaa9b1b"
+    },
+    "index": {
+      "path": "memory/ARTIFACT_INDEX_R52_20_2_R3_V0.jsonl",
+      "bytes": 169408,
+      "sha256": "730ed402f5f7c4de44b9966240dffb3dc4d863851a85e98e35a14ab140dbad49"
+    }
+  },
+  "roles": {
+    "AXIOM": "Independent adjudication and synthesis; evaluator accountable.",
+    "MISTRAL": "MISTRAL only. Local isolated implementation, tests, APK build and private registration immediately. Physical requires new current CP89 operator scope. Secondary tasks, Hostinger/WWW, Pixel, Cursor excluded.",
+    "CURSOR": "Excluded during current research; separate AXIOM joint final acceptance and private Hostinger/secrets oversight only.",
+    "TRAE": "NOT_ASSIGNED",
+    "ABACUS": "NOT_ASSIGNED",
+    "GLM": "NOT_ASSIGNED",
+    "QWEN": "NOT_ASSIGNED",
+    "MANUS": "NOT_ASSIGNED"
+  },
+  "status": {
+    "physical": "NOT_AUTHORIZED",
+    "CP88": "PARTIAL_WITH_EXACT_ACTION",
+    "CP89": "LOCAL_READY_DEVICE_REQUIRES_ACTUAL_SCOPE",
+    "secondary_research": "PAUSED_RETAINED_METHODS_INTEGRATED_PRIMARY_ONLY"
+  },
+  "lessons": [
+    "Resume exact CP88 hashlist and actual source.",
+    "Implement real durable reservation, fenced activation and recovery.",
+    "Existing methods integrated; no separate lane or Hostinger write.",
+    "Current scope and actual runtime witnesses required."
+  ]
+}
