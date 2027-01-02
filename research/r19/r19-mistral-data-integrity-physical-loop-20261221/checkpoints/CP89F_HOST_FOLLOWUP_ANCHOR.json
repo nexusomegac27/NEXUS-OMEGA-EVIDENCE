@@ -1,0 +1,30 @@
+{
+  "schema": "nexus.primary.cp89f.anchor.v1",
+  "id": "R53:CP89F:R53_13_3_HOST_FOLLOWUP",
+  "parent": "R53:CP89:R53_13_3_MISTRAL_SANITIZED_PARTIAL_RETURN",
+  "artifact": {
+    "role": "operator-delivered wrapper",
+    "bytes": 269680,
+    "sha256": "5e38ca4467ce8e0c98baf4508efdc4ace96804e791d00cb14f3e0efc0ede82e4",
+    "inner": {
+      "bytes": 72491,
+      "sha256": "eed9a7202621a254ff1f7f37bf08f3742aa04da16ed3a5814a6f2d9c7238f018"
+    }
+  },
+  "scope": "HOST_SYNTHETIC",
+  "independent_replay": {
+    "oracle": "18/18 positive/reference + 11/11 mutants each WAL and DELETE",
+    "vrb": {
+      "bytes": 140312576,
+      "identity": "8/8",
+      "weak": "3 material changes + separate same-bytes custody case",
+      "component_sum_ms": 263.476,
+      "whole_file_sha256_median_ms": 164.874
+    }
+  },
+  "device": "NOT_RUN",
+  "source_code_or_apk_proof": "NOT_AVAILABLE_IN_CP89F",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "promotion": "NONE",
+  "authority": "NONE"
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "nexus.primary.cp90.inputs.v1",
+  "parent": "70e3681a40c2227a74f6aa7f0b1209c07196f1c8",
+  "root": "research/r19/r19-mistral-data-integrity-physical-loop-20261221/",
+  "primary_index": {
+    "rows": 101,
+    "blob": "8ba75fe9286a1e497050a8bdc9585e5e9e9e6594",
+    "bytes": 169408,
+    "sha256": "730ed402f5f7c4de44b9966240dffb3dc4d863851a85e98e35a14ab140dbad49"
+  },
+  "same_commit_files": {
+    "checkpoints/CP90_RETURN_INDEX_RECONCILIATION.json": {
+      "bytes": 2788,
+      "sha256": "a272ba5abd1dc513184bb381aa8ee09f40c8af787160ad3a20fcc5741af49f94"
+    },
+    "checkpoints/CP89F_HOST_FOLLOWUP_ANCHOR.json": {
+      "bytes": 976,
+      "sha256": "080b55190c27c4eed40f879ea8ed3f7dc1dbd23a42c53433ad73b60e8037e646"
+    },
+    "checkpoints/CP89_R53_13_3_AXIOM_ADJUDICATION.md": {
+      "bytes": 4567,
+      "sha256": "bac855fd0da114a3d927c1e487fc7e65db8a803aecbc3fc3b18f23c394ce971e"
+    },
+    "checkpoints/90_NEXUS_OMEGA_AXIOM_R53_13_4_MISTRAL_VC71_RUNTIME_AND_OPPO_ORDER.md": {
+      "bytes": 11625,
+      "sha256": "de24165b6949a10599e799f9e8a16a3df9f5784b703bf722a3d85e27925a732a"
+    },
+    "checkpoints/CP90_R53_13_4_CONTRACT.json": {
+      "bytes": 1965,
+      "sha256": "06f93037994ff39a131ab773f4113fe29f405666ba031af83beaae381e1503e1"
+    }
+  },
+  "pinned_references": [
+    {
+      "path": "checkpoints/89_NEXUS_OMEGA_AXIOM_R53_13_3_MISTRAL_DURABLE_ADMISSION_INTEGRATION_ORDER.md",
+      "ref": "12c61c1cf8eb4f5a6f372b7e045772446885a6c1",
+      "bytes": 24865,
+      "sha256": "290bb5b51349d8b24aa717c0df9d829bb02135d5efb9ee16ece44ee699d66189"
+    },
+    {
+      "path": "checkpoints/88_NEXUS_OMEGA_AXIOM_R53_13_2_MISTRAL_OVERNIGHT_ADMISSION_AND_OPPO_QUALIFICATION_ORDER.md",
+      "ref": "12c61c1cf8eb4f5a6f372b7e045772446885a6c1",
+      "bytes": 25175,
+      "sha256": "c7c64a00f96420e51a8e8fb731cb18012b312480b5f206109f7a247c4a7d9138"
+    },
+    {
+      "path": "checkpoints/CP89_R53_13_3_SANITIZED_RETURN_ANCHOR.json",
+      "ref": "70e3681a40c2227a74f6aa7f0b1209c07196f1c8",
+      "bytes": 1986,
+      "sha256": "306976b4b069c79bfdec404613885267698c1ccde28ff1d0240d3277484c379d"
+    },
+    {
+      "path": "secondary/R53_13_S03/AXIOM_REVIEW_RECEIPT.json",
+      "ref": "0ae90ff618eea3ae28c1c16adf2b9114a25826af",
+      "bytes": 6784,
+      "sha256": "dbcdb017787438cccc3f1bdaa7f257abbb6bf59e94afbafc147ed47039b0cd25"
+    }
+  ],
+  "private_objects": "request by exact existing local hash locator only, no historical archive census"
+}
