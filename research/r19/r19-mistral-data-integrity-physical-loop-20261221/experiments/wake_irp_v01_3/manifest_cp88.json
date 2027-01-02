@@ -1,0 +1,51 @@
+{
+  "schema": "nexus.wake.irp.v0.1",
+  "project": "NEXUS_OMEGA",
+  "checkpoint": "CP88/R53.13.2",
+  "parent": "89b03735a3a1ead053448fb1d2e3fbc7d6ea99c3",
+  "claim": "C1_DESCRIPTIVE_ONLY",
+  "refs": {
+    "charter": {
+      "path": "memory/AXIOM_IDENTITY_CONTINUITY_CHARTER_V1_20261225.md",
+      "bytes": 4085,
+      "sha256": "fad3b6d3d2e23cc08ccdc3b368dc3b3bb07b60bdcd8505626b8a47aa9171aa9d"
+    },
+    "order": {
+      "path": "checkpoints/88_NEXUS_OMEGA_AXIOM_R53_13_2_MISTRAL_OVERNIGHT_ADMISSION_AND_OPPO_QUALIFICATION_ORDER.md",
+      "bytes": 25175,
+      "sha256": "c7c64a00f96420e51a8e8fb731cb18012b312480b5f206109f7a247c4a7d9138"
+    },
+    "adjudication": {
+      "path": "checkpoints/CP87_R53_13_1_2_AXIOM_RETURN_ADJUDICATION.md",
+      "bytes": 12544,
+      "sha256": "cd0faf9b2bd9782d31a66b8c828ee019fa246169ffcf25b2b64ce8b8dd9d56f6"
+    },
+    "index": {
+      "path": "memory/ARTIFACT_INDEX_R52_20_2_R3_V0.jsonl",
+      "bytes": 166135,
+      "sha256": "dafab37ac185660b22700fa34d542ceffac6cbdf4cc5b6a7f1b01957a9f68c9b"
+    }
+  },
+  "roles": {
+    "AXIOM": "Independent adjudication and synthesis; evaluator accountable.",
+    "MISTRAL": "MISTRAL only, isolated engineering immediately. CP88 actual operator scope for physical action. Secondary/external research and Cursor excluded. Pixel excluded.",
+    "CURSOR": "Excluded during current research; separate AXIOM joint final acceptance and private Hostinger/secrets oversight only.",
+    "TRAE": "NOT_ASSIGNED",
+    "ABACUS": "NOT_ASSIGNED",
+    "GLM": "NOT_ASSIGNED",
+    "QWEN": "NOT_ASSIGNED",
+    "MANUS": "NOT_ASSIGNED"
+  },
+  "status": {
+    "physical": "NOT_AUTHORIZED",
+    "CP87": "PARTIAL_NOT_QUALIFIED",
+    "CP88": "LOCAL_READY_DEVICE_REQUIRES_ACTUAL_SCOPE",
+    "secondary_research": "PAUSED_RETAINED_METHODS_ONLY"
+  },
+  "lessons": [
+    "Prove owner epoch and durable start on real code.",
+    "Bind XML to exact source only.",
+    "Secondary paused; retained methods only.",
+    "Timeout is not first pair; current scope required."
+  ]
+}

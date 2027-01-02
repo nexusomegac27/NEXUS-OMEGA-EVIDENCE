@@ -1,0 +1,218 @@
+{
+  "schema": "CP80_CUSTODY_SUMMARY_PUBLIC_V1",
+  "privacy": "COUNTS_HASHES_STATUSES_ONLY_NO_PRIVATE_PATHS_NO_RAW_SESSION_IDS",
+  "packages": [
+    {
+      "package_id": "com.nexusomega.maps",
+      "role": "LEGACY_EVIDENCE",
+      "archive_verified": true,
+      "selected_archive_verified": false,
+      "restore_verified": false,
+      "replica_verified": false,
+      "archive_status": "ARCHIVE_NOT_VERIFIED"
+    },
+    {
+      "package_id": "com.nexusomega.maps.oppoqual",
+      "role": "SUPERSEDED_EVIDENCE",
+      "archive_verified": false,
+      "selected_archive_verified": false,
+      "restore_verified": false,
+      "replica_verified": false,
+      "archive_status": "ARCHIVE_NOT_VERIFIED"
+    },
+    {
+      "package_id": "com.nexusomega.maps.oppoqualr2",
+      "role": "ACTIVE_CANDIDATE",
+      "archive_verified": false,
+      "selected_archive_verified": false,
+      "restore_verified": false,
+      "replica_verified": false,
+      "archive_status": "ARCHIVE_NOT_VERIFIED"
+    },
+    {
+      "package_id": "com.nexusomega.maps.oppoqualr2.test",
+      "role": "INSTRUMENTATION",
+      "archive_verified": false,
+      "selected_archive_verified": false,
+      "restore_verified": false,
+      "replica_verified": false,
+      "archive_status": "ARCHIVE_NOT_VERIFIED"
+    },
+    {
+      "package_id": "com.nexusomega.maps.test",
+      "role": "UNCLASSIFIED",
+      "archive_verified": false,
+      "selected_archive_verified": false,
+      "restore_verified": false,
+      "replica_verified": false,
+      "archive_status": "ARCHIVE_NOT_VERIFIED"
+    }
+  ],
+  "archives": [
+    {
+      "package_id": "com.nexusomega.maps",
+      "archive_id": "ORIGINAL_BASELINE_TAR",
+      "bytes": 3742159360,
+      "sha256": "75f56239af1014378ca43788475d392cb107fad25fe371903f035c9dc5f8c2f4",
+      "archive_verified": true,
+      "selected_archive_verified": false,
+      "restore_verified": false,
+      "replica_verified": false,
+      "status": "ARCHIVE_HASHLIST_PASS_WITH_ADDITIONAL_PROVENANCE_FILES",
+      "comparison": {
+        "schema": "CP80_BASELINE_TAR_HASHLIST_COMPARISON_V1",
+        "tar_members_total": 9482,
+        "regular_files": 9478,
+        "directories": 4,
+        "unsafe_paths": 0,
+        "baseline_hash_rows": 9468,
+        "matched": 9468,
+        "hash_mismatches": 0,
+        "missing_from_tar": 0,
+        "extra_in_tar": 10,
+        "status": "PASS",
+        "difference_refs": {
+          "hash_mismatches": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "missing_from_tar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "extra_in_tar": "486744e7b1c7c31356e9343bfeb9750fad8228b7ad5ae1c08bfec99e9b4cf7fa"
+        }
+      }
+    },
+    {
+      "package_id": "com.nexusomega.maps.oppoqualr2",
+      "archive_id": "VC67_CP79_SELECTED_TAR",
+      "bytes": 5743104,
+      "sha256": "92b8ba1a41f94f488c210bcc6808644da447b8d32bfa5f34ce7468e44983098f",
+      "archive_verified": false,
+      "selected_archive_verified": true,
+      "restore_verified": false,
+      "replica_verified": false,
+      "status": "SELECTED_18_MEMBER_READBACK_PASS_FULL_SANDBOX_ARCHIVE_NOT_ESTABLISHED",
+      "comparison": {
+        "schema": "CP80_VC67_TAR_INDEPENDENT_READBACK_V1",
+        "tar_vs_direct": {
+          "members_a": 18,
+          "members_b": 18,
+          "missing": 0,
+          "extra": 0,
+          "hash_mismatches": 0
+        },
+        "tar_vs_extracted": {
+          "members_a": 18,
+          "members_b": 18,
+          "missing": 0,
+          "extra": 0,
+          "hash_mismatches": 0
+        },
+        "extracted_vs_direct": {
+          "members_a": 18,
+          "members_b": 18,
+          "missing": 0,
+          "extra": 0,
+          "hash_mismatches": 0
+        },
+        "status": "PASS"
+      }
+    }
+  ],
+  "sessions": {
+    "total": 14,
+    "by_package": {
+      "com.nexusomega.maps": 13,
+      "com.nexusomega.maps.oppoqualr2": 1
+    },
+    "source": "EXISTING_PRIVATE_READONLY_SNAPSHOTS_AND_SELECTED_SESSION_EVIDENCE",
+    "restore_verified": false,
+    "replica_verified": false
+  },
+  "contents": {
+    "count": 13,
+    "deduplication": "CONTENT_ADDRESSED_WITH_SEPARATE_PROVENANCE_ROWS"
+  },
+  "registry_anomalies": [
+    {
+      "package_id": "com.nexusomega.maps",
+      "user_id": 0,
+      "role": "VC65_SOURCE_SNAPSHOT",
+      "registry": {
+        "current_bytes": 520300,
+        "current_sha256": "8938344138fb761b74fee7ae3f1dffd7d4f5e85b4adc652d796ff443b5f2eaae",
+        "expected_bytes": 516477,
+        "expected_sha256": "44cfb7032691c385b8447bb5cd51d250354ba3b1ea44ecd579205771ec82c605",
+        "identity_match": false,
+        "gap": "CP80_ANCHOR_REGISTRY_NOT_REPRODUCED"
+      }
+    }
+  ],
+  "synthetic_restore": {
+    "schema": "CP80_SYNTHETIC_ISOLATED_RESTORE_RECEIPT_V1",
+    "scope": "SYNTHETIC_DUMMY_DATA_ONLY_NOT_NEXUS_EVIDENCE",
+    "archive_crc": true,
+    "manifest_hashes_match": true,
+    "sqlite_integrity": "ok",
+    "session_count": 1,
+    "session_lineage_match": true,
+    "apk_identity_bound": true,
+    "path_traversal_rejected": true,
+    "real_sandbox_restore": "NOT_RUN",
+    "real_replica": "NOT_PROVISIONED",
+    "status": "PASS_SYNTHETIC_ONLY",
+    "archive_sha256": "96cf123e0e7574efcf3e16dc8f264378f162dd77d4296838b841112a5a9ce1df",
+    "archive_bytes": 988
+  },
+  "cp79_input_verification": {
+    "schema": "CP80_CP79_INPUT_STACK_VERIFICATION_V1",
+    "status": "PASS",
+    "outer_crc": true,
+    "members": [
+      {
+        "name": "CP79_R53_12_PARTIAL_AXIOM_ZIP_STACK.zip",
+        "bytes": 50249,
+        "sha256": "d2e123c2799b10095c610a34307821c169729075c2abb426bc5474a145cc7414",
+        "expected_match": true
+      },
+      {
+        "name": "CP79_R53_12_PARTIAL_SANITIZED_TERMINAL_RETURN.zip",
+        "bytes": 52131,
+        "sha256": "48c66c7f5c7a72654af3037557b191e814a8b421c2ef7ad9a73dd2dd27c3b427",
+        "expected_match": true
+      },
+      {
+        "name": "CP79_R53_12_FINAL_SHA256SUMS.txt",
+        "bytes": 336,
+        "sha256": "53752544ae5f5c11cac1a9efd88192a73568301c6f40648bc6f938bfc7b9e3bb",
+        "expected_match": null
+      },
+      {
+        "name": "CP79_R53_12_FINAL_VERIFICATION.json",
+        "bytes": 1017,
+        "sha256": "bdf40353b18df9b4627c7d5e93e39fa9165a6ac8450fed3a42d1305696d20a80",
+        "expected_match": null
+      },
+      {
+        "name": "CP79_R53_12_PARTIAL_AXIOM_ZIP_STACK_MISTRAL.zip",
+        "bytes": 51336,
+        "sha256": "fb260ce929c9c5bf1d87b9679d4e56f85c4c3ba9e626d9afca83d1d9d5f20397",
+        "expected_match": true
+      },
+      {
+        "name": "CP79_R53_12_INDEPENDENT_READBACK.json",
+        "bytes": 1634,
+        "sha256": "e240d4052393ce437bf595635b8e2d9f168d9bfc2a29eea7bcaa9ac6edcd8f57",
+        "expected_match": null
+      }
+    ]
+  },
+  "gaps": [
+    "PRIVATE_ENCRYPTED_VAULT_AND_INDEPENDENT_REPLICA_NOT_PROVISIONED",
+    "REAL_SANDBOX_RESTORE_NOT_RUN",
+    "VC66_COMPLETE_DB_SNAPSHOT_NOT_AVAILABLE",
+    "VC65_CP80_ANCHOR_REGISTRY_NOT_REPRODUCED",
+    "ORIGINAL_TEST_PACKAGE_SOURCE_AND_SESSION_SNAPSHOT_NOT_AVAILABLE",
+    "NO_OWNER_EVIDENCE_CAPTURE_OWNER_REMAINS_NULL"
+  ],
+  "real_restore_verified": false,
+  "real_replica_verified": false,
+  "remote_upload": false,
+  "hostinger_write": false
+}

@@ -1,0 +1,10 @@
+# Ω CP67 / R53.10 — MISTRAL single continuation entry
+Use immutable commit containing this START. Parent 8387df123604190ead836c29a293097a5c24b868.
+[Order](checkpoints/67_NEXUS_OMEGA_AXIOM_R53_10_MISTRAL_RUNTIME_QUALIFICATION_ORDER_20261230_R0.md) · [Adjudication](checkpoints/CP67_R53_9_ADJUDICATION_AND_RUNTIME_HANDOFF.md) · [CP66 order](checkpoints/66_NEXUS_OMEGA_AXIOM_R53_9_MISTRAL_CAUSAL_REPAIR_ORDER_20261229_R0.md) · [CP64 original P2–P6](checkpoints/64_NEXUS_OMEGA_AXIOM_R53_7_MISTRAL_RUNTIME_CLOSURE_ORDER_20261229_R0.md) · [Four-lane map](experiments/learning/CP64_FOUR_LANE_EXECUTION_MAP.json) · [GNOMON observation](experiments/gnomon/CP67_INDEPENDENT_OBSERVATION.json) · [Anchor](checkpoints/CP67_R53_10_ORDER_ANCHOR.json).
+At research root:
+```bash
+python experiments/wake_irp_v01_3/wake.py --root . --manifest experiments/wake_irp_v01_3/manifest_cp67.json --expected-sha256 beb2dc005a66127ca8b383cd30e635630470e294dba90c7e3a02b00862e803aa --node MISTRAL
+python experiments/learning/validate_order_anchor.py --root . --anchor checkpoints/CP67_R53_10_ORDER_ANCHOR.json --expected-sha256 19662d2a926ac5804a3cd7ec3e4c0927c662cd428b75472eb857c0ab5ededf5e --expected-parent 8387df123604190ead836c29a293097a5c24b868
+python -c "import json,hashlib,pathlib,sys; a=json.loads(pathlib.Path('checkpoints/CP67_R53_10_ORDER_ANCHOR.json').read_bytes()); refs=a['oracle']['additional_refs']; ok=all(len((b:=pathlib.Path(v['path']).read_bytes()))==v['bytes'] and hashlib.sha256(b).hexdigest()==v['sha256'] for v in refs.values()); print('ADDITIONAL_REFS',len(refs),'MATCH' if ok else 'MISMATCH'); sys.exit(0 if ok else 1)"
+```
+Resume exact CP66 final private diagnostic patch/binaries; reuse targeted B1/B2 passed scope. Qualify an existing owner-released or demonstrably distinct approved low-contention slot; one changed controlled G30 on final hashed candidate, then conditional P2/P3/P4, no unnecessary intermediate handoff. No physical, paid compute, unowned process intervention or public private payload. One bounded return.

@@ -1,0 +1,44 @@
+{
+  "schema": "nexus.cp84.ce1.independent.v1",
+  "scope": "C1_SHADOW_ONLY",
+  "unit_tests": {
+    "pass": 41,
+    "total": 41
+  },
+  "synthetic_scenarios": 300,
+  "criteria": {
+    "pass": 23,
+    "total": 23
+  },
+  "raw_sha256": "1802979803822c73b99cc75a12724fe54d7258a331944c749a514668448ee322",
+  "manifest": "174/174",
+  "TLC_rerun": false,
+  "new_counterexamples": {
+    "scope": "SYNTHETIC_OFFLINE_COUNTEREXAMPLES_NO_PRODUCTION",
+    "mixed_origin_counts_as_confirming": "CANDIDATE_FOR_OPERATOR_REVIEW",
+    "duplicate_voter_first_report": "REFUSED",
+    "duplicate_voter_last_report": "CANDIDATE_FOR_OPERATOR_REVIEW",
+    "nonce_alias_wrong_digest_policy_executes": "executed:build",
+    "gate_acceptance": "NOT_GRANTED"
+  },
+  "advisory_assertions": "10/10",
+  "implementation_adopted": false,
+  "app_gate_effect": null,
+  "refs": [
+    {
+      "path": "experiments/learning/CP84_NX_SIRA_COLLECTIVE_EVIDENCE_FOUNDATION.md",
+      "bytes": 6442,
+      "sha256": "3f02dda7cbbe32f8d73dd602922c8d489a2383d22322105b199b96f99d771e19"
+    },
+    {
+      "path": "experiments/learning/cp84_collective_evidence_triage.py",
+      "bytes": 2767,
+      "sha256": "c31b6cac248ba2e8469d8eec9a3cbcb76f35c9d466fc477599c33c8ee19ac80a"
+    },
+    {
+      "path": "experiments/learning/cp84_ce1_counterexamples.py",
+      "bytes": 1487,
+      "sha256": "4a4eb4afed7ccbe49044f308828b2e3362ef299e9b7a9fc012edc62a2de5953b"
+    }
+  ]
+}

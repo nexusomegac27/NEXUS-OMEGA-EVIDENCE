@@ -1,0 +1,48 @@
+{
+  "schema": "CP80_GEEP_MATCHED_READONLY_LOCATOR_V1",
+  "scope": "HOST_READ_ONLY_EXACT_VC67_SOURCE_NO_BUILD_NO_RETRY_NO_PRODUCTIVE_MUTATION",
+  "source_identity": {
+    "label": "VC67",
+    "app_src_files": 364,
+    "manifest_sha256": "16617c2bc298f3e54e4a390e810b4f2dff770a1a63b3ebb3ccae383ad5ccca61",
+    "atlas_sha256": "af6471e80e4e8cba35b442c27e836953e0e56a74977282f953498d908bb7f163"
+  },
+  "target": {
+    "relative_path": "main/java/com/nexusomega/maps/r52/R52TransactionalWriter.kt",
+    "bytes": 80556,
+    "sha256": "1ddcfab0bd8ca65d7b8b980cf1b63d35fcce7ab0a258f256ce4f39e250586d38"
+  },
+  "matched_pair": {
+    "linear_sorted_content_hash_scan": {
+      "strategy": "SORTED_RELATIVE_PATHS_READ_UNTIL_TARGET_HASH",
+      "files_enumerated": 364,
+      "files_read": 159,
+      "bytes_read": 1407168,
+      "target_found": true,
+      "matches": [
+        "main/java/com/nexusomega/maps/r52/R52TransactionalWriter.kt"
+      ]
+    },
+    "atlas_direct_target_read": {
+      "strategy": "ATLAS_RELATIVE_PATH_DIRECT_READ",
+      "files_enumerated": 0,
+      "files_read": 1,
+      "bytes_read": 80556,
+      "target_found": true,
+      "sha256": "1ddcfab0bd8ca65d7b8b980cf1b63d35fcce7ab0a258f256ce4f39e250586d38"
+    }
+  },
+  "descriptive_gain": {
+    "files_read_avoided": 158,
+    "bytes_read_avoided": 1326612,
+    "claim": "DESCRIPTIVE_ONLY_FOR_THIS_PAIR_NO_BUILD_OR_RETRY_GAIN"
+  },
+  "negative_control": {
+    "wrong_expected_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "direct_match": false,
+    "pass": true
+  },
+  "status": "PASS",
+  "quarantine": "SHADOW_QUARANTINE_PRESERVED",
+  "physical_execution": "NOT_RUN"
+}

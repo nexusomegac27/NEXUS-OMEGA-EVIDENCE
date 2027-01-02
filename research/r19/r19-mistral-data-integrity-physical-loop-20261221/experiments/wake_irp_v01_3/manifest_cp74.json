@@ -1,0 +1,80 @@
+{
+  "schema": "nexus.wake.irp.v0.1",
+  "project": "NEXUS_OMEGA",
+  "checkpoint": "CP74/R53.11.1",
+  "parent": "3133c2e33d9c84546a8ef7c435a94530c1c70006",
+  "claim": "C1_DESCRIPTIVE_ONLY",
+  "refs": {
+    "charter": {
+      "path": "memory/AXIOM_IDENTITY_CONTINUITY_CHARTER_V1_20261225.md",
+      "bytes": 4085,
+      "sha256": "fad3b6d3d2e23cc08ccdc3b368dc3b3bb07b60bdcd8505626b8a47aa9171aa9d"
+    },
+    "order": {
+      "path": "checkpoints/74_NEXUS_OMEGA_AXIOM_R53_11_1_MISTRAL_RUNTIME_AND_CUSTODY_ORDER.md",
+      "bytes": 10410,
+      "sha256": "dba563d2097c24d4ed38721e1fb771e04472dfa1896dde57b919a08bd4c376bd"
+    },
+    "adjudication": {
+      "path": "checkpoints/CP73_R53_11_DUAL_RETURN_ADJUDICATION.md",
+      "bytes": 6217,
+      "sha256": "093a631a94166b96125624ff0938e0063ec7316694857f8f5c2f50d97e7e3661"
+    },
+    "index": {
+      "path": "memory/ARTIFACT_INDEX_R52_20_2_R3_V0.jsonl",
+      "bytes": 109784,
+      "sha256": "17f07e009ee4be8ed2af48c84f2e32422c0d839c9ea538d585b12f8ce7c41ee9"
+    }
+  },
+  "roles": {
+    "AXIOM": "Independent adjudication and synthesis; evaluator accountable.",
+    "MISTRAL": "Primary causal writer/commit repair, conditional P2/P3/P4. No physical or production.",
+    "CURSOR": "Final integration and physical activation separate; operator-owned production custody.",
+    "TRAE": "Proposed GEEP independent shadow lead; no app writes.",
+    "ABACUS": "Independent review if assigned by operator; no app writes, no official scoring.",
+    "GLM": "Proposed GNOMON prototype lead, no official scoring or GOLD; no app writes.",
+    "QWEN": "Proposed ANAGNORISIS independent shadow lead; no app writes.",
+    "MANUS": "Proposed KAIROS independent shadow lead; no app writes."
+  },
+  "status": {
+    "R52_2_1-20": "CLOSED_RESEARCH_INTERVAL_WITH_CARRYOVER",
+    "R53": "OPEN_RESEARCH_ISOLATED_ENGINEERING",
+    "VC63_G3600": "FAIL_WITH_EVIDENCE_23_OF_26",
+    "current_gates": "P2_AFFECTED_OPEN_P3_P4_NOT_RUN_HISTORICAL_G3600_FAIL",
+    "candidate_next": "EXPECTED_VC64_VERIFY_ACTUAL_MAX_FIRST",
+    "physical": "NOT_AUTHORIZED",
+    "live_app": "UNTOUCHED",
+    "bodytwin_validated": "NO",
+    "calibration_adopt": "FALSE",
+    "CP63_public_runner": "PASS_SYNTHETIC_API35_KVM_31S_BOOT_30S_LIVENESS",
+    "CP63_private_workload": "NOT_ESTABLISHED",
+    "NEXUS_OMEGA_SECRETS": "SYNTHETIC_RESTORE_PASS_PRODUCTION_AND_PROVIDER_OUTAGE_NOT_RUN",
+    "GEEP": "SHADOW_QUARANTINE_PRESERVED",
+    "ANAGNORISIS": "SHADOW_NO_PROMOTION",
+    "KAIROS": "SHADOW_APPEND_ONLY_COUNTERPROBES_OPEN",
+    "GNOMON": "R1_121_TESTS_4_ORIGINAL_PROBES_PASS_4_NEW_COUNTEREXAMPLES_SHADOW_NO_SCORE",
+    "CP54": "OPEN_PRESERVED",
+    "CP64_partial": "ACCEPTED_HOST_AUTHORITY_GAP_NO_RUNTIME",
+    "CP65_local_lab": "G30_FAIL_TWICE_NO_QUALIFICATION",
+    "independent_host_replication": "NOT_RUN",
+    "CP66": "TARGETED_B1_B2_PASS_G30_NOT_RUN_RESOURCE_HOLD",
+    "CP67": "REPORTED_G30_PASS_CP47_3_OF_4_FULL_P2_OPEN_P3_P4_NOT_RUN",
+    "CP68": "PARTIAL_WITH_MATERIAL_PROGRESS_P2_SCOPED_P3_NOT_RUN",
+    "CP69": "ADJUDICATED_SHORT_B_FAIL_A_DIAGNOSTIC_P3_P4_NOT_RUN",
+    "BTRF": "V0_1_1_REPORTED_NEGATIVE_CONTROLS_MET_MATCHED_NOT_RUN",
+    "CP70": "ADJUDICATED_H6_DESCRIPTIVE_EARLY_ABORT_SEALED_NOT_DURATION_PASS_P3_P4_NOT_RUN",
+    "CP71": "ACCEPT_SHORT_ATOMIC_ONLY_NO_LATENCY_GAIN_ESTABLISHED",
+    "CP72": "PARTIAL_WITH_MATERIAL_NEGATIVE_EVIDENCE_A_FAIL_RESOURCE_CONFOUNDED_B_HOST_ONLY",
+    "CP73": "HOST_ENGINEERING_ACCEPTED_DEVICE_NOT_RUN_CURSOR_INTAKE_ACK",
+    "cursor_checkpoint": "CP73_ACK_OBSERVED_SOURCE_CAPSULES_MISSING_CURSOR_CP74_PREPARED",
+    "R53_10": "CLOSED_RESEARCH_INTERVAL",
+    "R53_11": "OPEN",
+    "CP74": "EXACT_CP73_RUNTIME_AND_PRIVATE_CUSTODY_ORDER"
+  },
+  "lessons": [
+    "Resource confounded A, B host only, first A time scope diagnostic",
+    "Prior custody refs preserved",
+    "Metadata availability is not private source custody; exact A/B capsule transfer and independent restore needed.",
+    "Host test evidence is not native transaction proof; null resource telemetry is not low utilization."
+  ]
+}

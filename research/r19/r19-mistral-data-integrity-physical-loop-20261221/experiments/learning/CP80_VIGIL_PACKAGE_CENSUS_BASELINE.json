@@ -1,0 +1,60 @@
+{
+  "schema": "nexus.vigil.package_census.v1",
+  "scope": "CP79_REPORT_NOT_LIVE",
+  "physical_qualification": false,
+  "device_alias": "OPPO",
+  "evidence": {
+    "inner_bytes": 52131,
+    "inner_sha256": "48c66c7f5c7a72654af3037557b191e814a8b421c2ef7ad9a73dd2dd27c3b427"
+  },
+  "packages": [
+    {
+      "package_id": "com.nexusomega.maps",
+      "version_code": 64,
+      "apk_sha256": "b1f0ed9079de58684373a502776fd3bf02cb6e1381f434efe1020d070eb36559",
+      "role": "LEGACY_EVIDENCE",
+      "user_id": null,
+      "launcher_entries": null,
+      "capture_owner": null,
+      "archive_verified": false,
+      "restore_verified": false,
+      "replica_verified": false
+    },
+    {
+      "package_id": "com.nexusomega.maps.oppoqual",
+      "version_code": 66,
+      "apk_sha256": "7542ad8e522194efa940977e4e2ec258385800ec8a9146217542b5587e58f5c6",
+      "role": "SUPERSEDED_EVIDENCE",
+      "user_id": null,
+      "launcher_entries": null,
+      "capture_owner": null,
+      "archive_verified": false,
+      "restore_verified": false,
+      "replica_verified": false
+    },
+    {
+      "package_id": "com.nexusomega.maps.oppoqualr2",
+      "version_code": 67,
+      "apk_sha256": "162fc9c573b665d54be58eb54b328e90e8a745c19835753a637676b7ccaa8d81",
+      "role": "ACTIVE_CANDIDATE",
+      "user_id": null,
+      "launcher_entries": null,
+      "capture_owner": null,
+      "archive_verified": false,
+      "restore_verified": false,
+      "replica_verified": false
+    },
+    {
+      "package_id": "com.nexusomega.maps.oppoqualr2.test",
+      "version_code": null,
+      "apk_sha256": "6b7e48131e70572a810b9ac21c8bd6bb99156ab298f84022d37c4c520701155a",
+      "role": "INSTRUMENTATION",
+      "user_id": null,
+      "launcher_entries": null,
+      "capture_owner": null,
+      "archive_verified": false,
+      "restore_verified": false,
+      "replica_verified": false
+    }
+  ]
+}

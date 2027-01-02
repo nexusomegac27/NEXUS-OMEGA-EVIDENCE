@@ -1,0 +1,102 @@
+{
+  "schema": "nexus.order.anchor.v1",
+  "id": "R53:CP62:R53_5_ORDER",
+  "revision": 0,
+  "project": "NEXUS_OMEGA",
+  "lineage": {
+    "evidence_parent_commit": "7fdad35fbe9577ba76c2cc204593cd4ab8265259",
+    "parent_anchor_ids": [
+      "R53:CP61:R53_3_return_GNOMON_reference"
+    ],
+    "direct_git_parent": "RECORDED_AT_PUBLICATION_NOT_SELF_REFERENTIAL"
+  },
+  "declared_date_local": "2026-12-28",
+  "clock_quality": "DECLARED_NOT_ATTESTED",
+  "roles": {
+    "operator": "Alexander",
+    "coordinator": "AXIOM",
+    "primary": "MISTRAL",
+    "integrator": "CURSOR"
+  },
+  "goal": "Restore proven isolated independent runtime execution, preserve CP61 source repair, measure genuine full route; protected learning design only.",
+  "scope": "isolated local research, source edits, debug builds, emulator only after independent host qualification; custody design only",
+  "authority": {
+    "physical": false,
+    "live_app": false,
+    "release": false,
+    "merge": false,
+    "source_push": false,
+    "claim_promotion": false,
+    "calibration_adopt": false,
+    "local_isolated_engineering": true,
+    "emulator_gate_conditional": true
+  },
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "refs": {
+    "order": {
+      "path": "checkpoints/62_NEXUS_OMEGA_AXIOM_R53_5_MISTRAL_HOST_QUALIFICATION_ORDER_20261228_R0.md",
+      "sha256": "e92ce13ab862023c0b1733cd724f9694ecfa9777bbc538747ec8668536b6e795",
+      "bytes": 5291
+    },
+    "adjudication": {
+      "path": "checkpoints/CP62_R53_4_ADJUDICATION_AND_CUSTODY.md",
+      "sha256": "77ff14fe2bca94a805a7d15cf735fb1c91c766e68bd336f973fe511d88209c57",
+      "bytes": 8585
+    },
+    "contract": {
+      "path": "experiments/learning/R53_SUBRESEARCH_ORDER_ANCHOR_CONTRACT.json",
+      "sha256": "f80e789d62b5bceec63574844d3fbb4af1ec6eacd426b632dee8ff8498d49902",
+      "bytes": 3990
+    },
+    "validator": {
+      "path": "experiments/learning/validate_order_anchor.py",
+      "sha256": "f8f2ba705630b62402a8855f16cc96f6467560f6b2e1b2a42ac41e7581e001fd",
+      "bytes": 3456
+    },
+    "prior_learning": {
+      "path": "experiments/learning/R53_LEARNING_CONTRACT.json",
+      "sha256": "1a18dfc556156612733ad1aec0a1aaa6769206c04d1dae623389a6644434e6f4",
+      "bytes": 4844
+    }
+  },
+  "input_artifacts": [
+    {
+      "id": "CP61_R53_4_SANITIZED_TERMINAL_RETURN",
+      "bytes": 30651,
+      "sha256": "5984b131bdd19c46ea312d2a89359faab07d2181d07c78934baa81b494e59be0"
+    },
+    {
+      "id": "CP61_CANDIDATE_PATCH",
+      "bytes": 95049,
+      "sha256": "c465cb70d05f9c121028f8bb4ca97af5d703b8a8dbdb5ecae5a1080605ccc2bf"
+    }
+  ],
+  "preconditions": [
+    "WAKE and exact order anchor",
+    "private CP61 patch exact independent host preflight; original AVD and physical untouched",
+    "genuine complete pre-stop admission/drain/service/oracle route",
+    "custody design only; no private gold or server writes"
+  ],
+  "oracle": {
+    "gate_limit_ms": 120000,
+    "max_event_gap_ms": 50,
+    "historical_g3600": "FAIL_WITH_EVIDENCE_23_OF_26",
+    "required_gate_checks": 26,
+    "diagnostic_only_not_gate": true
+  },
+  "budget": {
+    "gate_deadline_to_seal_ms": 120000,
+    "alternatives_max": 2,
+    "long_polling": false,
+    "actual_wall_ms": null,
+    "actual_tokens": null,
+    "subresearch_shared_small_decisions": "2-3"
+  },
+  "stop_resume": "Append PARTIAL with immutable refs and exact next action before cutoff; phase failure preserves evidence and stops escalation, continues permitted offline/alternative research; no usage-limit bypass.",
+  "subresearch": {
+    "GEEP": "SHADOW_QUARANTINE_PRESERVED",
+    "ANAGNORISIS": "SHADOW_NO_PROMOTION",
+    "KAIROS": "SHADOW_COUNTERPROBES_OPEN"
+  },
+  "return_contract": "Compact sanitized return per existing contract, GNOMON metadata only; separately pin refs: experiments/gnomon/NEXUS_OMEGA_SECRETS_CUSTODY_LEARNING_V1.json SHA256 1c66066733f2feb314a4e8e3731b4461f09ee416d9f61280cbb24ecad878b3e5; experiments/gnomon/CP61_PUBLIC_OBSERVATION.json SHA256 d645f3d6a5129c3dd52b0895bce27ee75474cd8a4e6af4fd416823c90d54961c; experiments/gnomon/evaluate_cp61.py SHA256 75bd41502c8b6f42a9e81c0366a96a43c6eb361f87e457c5c71e66fb280b4c92; experiments/gnomon/test_cp61_public.py SHA256 7c7be40e9366ccfb40d52477144182ae63e0c4aa2a80891052c087d623fc44de; experiments/gnomon/GNOMON_LIVE_REFERENCE_CONTRACT.md SHA256 a5f78ac287a0faf374f8c3f40c91b54f413e36de7733ce64f94b431577a77dca"
+}

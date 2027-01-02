@@ -1,0 +1,31 @@
+{
+  "schema": "nexus.gnomon.public_retrospective.v1",
+  "checkpoint": "CP65/R53.8",
+  "evaluator": "AXIOM",
+  "evaluator_epoch": "CP65_V1",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "source_return": {
+    "id": "CP64_R53_7_SANITIZED_TERMINAL_RETURN",
+    "bytes": 43496,
+    "sha256": "2ddfbcce5d08506169853b7d652fd296d5af7d55e5e93c032648223a31e9d14c"
+  },
+  "checks": {
+    "inner_crc": "PASS",
+    "manifest": "34_OF_34_MATCH",
+    "receipt_and_verifier_hash": "MATCH",
+    "pinned_ref_records": "19_MATCH",
+    "index": "54_ROWS_AND_53_PREFIX_MATCH",
+    "gate_names_and_table": "26_EXACT_ALL_CURRENT_NOT_RUN",
+    "historical_passes": 23,
+    "kairos_parent_terminal": "MATCH",
+    "private_source_xml_reexecution": "NOT_RUN",
+    "new_app_runtime_tests": 0,
+    "reported_mistral_readonly_checks": "71_OF_71_NOT_APP_TESTS"
+  },
+  "evaluator_or_governance_error": "CP64 independent physical host prerequisite overconstrained isolated local development; superseded by CP65 local conditional preflight; independent reproduction not waived",
+  "costs": null,
+  "score": null,
+  "gold_access": false,
+  "held_out": "NOT_RUN",
+  "promotion": false
+}

@@ -1,0 +1,89 @@
+{
+  "ledger_sha256": "3f4ad03bbc2a24ce7fa0381967546fd43f50db77863545d4d99245b21610d9c0",
+  "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "events": 8,
+  "plans": 4,
+  "reviews": 4,
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "groups": [
+    {
+      "context": "r52-queue-diagnostic-v1",
+      "candidate": "CP48-diagnostic-family-not-exact-binary",
+      "scope": "FIELD_DESCRIPTIVE_ONLY",
+      "global_statistics": [],
+      "global_cost_rank": [],
+      "nodes": {
+        "MISTRAL": {
+          "statistics": [],
+          "cost_rank": []
+        }
+      },
+      "experience_memory": [
+        {
+          "episode": "cp48-controlled-stall",
+          "node": "MISTRAL",
+          "strategy": "controlled-latch",
+          "mode": "RETROSPECTIVE",
+          "outcome": "GAIN",
+          "terminal": "PASS",
+          "lesson": "Injected stall establishes wait-chain observability, not historical causality.",
+          "next_probe": "Capture first blocked operation without injected stall at controlled load.",
+          "evidence_ref": "CP48 machine-receipt.json sha256=6e51f6b25a170fc736579eab8c77da09e3d03e50d198a7b9e0068f22dc0bee11 #/diagnostics/controlled (canonical JSON projection)",
+          "evidence_sha256": "46cf408ce5d17bef319d63467c11cf8d2cc5fbddcb09e7105b7175d072dbb467"
+        },
+        {
+          "episode": "cp48-natural-backlog",
+          "node": "MISTRAL",
+          "strategy": "high-rate-overload",
+          "mode": "RETROSPECTIVE",
+          "outcome": "INCONCLUSIVE",
+          "terminal": "PARTIAL",
+          "lesson": "Reservation wait and hasCallbackDisposition/rawQuery were observed under unpaced synthetic injection; not a target-rate failure.",
+          "next_probe": "Compare target-rate before/after rotation at matched database size and record actual queue age.",
+          "evidence_ref": "CP48 machine-receipt.json sha256=6e51f6b25a170fc736579eab8c77da09e3d03e50d198a7b9e0068f22dc0bee11 #/diagnostics/natural (canonical JSON projection)",
+          "evidence_sha256": "337d87c4f22cb73de68e52328f3987aa9a4a5d0821f70ec7c89b53f65ff9fc02"
+        },
+        {
+          "episode": "cp48-invalid-oracle",
+          "node": "MISTRAL",
+          "strategy": "pre-stop-zero-pending",
+          "mode": "RETROSPECTIVE",
+          "outcome": "INVALID_ORACLE",
+          "terminal": "FAIL",
+          "lesson": "616 pending at about 200 callbacks/s is consistent with the intentional 3-s reorder hold; idle worker stacks and clean STOP contradict the assertion.",
+          "next_probe": "Separate intentional reorder occupancy from true queue backlog; reconcile after STOP.",
+          "evidence_ref": "CP48 machine-receipt.json sha256=6e51f6b25a170fc736579eab8c77da09e3d03e50d198a7b9e0068f22dc0bee11 #/diagnostics/invalid_pre_stop_oracle (canonical JSON projection)",
+          "evidence_sha256": "fb23da48ee1238fb48e4db7f85d574ff30f6871d5a5314f0cca3e23ca6ea73e4"
+        },
+        {
+          "episode": "cp48-reconciliation",
+          "node": "MISTRAL",
+          "strategy": "paced-stop-reconciliation",
+          "mode": "RETROSPECTIVE",
+          "outcome": "GAIN",
+          "terminal": "PASS",
+          "lesson": "Reported bounded control: 1000 SQLite and segment rows, zero final gap/pending, no drain timeout; no final VC61 long qualification.",
+          "next_probe": "Use final reconciliation as control; do not infer G600 or G3600 from this diagnostic.",
+          "evidence_ref": "CP48 machine-receipt.json sha256=6e51f6b25a170fc736579eab8c77da09e3d03e50d198a7b9e0068f22dc0bee11 #/diagnostics/corrected_100hz_reconciliation (canonical JSON projection)",
+          "evidence_sha256": "f0841890064b6927c5124b8d2f8ff65c235963eb258569ffdd46201a72285eb0"
+        }
+      ],
+      "open_plans": []
+    },
+    {
+      "context": "r52-queue-diagnostic-v1",
+      "candidate": "CP48-diagnostic-family-not-exact-binary",
+      "scope": "SYNTHETIC_ONLY",
+      "global_statistics": [],
+      "global_cost_rank": [],
+      "nodes": {
+        "MISTRAL": {
+          "statistics": [],
+          "cost_rank": []
+        }
+      },
+      "experience_memory": [],
+      "open_plans": []
+    }
+  ]
+}

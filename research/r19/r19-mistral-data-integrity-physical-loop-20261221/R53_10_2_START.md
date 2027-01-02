@@ -1,0 +1,10 @@
+# Ω CP68 / R53.10.2 — MISTRAL single continuation entry
+Use immutable commit containing this START. Parent e81aa6b60ce6c3f16b160a86e9de6138105d2262. 
+[Execution Order](checkpoints/68_NEXUS_OMEGA_AXIOM_R53_10_2_MISTRAL_CP47_P2_P3_CLOSURE_ORDER_20261230_R0.md) · [CP67 return adjudication](checkpoints/CP67_R53_10_RETURN_ADJUDICATION_20261230_R0.md) · [CP67 observation](experiments/gnomon/CP67_R53_10_RETURN_INDEPENDENT_OBSERVATION.json) · [CP67 order](checkpoints/67_NEXUS_OMEGA_AXIOM_R53_10_MISTRAL_RUNTIME_QUALIFICATION_ORDER_20261230_R0.md) · [CP64 original P2–P6](checkpoints/64_NEXUS_OMEGA_AXIOM_R53_7_MISTRAL_RUNTIME_CLOSURE_ORDER_20261229_R0.md) · [Four-lane map](experiments/learning/CP64_FOUR_LANE_EXECUTION_MAP.json) · [Anchor](checkpoints/CP68_R53_10_2_ORDER_ANCHOR.json).
+At research root:
+```bash
+python experiments/wake_irp_v01_3/wake.py --root . --manifest experiments/wake_irp_v01_3/manifest_cp68.json --expected-sha256 76496a629ce945150192ec7016c86500e91c082a0bc605e4a3f1cc9ed52ea9c0 --node MISTRAL
+python experiments/learning/validate_order_anchor.py --root . --anchor checkpoints/CP68_R53_10_2_ORDER_ANCHOR.json --expected-sha256 a7ff742c71cd8edd86a3ca940139aef81cbdcfc6fd20c2b479d7a847b8dadf04 --expected-parent e81aa6b60ce6c3f16b160a86e9de6138105d2262
+python -c "import json,hashlib,pathlib,sys; a=json.loads(pathlib.Path('checkpoints/CP68_R53_10_2_ORDER_ANCHOR.json').read_bytes()); refs=a['oracle']['additional_refs']; ok=all(len((b:=pathlib.Path(v['path']).read_bytes()))==v['bytes'] and hashlib.sha256(b).hexdigest()==v['sha256'] for v in refs.values()); print('ADDITIONAL_REFS',len(refs),'MATCH' if ok else 'MISMATCH'); sys.exit(0 if ok else 1)"
+```
+Resume exact CP66/CP67 private artifacts. Do not repeat valid unchanged G30. Adjudicate CP47 actual source/test contract using precise typed or Boolean refusal and real no-mutation evidence, resolve accounting/clock questions, close residual P2, then genuine 720k P3 and conditional P4 without additional approval loop. No physical, paid compute, unowned intervention or public private payload; one bounded terminal/partial return.

@@ -1,0 +1,117 @@
+{
+  "schema": "nexus.order.anchor.v1",
+  "id": "R53:CP61:R53_4_ORDER",
+  "revision": 0,
+  "project": "NEXUS_OMEGA",
+  "lineage": {
+    "evidence_parent_commit": "1de8b268e18cec193f656e86bf0d5fb2db0d606c",
+    "parent_anchor_ids": [
+      "R53:CP60:R53_2_H2_and_KAIROS_adjudication"
+    ],
+    "direct_git_parent": "RECORDED_AT_PUBLICATION_NOT_SELF_REFERENTIAL"
+  },
+  "declared_date_local": "2026-12-28",
+  "clock_quality": "DECLARED_NOT_ATTESTED",
+  "roles": {
+    "operator": "Alexander",
+    "coordinator": "AXIOM",
+    "primary": "MISTRAL",
+    "integrator": "CURSOR"
+  },
+  "goal": "Unblock actual emulator environment; prove full admission/drain-native-service-oracle route, resolve baseline test semantics, qualify exact candidate if warranted; independent GNOMON meta-eval.",
+  "scope": "isolated local research, source edits, debug builds, emulator only, exact candidate ladder conditional",
+  "authority": {
+    "physical": false,
+    "live_app": false,
+    "release": false,
+    "merge": false,
+    "source_push": false,
+    "claim_promotion": false,
+    "calibration_adopt": false,
+    "local_isolated_engineering": true,
+    "emulator_gate_conditional": true
+  },
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "refs": {
+    "order": {
+      "path": "checkpoints/61_NEXUS_OMEGA_AXIOM_R53_4_MISTRAL_RUNTIME_CLOSURE_ORDER_20261228_R0.md",
+      "sha256": "fbc525d6ece8321ccbcec749e09e355e2a05343f79f35fe5d47202293018c76b",
+      "bytes": 9231
+    },
+    "adjudication": {
+      "path": "checkpoints/CP61_R53_3_AND_GNOMON_ADJUDICATION.md",
+      "sha256": "58dfaea06be324e61c87cc88e3e067496504c0f87f180603d27e20ef71baa186",
+      "bytes": 7431
+    },
+    "contract": {
+      "path": "experiments/learning/R53_SUBRESEARCH_ORDER_ANCHOR_CONTRACT.json",
+      "sha256": "f80e789d62b5bceec63574844d3fbb4af1ec6eacd426b632dee8ff8498d49902",
+      "bytes": 3990
+    },
+    "validator": {
+      "path": "experiments/learning/validate_order_anchor.py",
+      "sha256": "f8f2ba705630b62402a8855f16cc96f6467560f6b2e1b2a42ac41e7581e001fd",
+      "bytes": 3456
+    },
+    "prior_learning": {
+      "path": "experiments/learning/R53_LEARNING_CONTRACT.json",
+      "sha256": "1a18dfc556156612733ad1aec0a1aaa6769206c04d1dae623389a6644434e6f4",
+      "bytes": 4844
+    }
+  },
+  "input_artifacts": [
+    {
+      "id": "CP60_R53_3_SANITIZED_TERMINAL_RETURN",
+      "bytes": 23699,
+      "sha256": "15d31ceb218cc94dad9461b62b10b764442907dc01922613a7d05b36d82b8be7"
+    },
+    {
+      "id": "CP60_INTERVENTION_PATCH",
+      "bytes": 41508,
+      "sha256": "211a71981e088f088127cb56de51d4ec5a7fad3b2f02a5409b957dc62c9da633"
+    },
+    {
+      "id": "GNOMON_A",
+      "bytes": 88872,
+      "sha256": "0b257837d7cf2b442da7951d173f90b041d7a1ef547a712b1306b548e071a3f1"
+    },
+    {
+      "id": "GNOMON_B",
+      "bytes": 90103,
+      "sha256": "d6b42751f65a1baa40ddd210569b871249dd8c2a754118b5d3c28301603224ec"
+    },
+    {
+      "id": "GNOMON_C",
+      "bytes": 73479,
+      "sha256": "2a6f9bd2d2de49c9f943a7845a1ae53534a6dce80b779a7e4443e7a3697d1a17"
+    }
+  ],
+  "preconditions": [
+    "WAKE and anchor exact",
+    "bounded changed emulator preflight; protected original untouched",
+    "resolve exact CP60 patch and baseline failure semantics",
+    "genuine pre-stop route and matched full measurements before candidate"
+  ],
+  "oracle": {
+    "gate_limit_ms": 120000,
+    "max_event_gap_ms": 50,
+    "historical_g3600": "FAIL_WITH_EVIDENCE_23_OF_26",
+    "required_gate_checks": 26,
+    "diagnostic_only_not_gate": true
+  },
+  "budget": {
+    "gate_deadline_to_seal_ms": 120000,
+    "alternatives_max": 2,
+    "long_polling": false,
+    "actual_wall_ms": null,
+    "actual_tokens": null,
+    "subresearch_shared_small_decisions": "2-3"
+  },
+  "stop_resume": "Append PARTIAL with immutable refs and exact next action before cutoff; phase failure preserves evidence and stops escalation, continues permitted offline/alternative research; no usage-limit bypass.",
+  "subresearch": {
+    "GEEP": "SHADOW_QUARANTINE_PRESERVED",
+    "ANAGNORISIS": "SHADOW_NO_PROMOTION",
+    "KAIROS": "SHADOW_COUNTERPROBES_OPEN"
+  },
+  "return_contract": "Compact sanitized return under existing contract plus GNOMON observation fields, no self-scoring/private held-out. GNOMON protocol SHA256 a5f78ac287a0faf374f8c3f40c91b54f413e36de7733ce64f94b431577a77dca"
+}

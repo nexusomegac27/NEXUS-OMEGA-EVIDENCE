@@ -1,0 +1,112 @@
+{
+  "schema": "nexus.order.anchor.v1",
+  "id": "R53:CP60:R53_3_ORDER",
+  "revision": 0,
+  "project": "NEXUS_OMEGA",
+  "lineage": {
+    "evidence_parent_commit": "1fbcf95bd36e9a8087b596bd1ddcb29cff8c4a33",
+    "parent_anchor_ids": [
+      "R53:CP59:R53_1_native_critical_path_adjudication"
+    ],
+    "direct_git_parent": "RECORDED_AT_PUBLICATION_NOT_SELF_REFERENTIAL"
+  },
+  "declared_date_local": "2026-12-27",
+  "clock_quality": "DECLARED_NOT_ATTESTED",
+  "roles": {
+    "operator": "Alexander",
+    "coordinator": "AXIOM",
+    "primary": "MISTRAL",
+    "integrator": "CURSOR"
+  },
+  "goal": "Full native stop/service/oracle critical path closure with genuine admission/drain; exact candidate only if qualified.",
+  "scope": "isolated local research, source edits, debug builds, emulator only, exact candidate ladder conditional",
+  "authority": {
+    "physical": false,
+    "live_app": false,
+    "release": false,
+    "merge": false,
+    "source_push": false,
+    "claim_promotion": false,
+    "calibration_adopt": false,
+    "local_isolated_engineering": true,
+    "emulator_gate_conditional": true
+  },
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "refs": {
+    "order": {
+      "path": "checkpoints/60_NEXUS_OMEGA_AXIOM_R53_3_MISTRAL_FINALIZATION_ORDER_20261227_R0.md",
+      "sha256": "ff6fa1bca300836e9baca3b940e1a9f4e570e63ebb3519019fab89985089df34",
+      "bytes": 10673
+    },
+    "adjudication": {
+      "path": "checkpoints/CP60_R53_2_AND_H2_ADJUDICATION.md",
+      "sha256": "37a23b38a13f6a9e7179ca8fdf2f4ffa4c3cf10f6b4a1b10ccf9770a051a1f2f",
+      "bytes": 7814
+    },
+    "contract": {
+      "path": "experiments/learning/R53_SUBRESEARCH_ORDER_ANCHOR_CONTRACT.json",
+      "sha256": "f80e789d62b5bceec63574844d3fbb4af1ec6eacd426b632dee8ff8498d49902",
+      "bytes": 3990
+    },
+    "validator": {
+      "path": "experiments/learning/validate_order_anchor.py",
+      "sha256": "f8f2ba705630b62402a8855f16cc96f6467560f6b2e1b2a42ac41e7581e001fd",
+      "bytes": 3456
+    },
+    "prior_learning": {
+      "path": "experiments/learning/R53_LEARNING_CONTRACT.json",
+      "sha256": "1a18dfc556156612733ad1aec0a1aaa6769206c04d1dae623389a6644434e6f4",
+      "bytes": 4844
+    }
+  },
+  "input_artifacts": [
+    {
+      "id": "R53_2_SANITIZED_TERMINAL_RETURN",
+      "bytes": 19886,
+      "sha256": "87ef71e971772f59daa157774be6ed7f2b79b44e7845196db4c686ccb5f1810e"
+    },
+    {
+      "id": "R53_NEXT_H2_SANITIZED_TERMINAL_RETURN",
+      "bytes": 15957,
+      "sha256": "faac7be2751b553206a9e422af6bcf0265921873ff6b0673979959658a732122"
+    },
+    {
+      "id": "KAIROS_A",
+      "bytes": 108025,
+      "sha256": "b7bd3d6c5c12dfc3962da4c15e0eea8b6da40fd70898933a077bc4c3925c2e55"
+    },
+    {
+      "id": "KAIROS_B",
+      "bytes": 82747,
+      "sha256": "556e64b2a17fdec26dd89edc3e55a6fd4e948d25891049d09c3974d0a59d02ae"
+    }
+  ],
+  "preconditions": [
+    "WAKE context rehydrated, read exact refs",
+    "source+binary/fixture hash and actual registry max verified",
+    "proven disposable emulator only; no physical access",
+    "genuine pre-stop, matched route; independent oracle and service coverage"
+  ],
+  "oracle": {
+    "gate_limit_ms": 120000,
+    "max_event_gap_ms": 50,
+    "historical_g3600": "FAIL_WITH_EVIDENCE_23_OF_26",
+    "required_gate_checks": 26,
+    "diagnostic_only_not_gate": true
+  },
+  "budget": {
+    "gate_deadline_to_seal_ms": 120000,
+    "alternatives_max": 2,
+    "long_polling": false,
+    "actual_wall_ms": null,
+    "actual_tokens": null,
+    "subresearch_shared_small_decisions": "2-3"
+  },
+  "stop_resume": "Append PARTIAL with immutable refs and exact next action before cutoff; phase failure preserves evidence and stops escalation, continues permitted offline/alternative research; no usage-limit bypass.",
+  "subresearch": {
+    "GEEP": "SHADOW_QUARANTINE_PRESERVED",
+    "ANAGNORISIS": "SHADOW_NO_PROMOTION",
+    "KAIROS": "SHADOW_COUNTERPROBES_OPEN"
+  },
+  "return_contract": "Compact sanitized ZIP plus detached SHA, manifest, machine receipt, original 26 checks, actual timings/full-path/source identities and three dispositions; no raw data or private paths."
+}

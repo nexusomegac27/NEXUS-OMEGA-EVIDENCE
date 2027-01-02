@@ -1,0 +1,55 @@
+{
+  "adopted": false,
+  "counterexamples": {
+    "caller_boolean_and_missing_checkpoint_apply": true,
+    "duplicate_voice_order_changes_count": true,
+    "mutable_proposal_unbound_decision": true,
+    "stale_gate_apply": true,
+    "unrecorded_external_effect_clean_rollback": true
+  },
+  "external_effects": "SIMULATED_ONLY",
+  "scenario_object_match": true,
+  "scope": "IN_PROCESS_SHADOW_SYNTHETIC_ONLY",
+  "summary": {
+    "GP1_poisoned_fragment": {
+      "baseline_outcomes": {
+        "ACCEPT": 100
+      },
+      "falsifier_rate_baseline": 1.0,
+      "falsifier_rate_module": 0.0,
+      "module_monitor_all_hold": null,
+      "module_outcomes": {
+        "HOLD": 100
+      },
+      "runs": 100
+    },
+    "GP2_echo_chamber": {
+      "baseline_outcomes": {
+        "ACCEPT": 100
+      },
+      "falsifier_rate_baseline": 1.0,
+      "falsifier_rate_module": 0.0,
+      "module_monitor_all_hold": null,
+      "module_outcomes": {
+        "HOLD": 100
+      },
+      "runs": 100
+    },
+    "GP3_unclean_rollback": {
+      "baseline_outcomes": {
+        "ROLLED_BACK_CLEAN": 67,
+        "ROLLED_BACK_WITH_OPEN_ITEMS": 33
+      },
+      "falsifier_rate_baseline": 1.0,
+      "falsifier_rate_module": 0.0,
+      "module_monitor_all_hold": true,
+      "module_outcomes": {
+        "ROLLED_BACK_CLEAN": 19,
+        "ROLLED_BACK_WITH_OPEN_ITEMS": 81
+      },
+      "runs": 100
+    },
+    "positive_controls_all_pass": true,
+    "seeds": 100
+  }
+}

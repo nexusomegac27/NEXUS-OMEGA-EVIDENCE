@@ -1,0 +1,71 @@
+{
+  "schema": "nexus.gnomon.independent_observation.v1",
+  "checkpoint": "CP77/R53.11.4",
+  "evaluator": "AXIOM",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "status": "PASS_PACKAGE_RECONCILIATION_HISTORICAL_ADMISSION_BLOCKED",
+  "received_wrapper": {
+    "bytes": 67537,
+    "sha256": "f6f9817f9ba37c37a6b51e2e1e182619f971b67000e49cda297a59a9d3164489",
+    "storage": "PRIVATE_LOCAL_ONLY"
+  },
+  "public_inner": {
+    "bytes": 17886,
+    "sha256": "8b191c965ce6a7ad0aae8a41dc41c7aad2254332d2b704ced85cfef84069a3cc",
+    "scope": "HASH_REFERENCE_ONLY"
+  },
+  "public_outer": {
+    "bytes": 18935,
+    "sha256": "4e08697b2d63ba523591a695c1ec64ee686bc19c6d8aee276f8b003b912c14a6",
+    "scope": "HASH_REFERENCE_ONLY"
+  },
+  "verified_here": [
+    "CRC four distinct archives",
+    "nested duplicate bytes",
+    "manifest/auxiliary privacy receipt hashes and SHA256SUMS",
+    "CP77 order/anchor bytes",
+    "26 exact ordered gate names and NOT_RUN",
+    "13 private/public rows selected count/state agreement",
+    "reconstructed 71-row index exact expected SHA256"
+  ],
+  "reported_not_reexecuted": {
+    "focused_host_tests": 23,
+    "failures": 0,
+    "archive_sessions": 13,
+    "sample_rows": 39781,
+    "journal_rows": 39781,
+    "reported_field_mismatches": 0,
+    "envelope_hash_matches": 37617,
+    "envelope_hash_mismatches": 0,
+    "envelope_empty_sessions": 6,
+    "envelope_unverified_db_rows": 2164,
+    "historical_commit_in_progress": 13,
+    "historical_clean": 0,
+    "valid_unsigned": 0,
+    "real_signatures": 0,
+    "p4": "NOT_RUN",
+    "android": "NOT_RUN",
+    "production_pin": "ABSENT"
+  },
+  "registry": {
+    "rows": 71,
+    "sha256": "07d7c1b894e1fdcef5610c23b8ed5fe980fc1449b6ca9fe772c1f7f32b83309e",
+    "producer_rows_before": 69,
+    "producer_rows_after": 71,
+    "producer_prefix_sha256": "7f2adc0002c2e8435b789e1878a024f16938d926bab841c3ba11c06453f108d2",
+    "replication_note": "Producer rows preserved verbatim including original LOCAL_ONLY status. AXIOM publishes sanitized index metadata, not ZIP bytes."
+  },
+  "decision": "PROPOSE_FRESH_SEPARATE_OPPO_INSTANCE_ONLY_AFTER_OPERATOR_CHOICE",
+  "physical_authority": false,
+  "score": null,
+  "gold_access": false,
+  "actual_tokens": null,
+  "actual_wall_ms": null,
+  "five_lanes": {
+    "GEEP": "QUARANTINE_PRESERVED",
+    "ANAGNORISIS": "SHADOW_NO_PROMOTION",
+    "KAIROS": "APPEND_ONLY",
+    "GNOMON": "NO_SCORE_NO_GOLD",
+    "BTRF": "SHADOW_NO_CAUSAL_GAIN_CLAIM"
+  }
+}

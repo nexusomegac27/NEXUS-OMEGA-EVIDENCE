@@ -1,0 +1,861 @@
+{
+  "schema": "nexus.order.anchor.v1",
+  "id": "R53:CP83:R53_12_4_MISTRAL_START_PATH_HEALING_AND_OPPO_QUALIFICATION_ORDER",
+  "revision": 0,
+  "project": "NEXUS_OMEGA",
+  "lineage": {
+    "evidence_parent_commit": "0394adfe23c931096156a239f000a6827cfd4749",
+    "parent_anchor_ids": [
+      "R53:CP82:AXIOM_RETURN_ADJUDICATION"
+    ],
+    "direct_git_parent": "RECORDED_AT_PUBLICATION_NOT_SELF_REFERENTIAL"
+  },
+  "declared_date_local": "2027-01-01",
+  "clock_quality": "DECLARED_NOT_ATTESTED",
+  "roles": {
+    "operator": "Alexander",
+    "coordinator": "AXIOM",
+    "primary": "MISTRAL",
+    "integrator": "CURSOR",
+    "integrator_scope": "CURSOR_EXCLUDED_CURRENT_RESEARCH_RESERVED_JOINT_FINAL_ACCEPTANCE_AND_SEPARATE_PRIVATE_INFRASTRUCTURE_CUSTODY"
+  },
+  "goal": "MISTRAL only: exact VC67 start failure discriminate, real lifecycle qualified on Oppo, bounded causal fix if warranted, physical ladder and additive NX-SIRA/BTRF shadow",
+  "scope": "Actual explicit CP83 operator scope required for Oppo-only controlled instrumentation 30/120/600/3600 and one same-ID lab repair/install-r; historical scope not fresh authority; no other agents, no production or Pixel.",
+  "authority": {
+    "physical": false,
+    "live_app": false,
+    "release": false,
+    "merge": false,
+    "source_push": false,
+    "claim_promotion": false,
+    "calibration_adopt": false,
+    "local_isolated_engineering": true,
+    "emulator_gate_conditional": false,
+    "private_workload_after_access_and_zero_overage_verified": false,
+    "operator_key_or_gold_access": false,
+    "purchase_or_unapproved_paid_compute": false,
+    "existing_local_lab_conditional": false,
+    "independent_host_reproduction_not_waived": true,
+    "oppo_only_conditional_physical": true,
+    "pixel": false,
+    "cursor_action": false,
+    "local_app_candidate_install_conditional": true,
+    "operator_approval_required_for_P4": false,
+    "operator_signatures_required_for_real_disposition": true,
+    "private_key_access": false,
+    "fresh_instance_requires_explicit_operator_choice": true,
+    "explicit_operator_choice_record": {
+      "path": "checkpoints/CP79_OPPO_SCOPED_OPERATOR_AUTHORITY.json",
+      "bytes": 2292,
+      "sha256": "38eb94751356a53a6b916b90ee168e79f67f83b826fecd5949f59bd9bab94f87"
+    },
+    "vigIL_host_only_dryrun": true,
+    "production_auto_update": false,
+    "cursor_current_research": false,
+    "oppo_readonly_census": true,
+    "private_local_custody_copy_only": true,
+    "cp81_actual_operator_scope_receipt_required": false,
+    "copilot_review_conditional_verified_seat_and_zero_overage": false,
+    "cp82_actual_operator_scope_receipt_required": false,
+    "external_agent_dispatch": false,
+    "cp83_actual_operator_scope_receipt_required": true,
+    "nx_sira_shadow_only": true,
+    "og_gk_approved": false
+  },
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "refs": {
+    "order": {
+      "path": "checkpoints/83_NEXUS_OMEGA_AXIOM_R53_12_4_MISTRAL_START_PATH_HEALING_AND_OPPO_QUALIFICATION_ORDER.md",
+      "bytes": 12702,
+      "sha256": "29641a5f430733c11d4e15ccc42e9def91e583f842b46404122e63e5b4f262f1"
+    },
+    "adjudication": {
+      "path": "checkpoints/CP82_R53_12_3_AXIOM_ADJUDICATION.md",
+      "bytes": 6240,
+      "sha256": "cb8489ab0ff607e631982b4fb1d09983f09a4a3636b97a7c87733d6394911b0e"
+    },
+    "contract": {
+      "path": "experiments/learning/R53_SUBRESEARCH_ORDER_ANCHOR_CONTRACT.json",
+      "bytes": 3990,
+      "sha256": "f80e789d62b5bceec63574844d3fbb4af1ec6eacd426b632dee8ff8498d49902"
+    },
+    "validator": {
+      "path": "experiments/learning/validate_order_anchor.py",
+      "bytes": 3456,
+      "sha256": "f8f2ba705630b62402a8855f16cc96f6467560f6b2e1b2a42ac41e7581e001fd"
+    },
+    "prior_learning": {
+      "path": "experiments/learning/R53_LEARNING_CONTRACT.json",
+      "bytes": 4844,
+      "sha256": "1a18dfc556156612733ad1aec0a1aaa6769206c04d1dae623389a6644434e6f4"
+    }
+  },
+  "input_artifacts": [
+    {
+      "id": "baseline_preservation_tar",
+      "bytes": 3742159360,
+      "sha256": "75f56239af1014378ca43788475d392cb107fad25fe371903f035c9dc5f8c2f4",
+      "scope": "PRODUCER_REFERENCE_PRIVATE_BYTES_NOT_DELIVERED_REHASH_AT_USE"
+    },
+    {
+      "id": "current_readonly_sqlite",
+      "bytes": 12173312,
+      "sha256": "eb0ac00b1fbe41961466136bcc7f6f44ace2ffddcf7f9f240f9b34b7310eedd6",
+      "scope": "PRODUCER_REFERENCE_PRIVATE_BYTES_NOT_DELIVERED_REHASH_AT_USE"
+    },
+    {
+      "id": "api33_patch",
+      "bytes": 26670,
+      "sha256": "758e8c66b44fce2d7097a30b461a82be5167395cb1790f3d555fd6de79f3b0f1",
+      "scope": "PRODUCER_REFERENCE_PRIVATE_BYTES_NOT_DELIVERED_REHASH_AT_USE"
+    },
+    {
+      "id": "vc65_apk",
+      "bytes": 23769712,
+      "sha256": "7d0342263d0bc4817e8a252a8a17bb8d957ab820718ea69320fecfab8c364e23",
+      "scope": "PRODUCER_REFERENCE_PRIVATE_BYTES_NOT_DELIVERED_REHASH_AT_USE"
+    },
+    {
+      "id": "vc65_registry_ledger",
+      "bytes": 516477,
+      "sha256": "44cfb7032691c385b8447bb5cd51d250354ba3b1ea44ecd579205771ec82c605",
+      "scope": "PRODUCER_REFERENCE_PRIVATE_BYTES_NOT_DELIVERED_REHASH_AT_USE"
+    },
+    {
+      "id": "CP77_INNER",
+      "bytes": 17886,
+      "sha256": "8b191c965ce6a7ad0aae8a41dc41c7aad2254332d2b704ced85cfef84069a3cc",
+      "scope": "PUBLIC_SANITIZED_HASH_REFERENCE_ONLY"
+    },
+    {
+      "id": "CP77_OUTER",
+      "bytes": 18935,
+      "sha256": "4e08697b2d63ba523591a695c1ec64ee686bc19c6d8aee276f8b003b912c14a6",
+      "scope": "PUBLIC_SANITIZED_HASH_REFERENCE_ONLY"
+    },
+    {
+      "id": "CP78_FINAL_INNER",
+      "bytes": 20486,
+      "sha256": "bf96fcab0f734cc82d97a35c64f5f8c6fd44c652efdf04a8fe83cce356a1c753",
+      "scope": "PUBLIC_SANITIZED_HASH_REFERENCE_ONLY"
+    },
+    {
+      "id": "VC67_OPPOQUALR2",
+      "bytes": 23769668,
+      "sha256": "162fc9c573b665d54be58eb54b328e90e8a745c19835753a637676b7ccaa8d81",
+      "scope": "PRIVATE_LOCAL_REHASH_AT_USE"
+    },
+    {
+      "id": "VC67_REPAIR_PATCH",
+      "bytes": 7595,
+      "sha256": "b3ae3de0837ce3325a505621e8f49bb8c57f8b3d1eb17a25122fdce038b69f6a",
+      "scope": "PRIVATE_LOCAL_REHASH_AT_USE"
+    },
+    {
+      "id": "NEXUS_VIGIL_C1",
+      "bytes": 156916,
+      "sha256": "abf2cad3bbd32e9c9d6724dcd743d303dca723093c8dd2b5b71a97820ba9d527",
+      "scope": "SHADOW_INTERNAL_SOURCE_REFERENCE_NOT_PRIMARY_GATE"
+    },
+    {
+      "id": "NEXUS_VIGIL_C2",
+      "bytes": 235221,
+      "sha256": "8dfa44124c43da3924850723ce13d8e08775d0c6f8f3514012cdf4ddb3edbc31",
+      "scope": "SHADOW_INTERNAL_SOURCE_REFERENCE_NOT_PRIMARY_GATE"
+    },
+    {
+      "id": "OMEGA_IMMUNIS_C2",
+      "bytes": 319333,
+      "sha256": "7180208033ddebe78ba2e3585ace7ab60866574946f78007d5e81df0bfd2e4a2",
+      "scope": "SHADOW_INTERNAL_SOURCE_REFERENCE_NOT_PRIMARY_GATE"
+    },
+    {
+      "id": "CP79_PARTIAL_SANITIZED_RETURN",
+      "bytes": 52131,
+      "sha256": "48c66c7f5c7a72654af3037557b191e814a8b421c2ef7ad9a73dd2dd27c3b427",
+      "scope": "AXIOM_REHASH_CRC_MANIFEST_27_OF_27_NOT_RAW_PHYSICAL"
+    },
+    {
+      "id": "CP80_SANITIZED_TERMINAL_RETURN",
+      "bytes": 162195,
+      "sha256": "09e9be9e0770772478e5c822a1a92743f75cf17efd803c9b8419d7ebd80acd95",
+      "scope": "AXIOM_REHASH_CRC_40_OF_40_MANIFEST_NOT_RAW_PHYSICAL"
+    },
+    {
+      "id": "cp81_primary_inner",
+      "bytes": 70540,
+      "sha256": "5c6caa6d14b7f71fc1d1e9099ab690f725e20ab6b71a5689a26438da28645a8a",
+      "scope": "AXIOM_REHASHED_METADATA_ONLY_ORIGINAL_PRIVATE"
+    },
+    {
+      "id": "cp81_secondary_inner",
+      "bytes": 7275,
+      "sha256": "1bb108e4f1bb4e0b4bf112918d6f904f0ce902a6c3a9cfbfbdca3c29d470cd1d",
+      "scope": "AXIOM_REHASHED_METADATA_ONLY_ORIGINAL_PRIVATE"
+    },
+    {
+      "id": "cp82_primary_inner",
+      "bytes": 33720,
+      "sha256": "5b52a8d7f77c54e7e33891820d3e2e6407297bddf7e89222f030a44288f03460",
+      "scope": "AXIOM_REHASHED_METADATA_ONLY_ORIGINAL_PRIVATE"
+    },
+    {
+      "id": "nx_workstack",
+      "bytes": 25250473,
+      "sha256": "0ee1f06667f6b5d5e4096c8da33392d07de08736bafe9f1c2509770118b5e1fc",
+      "scope": "AXIOM_REHASHED_MANIFEST_785_OF_785_NOT_RUNTIME_PROOF_PRIVATE"
+    },
+    {
+      "id": "glm_formal_inner",
+      "bytes": 186893,
+      "sha256": "898c9edb2014b1d51728cfaa7b65fd09d7ff94c48df57e79ea714205ba26cbc4",
+      "scope": "MANIFEST_136_OF_136_NO_TLC_REEXECUTION"
+    },
+    {
+      "id": "validation_inner",
+      "bytes": 695148,
+      "sha256": "822b4075b4c58ca9ff08c989fedd3abc800a80d89a8e8880f649bfa5f5c6f700",
+      "scope": "MANIFEST_468_OF_468_GLMSUBSTITUTION_NOT_ORG_INDEPENDENT"
+    }
+  ],
+  "preconditions": [
+    "WAKE + CP82 adjudication and 85-row prefix, original 26 and six lanes.",
+    "Actual explicit operator CP83 scoped GO and exact Oppo private locator; no historical receipt or validator grants authority.",
+    "Exact VC67 installed APK/source/signer and owner precheck, fresh baseline CP82 prefs delta, historical data untouched, same-ID repair only with restore proof.",
+    "MISTRAL exclusively, no other agent or Cursor execution."
+  ],
+  "oracle": {
+    "gate_limit_ms": 120000,
+    "engineering_reserve_target_ms": 96000,
+    "max_event_gap_ms": 50,
+    "historical_g3600": "FAIL_WITH_EVIDENCE_23_OF_26",
+    "historical_g3600_native_ms": 243727.9849,
+    "required_gate_checks": 26,
+    "diagnostic_only_not_gate": true,
+    "original_26_names_sha256": "72bb6e8a0c6a77e8335b327e90d97f8989eb87922d48200de91e8a20cf7a88c6",
+    "gate_names_ref": {
+      "path": "experiments/gnomon/CP67_INDEPENDENT_OBSERVATION.json",
+      "bytes": 4165,
+      "sha256": "cb2a40fedc3343e7d1dcedaee5a6d542a6f7ee48fb9a92d14f5bd9e713e7b784"
+    },
+    "gnomon": "INDEPENDENT_AXIOM_NO_SCORE_NO_GOLD",
+    "cp68_p2": "REPORTED_SYNTHETIC_OWNED_EMULATOR_SCOPED_CLOSED",
+    "cp68_p3": "NOT_RUN",
+    "prior_index": {
+      "rows": 85,
+      "bytes": 140546,
+      "sha256": "b18e4d5e2abc486c2254ce6bc92bd800d2347acbf77c8f530d94628dd68b5b74"
+    },
+    "five_lane_dispositions": {
+      "GEEP": "SHADOW_QUARANTINE_PRESERVED",
+      "ANAGNORISIS": "SHADOW_NO_PROMOTION",
+      "KAIROS": "SHADOW_APPEND_ONLY",
+      "GNOMON": "AXIOM_INDEPENDENT_NO_SELF_SCORE_NO_GOLD",
+      "BTRF": "SHADOW_REPAIR_ENGINEERING_VERSIONED_NO_APP_DEPENDENCY"
+    },
+    "additional_refs": {
+      "checkpoints/64_NEXUS_OMEGA_AXIOM_R53_7_MISTRAL_RUNTIME_CLOSURE_ORDER_20261229_R0.md": {
+        "path": "checkpoints/64_NEXUS_OMEGA_AXIOM_R53_7_MISTRAL_RUNTIME_CLOSURE_ORDER_20261229_R0.md",
+        "bytes": 17461,
+        "sha256": "4878a4d080660594818452f839d625fff4d6913bd48a4f03fcd8782bc003291e"
+      },
+      "checkpoints/68_NEXUS_OMEGA_AXIOM_R53_10_2_MISTRAL_CP47_P2_P3_CLOSURE_ORDER_20261230_R0.md": {
+        "path": "checkpoints/68_NEXUS_OMEGA_AXIOM_R53_10_2_MISTRAL_CP47_P2_P3_CLOSURE_ORDER_20261230_R0.md",
+        "bytes": 18922,
+        "sha256": "67196cebb93e0a02cc5bdd12eec6fe5b9fe990574e17b6fd783c962e45be5ade"
+      },
+      "checkpoints/CP68_R53_10_2_ORDER_ANCHOR.json": {
+        "path": "checkpoints/CP68_R53_10_2_ORDER_ANCHOR.json",
+        "bytes": 14618,
+        "sha256": "a7ff742c71cd8edd86a3ca940139aef81cbdcfc6fd20c2b479d7a847b8dadf04"
+      },
+      "experiments/gnomon/CP68_R53_10_2_RETURN_INDEPENDENT_OBSERVATION.json": {
+        "path": "experiments/gnomon/CP68_R53_10_2_RETURN_INDEPENDENT_OBSERVATION.json",
+        "bytes": 4264,
+        "sha256": "e80e79ebb43e1da6fb090ca1a8dfacb129174f2c4ecb8b9422a7826c0a6d61a2"
+      },
+      "experiments/learning/BTRF_0_1_0_AXIOM_REVIEW_20261230.md": {
+        "path": "experiments/learning/BTRF_0_1_0_AXIOM_REVIEW_20261230.md",
+        "bytes": 6159,
+        "sha256": "bf82719e210016076ba8e46dc96450cf3bd7f5c114b743deea655eca4400383a"
+      },
+      "experiments/learning/BTRF_0_1_0_AXIOM_NEGATIVE_CONTROLS.py": {
+        "path": "experiments/learning/BTRF_0_1_0_AXIOM_NEGATIVE_CONTROLS.py",
+        "bytes": 3574,
+        "sha256": "49313a85d380fc9c915e39bda38716caac458044db8d3e4596b06649bc03c4c5"
+      },
+      "experiments/learning/R53_FIVE_LANE_BTRF_EVOLUTION_CONTRACT_V1.json": {
+        "path": "experiments/learning/R53_FIVE_LANE_BTRF_EVOLUTION_CONTRACT_V1.json",
+        "bytes": 8264,
+        "sha256": "c5cbec6bec5d76a4c41ee29773060a2019a7481187168c4c3ca14df5cfbae540"
+      },
+      "experiments/learning/validate_order_five_lanes.py": {
+        "path": "experiments/learning/validate_order_five_lanes.py",
+        "bytes": 5577,
+        "sha256": "99b2124d65356459c9ac3974a696b0e65f9db210c27efc05b2808dd926edbb07"
+      },
+      "experiments/learning/CP64_FOUR_LANE_EXECUTION_MAP.json": {
+        "path": "experiments/learning/CP64_FOUR_LANE_EXECUTION_MAP.json",
+        "bytes": 3271,
+        "sha256": "89e0ffd1527bc96b7f777dd7df87045da84c1280d3e8fb893261ebd839894e38"
+      },
+      "experiments/gnomon/GNOMON_LIVE_REFERENCE_CONTRACT.md": {
+        "path": "experiments/gnomon/GNOMON_LIVE_REFERENCE_CONTRACT.md",
+        "bytes": 9519,
+        "sha256": "a5f78ac287a0faf374f8c3f40c91b54f413e36de7733ce64f94b431577a77dca"
+      },
+      "experiments/gnomon/NEXUS_OMEGA_SECRETS_CUSTODY_LEARNING_V1.json": {
+        "path": "experiments/gnomon/NEXUS_OMEGA_SECRETS_CUSTODY_LEARNING_V1.json",
+        "bytes": 4781,
+        "sha256": "1c66066733f2feb314a4e8e3731b4461f09ee416d9f61280cbb24ecad878b3e5"
+      },
+      "protocols/AGENT_AUTONOMOUS_LONGRUN_EXECUTION_STANDARD_V1.md": {
+        "path": "protocols/AGENT_AUTONOMOUS_LONGRUN_EXECUTION_STANDARD_V1.md",
+        "bytes": 3688,
+        "sha256": "c30507a9946d51edfab200fbc847bfa73cae93c0a633400a6c351f19d1ddc97c"
+      },
+      "experiments/wake_irp_v01_3/wake.py": {
+        "path": "experiments/wake_irp_v01_3/wake.py",
+        "bytes": 4645,
+        "sha256": "7d1f6ddab2023bf70d4a4148a253ed47ff6f205cf1423de488c4c4cac49eaa78"
+      },
+      "experiments/gnomon/CP67_INDEPENDENT_OBSERVATION.json": {
+        "path": "experiments/gnomon/CP67_INDEPENDENT_OBSERVATION.json",
+        "bytes": 4165,
+        "sha256": "cb2a40fedc3343e7d1dcedaee5a6d542a6f7ee48fb9a92d14f5bd9e713e7b784"
+      },
+      "checkpoints/CP67_R53_10_RETURN_ADJUDICATION_20261230_R0.md": {
+        "path": "checkpoints/CP67_R53_10_RETURN_ADJUDICATION_20261230_R0.md",
+        "bytes": 6197,
+        "sha256": "d1893da3e162fc84a88e364882e471fcbb43bcc889df656421b6e17eb603814d"
+      },
+      "checkpoints/70_NEXUS_OMEGA_AXIOM_R53_10_4_MISTRAL_AND_PARALLEL_EVOLUTION_ORDER_20261230_R0.md": {
+        "path": "checkpoints/70_NEXUS_OMEGA_AXIOM_R53_10_4_MISTRAL_AND_PARALLEL_EVOLUTION_ORDER_20261230_R0.md",
+        "bytes": 8863,
+        "sha256": "89f163b747602fc372bf8cc942deb69bea6eaa2b5ce017da2e497d11b9f528a7"
+      },
+      "checkpoints/CP69_R53_10_3_RETURN_ADJUDICATION_20261230_R0.md": {
+        "path": "checkpoints/CP69_R53_10_3_RETURN_ADJUDICATION_20261230_R0.md",
+        "bytes": 3218,
+        "sha256": "aa1c6390b191901696bae68987c5594387ced1a40bcfd56efb42046276031036"
+      },
+      "experiments/gnomon/CP69_R53_10_3_AXIOM_OBSERVATION.json": {
+        "path": "experiments/gnomon/CP69_R53_10_3_AXIOM_OBSERVATION.json",
+        "bytes": 14320,
+        "sha256": "294415170bd5b7dd02f397a9c8b03ae1ee22c60e786411dfa438bd42dc16fce2"
+      },
+      "experiments/learning/R53_FIVE_LANE_PARALLEL_EVOLUTION_PROTOCOL_V1.md": {
+        "path": "experiments/learning/R53_FIVE_LANE_PARALLEL_EVOLUTION_PROTOCOL_V1.md",
+        "bytes": 11056,
+        "sha256": "3b05cffe31afa5495375862a9180964a3a036e2da8968e6ca243367d9cbd6a14"
+      },
+      "experiments/gnomon/GNOMON_BENCH_C1_AXIOM_REVIEW_20261230.md": {
+        "path": "experiments/gnomon/GNOMON_BENCH_C1_AXIOM_REVIEW_20261230.md",
+        "bytes": 3518,
+        "sha256": "8a52f0d3748ca9c1ea5aa03fa60c9fd48b8947d91587d3a1244803cfd934b632"
+      },
+      "experiments/gnomon/GNOMON_BENCH_C1_AXIOM_NEGATIVE_CONTROLS.py": {
+        "path": "experiments/gnomon/GNOMON_BENCH_C1_AXIOM_NEGATIVE_CONTROLS.py",
+        "bytes": 2451,
+        "sha256": "bd15e75113f8441962dc05dcf8e90381dd6f15cb46fd7747f1d3554fbc74ca43"
+      },
+      "checkpoints/69_NEXUS_OMEGA_AXIOM_R53_10_3_MISTRAL_P3_BTRF_QUALITY_ORDER_20261230_R0.md": {
+        "path": "checkpoints/69_NEXUS_OMEGA_AXIOM_R53_10_3_MISTRAL_P3_BTRF_QUALITY_ORDER_20261230_R0.md",
+        "bytes": 17929,
+        "sha256": "be4427fea46724d45a8ef2525171ef4d753fdeeb4db5fa60c6972a5d457e01e5"
+      },
+      "checkpoints/CP69_R53_10_3_ORDER_ANCHOR.json": {
+        "path": "checkpoints/CP69_R53_10_3_ORDER_ANCHOR.json",
+        "bytes": 11875,
+        "sha256": "721f7302c86c901aa7e046fa24194348852e998294ce378c690bba851f36b913"
+      },
+      "checkpoints/71_NEXUS_OMEGA_AXIOM_R53_10_5_WRITER_CAUSAL_REPAIR_AND_LEARNING_ORDER_20261230_R0.md": {
+        "path": "checkpoints/71_NEXUS_OMEGA_AXIOM_R53_10_5_WRITER_CAUSAL_REPAIR_AND_LEARNING_ORDER_20261230_R0.md",
+        "bytes": 6824,
+        "sha256": "f477a64c9fa3cad0a71dd2e7c2ae2c9e3c7eb591f77a8c6958b70fa57189be01"
+      },
+      "checkpoints/CP70_R53_10_4_RETURN_ADJUDICATION_20261230_R0.md": {
+        "path": "checkpoints/CP70_R53_10_4_RETURN_ADJUDICATION_20261230_R0.md",
+        "bytes": 5900,
+        "sha256": "8f93af4aac9f233d22f5e704a02d65e8fba21383e62ab89acf259b7e08c9d45b"
+      },
+      "experiments/gnomon/CP70_R53_10_4_AXIOM_OBSERVATION.json": {
+        "path": "experiments/gnomon/CP70_R53_10_4_AXIOM_OBSERVATION.json",
+        "bytes": 24985,
+        "sha256": "0607fbdd5af8d734506351a7fb07f4dd32aa3ea595933594d08535b83fd72cac"
+      },
+      "experiments/gnomon/GNOMON_R1_AXIOM_EXTRA_PROBES.py": {
+        "path": "experiments/gnomon/GNOMON_R1_AXIOM_EXTRA_PROBES.py",
+        "bytes": 1852,
+        "sha256": "2272e6487b0905adbfaf0e467ab263d955f8a0d1564c8fca5a65af3db2660953"
+      },
+      "checkpoints/CP70_R53_10_4_ORDER_ANCHOR.json": {
+        "path": "checkpoints/CP70_R53_10_4_ORDER_ANCHOR.json",
+        "bytes": 14078,
+        "sha256": "8ad08d03d352c38a1ee93f98a4e87b4d04cd268d75c88b4111db6be8eb533a3c"
+      },
+      "checkpoints/72_NEXUS_OMEGA_AXIOM_R53_10_6_OFFLOAD_ORDER.md": {
+        "path": "checkpoints/72_NEXUS_OMEGA_AXIOM_R53_10_6_OFFLOAD_ORDER.md",
+        "bytes": 6568,
+        "sha256": "9e4c06d923a1a517ae7891c420315672ac6080f75ec8c49f580b5fa580fd2c0a"
+      },
+      "checkpoints/CP71_R53_10_5_ADJUDICATION.md": {
+        "path": "checkpoints/CP71_R53_10_5_ADJUDICATION.md",
+        "bytes": 2431,
+        "sha256": "4f4cd71db1259d14fc161a6e5eb5d4ad74e38347d8282cf44d806bfeb13e9706"
+      },
+      "experiments/gnomon/CP71_R53_10_5_AXIOM_OBSERVATION.json": {
+        "path": "experiments/gnomon/CP71_R53_10_5_AXIOM_OBSERVATION.json",
+        "bytes": 2109,
+        "sha256": "21591d98ace9a28848f4261f8df8a206564bc78402048b30896bd8a964a68dd8"
+      },
+      "checkpoints/CP71_R53_10_5_ORDER_ANCHOR.json": {
+        "path": "checkpoints/CP71_R53_10_5_ORDER_ANCHOR.json",
+        "bytes": 15502,
+        "sha256": "1a25a95d611d8456b50f8f985d989cda6f35482554b336e6445228f1bf51a285"
+      },
+      "checkpoints/73_NEXUS_OMEGA_AXIOM_R53_11_MISTRAL_FIFO_AND_QUALIFICATION_ORDER.md": {
+        "path": "checkpoints/73_NEXUS_OMEGA_AXIOM_R53_11_MISTRAL_FIFO_AND_QUALIFICATION_ORDER.md",
+        "bytes": 8748,
+        "sha256": "a1b46b93a1abd37f7c105ca133bc78a5af3bdad3bdc04e039583f60184606132"
+      },
+      "checkpoints/CP72_R53_10_6_FINAL_ADJUDICATION.md": {
+        "path": "checkpoints/CP72_R53_10_6_FINAL_ADJUDICATION.md",
+        "bytes": 4768,
+        "sha256": "03cc91abb16313b0323559f11ad8f12985ccbbc9799df620ccba59e9d5eedbbe"
+      },
+      "experiments/gnomon/CP72_R53_10_6_AXIOM_OBSERVATION.json": {
+        "path": "experiments/gnomon/CP72_R53_10_6_AXIOM_OBSERVATION.json",
+        "bytes": 9682,
+        "sha256": "e412aee94d4fe60afbc7f6fa033e2a03823addd5e36e8539d576399825f479c6"
+      },
+      "checkpoints/CP73_R53_11_CURSOR_FUNDAMENTAL_CHECKPOINT.md": {
+        "path": "checkpoints/CP73_R53_11_CURSOR_FUNDAMENTAL_CHECKPOINT.md",
+        "bytes": 13709,
+        "sha256": "36926af3389c7c2db9d8fef260d552cc494774e4367b88cf6c9427d06d2a807d"
+      },
+      "memory/CP73_CURSOR_HISTORY_MANIFEST.json": {
+        "path": "memory/CP73_CURSOR_HISTORY_MANIFEST.json",
+        "bytes": 59435,
+        "sha256": "bb8174acfdcca9ad9e983842ae03f3a7b93eb1d6d46235799575f72111dc37ec"
+      },
+      "checkpoints/CP72_R53_10_6_ORDER_ANCHOR.json": {
+        "path": "checkpoints/CP72_R53_10_6_ORDER_ANCHOR.json",
+        "bytes": 15951,
+        "sha256": "24451024595828f32bc8530276e02eb14a78dfff0e46fca66445d5ac173192da"
+      },
+      "checkpoints/CP73_R53_11_DUAL_RETURN_ADJUDICATION.md": {
+        "path": "checkpoints/CP73_R53_11_DUAL_RETURN_ADJUDICATION.md",
+        "bytes": 6217,
+        "sha256": "093a631a94166b96125624ff0938e0063ec7316694857f8f5c2f50d97e7e3661"
+      },
+      "checkpoints/74_NEXUS_OMEGA_AXIOM_R53_11_1_MISTRAL_RUNTIME_AND_CUSTODY_ORDER.md": {
+        "path": "checkpoints/74_NEXUS_OMEGA_AXIOM_R53_11_1_MISTRAL_RUNTIME_AND_CUSTODY_ORDER.md",
+        "bytes": 10410,
+        "sha256": "dba563d2097c24d4ed38721e1fb771e04472dfa1896dde57b919a08bd4c376bd"
+      },
+      "checkpoints/CP74_CURSOR_CUSTODY_CONTINUATION.md": {
+        "path": "checkpoints/CP74_CURSOR_CUSTODY_CONTINUATION.md",
+        "bytes": 3502,
+        "sha256": "43bad051ea6bea8445176e9a7a4e5f14c2ecb40caf75d66bdac150f0b55c97e6"
+      },
+      "experiments/gnomon/CP73_R53_11_DUAL_RETURN_OBSERVATION.json": {
+        "path": "experiments/gnomon/CP73_R53_11_DUAL_RETURN_OBSERVATION.json",
+        "bytes": 12219,
+        "sha256": "720ce6c65caa1a757a9f2bbfb82c61cc993b9a23f90850a247c3251c8095df02"
+      },
+      "checkpoints/CP73_R53_11_ORDER_ANCHOR.json": {
+        "path": "checkpoints/CP73_R53_11_ORDER_ANCHOR.json",
+        "bytes": 17976,
+        "sha256": "b21e9bfed5fedcc059698a82d2a341772e9555618dc28fa033344f4cb13dd78a"
+      },
+      "checkpoints/CP74_R53_11_1_RETURN_ADJUDICATION.md": {
+        "path": "checkpoints/CP74_R53_11_1_RETURN_ADJUDICATION.md",
+        "bytes": 7000,
+        "sha256": "f899ef02e10b0574059a500535f10a4685faffb7ab054d80436f8f5e4b9e939a"
+      },
+      "checkpoints/75_NEXUS_OMEGA_AXIOM_R53_11_2_MISTRAL_EXCLUSIVE_LAB_ORDER.md": {
+        "path": "checkpoints/75_NEXUS_OMEGA_AXIOM_R53_11_2_MISTRAL_EXCLUSIVE_LAB_ORDER.md",
+        "bytes": 9739,
+        "sha256": "5e1d4be5f6bb30f6d6c952694047b38973bd79ea05ebb8b98f161cb2b5b67aec"
+      },
+      "experiments/gnomon/CP74_R53_11_1_AXIOM_OBSERVATION.json": {
+        "path": "experiments/gnomon/CP74_R53_11_1_AXIOM_OBSERVATION.json",
+        "bytes": 13943,
+        "sha256": "d66e48faf4cb82025c84fc11877a696c8df1909c1747fa786c261169cd8d5b7a"
+      },
+      "checkpoints/CP74_R53_11_1_ORDER_ANCHOR.json": {
+        "path": "checkpoints/CP74_R53_11_1_ORDER_ANCHOR.json",
+        "bytes": 20732,
+        "sha256": "ad5afc775cbc3b5d1ff84d74a589ace54e1986d6102b92f690e08a01e8e75198"
+      },
+      "checkpoints/76_NEXUS_OMEGA_AXIOM_R53_11_3_MISTRAL_OPPO_FINAL_IMPLEMENTATION_ORDER.md": {
+        "path": "checkpoints/76_NEXUS_OMEGA_AXIOM_R53_11_3_MISTRAL_OPPO_FINAL_IMPLEMENTATION_ORDER.md",
+        "bytes": 16765,
+        "sha256": "7245891034db413bfd30150a1946dbb9fa1d7d705a0fae52cbf7d52652bf6f9f"
+      },
+      "checkpoints/CP75_R53_11_2_RETURN_ADJUDICATION.md": {
+        "path": "checkpoints/CP75_R53_11_2_RETURN_ADJUDICATION.md",
+        "bytes": 3152,
+        "sha256": "a1b1d8b70cf13f1e1191815d967d8d8ab8d90663f4aece8a3075d084a55f52c9"
+      },
+      "checkpoints/CP76_OPPO_ONLY_OPERATOR_SCOPE.json": {
+        "path": "checkpoints/CP76_OPPO_ONLY_OPERATOR_SCOPE.json",
+        "bytes": 2667,
+        "sha256": "b5169c9d984306d4ec188290dcb07a09c77bace1655b916e8949feb93778a3bc"
+      },
+      "experiments/gnomon/CP75_R53_11_2_AXIOM_OBSERVATION.json": {
+        "path": "experiments/gnomon/CP75_R53_11_2_AXIOM_OBSERVATION.json",
+        "bytes": 14870,
+        "sha256": "9368486bcfc2514eceabbce30b9acbb60f4fc4e00fe5dd22cf3e8318cf2c539a"
+      },
+      "checkpoints/CP75_R53_11_2_ORDER_ANCHOR.json": {
+        "path": "checkpoints/CP75_R53_11_2_ORDER_ANCHOR.json",
+        "bytes": 21699,
+        "sha256": "246c19b6b9114c1148d55024639feb6119e69a084c52723145a1effee072dbbc"
+      },
+      "checkpoints/77_NEXUS_OMEGA_AXIOM_R53_11_4_MISTRAL_HISTORICAL_ADMISSION_CLOSURE_ORDER.md": {
+        "path": "checkpoints/77_NEXUS_OMEGA_AXIOM_R53_11_4_MISTRAL_HISTORICAL_ADMISSION_CLOSURE_ORDER.md",
+        "bytes": 13490,
+        "sha256": "615369b7c18d5717e3afc67f125f058b30a7d436dc8411bf0f13d9d8bbdc0918"
+      },
+      "checkpoints/CP76_R53_11_3_RETURN_ADJUDICATION.md": {
+        "path": "checkpoints/CP76_R53_11_3_RETURN_ADJUDICATION.md",
+        "bytes": 5872,
+        "sha256": "c4daaa8d19e12edbbeeb0cb712632d38da1ac711cc22bc3e14250ef144111bd5"
+      },
+      "experiments/gnomon/CP76_R53_11_3_AXIOM_OBSERVATION.json": {
+        "path": "experiments/gnomon/CP76_R53_11_3_AXIOM_OBSERVATION.json",
+        "bytes": 17417,
+        "sha256": "a8a3f4e634642264c8791489b1b4ffe79c869282ba24a2ec2111c858b9da1c6b"
+      },
+      "checkpoints/CP76_R53_11_3_ORDER_ANCHOR.json": {
+        "path": "checkpoints/CP76_R53_11_3_ORDER_ANCHOR.json",
+        "bytes": 24033,
+        "sha256": "0e654f2b40f740dfcf4635fa0e518e3c12ef9bd4ac1894346f4acc2f3dfc2828"
+      },
+      "checkpoints/CP77_R53_11_4_RETURN_ADJUDICATION.md": {
+        "path": "checkpoints/CP77_R53_11_4_RETURN_ADJUDICATION.md",
+        "bytes": 3676,
+        "sha256": "a9d5a4311ce7a77c48cf9553e986edfc86fb96e94668015a2a323427276f2e44"
+      },
+      "experiments/gnomon/CP77_R53_11_4_AXIOM_OBSERVATION.json": {
+        "path": "experiments/gnomon/CP77_R53_11_4_AXIOM_OBSERVATION.json",
+        "bytes": 2457,
+        "sha256": "2525b8f5e2aad5856c991dc1e94eb78b2cc36854fe15c23db50c1cd5f60fb6c2"
+      },
+      "checkpoints/CP77_R53_11_4_ORDER_ANCHOR.json": {
+        "path": "checkpoints/CP77_R53_11_4_ORDER_ANCHOR.json",
+        "bytes": 25882,
+        "sha256": "cf25ec846074e6232f5a225740cfec7442909cbd51ec312266b12576d16ffaea"
+      },
+      "checkpoints/CP78_R53_11_5_R11_CLOSURE_ADJUDICATION.md": {
+        "path": "checkpoints/CP78_R53_11_5_R11_CLOSURE_ADJUDICATION.md",
+        "bytes": 5858,
+        "sha256": "6168e3a9bebc9149c951888ba4788bf95037f48c22a8526a6f273575dd2d027b"
+      },
+      "experiments/gnomon/CP78_R53_11_5_AXIOM_OBSERVATION.json": {
+        "path": "experiments/gnomon/CP78_R53_11_5_AXIOM_OBSERVATION.json",
+        "bytes": 1446,
+        "sha256": "00090f70fc979ec30bde6df439eb1e6ad552dedd53f8a6c909df4c30892b5d0f"
+      },
+      "experiments/learning/CP79_VIGIL_IMMUNIS_AXIOM_REVIEW.md": {
+        "path": "experiments/learning/CP79_VIGIL_IMMUNIS_AXIOM_REVIEW.md",
+        "bytes": 5633,
+        "sha256": "8214d4295899e1a32df898651fe474c370585d38d3974c367574ff16d37037b2"
+      },
+      "experiments/learning/R53_VIGIL_SIXTH_LANE_CONTRACT_V1.json": {
+        "path": "experiments/learning/R53_VIGIL_SIXTH_LANE_CONTRACT_V1.json",
+        "bytes": 1452,
+        "sha256": "ddf627a7ac28334a47398725b8d628b561e4e4a2427299898b99bb6353c20877"
+      },
+      "experiments/learning/validate_order_six_lanes.py": {
+        "path": "experiments/learning/validate_order_six_lanes.py",
+        "bytes": 2712,
+        "sha256": "0158c1bc4b2ab91b78e96c99dddc70f5019563249640adc3478f62e4b76d14e0"
+      },
+      "checkpoints/CP79_OPPO_SCOPED_OPERATOR_AUTHORITY.json": {
+        "path": "checkpoints/CP79_OPPO_SCOPED_OPERATOR_AUTHORITY.json",
+        "bytes": 2292,
+        "sha256": "38eb94751356a53a6b916b90ee168e79f67f83b826fecd5949f59bd9bab94f87"
+      },
+      "checkpoints/78_NEXUS_OMEGA_AXIOM_R53_11_5_MISTRAL_OPPO_FRESH_EPOCH_ORDER.md": {
+        "path": "checkpoints/78_NEXUS_OMEGA_AXIOM_R53_11_5_MISTRAL_OPPO_FRESH_EPOCH_ORDER.md",
+        "bytes": 7798,
+        "sha256": "a3a1e3adc979a8f7f81b1a1c49433ad77532ece36c76e33c9ff67eaf0f4897b2"
+      },
+      "checkpoints/CP78_R53_11_5_ORDER_ANCHOR.json": {
+        "path": "checkpoints/CP78_R53_11_5_ORDER_ANCHOR.json",
+        "bytes": 26282,
+        "sha256": "1ed72fbdda3ba1679da518d3b91e4b8c28fa42d27addc5a13bc49e9b62b96f3e"
+      },
+      "checkpoints/CP79_R53_12_AXIOM_RETURN_ADJUDICATION.md": {
+        "path": "checkpoints/CP79_R53_12_AXIOM_RETURN_ADJUDICATION.md",
+        "bytes": 2781,
+        "sha256": "e0c34032eb44c4180ccd915de8dfaac9228016fb17e8d384b23bc95745d95317"
+      },
+      "experiments/learning/CP80_VIGIL_PACKAGE_CENSUS_BASELINE.json": {
+        "path": "experiments/learning/CP80_VIGIL_PACKAGE_CENSUS_BASELINE.json",
+        "bytes": 1881,
+        "sha256": "51eb2807e5f105f311b2560c4887c9b40b04643dc4ecaa12d1a627f6bd84c696"
+      },
+      "experiments/learning/CP80_NEXUS_APP_SOURCE_ATLAS_BASELINE.json": {
+        "path": "experiments/learning/CP80_NEXUS_APP_SOURCE_ATLAS_BASELINE.json",
+        "bytes": 31944,
+        "sha256": "3509219178cab1bac1a63f49389d5d6fcdda82bbbbc2e56ebdbcc297adf3a706"
+      },
+      "experiments/learning/validate_vigil_package_census.py": {
+        "path": "experiments/learning/validate_vigil_package_census.py",
+        "bytes": 3678,
+        "sha256": "e83c4e83cabeee82ae08f29243416031f562f3452d610e3737e157809c90af0a"
+      },
+      "experiments/learning/CP80_VIGIL_PACKAGE_CENSUS_TEST_RECEIPT.json": {
+        "path": "experiments/learning/CP80_VIGIL_PACKAGE_CENSUS_TEST_RECEIPT.json",
+        "bytes": 659,
+        "sha256": "e8a4359833c9353f5a4d47f127e4c6bfcb467db4bd08c5e7daaebb3a5f0ddcfc"
+      },
+      "checkpoints/CP80_R53_12_1_AXIOM_ADJUDICATION.md": {
+        "path": "checkpoints/CP80_R53_12_1_AXIOM_ADJUDICATION.md",
+        "bytes": 2999,
+        "sha256": "659b8f71e8905e7541e2c55de41db5b434cfaca7d59d62773dad7601b826c7e4"
+      },
+      "experiments/learning/CP81_APP_ATLAS_VC67_COMPACT_INDEX.json": {
+        "path": "experiments/learning/CP81_APP_ATLAS_VC67_COMPACT_INDEX.json",
+        "bytes": 18365,
+        "sha256": "b80d0930872113a59a0949078fd3d83550875f94256b77fcfcfc9e0ad707bd6d"
+      },
+      "experiments/learning/CP81_GITHUB_COPILOT_ACTIVATION_CONTRACT.md": {
+        "path": "experiments/learning/CP81_GITHUB_COPILOT_ACTIVATION_CONTRACT.md",
+        "bytes": 3914,
+        "sha256": "c5bd74a611ecd1ac1ec341ec12b0d21f049cd99bfab1805f4586153303f01510"
+      },
+      "experiments/learning/validate_cp81_observer_phase.py": {
+        "path": "experiments/learning/validate_cp81_observer_phase.py",
+        "bytes": 4185,
+        "sha256": "48ec55b451c662edc0fc7511a2bd450561313f5d7e57b5f304aafd838209c0b7"
+      },
+      "experiments/learning/CP81_OBSERVER_PHASE_SELFTEST.json": {
+        "path": "experiments/learning/CP81_OBSERVER_PHASE_SELFTEST.json",
+        "bytes": 155,
+        "sha256": "ab1869b85ec25c5bfb0ef3f6afae1c2e01976901b78abd5947bfca7d77ec907a"
+      },
+      "experiments/learning/cp80_return/CP80_R53_12_1_CUSTODY_SUMMARY.json": {
+        "path": "experiments/learning/cp80_return/CP80_R53_12_1_CUSTODY_SUMMARY.json",
+        "bytes": 7246,
+        "sha256": "07c1635fbb97e8217197b19c496a11824059da98c791d40e1b11ecab1e97db40"
+      },
+      "experiments/learning/cp80_return/CP80_OBSERVER_RUN_CARD.json": {
+        "path": "experiments/learning/cp80_return/CP80_OBSERVER_RUN_CARD.json",
+        "bytes": 5273,
+        "sha256": "c0ad4f596ea27200d352a4ed2f416b6ff4c95e0bf2a21d7c4732bed0695133ee"
+      },
+      "experiments/learning/cp80_return/CP80_R53_12_1_GATE_MATRIX.json": {
+        "path": "experiments/learning/cp80_return/CP80_R53_12_1_GATE_MATRIX.json",
+        "bytes": 14703,
+        "sha256": "7e2e88cd49d23918acb9c4e792b62087d90705dfa004df457634850f79875695"
+      },
+      "experiments/learning/cp80_return/CP80_GEEP_MATCHED_READONLY_LOCATOR.json": {
+        "path": "experiments/learning/cp80_return/CP80_GEEP_MATCHED_READONLY_LOCATOR.json",
+        "bytes": 1667,
+        "sha256": "59370ad09d66586a4896e15ca9834bfda3c280510bf6890a61823291af4d5c74"
+      },
+      "experiments/learning/cp80_return/CP80_APP_ROUTE_INVARIANTS.md": {
+        "path": "experiments/learning/cp80_return/CP80_APP_ROUTE_INVARIANTS.md",
+        "bytes": 2577,
+        "sha256": "727e30875b74d2a9a6cde1eca0a66ac244290f1f3e116a86df46634f88e4e287"
+      },
+      "experiments/learning/cp80_return/CP80_R53_12_1_PACKAGE_CENSUS.json": {
+        "path": "experiments/learning/cp80_return/CP80_R53_12_1_PACKAGE_CENSUS.json",
+        "bytes": 5904,
+        "sha256": "9b6fa0200e734043271ddfe17d039605a089eca60b8d8ca130b95817be87232e"
+      },
+      "checkpoints/CP82_CP81_DUAL_RETURN_COMPARISON.json": {
+        "path": "checkpoints/CP82_CP81_DUAL_RETURN_COMPARISON.json",
+        "bytes": 3334,
+        "sha256": "95ccd4c01f195223434d07bbc06b6c20eaf6a9cba535e88274b91cd1b6c20c85"
+      },
+      "experiments/learning/validate_cp82_report_consistency.py": {
+        "path": "experiments/learning/validate_cp82_report_consistency.py",
+        "bytes": 3721,
+        "sha256": "b39a94d53e2d5ef273b6d4b90d190a7e711d87ce8b1ee3a6330ed8d1c66fcdbe"
+      },
+      "experiments/learning/CP83_NX_SIRA_IMMUNE_REPAIR_FOUNDATION.md": {
+        "path": "experiments/learning/CP83_NX_SIRA_IMMUNE_REPAIR_FOUNDATION.md",
+        "bytes": 8595,
+        "sha256": "23ecbd74a1ceb8972f61e50ac2465298a8e6b7e637c5dfa05f47481a7e310984"
+      },
+      "experiments/learning/cp83_btrf_immune_adapter.py": {
+        "path": "experiments/learning/cp83_btrf_immune_adapter.py",
+        "bytes": 4974,
+        "sha256": "50e9bfbdf6028bfee624facd50890d745a469272c2b8fd995672d00c8919fc79"
+      },
+      "experiments/learning/CP83_BTRF_IMMUNE_ADAPTER_RECEIPT.json": {
+        "path": "experiments/learning/CP83_BTRF_IMMUNE_ADAPTER_RECEIPT.json",
+        "bytes": 1943,
+        "sha256": "1c39a30acfe629ada88a2c0c9045fa9a4af2a6e367d4223d44cf7c2e6a60ef4a"
+      }
+    },
+    "btrf_measurement": "INCONCLUSIVE_NOT_RUN_IF_NOT_COMPARABLE",
+    "primary_gate_independent_of_btrf": true,
+    "cp69_p2": "AFFECTED_CANDIDATE_NOT_RUN",
+    "cp69_p3": "NOT_RUN",
+    "cp69_short": "A_23_PASS_3_NOT_RUN_B_5_PASS_18_FAIL_3_NOT_RUN",
+    "parallel_protocol": {
+      "path": "experiments/learning/R53_FIVE_LANE_PARALLEL_EVOLUTION_PROTOCOL_V1.md",
+      "bytes": 11056,
+      "sha256": "3b05cffe31afa5495375862a9180964a3a036e2da8968e6ca243367d9cbd6a14"
+    },
+    "cp70_p2": "AFFECTED_CANDIDATE_NOT_RUN",
+    "cp70_p3": "NOT_RUN",
+    "cp70_v2": "EARLY_ABORT_SEALED_DIAGNOSTIC_25_PASS_1_NOT_RUN_NOT_DURATION_GATE",
+    "gnomon_r1": "121_TESTS_AND_4_ORIGINAL_NEGATIVE_CONTROLS_PASS_4_NEW_COUNTEREXAMPLES_SHADOW",
+    "cp71": "ATOMIC_SHORT_ONLY_BOTH_25_PASS_MONOTONIC_NOT_RUN_P3_P4_OPEN",
+    "cp72": "INITIAL_A_HARNESS_INVALID_CORRECTED_A_FAIL_RESOURCE_CONFOUNDED_B_HOST_ONLY_NO_P3_P4",
+    "cursor_checkpoint": {
+      "path": "checkpoints/CP74_CURSOR_CUSTODY_CONTINUATION.md",
+      "bytes": 3502,
+      "sha256": "43bad051ea6bea8445176e9a7a4e5f14c2ecb40caf75d66bdac150f0b55c97e6"
+    },
+    "cp73": {
+      "path": "experiments/gnomon/CP73_R53_11_DUAL_RETURN_OBSERVATION.json",
+      "bytes": 12219,
+      "sha256": "720ce6c65caa1a757a9f2bbfb82c61cc993b9a23f90850a247c3251c8095df02"
+    },
+    "cp74": {
+      "path": "experiments/gnomon/CP74_R53_11_1_AXIOM_OBSERVATION.json",
+      "bytes": 13943,
+      "sha256": "d66e48faf4cb82025c84fc11877a696c8df1909c1747fa786c261169cd8d5b7a"
+    },
+    "cursor_research": "EXCLUDED_CP79",
+    "cp75": {
+      "path": "experiments/gnomon/CP75_R53_11_2_AXIOM_OBSERVATION.json",
+      "bytes": 14870,
+      "sha256": "9368486bcfc2514eceabbce30b9acbb60f4fc4e00fe5dd22cf3e8318cf2c539a"
+    },
+    "oppo_scope": "OPPO_ONLY_READ_ONLY",
+    "physical_oppo_scope": "CP81_CONDITIONAL_ACTUAL_OPERATOR_GO",
+    "cp76": {
+      "path": "experiments/gnomon/CP76_R53_11_3_AXIOM_OBSERVATION.json",
+      "bytes": 17417,
+      "sha256": "a8a3f4e634642264c8791489b1b4ffe79c869282ba24a2ec2111c858b9da1c6b"
+    },
+    "historical_admission": {
+      "unresolved_sessions_reported": 13,
+      "historical_commit_in_progress": 13,
+      "callback_disposition_rows_reported": 0,
+      "operator_v2_different_from_callback_disposition": true,
+      "signatures_not_inferred": true,
+      "valid_unsigned_count": 0
+    },
+    "cp77": {
+      "path": "experiments/gnomon/CP77_R53_11_4_AXIOM_OBSERVATION.json",
+      "bytes": 2457,
+      "sha256": "2525b8f5e2aad5856c991dc1e94eb78b2cc36854fe15c23db50c1cd5f60fb6c2"
+    },
+    "six_lane_dispositions": {
+      "GEEP": "SHADOW_QUARANTINE_PRESERVED",
+      "ANAGNORISIS": "SHADOW_NO_PROMOTION",
+      "KAIROS": "SHADOW_APPEND_ONLY",
+      "GNOMON": "AXIOM_INDEPENDENT_NO_SELF_SCORE_NO_GOLD",
+      "BTRF": "SHADOW_REPAIR_ENGINEERING_VERSIONED_NO_APP_DEPENDENCY",
+      "VIGIL": "SHADOW_VERSIONED_VERIFIED_UPDATE_ADMISSION_NO_PRODUCTION_AUTHORITY"
+    },
+    "cp78": {
+      "path": "experiments/gnomon/CP78_R53_11_5_AXIOM_OBSERVATION.json",
+      "bytes": 1446,
+      "sha256": "00090f70fc979ec30bde6df439eb1e6ad552dedd53f8a6c909df4c30892b5d0f"
+    },
+    "physical_profile": "PHYSICAL_OPPO_ORACLE_V1_25_ORIGINAL_GATES_PLUS_CAPTURE_AND_RUNNER_QUIESCENCE_LEGACY_GATE25_SEPARATE",
+    "cp78_pass_reasons_conflict": 22,
+    "vigIL_review": {
+      "path": "experiments/learning/CP79_VIGIL_IMMUNIS_AXIOM_REVIEW.md",
+      "bytes": 5633,
+      "sha256": "8214d4295899e1a32df898651fe474c370585d38d3974c367574ff16d37037b2"
+    },
+    "cp79": {
+      "physical": "NOT_QUALIFIED",
+      "legacy_vc67_derivative": "24 PASS / 1 FAIL / 1 NOT_RUN",
+      "observer_attempts": "2 FAIL_TIMEOUT_NO_CAPTURE",
+      "original_archive": "REPORTED_9468_IDENTICAL",
+      "new_capture_authority": false
+    },
+    "cp80_package_census": "REPORTED_FIXTURE_PARTIAL_ACTUAL_LIVE_REQUIRED",
+    "cp80_atlas": "HISTORICAL_BASELINE_TO_VC67_EXACT_REFRESH",
+    "cp80": {
+      "physical": "NOT_RUN",
+      "census": "5 packages, three launcher; owner null",
+      "source_atlas": "364 metadata records exact manifest digest; source bytes absent",
+      "custody": "real restore replica NOT_RUN",
+      "observer": "10 synthetic host cases"
+    },
+    "cp81": "PHASE_SPLIT_PRE_OWNER_FREE_POST_NEW_NONCE_ACQUISITION; exact physical ladder conditional on actual operator GO; Copilot optional",
+    "cp82": {
+      "precedence": "CP82 order controls execution, all older conditions and refs historical only if conflicting",
+      "dual_return": "P01_SAME_SESSION_PRIMARY_PARTIAL_P02_P03_SECONDARY_UNCORROBORATED",
+      "legacy_g25": "RETAIN_ACTUAL_LEGACY_FAIL_IF_RESIDENT",
+      "physical_profile": "PHYSICAL_OPPO_ORACLE_V1_25_ORIGINAL_GATES_PLUS_CAPTURE_AND_RUNNER_QUIESCENCE_LEGACY_GATE25_SEPARATE",
+      "engineering_target_latency_ms": 96000,
+      "minimum_headroom_ms": 24000,
+      "requires_genuine_same_lifecycle_android_junit": true,
+      "raw_evidence_axiom": "NOT_RUN",
+      "other_agents": "NOT_ASSIGNED",
+      "copilot": "NOT_RUN",
+      "max_material_repair": 1
+    },
+    "cp83": {
+      "precedence": "CP83 order controls current execution; additional historical references not current authority",
+      "first_failure": "CP82_START_PAIR_NOT_WITHIN_PREREGISTERED_5S",
+      "root_cause": "NOT_ESTABLISHED",
+      "historical_data_reconciled_120_600": "RECEIPT_BOUND_NOT_SAME_RUN_QUALIFIED",
+      "physical_profile": "PHYSICAL_OPPO_ORACLE_V1_25_ORIGINAL_GATES_PLUS_CAPTURE_AND_RUNNER_QUIESCENCE_LEGACY_GATE25_SEPARATE",
+      "engineering_target_latency_ms": 96000,
+      "minimum_headroom_ms": 24000,
+      "requires_genuine_same_lifecycle_android_junit": true,
+      "raw_evidence_axiom": "NOT_RUN",
+      "other_agents": "NOT_ASSIGNED",
+      "max_material_repair": 1,
+      "nx_sira": "BTRF_OPTIONAL_SHADOW_NO_C2_ADOPTION",
+      "og_gk": "PENDING",
+      "sira_tests": "14/14_SYNTHETIC_ONLY"
+    }
+  },
+  "budget": {
+    "gate_deadline_to_seal_ms": 120000,
+    "alternatives_max": 1,
+    "host_alternatives_max": 0,
+    "diagnostic_initial_long_capture_per_matched_arm_max": 1,
+    "additional_materially_distinct_diagnostic_attempt_max": 1,
+    "official_full_g3600_runs_max": 1,
+    "long_polling": false,
+    "actual_wall_ms": null,
+    "actual_tokens": null,
+    "subresearch_shared_small_decisions": "2-3",
+    "btrf_comparative_planning_minutes": 30,
+    "btrf_hardening_planning_minutes": 45,
+    "budget_is_not_claimed_provider_enforced": true,
+    "short_matched_sets_max": 1,
+    "materially_distinct_diagnostic_alternative_max": 1,
+    "genuine_long_diagnostic_route_max": 1,
+    "parallel_lane_target_minutes": "30-45; not enforced provider quota; no required waiting",
+    "oppo_duration_ladder_s": [
+      30,
+      120,
+      600,
+      3600
+    ],
+    "physical_official_3600_max_per_exact_candidate": 1,
+    "emulator_runs": 0,
+    "unchanged_retries": 0,
+    "physical_runs_before_operator_approval": 0,
+    "physical_runs_after_current_scope": "30/120/600/3600 gated same candidate; one causal same-ID repair allowed; actual explicit CP83 scope required",
+    "additional_paid_compute": false,
+    "copilot_review_max": 0
+  },
+  "stop_resume": "Distinct start-path diagnostic with stage evidence, one authorized controlled physical ladder, one bounded causal repair or test-only remedy as applicable; no unchanged retries; actual witnessed profile and finalization reserve; no external agent dispatch.",
+  "subresearch": {
+    "GEEP": "SHADOW_QUARANTINE_PRESERVED",
+    "ANAGNORISIS": "SHADOW_NO_PROMOTION",
+    "KAIROS": "SHADOW_COUNTERPROBES_OPEN"
+  },
+  "return_contract": "Compact sanitized historical original 26 and new physical profile; first divergence phase markers, genuine Android witness, custody/identity, source+raw opaque locators, six lanes + optional NX-SIRA shadow; append-only anchor."
+}

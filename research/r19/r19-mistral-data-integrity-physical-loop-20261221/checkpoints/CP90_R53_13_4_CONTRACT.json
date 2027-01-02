@@ -1,0 +1,70 @@
+{
+  "schema": "nexus.primary.cp90.contract.v1",
+  "parent": "70e3681a40c2227a74f6aa7f0b1209c07196f1c8",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "primary": "MISTRAL_ONLY",
+  "secondary": "S04_INDEPENDENT_NO_WAIT",
+  "candidate": {
+    "vc": 71,
+    "source_files": 367,
+    "source_sha256": "b34e1dc109ed6ea7ecfdc58a26525ae6e75aac7ffb0f6c82795e47ff3f0c169f",
+    "app_sha256": "d28039099799d46f4f6dc098e26b3e7f0f759b359425db4b01ba0bcc6814fa7e",
+    "test_sha256": "ea8e7978f5202699e897de63a9cf582268c2e744be8954c63d98eaece269fc4d",
+    "app_bytes": 23786060,
+    "test_bytes": 607913,
+    "package": "com.nexusomega.maps.oppoqualr2"
+  },
+  "authority": {
+    "local_private_dev": true,
+    "owned_existing_synthetic_android_lab": true,
+    "physical": false,
+    "physical_requires_current_exact_go": true,
+    "pixel": false,
+    "release": false,
+    "hostinger": false,
+    "cursor": false,
+    "other_agents": false,
+    "public_return_metadata_only": true
+  },
+  "gates": {
+    "profile": "P1_ANDROID + CP89/CP88 original physical profile",
+    "ladder_s": [
+      30,
+      120,
+      600,
+      3600
+    ],
+    "original_check_count": 26,
+    "first_pair_limit_ms": 5000,
+    "deadline_seal_limit_ms": 120000,
+    "event_gap_limit_ms": 50,
+    "official_G3600_max": 1,
+    "bodytwin_validated": false,
+    "calibration_adopt": false
+  },
+  "prior_physical": "104_NOT_RUN_CP89",
+  "priority": [
+    "F7",
+    "F9",
+    "A0-A7",
+    "M1-M3",
+    "custody",
+    "authorized Oppo ladder"
+  ],
+  "terminal": [
+    "QUALIFIED_RESEARCH_CANDIDATE_PENDING_CURSOR",
+    "PARTIAL_WITH_EXACT_ACTION",
+    "FAIL_WITH_EVIDENCE"
+  ],
+  "required_return": [
+    "source/build/test identity",
+    "actual Android and physical witnesses",
+    "custody/restore/idle",
+    "F1-F9/A0-A7/M1-M3",
+    "26×4 matrix/legacy G25",
+    "observed metrics",
+    "compact sanitized terminal archive",
+    "one evidence anchor"
+  ],
+  "fresh_physical_go": "MISSING_AT_ORDER_CREATION"
+}

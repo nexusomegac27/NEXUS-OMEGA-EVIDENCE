@@ -1,0 +1,446 @@
+{
+  "schema": "NEXUS_OMEGA_AXIOM_CP74_OBSERVATION_V1",
+  "claim": "C1_DESCRIPTIVE_ONLY",
+  "parent": "eb534f20a02479da2f189ffc9d215f3084c3f3a7",
+  "scope": "AXIOM independent archive/byte and isolated source reconstruction; runtime and resource metrics producer reported, no independent build, live installation or device run",
+  "archive_observations": {
+    "private_capsule": {
+      "bytes": 9864452,
+      "sha256": "5e140710f864507d1e048b5de7071d67c930fdfa197962e6f0ea7501adb3dc89"
+    },
+    "outer": {
+      "bytes": 11752,
+      "sha256": "174c18807623f58119eff739104227bad23429a1df3f11ccafb9675a4cb0b97e"
+    },
+    "inner": {
+      "bytes": 10329,
+      "sha256": "7c855d0a5fb62cb09e6654c482cab691d55a3dfc15e62faeb28494da98f7153f"
+    },
+    "delivery_summary": {
+      "bytes": 1208,
+      "sha256": "41640be2a32206ed9578fa1f20f207f6fe31b4b87795db21b59e743e8171bc28"
+    },
+    "producer_verifier": {
+      "bytes": 2492,
+      "sha256": "6ef57fe7b2c9b57a0b1da8ac5614f46ff66d4598ab06036202e3a9e333c9bde8"
+    },
+    "producer_verifier_passed": 18,
+    "producer_verifier_total": 18,
+    "final_verification_reference_only": {
+      "bytes": 1542,
+      "sha256": "6c7134b81a872609bd98008b61ab5e1941693c42a7635263813a3e5519947e35"
+    },
+    "private_manifest_verified": 404,
+    "private_sha_rows_verified": 405,
+    "private_entries": 406,
+    "inner_manifest_verified": 5,
+    "inner_sha_rows_verified": 6,
+    "outer_sha_rows_verified": 3,
+    "CRC": "ALL_PASS",
+    "duplicate_members": 0,
+    "archive_coverage": "EXACT",
+    "source_bytes_publication": false
+  },
+  "source_recovery": {
+    "git_bundle": {
+      "bytes": 4887893,
+      "sha256": "1b953b1f3e593c37513488381e0007e13af121ec2f55fac591f9a935ed97fb14"
+    },
+    "vc63_commit": "3396899db57e64eb9719dfc86c1faf34c3093703",
+    "vc63_tree": "41a3e428eabe461c392d8a6e6b2bbbbcac6f73db",
+    "object_id_algorithm": "SHA1",
+    "bundle_verify_and_independent_fetch": "PASS",
+    "A": {
+      "files": 354,
+      "tree_sha256": "24a5561b362fb66ab188f0693b6a8aba0df79da709a153ba5a3fdd0c24613bd7"
+    },
+    "B": {
+      "files": 359,
+      "tree_sha256": "35017196de03c8712571fa03661bb5a7a9680090187f20a0b9b125c3d81c09ec"
+    },
+    "A_to_B_patch": {
+      "bytes": 55408,
+      "sha256": "e9b57d4973e4508d198f395d3004f22d6c2dabe1997dc31bf59e94a62e43fd7f"
+    },
+    "independent_apply_check": "PASS",
+    "independent_apply": "PASS",
+    "A_entry_mismatches": 0,
+    "B_entry_mismatches": 0,
+    "scope": "app/src manifests only; byte-exact unnormalized; source recovery not build or production integration",
+    "actual_build_reproduction": "NOT_RUN",
+    "private_capsule_available_to_AXIOM": true,
+    "historical_missing_four_exact_artifacts": "AXIOM_BYTE_MATCH",
+    "historical_five_private_apk_identities": "PRODUCER_LOCATOR_ONLY",
+    "binary_identities": {
+      "A_app": {
+        "bytes": 23753316,
+        "sha256": "b08e045719299e2e708ae946ab7250f08bd09ca8aaeeefd9ff520d286c594cbe"
+      },
+      "shared_matched_test": {
+        "bytes": 603529,
+        "sha256": "f4b9c87ffac436cc4ad87c356bd1839f7b245e5ecf51bb2df037e0438b302e53"
+      },
+      "B_app": {
+        "bytes": 23769700,
+        "sha256": "8148c8db5f6aaa26769336c36658b0e50a5e40ad76a2c40912eea386a136e5bd"
+      },
+      "B_focused_preflight_test_only": {
+        "bytes": 604645,
+        "sha256": "9974b565061eb511e86d36a5bba4e649a9a4810018ebd78788ae1166c0001fe9"
+      }
+    },
+    "independent_apk_byte_verification": "NOT_RUN_NOT_IN_CAPSULE",
+    "cursor_ack": "NOT_REQUIRED_DURING_RESEARCH",
+    "cursor_original_ack": "NOT_OBSERVED"
+  },
+  "lab_observation": {
+    "resource_admission": "NOT_READY",
+    "capture_authorized": false,
+    "identity_at_verification": "PASS",
+    "host_process_verified_at_verification": true,
+    "current_owned_process_state": "STOPPED",
+    "current_isolated_adb_server_state": "STOPPED",
+    "boot_state": "BOOT_COMPLETED",
+    "cold_warm_state": "COLD_WIPE_FIRST_BOOT",
+    "api": 35,
+    "abi": "x86_64",
+    "hardware": "ranchu",
+    "sample_cadence": {
+      "requested_s": 1.0,
+      "actual_intervals_s": [
+        null,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0159999999741558,
+        0.9840000000258442,
+        1.0,
+        1.0,
+        1.0159999999741558,
+        0.9840000000258442,
+        1.0
+      ],
+      "samples": 13,
+      "valid_host_cpu_samples": 12,
+      "missing_host_cpu_samples": 1
+    },
+    "host": {
+      "logical_cpu_count": 16,
+      "cpu_mean_percent": 71.52694905565377,
+      "cpu_max_percent": 97.16796875,
+      "minimum_available_physical_mb": 4045.984375,
+      "minimum_disk_free_gb": 50.971923828125,
+      "thresholds": {
+        "cpu_mean_max": 70.0,
+        "cpu_individual_max": 90.0,
+        "available_mb_min": 4096.0,
+        "disk_free_gb_min": 20.0
+      },
+      "predicates": {
+        "cpu_mean": "FAIL",
+        "cpu_individual": "FAIL",
+        "available_memory": "FAIL",
+        "disk_free": "PASS"
+      }
+    },
+    "owned_emulator": {
+      "per_process_cpu_max_percent_one_cpu": 79.6875,
+      "per_process_cpu_threshold_max": 50.0,
+      "per_process_cpu_predicate": "FAIL",
+      "guest_iowait_percent": 0.0,
+      "guest_iowait_valid": true,
+      "guest_iowait_threshold_max": 20.0,
+      "guest_iowait_predicate": "PASS",
+      "guest_iowait_clock": "Android guest /proc/stat iowait delta over monotonic interval"
+    },
+    "foreign_competing_active_emulator_or_qemu": true,
+    "foreign_competing_cpu_max_percent_one_cpu": 185.78506097073023,
+    "native_counter_cross_check": {
+      "get_counter_status": "UNAVAILABLE",
+      "wmi_start_host_cpu_percent": 100,
+      "wmi_end_host_cpu_percent": 49,
+      "wmi_start_disk_busy_percent": 51,
+      "wmi_end_disk_busy_percent": 10,
+      "note": "WMI disk busy/queue values are supplementary; guest /proc/stat iowait is the owned-emulator IO-wait predicate."
+    },
+    "instrumentation": {
+      "dropped_events": null,
+      "status": "NOT_RUN",
+      "reason": "no CP74 preflight or capture was authorized"
+    },
+    "failed_predicates": [
+      {
+        "predicate": "host_cpu_mean_percent_max_70",
+        "observed_value": 71.52694905565377,
+        "unit": "percent",
+        "status": "FAIL"
+      },
+      {
+        "predicate": "host_cpu_individual_sample_percent_max_90",
+        "observed_value": 97.16796875,
+        "unit": "percent",
+        "status": "FAIL"
+      },
+      {
+        "predicate": "available_physical_mb_min_4096",
+        "observed_value": 4045.984375,
+        "unit": "MB",
+        "status": "FAIL"
+      },
+      {
+        "predicate": "owned_emulator_per_process_cpu_percent_max_50",
+        "observed_value": 79.6875,
+        "unit": "percent_of_one_cpu",
+        "status": "FAIL"
+      },
+      {
+        "predicate": "competing_active_emulator_or_qemu_allowed_false",
+        "observed_value": true,
+        "unit": "boolean",
+        "status": "FAIL"
+      },
+      {
+        "predicate": "instrumentation_dropped_events_allowed_0",
+        "observed_value": null,
+        "unit": "events",
+        "status": "NOT_RUN"
+      }
+    ]
+  },
+  "gates": {
+    "ordered_names_hash": "72bb6e8a0c6a77e8335b327e90d97f8989eb87922d48200de91e8a20cf7a88c6",
+    "historical_source": "CP72_CORRECTED_A",
+    "historical_counts": {
+      "PASS": 7,
+      "FAIL": 17,
+      "NOT_RUN": 2
+    },
+    "cp74_counts": {
+      "NOT_RUN": 26
+    },
+    "rows": [
+      {
+        "name": "tar_members_match_extracted",
+        "order": 1,
+        "status": "PASS",
+        "cp74_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "independent_pull_matches_tar",
+        "order": 2,
+        "status": "PASS",
+        "cp74_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "sqlite_integrity_check",
+        "order": 3,
+        "status": "PASS",
+        "cp74_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "session_selected_and_sealed_clean",
+        "order": 4,
+        "status": "FAIL",
+        "cp74_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "sample_journal_counts",
+        "order": 5,
+        "status": "PASS",
+        "cp74_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "sample_journal_field_identity",
+        "order": 6,
+        "status": "PASS",
+        "cp74_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "accepted_disposition_identity",
+        "order": 7,
+        "status": "FAIL",
+        "cp74_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "no_pending_or_unresolved",
+        "order": 8,
+        "status": "FAIL",
+        "cp74_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "disposition_conservation",
+        "order": 9,
+        "status": "FAIL",
+        "cp74_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "explicit_rejection_durable",
+        "order": 10,
+        "status": "FAIL",
+        "cp74_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "publication_receipt",
+        "order": 11,
+        "status": "FAIL",
+        "cp74_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "target_segment_and_envelope_present",
+        "order": 12,
+        "status": "FAIL",
+        "cp74_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "segment_sample_identity",
+        "order": 13,
+        "status": "FAIL",
+        "cp74_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "segment_boundaries_and_counts",
+        "order": 14,
+        "status": "FAIL",
+        "cp74_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "independent_event_time_gap_le_50ms",
+        "order": 15,
+        "status": "PASS",
+        "cp74_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "envelope_structure_and_file_identity",
+        "order": 16,
+        "status": "FAIL",
+        "cp74_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "envelope_raw_record_hash_identity",
+        "order": 17,
+        "status": "FAIL",
+        "cp74_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "publication_package_and_local_seal",
+        "order": 18,
+        "status": "FAIL",
+        "cp74_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "publication_package_segment_coverage",
+        "order": 19,
+        "status": "FAIL",
+        "cp74_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "monotonic_deadline_to_seal_ok_le_120000ms",
+        "order": 20,
+        "status": "NOT_RUN",
+        "cp74_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "prefs_terminal_state",
+        "order": 21,
+        "status": "FAIL",
+        "cp74_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "native_metrics_and_conservation",
+        "order": 22,
+        "status": "FAIL",
+        "cp74_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "rotation_staging_finalized",
+        "order": 23,
+        "status": "FAIL",
+        "cp74_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "instrumentation_junit_pass",
+        "order": 24,
+        "status": "FAIL",
+        "cp74_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "device_process_terminated_after_test",
+        "order": 25,
+        "status": "PASS",
+        "cp74_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "no_post_seal_target_write_events",
+        "order": 26,
+        "status": "NOT_RUN",
+        "cp74_execution_status": "NOT_RUN"
+      }
+    ]
+  },
+  "legacy_oracle_hypothesis": {
+    "test": "ScientificImuR42R2FalsificationTest.n42_r2_02_PASSED_AFTER_firstDispositionImmutable",
+    "test_hash_vc63_and_A": "7eecb4103f0ffe246c53dedb975b85ada2c5d3db396ca1060330996b725a10cb",
+    "ledger_hash_vc63_and_A": "0f589edd3083c1a4b8b6dcd595483d61589c1bad8bb19eb5e7cc27d5ccfe9f18",
+    "newer_conflict_test_hash_vc63_and_A": "4ea06898de14c5d5ea2f695c75b4461b4a69a9db6efb59096f431641e1890e09",
+    "B_patch_touches_these_files": false,
+    "old_test_expects": "false on changed disposition",
+    "present_contract": "false only on exact evidence duplicate; differing identity throws DISPOSITION_IDENTITY_CONFLICT with first binding unchanged",
+    "other_existing_tests": [
+      "legacyEvidenceBatch_returnsDurablePrefixAndConflict",
+      "evidenceBatch_duplicateAndConflictReturnOnlyDurablePrefix"
+    ],
+    "adjudication": "SOURCE_SUPPORTED_ORACLE_MISMATCH_HYPOTHESIS_NOT_EXECUTED",
+    "historical_full_suite": "803 tests, 1 failure, 1 skipped, preserved",
+    "runtime_proof": "NOT_RUN"
+  },
+  "device_execution": {
+    "focused_android_preflight": "NOT_RUN",
+    "matched_120_pair": "NOT_RUN",
+    "G600": "NOT_RUN",
+    "genuine_P3_720000": "NOT_RUN",
+    "P4_API33_and_independent_host": "NOT_RUN",
+    "official_G3600": "NOT_RUN"
+  },
+  "five_lane_dispositions": {
+    "GEEP": {
+      "disposition": "SHADOW_QUARANTINE_PRESERVED",
+      "result": "NOT_RUN"
+    },
+    "ANAGNORISIS": {
+      "disposition": "SHADOW_NO_PROMOTION",
+      "result": "NOT_RUN"
+    },
+    "KAIROS": {
+      "disposition": "SHADOW_APPEND_ONLY",
+      "result": "NOT_RUN"
+    },
+    "GNOMON": {
+      "disposition": "AXIOM_INDEPENDENT_NO_SELF_SCORE_NO_GOLD",
+      "result": "NOT_RUN"
+    },
+    "BTRF": {
+      "disposition": "SHADOW_REPAIR_ENGINEERING_VERSIONED_NO_APP_DEPENDENCY",
+      "result": "INCONCLUSIVE_NOT_RUN"
+    }
+  },
+  "actual_wall_ms": null,
+  "actual_tokens": null,
+  "operator_correction": {
+    "CURSOR_RESEARCH": "EXCLUDED",
+    "CURSOR_FINAL_INTEGRATOR": "RESERVED_SEPARATE_ORDER",
+    "prior_CP74_CURSOR_START": "SUPERSEDED_FOR_CURRENT_EXECUTION_HISTORICALLY_PRESERVED",
+    "MISTRAL": "SOLE_PRIMARY_RESEARCH_ENGINEER",
+    "AXIOM": "INDEPENDENT_ADJUDICATION",
+    "cursor_ack_prerequisite": false
+  },
+  "locks": {
+    "physical": false,
+    "live_app": false,
+    "claim_promotion": false,
+    "calibration_adopt": false,
+    "R53_11": "OPEN",
+    "G3600": "PRESERVED_HISTORICAL_FAIL_23_OF_26"
+  }
+}

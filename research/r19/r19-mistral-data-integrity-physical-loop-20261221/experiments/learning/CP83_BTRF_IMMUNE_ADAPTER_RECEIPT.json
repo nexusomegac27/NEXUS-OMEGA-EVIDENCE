@@ -1,0 +1,64 @@
+{
+  "schema": "nexus.cp83.immune_adapter_receipt.v1",
+  "scope": "C1_METADATA_EXPERIMENT_ONLY",
+  "source_cp82_inner": {
+    "bytes": 33720,
+    "sha256": "5b52a8d7f77c54e7e33891820d3e2e6407297bddf7e89222f030a44288f03460"
+  },
+  "source_member_bindings": [
+    {
+      "name": "cp82_p3_p01_run_receipt.json",
+      "sha256": "212a625129132aa1a6f02a44abb242cf31a46ff50aa98d639bec2863373cf0c3",
+      "bytes": 4554
+    },
+    {
+      "name": "cp82_p1_existing_reconciliation.json",
+      "sha256": "a209b7748dd93e4fb4cc77677fad344275b1330196aae5199e2df8d0b5fb1dea",
+      "bytes": 20871
+    },
+    {
+      "name": "cp82_p1_gate_matrix.json",
+      "sha256": "b1f8353805260a67a3d50205370208924bc077595babb6efd69036f6ccbf3b60",
+      "bytes": 41785
+    },
+    {
+      "name": "CP82_P3_P01_GATE_MATRIX.json",
+      "sha256": "8406f5c5b74db891f3d09611aca6d30d25cbb89afc829ca598b8b0214f384c9e",
+      "bytes": 13623
+    }
+  ],
+  "case": {
+    "symptom": "START_PAIR_TIMEOUT",
+    "witness": "RECEIPT_ONLY",
+    "new_session": false,
+    "historic_data_preserved": true,
+    "product_cause_proven": false,
+    "harness_cause_proven": false,
+    "invariant_breach_proven": false
+  },
+  "recommendation": "DIAGNOSE_START_PATH",
+  "root_cause": "NOT_ESTABLISHED",
+  "actual_primary_qualification": "NO",
+  "historical_supported_scope": "MISTRAL_READ_ONLY_RECONCILIATION_REPORTED_NOT_AXIOM_RAW_EVIDENCE",
+  "historical": [
+    {
+      "seconds": 120,
+      "samples": 24022,
+      "count_identity_mismatches": 0,
+      "max_event_gap_ms": 9.998958,
+      "scope": "RAW_RECONCILIATION_RECEIPT"
+    },
+    {
+      "seconds": 600,
+      "samples": 120144,
+      "count_identity_mismatches": 0,
+      "max_event_gap_ms": 10.002761,
+      "scope": "RAW_RECONCILIATION_RECEIPT"
+    }
+  ],
+  "reference_tests": "14/14 PASS",
+  "effectiveness_measured": false,
+  "auto_patch": false,
+  "authority": "NONE_FROM_ADAPTER",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY"
+}

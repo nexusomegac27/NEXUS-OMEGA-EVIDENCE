@@ -1,0 +1,416 @@
+{
+  "schema": "NEXUS_OMEGA_AXIOM_CP73_DUAL_RETURN_OBSERVATION_V1",
+  "claim": "C1_DESCRIPTIVE_ONLY",
+  "parent": "3133c2e33d9c84546a8ef7c435a94530c1c70006",
+  "scope": "Independent archive and cross-receipt comparison; producer runtime, source, APK and build receipts are not independently replayed or available as raw bytes",
+  "archive_observations": {
+    "mistral_upload": {
+      "bytes": 29935,
+      "sha256": "bed627d70a2b1a48d21b2f565b667522680aa75179d7cbcda10677ff0f18ab54"
+    },
+    "mistral_inner": {
+      "bytes": 13178,
+      "sha256": "7217f6fe1643ad8edc6ed1cd7105a7f56cccf0e1ad3b0056f2ff0b196f576296"
+    },
+    "mistral_stack": {
+      "bytes": 14812,
+      "sha256": "5c22bee97bd0338877ec68641054cf0bc59a76461fedb41406e8fe05c5c55882"
+    },
+    "cursor": {
+      "bytes": 14526,
+      "sha256": "05967a6c80e00f1b0d9ab3480098cab09091f7bb13f34c407cbe819dfc87463b"
+    },
+    "CRC": "PASS_ALL",
+    "mistral_sha_rows": {
+      "inner": 6,
+      "stack": 3
+    },
+    "mistral_manifest_members": 5,
+    "cursor_sha_rows": 7,
+    "cursor_manifest_members": 6,
+    "cursor_detached_sidecar": "MATCH",
+    "nested_inner_byte_equality": true,
+    "producer_verifier_receipts": {
+      "inner": 32,
+      "outer": 40
+    },
+    "privacy": "RAW_MISTRAL_RETURN_PRIVATE_LOCATORS_AND_PROCESS_METADATA_PRESENT_DO_NOT_PUBLISH"
+  },
+  "mistral": {
+    "state": "TERMINAL_BLOCKED_RESOURCE_NOT_READY",
+    "selected_hypothesis": "FUSED_RESERVATION_ADMISSION_FIXED_COST_NOT_CAUSAL_PROOF",
+    "mechanism_report": {
+      "bytes": 3162,
+      "sha256": "6d6942b88ff1cc971b586986c9d73355f0820a8b1afc02eff00d66a39956dbad"
+    },
+    "intervention_preregistration": {
+      "bytes": 3503,
+      "sha256": "8a2b7753f3a9eb41da3a2a2fd1fc8db72947705d0767ee939864511d14bf39ee"
+    },
+    "matched_preregistration": {
+      "bytes": 4547,
+      "sha256": "baf1be24990df68801d7762dcdbf125cb6562e8598f8c2944706451ac5f64a19"
+    },
+    "focused_B": {
+      "tests": 58,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "full_B": {
+      "tests": 803,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 1
+    },
+    "full_B_failure": {
+      "class": "com.nexusomega.maps.sensor.ScientificImuR42R2FalsificationTest",
+      "test": "n42_r2_02_PASSED_AFTER_firstDispositionImmutable",
+      "kind": "failure",
+      "message": "java.lang.IllegalStateException: DISPOSITION_IDENTITY_CONFLICT"
+    },
+    "baseline_failure_same": "PRODUCER_REPORTED_NOT_INDEPENDENTLY_REPLAYED",
+    "controls": {
+      "A": {
+        "tests": 3,
+        "failures": 3,
+        "scope": "source_contract"
+      },
+      "split": {
+        "tests": 11,
+        "failures": 1,
+        "scope": "source_contract failure"
+      },
+      "boundary": {
+        "tests": 11,
+        "failures": 3,
+        "scope": "2 host runtime subset and 1 source contract"
+      }
+    },
+    "lab": {
+      "state": "NOT_READY",
+      "owned_identity": "GET_STATE_FAILED",
+      "owned_present": false,
+      "foreign_present": true,
+      "valid_cpu_samples": 0,
+      "cpu_mean_pct": null,
+      "cpu_max_pct": null,
+      "minimum_reported_available_physical_mb": 7211.7,
+      "minimum_disk_free_gb": 51.578,
+      "causality": "NOT_ESTABLISHED"
+    },
+    "device_gates": {
+      "focused_preflight": "NOT_RUN",
+      "matched_120_pair": "NOT_RUN",
+      "G600": "NOT_RUN",
+      "P3_720000": "NOT_RUN",
+      "P4_API33": "NOT_RUN",
+      "G3600": "NOT_RUN"
+    },
+    "actual_wall_ms": null,
+    "actual_tokens": null,
+    "five_lanes": {
+      "GEEP": {
+        "disposition": "SHADOW_QUARANTINE_PRESERVED",
+        "result": "NOT_RUN"
+      },
+      "ANAGNORISIS": {
+        "disposition": "SHADOW_NO_PROMOTION",
+        "result": "NOT_RUN"
+      },
+      "KAIROS": {
+        "disposition": "SHADOW_APPEND_ONLY",
+        "result": "NOT_RUN"
+      },
+      "GNOMON": {
+        "disposition": "AXIOM_INDEPENDENT_NO_SELF_SCORE_NO_GOLD",
+        "result": "NOT_RUN"
+      },
+      "BTRF": {
+        "disposition": "SHADOW_REPAIR_ENGINEERING_VERSIONED_NO_APP_DEPENDENCY",
+        "result": "INCONCLUSIVE_NOT_RUN"
+      }
+    }
+  },
+  "cursor": {
+    "state": "PASS_WITH_MATERIAL_CAVEATS_C1_CHECKPOINT_INTAKE_ACK_ISOLATED_INTEGRATION_PREP",
+    "history_manifest_docs_receiver_verified": 80,
+    "prior_index_rows": 65,
+    "prior_prefix_rows": 64,
+    "evidence_clone_pin": "3133c2e33d9c84546a8ef7c435a94530c1c70006",
+    "source_git_commit": "3396899db57e64eb9719dfc86c1faf34c3093703",
+    "source_git_tree": "41a3e428eabe461c392d8a6e6b2bbbbcac6f73db",
+    "source_object_in_evidence_clone": false,
+    "source_object_in_PFV": false,
+    "PFV_HEAD": "c88690f9852a667f76a7729e4477c347d5b974c9",
+    "PFV_version_code_reported": 25,
+    "PFV_dirty_reported": true,
+    "patch_apply": "NOT_RUN",
+    "build": "NOT_RUN",
+    "historical_missing_count": 9,
+    "source_object_missing": true,
+    "latest_actual_cursor_ack": "CP73"
+  },
+  "gates": {
+    "ordered_names_hash": "72bb6e8a0c6a77e8335b327e90d97f8989eb87922d48200de91e8a20cf7a88c6",
+    "history": "CP72_CORRECTED_A",
+    "historical_counts": {
+      "PASS": 7,
+      "FAIL": 17,
+      "NOT_RUN": 2
+    },
+    "cp73_counts": {
+      "NOT_RUN": 26
+    },
+    "rows": [
+      {
+        "name": "tar_members_match_extracted",
+        "order": 1,
+        "status": "PASS",
+        "cp73_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "independent_pull_matches_tar",
+        "order": 2,
+        "status": "PASS",
+        "cp73_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "sqlite_integrity_check",
+        "order": 3,
+        "status": "PASS",
+        "cp73_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "session_selected_and_sealed_clean",
+        "order": 4,
+        "status": "FAIL",
+        "cp73_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "sample_journal_counts",
+        "order": 5,
+        "status": "PASS",
+        "cp73_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "sample_journal_field_identity",
+        "order": 6,
+        "status": "PASS",
+        "cp73_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "accepted_disposition_identity",
+        "order": 7,
+        "status": "FAIL",
+        "cp73_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "no_pending_or_unresolved",
+        "order": 8,
+        "status": "FAIL",
+        "cp73_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "disposition_conservation",
+        "order": 9,
+        "status": "FAIL",
+        "cp73_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "explicit_rejection_durable",
+        "order": 10,
+        "status": "FAIL",
+        "cp73_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "publication_receipt",
+        "order": 11,
+        "status": "FAIL",
+        "cp73_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "target_segment_and_envelope_present",
+        "order": 12,
+        "status": "FAIL",
+        "cp73_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "segment_sample_identity",
+        "order": 13,
+        "status": "FAIL",
+        "cp73_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "segment_boundaries_and_counts",
+        "order": 14,
+        "status": "FAIL",
+        "cp73_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "independent_event_time_gap_le_50ms",
+        "order": 15,
+        "status": "PASS",
+        "cp73_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "envelope_structure_and_file_identity",
+        "order": 16,
+        "status": "FAIL",
+        "cp73_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "envelope_raw_record_hash_identity",
+        "order": 17,
+        "status": "FAIL",
+        "cp73_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "publication_package_and_local_seal",
+        "order": 18,
+        "status": "FAIL",
+        "cp73_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "publication_package_segment_coverage",
+        "order": 19,
+        "status": "FAIL",
+        "cp73_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "monotonic_deadline_to_seal_ok_le_120000ms",
+        "order": 20,
+        "status": "NOT_RUN",
+        "cp73_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "prefs_terminal_state",
+        "order": 21,
+        "status": "FAIL",
+        "cp73_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "native_metrics_and_conservation",
+        "order": 22,
+        "status": "FAIL",
+        "cp73_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "rotation_staging_finalized",
+        "order": 23,
+        "status": "FAIL",
+        "cp73_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "instrumentation_junit_pass",
+        "order": 24,
+        "status": "FAIL",
+        "cp73_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "device_process_terminated_after_test",
+        "order": 25,
+        "status": "PASS",
+        "cp73_execution_status": "NOT_RUN"
+      },
+      {
+        "name": "no_post_seal_target_write_events",
+        "order": 26,
+        "status": "NOT_RUN",
+        "cp73_execution_status": "NOT_RUN"
+      }
+    ],
+    "gate_rows_receipt": {
+      "bytes": 38710,
+      "sha256": "eed1a81f7985a19591e142494ab0f07d210dcf4c81706ae1a84b80b7caf62c33"
+    }
+  },
+  "private_custody": {
+    "transfer_status": "NOT_OBSERVED",
+    "source_capsule": {
+      "bytes": 11976,
+      "sha256": "a452bfc850aa13c6e28501f43fece32fc0a32982f271e16c9351eaed62e6f9d7"
+    },
+    "patch": {
+      "bytes": 55408,
+      "sha256": "e9b57d4973e4508d198f395d3004f22d6c2dabe1997dc31bf59e94a62e43fd7f"
+    },
+    "A_app_src": {
+      "files": 354,
+      "tree_sha256": "24a5561b362fb66ab188f0693b6a8aba0df79da709a153ba5a3fdd0c24613bd7"
+    },
+    "B_app_src": {
+      "files": 359,
+      "tree_sha256": "35017196de03c8712571fa03661bb5a7a9680090187f20a0b9b125c3d81c09ec"
+    },
+    "reported_applycheck": {
+      "git_apply_exit": 0,
+      "files": 359,
+      "postimage_mismatches": 0,
+      "scope": "app/src only"
+    },
+    "current_app_test_identities": {
+      "A_CP72_CORRECTED_BASELINE": {
+        "app": {
+          "bytes": 23753316,
+          "sha256": "b08e045719299e2e708ae946ab7250f08bd09ca8aaeeefd9ff520d286c594cbe"
+        },
+        "matched_pair_test_apk": {
+          "bytes": 603529,
+          "sha256": "f4b9c87ffac436cc4ad87c356bd1839f7b245e5ecf51bb2df037e0438b302e53"
+        }
+      },
+      "B_CP73_FUSED_TRANSACTION": {
+        "app": {
+          "bytes": 23769700,
+          "sha256": "8148c8db5f6aaa26769336c36658b0e50a5e40ad76a2c40912eea386a136e5bd"
+        },
+        "focused_preflight_test_apk": {
+          "bytes": 604645,
+          "sha256": "9974b565061eb511e86d36a5bba4e649a9a4810018ebd78788ae1166c0001fe9"
+        },
+        "matched_pair_test_apk": {
+          "bytes": 603529,
+          "sha256": "f4b9c87ffac436cc4ad87c356bd1839f7b245e5ecf51bb2df037e0438b302e53"
+        }
+      }
+    },
+    "prior_missing_artifacts": {
+      "CP62_CUMULATIVE_PATCH": {
+        "bytes": 98856,
+        "sha256": "30f791f0f0bbde778de5efcdc331330c2cf771a1d056420348888c987033b255"
+      },
+      "CP66_DIAGNOSTIC_PATCH": {
+        "bytes": 173552,
+        "sha256": "394e90aaa89a7344cdae04dfffbeb200cbdd8890ac775704dd2a22c58e9f3182"
+      },
+      "CP71_ATOMIC_WRITER_SOURCE_MANIFEST": {
+        "sha256": "985727482bcb13aedfe44d25b25abced7a984a16f0b589b3260f0ca3bb83fe37"
+      },
+      "CP72_B_HOST_PATCH": {
+        "bytes": 35296,
+        "sha256": "993375da3b9236b5b6e395a181238c29a45ab5030b94cc65b8cc36ee4c84438b",
+        "scope": "HOST_ONLY_DO_NOT_COMBINE"
+      },
+      "VC63_APP_APK": {
+        "sha256_prefix": "d446584e"
+      },
+      "VC63_TEST_APK": {
+        "sha256_prefix": "cf4cfdc0"
+      },
+      "CP72_B_APP_APK": {
+        "sha256_prefix": "b6f81607",
+        "scope": "HOST_ONLY_DO_NOT_COMBINE"
+      }
+    }
+  },
+  "locks": {
+    "physical_release": false,
+    "live_app": false,
+    "claim_promotion": false,
+    "calibration_adopt": false,
+    "bodytwin_validated": false,
+    "R53_11": "OPEN",
+    "G3600": "PRESERVED_HISTORICAL_FAIL_23_OF_26"
+  }
+}

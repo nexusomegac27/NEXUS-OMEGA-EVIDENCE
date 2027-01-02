@@ -1,0 +1,37 @@
+name: GEEP experience refresh (C1 research only)
+on:
+  push:
+    branches:
+      - axiom/r19-g5-g8-continuation-20261221
+    paths:
+      - 'research/r19/r19-mistral-data-integrity-physical-loop-20261221/experiments/geep_bece_v04_shadow/experience_compass_r1/**'
+      - '.github/workflows/nexus-geep-experience-refresh.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      GEEP_DIR: research/r19/r19-mistral-data-integrity-physical-loop-20261221/experiments/geep_bece_v04_shadow/experience_compass_r1
+      PREVIOUS_COMMIT: ${{ github.event.before }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the prior published ledger and replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$PREVIOUS_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          git cat-file -e "$PREVIOUS_COMMIT^{commit}"
+          git merge-base --is-ancestor "$PREVIOUS_COMMIT" HEAD
+          old="$(mktemp)"
+          trap 'rm -f "$old"' EXIT
+          if git cat-file -e "$PREVIOUS_COMMIT:$GEEP_DIR/EXPERIENCE.jsonl" 2>/dev/null; then
+            git show "$PREVIOUS_COMMIT:$GEEP_DIR/EXPERIENCE.jsonl" > "$old"
+          fi
+          cd "$GEEP_DIR"
+          python3 -m unittest -v
+          python3 refresh.py EXPERIENCE.jsonl --previous "$old"

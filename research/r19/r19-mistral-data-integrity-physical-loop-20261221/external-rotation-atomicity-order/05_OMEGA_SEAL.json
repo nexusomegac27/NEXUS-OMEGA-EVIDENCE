@@ -1,0 +1,14 @@
+{
+  "schema": "nexus.omega.seal.v1",
+  "object": "NEXUS_OMEGA_AXIOM_R19_R4_ROTATION_ATOMICITY_EXTERNAL_ORDER_SEAL_20261221_R0",
+  "state": "SEALED_FOR_EXTERNAL_EXECUTION",
+  "date": "2026-12-21",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "primary_provider": "MISTRAL_VIBE",
+  "abacus_assignment": "NONE",
+  "payload_files": 4,
+  "sha256sums_sha256": "2a2fd3a9895b178294d271ba486ed421afedbab6f7b13b818ff19cbf7be28b7a",
+  "github_pr": 547,
+  "github_branch": "axiom/r19-g5-g8-continuation-20261221",
+  "next": "MISTRAL_R19_ROTATION_ATOMICITY_REPAIR_AND_FIXED_BUTTON_PROTOCOL"
+}

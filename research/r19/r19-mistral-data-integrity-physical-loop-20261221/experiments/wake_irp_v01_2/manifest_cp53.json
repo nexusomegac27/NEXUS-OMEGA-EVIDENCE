@@ -1,0 +1,53 @@
+{
+  "schema": "nexus.wake.irp.v0.1",
+  "project": "NEXUS_OMEGA",
+  "checkpoint": "CP53/R7.3",
+  "parent": "4ee94cd5542e1f404acdccc78fb9149f0f73c112",
+  "claim": "C1_DESCRIPTIVE_ONLY",
+  "refs": {
+    "charter": {
+      "path": "memory/AXIOM_IDENTITY_CONTINUITY_CHARTER_V1_20261225.md",
+      "sha256": "fad3b6d3d2e23cc08ccdc3b368dc3b3bb07b60bdcd8505626b8a47aa9171aa9d",
+      "bytes": 4085
+    },
+    "order": {
+      "path": "checkpoints/53_NEXUS_OMEGA_AXIOM_R52_20_2_R7_3_THREE_NODE_CAUSAL_REPAIR_ORDER_20261226_R0.md",
+      "sha256": "835196efae0a4a811bd39bb420240d965b88f7f2d13d4780d6e9dd874c2c33e5",
+      "bytes": 12347
+    },
+    "adjudication": {
+      "path": "checkpoints/CP53_ADJUDICATION.md",
+      "sha256": "a04519b1c31f80721505f3e1d9629befa38911fa706d6ed1853c8c40a1169cae",
+      "bytes": 5530
+    },
+    "index": {
+      "path": "memory/ARTIFACT_INDEX_R52_20_2_R3_V0.jsonl",
+      "sha256": "ac1561697a50668d71f6861a094af188667b1fe673a3ea8e97b328006f1303c7",
+      "bytes": 63181
+    }
+  },
+  "roles": {
+    "AXIOM": "Independent adjudication and scope.",
+    "MISTRAL": "Same scientific mission; single isolated execution lease.",
+    "TRAE": "Same scientific mission; local read and private proposal only.",
+    "ABACUS": "Same scientific mission; local read and private proposal only.",
+    "CURSOR": "Final integration and physical activation; separate authorization.",
+    "GLM": "Subordinate chrono research; no app control."
+  },
+  "status": {
+    "R7": "PARTIAL_CONTINUE",
+    "final_VC61_G600": "PASS_C1_EMULATOR",
+    "G3600": "HISTORICAL_FAIL_NEW_NOT_RUN",
+    "physical": "NOT_AUTHORIZED",
+    "live_app": "UNTOUCHED",
+    "bodytwin_validated": "NO",
+    "calibration_adopt": "FALSE",
+    "R53_start": "NO",
+    "GEEP_IRP": "SHADOW_ONLY"
+  },
+  "lessons": [
+    "CP52 grouped removed observed queue saturation only; both grouped and matched VC61 fail STOP/drain.",
+    "Observer misses non-ACTIVE/STOP due to predicate; capture first anomaly independently of rolling tail.",
+    "One common order; named MISTRAL TRAE ABACUS with independent proposals and one execution lease."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "nexus.omega.agent_contract.r19_g5_g8_continuation.v1",
+  "object": "NEXUS_OMEGA_AXIOM_R19_G5_G8_CONTINUATION_CONTRACT_20261221_R0",
+  "state": "START_AUTHORIZED_CONTINUE_EXISTING_R19",
+  "provider": "MISTRAL_VIBE",
+  "roles": ["EXTERNAL_RESEARCHER", "TEMPORARY_PROGRAMMER", "DEVICE_EXPERIMENT_EXECUTOR"],
+  "abacus_assignment": "NONE",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "github_parent": "f08030ecb3cd20e00e171c59ec92a3325b01a469",
+  "implementation_branch": "expert/r19-mistral-g5-g8-continuation-20261221",
+  "draft_pr_required": true,
+  "direct_main_write": false,
+  "self_merge": false,
+  "continuous_authority": {
+    "isolated_source_changes": true,
+    "build_and_test": true,
+    "adb_install_replace_pixel_and_oppo": true,
+    "g5_g6_device_runs": true,
+    "authorized_process_abort_run_card": true,
+    "read_only_evidence_pull_and_replay": true,
+    "sanitized_draft_pr": true,
+    "additional_chat_approval_per_reversible_step": false
+  },
+  "hard_prohibitions": [
+    "data deletion",
+    "factory reset",
+    "root or bootloader change",
+    "force push",
+    "direct main write",
+    "self merge",
+    "public raw sensor/device evidence",
+    "second physical sensor capture owner",
+    "claim promotion",
+    "calibration adoption",
+    "Bodytwin validation claim"
+  ],
+  "sequence": [
+    "C1_PIXEL_CYCLE3_READONLY_CLOSEOUT",
+    "C2_CALLBACK_DISPOSITION_CONSERVATION",
+    "C3_NEGATIVE_ZERO_CONTRACT",
+    "C4_PIXEL_FULL_G5",
+    "C5_OPPO_FULL_G5",
+    "C6_DUAL_DEVICE_T01_T06",
+    "C7_OPERATOR_PHYSICAL_B1_B6",
+    "C8_CALIBRATION_RESEARCH_NO_ADOPTION",
+    "SANITIZED_GITHUB_DRAFT_PR",
+    "SEALED_R19_RETURN_00_24"
+  ],
+  "operator_live_interaction_required_only_for": [
+    "B1-B6 physical body movement",
+    "destructive or out-of-scope action",
+    "new scientific scope beyond R19"
+  ],
+  "terminal_next": "AXIOM_INDEPENDENT_R19_FINAL_ADJUDICATION"
+}

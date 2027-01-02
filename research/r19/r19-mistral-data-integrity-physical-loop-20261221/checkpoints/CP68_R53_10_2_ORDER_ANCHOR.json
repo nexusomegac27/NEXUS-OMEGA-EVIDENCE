@@ -1,0 +1,315 @@
+{
+  "schema": "nexus.order.anchor.v1",
+  "id": "R53:CP68:R53_10_2_ORDER",
+  "revision": 0,
+  "project": "NEXUS_OMEGA",
+  "lineage": {
+    "evidence_parent_commit": "e81aa6b60ce6c3f16b160a86e9de6138105d2262",
+    "parent_anchor_ids": [
+      "R53:CP67:R53_10_return_adjudication_G30_pass_P2_open"
+    ],
+    "direct_git_parent": "RECORDED_AT_PUBLICATION_NOT_SELF_REFERENTIAL"
+  },
+  "declared_date_local": "2026-12-30",
+  "clock_quality": "DECLARED_NOT_ATTESTED",
+  "roles": {
+    "operator": "Alexander",
+    "coordinator": "AXIOM",
+    "primary": "MISTRAL",
+    "integrator": "CURSOR"
+  },
+  "goal": "Adjudicate exact CP47 post-seal contract and CP67 count/time-domain discrepancies; close P2, then genuine 720k P3 and conditional P4 candidate qualification.",
+  "scope": "Existing approved zero-additional-cost private isolated development and actual Android diagnostics; targeted source/test authority, no unowned intervention or physical/live/production.",
+  "authority": {
+    "physical": false,
+    "live_app": false,
+    "release": false,
+    "merge": false,
+    "source_push": false,
+    "claim_promotion": false,
+    "calibration_adopt": false,
+    "local_isolated_engineering": true,
+    "emulator_gate_conditional": true,
+    "private_workload_after_access_and_zero_overage_verified": true,
+    "operator_key_or_gold_access": false,
+    "purchase_or_unapproved_paid_compute": false,
+    "existing_local_lab_conditional": true,
+    "independent_host_reproduction_not_waived": true
+  },
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "refs": {
+    "order": {
+      "path": "checkpoints/68_NEXUS_OMEGA_AXIOM_R53_10_2_MISTRAL_CP47_P2_P3_CLOSURE_ORDER_20261230_R0.md",
+      "bytes": 18922,
+      "sha256": "67196cebb93e0a02cc5bdd12eec6fe5b9fe990574e17b6fd783c962e45be5ade"
+    },
+    "adjudication": {
+      "path": "checkpoints/CP67_R53_10_RETURN_ADJUDICATION_20261230_R0.md",
+      "bytes": 6197,
+      "sha256": "d1893da3e162fc84a88e364882e471fcbb43bcc889df656421b6e17eb603814d"
+    },
+    "contract": {
+      "path": "experiments/learning/R53_SUBRESEARCH_ORDER_ANCHOR_CONTRACT.json",
+      "bytes": 3990,
+      "sha256": "f80e789d62b5bceec63574844d3fbb4af1ec6eacd426b632dee8ff8498d49902"
+    },
+    "validator": {
+      "path": "experiments/learning/validate_order_anchor.py",
+      "bytes": 3456,
+      "sha256": "f8f2ba705630b62402a8855f16cc96f6467560f6b2e1b2a42ac41e7581e001fd"
+    },
+    "prior_learning": {
+      "path": "experiments/learning/R53_LEARNING_CONTRACT.json",
+      "bytes": 4844,
+      "sha256": "1a18dfc556156612733ad1aec0a1aaa6769206c04d1dae623389a6644434e6f4"
+    }
+  },
+  "input_artifacts": [
+    {
+      "id": "CP62_R53_5_SANITIZED_TERMINAL_RETURN",
+      "bytes": 36725,
+      "sha256": "0a5c198942729d6f9f5fc2ea93f98971b12017502c035d6f567ce6123374c7cd"
+    },
+    {
+      "id": "CP62_PRIVATE_EVIDENCE_CAPSULE_R1",
+      "bytes": 256860,
+      "sha256": "9a08e3762767467484d82c9b36d0eb35b230d1543a6ba77e2fb066e454d0b15e"
+    },
+    {
+      "id": "CP62_CANDIDATE_PATCH",
+      "bytes": 98856,
+      "sha256": "30f791f0f0bbde778de5efcdc331330c2cf771a1d056420348888c987033b255"
+    },
+    {
+      "id": "CP64_R53_7_SANITIZED_TERMINAL_RETURN",
+      "bytes": 43496,
+      "sha256": "2ddfbcce5d08506169853b7d652fd296d5af7d55e5e93c032648223a31e9d14c"
+    },
+    {
+      "id": "CP65_R53_8_SANITIZED_TERMINAL_RETURN",
+      "bytes": 27214,
+      "sha256": "1817385b12c0b7e5750e2065f754d25ba2294d9c4dff4d82c525593cb0117bf6"
+    },
+    {
+      "id": "ABACUS_CP65_HISTORICAL_PRIVATE_PARTIAL",
+      "bytes": 177472,
+      "sha256": "53cad924bc3b1171c081835f524984d51d41e263479e6f2fffe07a1a9fdb4dee"
+    },
+    {
+      "id": "CP65_DIAGNOSTIC_CUMULATIVE_PATCH",
+      "bytes": 98665,
+      "sha256": "e632ffecc9d883b41cc3a0ec6638a24e6343255294341ba54a61139b7f54de56"
+    },
+    {
+      "id": "CP66_R53_9_SANITIZED_TERMINAL_RETURN",
+      "bytes": 29291,
+      "sha256": "5ddc1657a3f623153ea4a17b25713a5e7f661e76a158f9af73b8a7c98a203861"
+    },
+    {
+      "id": "CP66_R53_9_AXIOM_ZIP_STACK",
+      "bytes": 31261,
+      "sha256": "dfe7171a01f9a3627565147c9ac14e9eab53a52e28665687bcbdf1c27a1eb7cb"
+    },
+    {
+      "id": "CP66_COMPLETE_CANDIDATE_PATCH",
+      "bytes": 173552,
+      "sha256": "394e90aaa89a7344cdae04dfffbeb200cbdd8890ac775704dd2a22c58e9f3182"
+    },
+    {
+      "id": "CP66_FINAL_DIAGNOSTIC_APP_APK",
+      "bytes": 24116712,
+      "sha256": "f31050783f59f254178cf4cd231fe02d6799e2fa2a6e83089884e7ebec23057a"
+    },
+    {
+      "id": "CP66_FINAL_DIAGNOSTIC_TEST_APK",
+      "bytes": 758239,
+      "sha256": "ec3b27ecd51cf7bfa0418e42008b8f996e7a221969a71b15124939c211d0cad0"
+    },
+    {
+      "id": "CP67_R53_10_SANITIZED_TERMINAL_RETURN",
+      "bytes": 21603,
+      "sha256": "de084318e1aa1ac2d58a6a89f706c593b5335b3c0f0d5664211b6601b6911fd6"
+    },
+    {
+      "id": "CP67_R53_10_AXIOM_ZIP_STACK",
+      "bytes": 23527,
+      "sha256": "d694658c01c989156d2f36a02d73bb8354941c7bfc9a508d2e4b170c91568d54"
+    },
+    {
+      "id": "CP67_CP47_INSTRUMENTATION",
+      "bytes": 6581,
+      "sha256": "499c971b5ea4801395ca6f562f8b9e4ce51d99febb3704275066cee4c4a3eb83"
+    },
+    {
+      "id": "CP67_CP47_LOGCAT",
+      "bytes": 95978,
+      "sha256": "d01d4d2e5bd5594079c8ebda402d114c04544174eadaec0d9143b4968563f411"
+    },
+    {
+      "id": "CP67_G30_RECONCILIATION",
+      "bytes": 21844,
+      "sha256": "2efbd97104a70c7e8bf9b8c2d8471d7b37041a6f1a60399a83f74f381f64aa7e"
+    },
+    {
+      "id": "CP67_G30_DEVICE_STATE",
+      "bytes": 3740160,
+      "sha256": "fbaa7042a1f16a68e22a34d071d3df6b86c3d8682933a1cf912ace7acad261b7"
+    }
+  ],
+  "preconditions": [
+    "Immutable WAKE, anchor and additional refs; exact CP66 base/full patch/app+test and CP67 private receipts; preserve original failure and G30 identity.",
+    "Exact source/API caller evidence and original invariant, actual sealed no-mutation Android control and discriminating mutant; 6016/6015 disposition and event-vs-arrival reconciliation.",
+    "Current bounded resource qualification on existing private approved owned API35 lab; no physical/unowned, paid or public private upload; affected tests only.",
+    "Original P2 coverage closure and actual genuine 720k production route under matched conditions; full native/service/oracle/termination, original 26 named checks, healthy reserve.",
+    "Fresh actual monotone registry prefix/max and exact app/test/signer/ABI before P4; independent host reproduction not waived; final Cursor review separate."
+  ],
+  "oracle": {
+    "gate_limit_ms": 120000,
+    "engineering_reserve_target_ms": 96000,
+    "max_event_gap_ms": 50,
+    "historical_g3600": "FAIL_WITH_EVIDENCE_23_OF_26",
+    "required_gate_checks": 26,
+    "diagnostic_only_not_gate": true,
+    "private_runner_qualification": "CP67_REPORTED_G30_PASS_26_OF_26_WITH_ACCOUNTING_CAVEATS; CP68_CP47_AND_P2_P3_CONDITIONAL",
+    "gnomon": "PUBLIC_RETROSPECTIVE_INDEPENDENT_AXIOM_NO_SCORE_NO_GOLD",
+    "additional_refs": {
+      "experiments/learning/CP64_FOUR_LANE_EXECUTION_MAP.json": {
+        "path": "experiments/learning/CP64_FOUR_LANE_EXECUTION_MAP.json",
+        "bytes": 3271,
+        "sha256": "89e0ffd1527bc96b7f777dd7df87045da84c1280d3e8fb893261ebd839894e38"
+      },
+      "experiments/gnomon/GNOMON_LIVE_REFERENCE_CONTRACT.md": {
+        "path": "experiments/gnomon/GNOMON_LIVE_REFERENCE_CONTRACT.md",
+        "bytes": 9519,
+        "sha256": "a5f78ac287a0faf374f8c3f40c91b54f413e36de7733ce64f94b431577a77dca"
+      },
+      "experiments/gnomon/NEXUS_OMEGA_SECRETS_CUSTODY_LEARNING_V1.json": {
+        "path": "experiments/gnomon/NEXUS_OMEGA_SECRETS_CUSTODY_LEARNING_V1.json",
+        "bytes": 4781,
+        "sha256": "1c66066733f2feb314a4e8e3731b4461f09ee416d9f61280cbb24ecad878b3e5"
+      },
+      "checkpoints/CP63_R53_6_INFRASTRUCTURE_SYNTHETIC_RESULT.json": {
+        "path": "checkpoints/CP63_R53_6_INFRASTRUCTURE_SYNTHETIC_RESULT.json",
+        "bytes": 4187,
+        "sha256": "6199c9faa1ee935fde82a703a97806cc50a9c4bca27c507ae44ec7ff59d5808d"
+      },
+      "checkpoints/CP63_R53_5_ADJUDICATION_AND_INFRASTRUCTURE.md": {
+        "path": "checkpoints/CP63_R53_5_ADJUDICATION_AND_INFRASTRUCTURE.md",
+        "bytes": 6444,
+        "sha256": "7d98815321aaf9bf0a04b6530b180d2402f795d15456fa5adac3841f6eb5820f"
+      },
+      "checkpoints/63_NEXUS_OMEGA_AXIOM_R53_6_INFRASTRUCTURE_ACTIVATION_ORDER_20261228_R0.md": {
+        "path": "checkpoints/63_NEXUS_OMEGA_AXIOM_R53_6_INFRASTRUCTURE_ACTIVATION_ORDER_20261228_R0.md",
+        "bytes": 5090,
+        "sha256": "0cb75dfd9c12ed0fbe9e2617f19b81879b6bf97aefc6bc7d9af0feda621b038d"
+      },
+      "checkpoints/CP60_R53_2_AND_H2_ADJUDICATION.md": {
+        "path": "checkpoints/CP60_R53_2_AND_H2_ADJUDICATION.md",
+        "bytes": 7814,
+        "sha256": "37a23b38a13f6a9e7179ca8fdf2f4ffa4c3cf10f6b4a1b10ccf9770a051a1f2f"
+      },
+      "protocols/AGENT_AUTONOMOUS_LONGRUN_EXECUTION_STANDARD_V1.md": {
+        "path": "protocols/AGENT_AUTONOMOUS_LONGRUN_EXECUTION_STANDARD_V1.md",
+        "bytes": 3688,
+        "sha256": "c30507a9946d51edfab200fbc847bfa73cae93c0a633400a6c351f19d1ddc97c"
+      },
+      "experiments/gnomon/CP62_INDEPENDENT_OBSERVATION.json": {
+        "path": "experiments/gnomon/CP62_INDEPENDENT_OBSERVATION.json",
+        "bytes": 2181,
+        "sha256": "890d2ea849531895b1b42317133f1b7a498b0f20cbb22d76947d52e37480a06b"
+      },
+      "experiments/wake_irp_v01_3/wake.py": {
+        "path": "experiments/wake_irp_v01_3/wake.py",
+        "bytes": 4645,
+        "sha256": "7d1f6ddab2023bf70d4a4148a253ed47ff6f205cf1423de488c4c4cac49eaa78"
+      },
+      "checkpoints/64_NEXUS_OMEGA_AXIOM_R53_7_MISTRAL_RUNTIME_CLOSURE_ORDER_20261229_R0.md": {
+        "path": "checkpoints/64_NEXUS_OMEGA_AXIOM_R53_7_MISTRAL_RUNTIME_CLOSURE_ORDER_20261229_R0.md",
+        "bytes": 17461,
+        "sha256": "4878a4d080660594818452f839d625fff4d6913bd48a4f03fcd8782bc003291e"
+      },
+      "experiments/gnomon/CP65_INDEPENDENT_OBSERVATION.json": {
+        "path": "experiments/gnomon/CP65_INDEPENDENT_OBSERVATION.json",
+        "bytes": 1151,
+        "sha256": "611e9ab32316a2d8bac5a4b80b4b808fe2b448f4278dea00bf35cc4fcefd79d6"
+      },
+      "checkpoints/CP64_R53_7_ORDER_ANCHOR.json": {
+        "path": "checkpoints/CP64_R53_7_ORDER_ANCHOR.json",
+        "bytes": 7650,
+        "sha256": "a6b7080f3da1c7902fc494f2f0d386956e28454ce1b0938594165447f495235e"
+      },
+      "checkpoints/65_NEXUS_OMEGA_AXIOM_R53_8_MISTRAL_LOCAL_LAB_CONTINUATION_ORDER_20261229_R0.md": {
+        "path": "checkpoints/65_NEXUS_OMEGA_AXIOM_R53_8_MISTRAL_LOCAL_LAB_CONTINUATION_ORDER_20261229_R0.md",
+        "bytes": 9337,
+        "sha256": "a814c620a3c413c956d5a14093009636f7cc205b4364c15105321448eb69cc13"
+      },
+      "experiments/gnomon/CP66_INDEPENDENT_OBSERVATION.json": {
+        "path": "experiments/gnomon/CP66_INDEPENDENT_OBSERVATION.json",
+        "bytes": 2385,
+        "sha256": "63a3af2addd23696f0bfb5d798961140aa3b95dae09109034ab31573587fb3e9"
+      },
+      "checkpoints/CP65_R53_8_ORDER_ANCHOR.json": {
+        "path": "checkpoints/CP65_R53_8_ORDER_ANCHOR.json",
+        "bytes": 8939,
+        "sha256": "9caa22187641878a776a3a8cb7d7a32e466cd4b12b731f9deef2807ac32f4b29"
+      },
+      "checkpoints/CP66_R53_9_ORDER_ANCHOR.json": {
+        "path": "checkpoints/CP66_R53_9_ORDER_ANCHOR.json",
+        "bytes": 10300,
+        "sha256": "d63d6ff819881a10cebac890643319dbbf9ac34dfdf7dfbb4a4a158399a6a1fd"
+      },
+      "checkpoints/66_NEXUS_OMEGA_AXIOM_R53_9_MISTRAL_CAUSAL_REPAIR_ORDER_20261229_R0.md": {
+        "path": "checkpoints/66_NEXUS_OMEGA_AXIOM_R53_9_MISTRAL_CAUSAL_REPAIR_ORDER_20261229_R0.md",
+        "bytes": 7848,
+        "sha256": "5c6abd64c69fd2174c74e578992482a3ae55d078ab11bf7e7ca76f6e939b5b33"
+      },
+      "experiments/gnomon/CP67_INDEPENDENT_OBSERVATION.json": {
+        "path": "experiments/gnomon/CP67_INDEPENDENT_OBSERVATION.json",
+        "bytes": 4165,
+        "sha256": "cb2a40fedc3343e7d1dcedaee5a6d542a6f7ee48fb9a92d14f5bd9e713e7b784"
+      },
+      "checkpoints/CP67_R53_10_ORDER_ANCHOR.json": {
+        "path": "checkpoints/CP67_R53_10_ORDER_ANCHOR.json",
+        "bytes": 12059,
+        "sha256": "19662d2a926ac5804a3cd7ec3e4c0927c662cd428b75472eb857c0ab5ededf5e"
+      },
+      "checkpoints/67_NEXUS_OMEGA_AXIOM_R53_10_MISTRAL_RUNTIME_QUALIFICATION_ORDER_20261230_R0.md": {
+        "path": "checkpoints/67_NEXUS_OMEGA_AXIOM_R53_10_MISTRAL_RUNTIME_QUALIFICATION_ORDER_20261230_R0.md",
+        "bytes": 10878,
+        "sha256": "b8f076a2d03ff1c12edef61e2e33ac327af0ea54301845acc994a504dadcbc4b"
+      },
+      "checkpoints/CP67_R53_10_RETURN_ADJUDICATION_20261230_R0.md": {
+        "path": "checkpoints/CP67_R53_10_RETURN_ADJUDICATION_20261230_R0.md",
+        "bytes": 6197,
+        "sha256": "d1893da3e162fc84a88e364882e471fcbb43bcc889df656421b6e17eb603814d"
+      },
+      "experiments/gnomon/CP67_R53_10_RETURN_INDEPENDENT_OBSERVATION.json": {
+        "path": "experiments/gnomon/CP67_R53_10_RETURN_INDEPENDENT_OBSERVATION.json",
+        "bytes": 2548,
+        "sha256": "ba105da466af8348481eaf0a909eae5aab5e437fe3a140bf4eb701e781b91f04"
+      }
+    },
+    "original_26_names_sha256": "72bb6e8a0c6a77e8335b327e90d97f8989eb87922d48200de91e8a20cf7a88c6",
+    "cp47_source_test_conflict": "OPEN_EXACT_TYPED_SEALED_REFUSAL_VS_ASSERT_FALSE; NO_UNSAFE_WRITE_PROVEN",
+    "cp67_g30_reconciliation": "6016_DURABLE_ROWS_VS_6015_NATIVE_CALLBACKS; EVENT_ARRIVAL_CLOCK_METRIC_CLARIFICATION_REQUIRED"
+  },
+  "budget": {
+    "gate_deadline_to_seal_ms": 120000,
+    "alternatives_max": 2,
+    "host_alternatives_max": 2,
+    "full_g3600_runs_max": 1,
+    "long_polling": false,
+    "actual_wall_ms": null,
+    "actual_tokens": null,
+    "subresearch_shared_small_decisions": "2-3",
+    "cp68_affected_g30_only": "REUSE_UNCHANGED_CP67; ONE_PER_MATERIALLY_CHANGED_APP_OR_REQUIRED_ORACLE_REQUALIFICATION",
+    "cp47_targeted_corrections_max": 2
+  },
+  "stop_resume": "Preserve exact partial and all completed phases before cutoff. No unchanged G30/G3600 retry, no redundant confirmation. Continue conditional P2/P3/P4 when prerequisites close. No new physical or production.",
+  "subresearch": {
+    "GEEP": "SHADOW_QUARANTINE_PRESERVED",
+    "ANAGNORISIS": "SHADOW_NO_PROMOTION",
+    "KAIROS": "SHADOW_COUNTERPROBES_OPEN"
+  },
+  "return_contract": "One compact sanitized terminal/partial ZIP+detached sidecar+receipt. All FOUR dispositions including independent GNOMON meta-evaluation as specified in oracle.additional_refs[experiments/learning/CP64_FOUR_LANE_EXECUTION_MAP.json]. No blind gold, no self-score, null for unmeasured, original raw private local locator refs only. No public raw upload, source push or integration."
+}

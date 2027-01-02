@@ -58,3 +58,7 @@ Use `docs/AI_HANDOFF_PROTOCOL.md`. Preserve exact predecessor identity, received
 ## Security
 
 Follow `SECURITY.md`. Never place credentials, tokens, private health data, private conversations, or non-public sensitive material in public repository content.
+
+## R53 final App qualification — scoped Copilot review
+
+For research/r19/r19-mistral-data-integrity-physical-loop-20261221, use the pinned current AXIOM order and CP81_GITHUB_COPILOT_ACTIVATION_CONTRACT.md under experiments/learning. Copilot is an independent bounded review lane, not the physical executor or claim authority. Separate pre-start owner-free evidence from post-start acquisition + fresh session nonce; do not treat a resident PID, synthetic or metadata test, hash-only receipt or late readback as physical qualification. Review 26 original gate identities, actual source/receipt binding, custody and false-positive controls. Avoid unnecessary scans; use the compact source atlas only as locator, not runtime proof. Do not edit canonical evidence rows, keys, source, release, workflows or device state. Return concrete falsifiable findings in review, or draft proposal only; no automatic merge. No private device or health data, raw source, APKs or secrets in this public evidence repository. Continue independent lanes if Copilot unavailable.

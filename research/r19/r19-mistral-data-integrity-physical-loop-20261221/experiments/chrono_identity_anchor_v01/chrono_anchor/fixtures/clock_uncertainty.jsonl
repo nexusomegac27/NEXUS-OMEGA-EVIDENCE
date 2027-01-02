@@ -1,0 +1,15 @@
+{"type": "config", "scenario": "clock_uncertainty", "start_ts": 1700000000000, "end_ts": 1700003600000, "deadline_ts": 1700003000000, "grace_period_ms": 5000, "max_clock_uncertainty_ms": 500, "max_memory_age_ms": 60000, "min_action_budget_ms": 1000, "genesis_key_hex": "6e657875732d67656e657369732d6b65792d30303031"}
+{"type": "op", "op": "init_work_period", "expected_state": "ACTIVE"}
+{"type": "time", "monotonic_ns": 1000000000, "wall_clock_ms": 1700000100000, "uncertainty_ms": 100}
+{"type": "budget_check", "next_action_ms": 100000, "expected_ok": true}
+{"type": "time", "monotonic_ns": 1100000000, "wall_clock_ms": 1700000100000, "uncertainty_ms": 600}
+{"type": "budget_check", "next_action_ms": 100000, "expected_ok": false, "reason": "CLOCK_UNCERTAINTY_EXCEEDS_MAX"}
+{"type": "budget_check", "next_action_ms": -1, "expected_ok": false, "reason": "NEXT_ACTION_MS_INVALID"}
+{"type": "time", "monotonic_ns": 1200000000, "wall_clock_ms": 1700002999700, "uncertainty_ms": 400}
+{"type": "budget_check", "next_action_ms": 0, "expected_ok": false, "reason": "CLOCK_UNCERTAINTY_SWALLOWS_DEADLINE"}
+{"type": "time", "monotonic_ns": 1300000000, "wall_clock_ms": 1700002999700, "uncertainty_ms": 100}
+{"type": "budget_check", "next_action_ms": 301, "expected_ok": false, "reason": "INSUFFICIENT_TIME_TO_DEADLINE"}
+{"type": "budget_check", "next_action_ms": 300, "expected_ok": true}
+{"type": "time", "monotonic_ns": 1400000000, "wall_clock_ms": 1700000100000, "uncertainty_ms": 0}
+{"type": "budget_check", "next_action_ms": 2900001, "expected_ok": false, "reason": "INSUFFICIENT_TIME_TO_DEADLINE", "note": "deadline guard fires first because deadline_ts <= end_ts (invariant); the PERIOD_END branch is unreachable defense-in-depth"}
+{"type": "budget_check", "next_action_ms": 2900000, "expected_ok": true}

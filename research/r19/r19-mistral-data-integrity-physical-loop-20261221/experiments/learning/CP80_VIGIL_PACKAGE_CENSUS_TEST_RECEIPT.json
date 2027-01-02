@@ -1,0 +1,28 @@
+{
+  "fixture": "CP79_REPORT_NOT_LIVE",
+  "tests_passed": 8,
+  "tests": [
+    "reported_fixture_partial",
+    "same_package_user_twice",
+    "two_capture_owners",
+    "test_owner",
+    "two_active_roles",
+    "archive_without_restore",
+    "qualification_invented",
+    "missing_apk_hash"
+  ],
+  "scope": "SYNTHETIC_NEGATIVE_CONTROLS_NOT_DEVICE_PROOF",
+  "fixture_result": {
+    "state": "PARTIAL",
+    "errors": [],
+    "gaps": [
+      "ARCHIVE_NOT_RESTORE_READY",
+      "LIVE_IDENTITY_INCOMPLETE",
+      "NOT_LIVE_OBSERVED",
+      "OWNER_UNKNOWN"
+    ],
+    "reported_packages": 4,
+    "uninstall_authority": false,
+    "physical_qualification": false
+  }
+}

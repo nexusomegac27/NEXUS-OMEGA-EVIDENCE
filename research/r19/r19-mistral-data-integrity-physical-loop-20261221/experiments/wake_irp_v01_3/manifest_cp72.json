@@ -1,0 +1,74 @@
+{
+  "schema": "nexus.wake.irp.v0.1",
+  "project": "NEXUS_OMEGA",
+  "checkpoint": "CP72/R53.10.6",
+  "parent": "25ad6b95bf2e1afdfc3a46fb6fd16639d3e110cd",
+  "claim": "C1_DESCRIPTIVE_ONLY",
+  "refs": {
+    "charter": {
+      "path": "memory/AXIOM_IDENTITY_CONTINUITY_CHARTER_V1_20261225.md",
+      "bytes": 4085,
+      "sha256": "fad3b6d3d2e23cc08ccdc3b368dc3b3bb07b60bdcd8505626b8a47aa9171aa9d"
+    },
+    "order": {
+      "path": "checkpoints/72_NEXUS_OMEGA_AXIOM_R53_10_6_OFFLOAD_ORDER.md",
+      "bytes": 6568,
+      "sha256": "9e4c06d923a1a517ae7891c420315672ac6080f75ec8c49f580b5fa580fd2c0a"
+    },
+    "adjudication": {
+      "path": "checkpoints/CP71_R53_10_5_ADJUDICATION.md",
+      "bytes": 2431,
+      "sha256": "4f4cd71db1259d14fc161a6e5eb5d4ad74e38347d8282cf44d806bfeb13e9706"
+    },
+    "index": {
+      "path": "memory/ARTIFACT_INDEX_R52_20_2_R3_V0.jsonl",
+      "bytes": 105077,
+      "sha256": "826617648d00656ba670d408a426d7b03c728b122282a15c962e9d181e374c95"
+    }
+  },
+  "roles": {
+    "AXIOM": "Independent adjudication and synthesis; evaluator accountable.",
+    "MISTRAL": "Primary causal writer/commit repair, conditional P2/P3/P4. No physical or production.",
+    "CURSOR": "Final integration and physical activation separate; operator-owned production custody.",
+    "TRAE": "Proposed GEEP independent shadow lead; no app writes.",
+    "ABACUS": "Independent review if assigned by operator; no app writes, no official scoring.",
+    "GLM": "Proposed GNOMON prototype lead, no official scoring or GOLD; no app writes.",
+    "QWEN": "Proposed ANAGNORISIS independent shadow lead; no app writes.",
+    "MANUS": "Proposed KAIROS independent shadow lead; no app writes."
+  },
+  "status": {
+    "R52_2_1-20": "CLOSED_RESEARCH_INTERVAL_WITH_CARRYOVER",
+    "R53": "OPEN_RESEARCH_ISOLATED_ENGINEERING",
+    "VC63_G3600": "FAIL_WITH_EVIDENCE_23_OF_26",
+    "current_gates": "CP71_SHORT_ONLY_G3600_HISTORICAL_FAIL",
+    "candidate_next": "EXPECTED_VC64_VERIFY_ACTUAL_MAX_FIRST",
+    "physical": "NOT_AUTHORIZED",
+    "live_app": "UNTOUCHED",
+    "bodytwin_validated": "NO",
+    "calibration_adopt": "FALSE",
+    "CP63_public_runner": "PASS_SYNTHETIC_API35_KVM_31S_BOOT_30S_LIVENESS",
+    "CP63_private_workload": "NOT_ESTABLISHED",
+    "NEXUS_OMEGA_SECRETS": "SYNTHETIC_RESTORE_PASS_PRODUCTION_AND_PROVIDER_OUTAGE_NOT_RUN",
+    "GEEP": "SHADOW_QUARANTINE_PRESERVED",
+    "ANAGNORISIS": "SHADOW_NO_PROMOTION",
+    "KAIROS": "SHADOW_APPEND_ONLY_COUNTERPROBES_OPEN",
+    "GNOMON": "R1_121_TESTS_4_ORIGINAL_PROBES_PASS_4_NEW_COUNTEREXAMPLES_SHADOW_NO_SCORE",
+    "CP54": "OPEN_PRESERVED",
+    "CP64_partial": "ACCEPTED_HOST_AUTHORITY_GAP_NO_RUNTIME",
+    "CP65_local_lab": "G30_FAIL_TWICE_NO_QUALIFICATION",
+    "independent_host_replication": "NOT_RUN",
+    "CP66": "TARGETED_B1_B2_PASS_G30_NOT_RUN_RESOURCE_HOLD",
+    "CP67": "REPORTED_G30_PASS_CP47_3_OF_4_FULL_P2_OPEN_P3_P4_NOT_RUN",
+    "CP68": "PARTIAL_WITH_MATERIAL_PROGRESS_P2_SCOPED_P3_NOT_RUN",
+    "CP69": "ADJUDICATED_SHORT_B_FAIL_A_DIAGNOSTIC_P3_P4_NOT_RUN",
+    "BTRF": "V0_1_1_REPORTED_NEGATIVE_CONTROLS_MET_MATCHED_NOT_RUN",
+    "CP70": "ADJUDICATED_H6_DESCRIPTIVE_EARLY_ABORT_SEALED_NOT_DURATION_PASS_P3_P4_NOT_RUN",
+    "CP71": "ACCEPT_SHORT_ATOMIC_ONLY_NO_LATENCY_GAIN_ESTABLISHED",
+    "CP72": "OFFLOAD_G120_CONDITIONAL_LADDER"
+  },
+  "lessons": [
+    "Count rows alongside jobs",
+    "G30 ends before 31.026 s",
+    "Wall terminal time cannot replace monotonic seal timing"
+  ]
+}

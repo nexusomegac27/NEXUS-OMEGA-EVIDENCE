@@ -1,0 +1,19 @@
+{
+  "episode": "CP50-R7-workflow",
+  "workload": "exact-VC61-G600-plus-custom-harness-diagnostics",
+  "oracle": "CP50-pinned-order-and-independent-CP51-review",
+  "environment": "CP50-API35-emulator-workflow",
+  "variant": "CP50-existing-workflow",
+  "evidence_ref": "CP50 sanitized return SHA256 6584101eaec7a832af1eec5f4d855391e75a89b2e4dbde94264db992aefc6f7a",
+  "mode": "RETROSPECTIVE",
+  "quality": {
+    "mandatory_constraints": "UNKNOWN",
+    "artifact_identity": "UNKNOWN",
+    "oracle_validity": "FAIL",
+    "result_accuracy": "PASS",
+    "evidence_complete": "UNKNOWN",
+    "scope_compliance": "UNKNOWN"
+  },
+  "cost": {"wall_ms": null, "active_ms": null, "tool_calls": null, "tokens": null},
+  "counts": {"attempts": 3, "valid_attempts": 1, "invalid_attempts": 2, "aborted_attempts": 0, "avoidable_repetitions": null}
+}

@@ -1,0 +1,445 @@
+{
+  "schema": "nexus.order.anchor.v1",
+  "id": "R53:CP75:R53_11_2_ORDER",
+  "revision": 0,
+  "project": "NEXUS_OMEGA",
+  "lineage": {
+    "evidence_parent_commit": "eb534f20a02479da2f189ffc9d215f3084c3f3a7",
+    "parent_anchor_ids": [
+      "R53:CP74:R53_11_1_RUNTIME_CUSTODY_ORDER"
+    ],
+    "direct_git_parent": "RECORDED_AT_PUBLICATION_NOT_SELF_REFERENTIAL"
+  },
+  "declared_date_local": "2026-12-30",
+  "clock_quality": "DECLARED_NOT_ATTESTED",
+  "roles": {
+    "operator": "Alexander",
+    "coordinator": "AXIOM",
+    "primary": "MISTRAL",
+    "integrator": "CURSOR"
+  },
+  "goal": "Continue R11: exact CP73 Android qualification with measured quiet slot; private source recovery closed by AXIOM; targeted legacy oracle mismatch check; Cursor only separate final integration",
+  "scope": "MISTRAL sole research/engineering; AXIOM independent adjudication; CURSOR excluded from current research and ACK dependencies, final integration only separate order. No physical or production.",
+  "authority": {
+    "physical": false,
+    "live_app": false,
+    "release": false,
+    "merge": false,
+    "source_push": false,
+    "claim_promotion": false,
+    "calibration_adopt": false,
+    "local_isolated_engineering": true,
+    "emulator_gate_conditional": true,
+    "private_workload_after_access_and_zero_overage_verified": true,
+    "operator_key_or_gold_access": false,
+    "purchase_or_unapproved_paid_compute": false,
+    "existing_local_lab_conditional": true,
+    "independent_host_reproduction_not_waived": true
+  },
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "refs": {
+    "order": {
+      "path": "checkpoints/75_NEXUS_OMEGA_AXIOM_R53_11_2_MISTRAL_EXCLUSIVE_LAB_ORDER.md",
+      "bytes": 9739,
+      "sha256": "5e1d4be5f6bb30f6d6c952694047b38973bd79ea05ebb8b98f161cb2b5b67aec"
+    },
+    "adjudication": {
+      "path": "checkpoints/CP74_R53_11_1_RETURN_ADJUDICATION.md",
+      "bytes": 7000,
+      "sha256": "f899ef02e10b0574059a500535f10a4685faffb7ab054d80436f8f5e4b9e939a"
+    },
+    "contract": {
+      "path": "experiments/learning/R53_SUBRESEARCH_ORDER_ANCHOR_CONTRACT.json",
+      "bytes": 3990,
+      "sha256": "f80e789d62b5bceec63574844d3fbb4af1ec6eacd426b632dee8ff8498d49902"
+    },
+    "validator": {
+      "path": "experiments/learning/validate_order_anchor.py",
+      "bytes": 3456,
+      "sha256": "f8f2ba705630b62402a8855f16cc96f6467560f6b2e1b2a42ac41e7581e001fd"
+    },
+    "prior_learning": {
+      "path": "experiments/learning/R53_LEARNING_CONTRACT.json",
+      "bytes": 4844,
+      "sha256": "1a18dfc556156612733ad1aec0a1aaa6769206c04d1dae623389a6644434e6f4"
+    }
+  },
+  "input_artifacts": [
+    {
+      "id": "private_capsule",
+      "bytes": 9864452,
+      "sha256": "5e140710f864507d1e048b5de7071d67c930fdfa197962e6f0ea7501adb3dc89"
+    },
+    {
+      "id": "outer",
+      "bytes": 11752,
+      "sha256": "174c18807623f58119eff739104227bad23429a1df3f11ccafb9675a4cb0b97e"
+    },
+    {
+      "id": "inner",
+      "bytes": 10329,
+      "sha256": "7c855d0a5fb62cb09e6654c482cab691d55a3dfc15e62faeb28494da98f7153f"
+    },
+    {
+      "id": "delivery_summary",
+      "bytes": 1208,
+      "sha256": "41640be2a32206ed9578fa1f20f207f6fe31b4b87795db21b59e743e8171bc28"
+    },
+    {
+      "id": "A_app",
+      "bytes": 23753316,
+      "sha256": "b08e045719299e2e708ae946ab7250f08bd09ca8aaeeefd9ff520d286c594cbe",
+      "scope": "PRODUCER_REFERENCE_PRIVATE_BYTES_NOT_DELIVERED_REHASH_AT_USE"
+    },
+    {
+      "id": "shared_matched_test",
+      "bytes": 603529,
+      "sha256": "f4b9c87ffac436cc4ad87c356bd1839f7b245e5ecf51bb2df037e0438b302e53",
+      "scope": "PRODUCER_REFERENCE_PRIVATE_BYTES_NOT_DELIVERED_REHASH_AT_USE"
+    },
+    {
+      "id": "B_app",
+      "bytes": 23769700,
+      "sha256": "8148c8db5f6aaa26769336c36658b0e50a5e40ad76a2c40912eea386a136e5bd",
+      "scope": "PRODUCER_REFERENCE_PRIVATE_BYTES_NOT_DELIVERED_REHASH_AT_USE"
+    },
+    {
+      "id": "B_focused_preflight_test_only",
+      "bytes": 604645,
+      "sha256": "9974b565061eb511e86d36a5bba4e649a9a4810018ebd78788ae1166c0001fe9",
+      "scope": "PRODUCER_REFERENCE_PRIVATE_BYTES_NOT_DELIVERED_REHASH_AT_USE"
+    }
+  ],
+  "preconditions": [
+    "WAKE and original ordered 26 and 66-row prefix; bind CP74 actual return and independent AXIOM A/B apply evidence.",
+    "MISTRAL sole primary engineer; Cursor excluded from ongoing research; no ACK or duplicate custody tasks. Protect private capsule and exact binary bytes.",
+    "Qualify one genuine quiet owned API35 slot with unchanged capture thresholds and staged instrumentation observability; run one preregistered exact CP73 A/B after focused controls.",
+    "Target legacy conflicting disposition test expectation only if independently supported; preserve original failures and no production weakening. Conditional 26 gate ladder and independent host remain required.",
+    "Five subordinate lanes shadow-only with measured outcomes or NOT_RUN; no primary dependency or self-score."
+  ],
+  "oracle": {
+    "gate_limit_ms": 120000,
+    "engineering_reserve_target_ms": 96000,
+    "max_event_gap_ms": 50,
+    "historical_g3600": "FAIL_WITH_EVIDENCE_23_OF_26",
+    "historical_g3600_native_ms": 243727.9849,
+    "required_gate_checks": 26,
+    "diagnostic_only_not_gate": true,
+    "original_26_names_sha256": "72bb6e8a0c6a77e8335b327e90d97f8989eb87922d48200de91e8a20cf7a88c6",
+    "gate_names_ref": {
+      "path": "experiments/gnomon/CP67_INDEPENDENT_OBSERVATION.json",
+      "bytes": 4165,
+      "sha256": "cb2a40fedc3343e7d1dcedaee5a6d542a6f7ee48fb9a92d14f5bd9e713e7b784"
+    },
+    "gnomon": "INDEPENDENT_AXIOM_NO_SCORE_NO_GOLD",
+    "cp68_p2": "REPORTED_SYNTHETIC_OWNED_EMULATOR_SCOPED_CLOSED",
+    "cp68_p3": "NOT_RUN",
+    "prior_index": {
+      "rows": 66,
+      "bytes": 109784,
+      "sha256": "17f07e009ee4be8ed2af48c84f2e32422c0d839c9ea538d585b12f8ce7c41ee9"
+    },
+    "five_lane_dispositions": {
+      "GEEP": "SHADOW_QUARANTINE_PRESERVED",
+      "ANAGNORISIS": "SHADOW_NO_PROMOTION",
+      "KAIROS": "SHADOW_APPEND_ONLY",
+      "GNOMON": "AXIOM_INDEPENDENT_NO_SELF_SCORE_NO_GOLD",
+      "BTRF": "SHADOW_REPAIR_ENGINEERING_VERSIONED_NO_APP_DEPENDENCY"
+    },
+    "additional_refs": {
+      "checkpoints/64_NEXUS_OMEGA_AXIOM_R53_7_MISTRAL_RUNTIME_CLOSURE_ORDER_20261229_R0.md": {
+        "path": "checkpoints/64_NEXUS_OMEGA_AXIOM_R53_7_MISTRAL_RUNTIME_CLOSURE_ORDER_20261229_R0.md",
+        "bytes": 17461,
+        "sha256": "4878a4d080660594818452f839d625fff4d6913bd48a4f03fcd8782bc003291e"
+      },
+      "checkpoints/68_NEXUS_OMEGA_AXIOM_R53_10_2_MISTRAL_CP47_P2_P3_CLOSURE_ORDER_20261230_R0.md": {
+        "path": "checkpoints/68_NEXUS_OMEGA_AXIOM_R53_10_2_MISTRAL_CP47_P2_P3_CLOSURE_ORDER_20261230_R0.md",
+        "bytes": 18922,
+        "sha256": "67196cebb93e0a02cc5bdd12eec6fe5b9fe990574e17b6fd783c962e45be5ade"
+      },
+      "checkpoints/CP68_R53_10_2_ORDER_ANCHOR.json": {
+        "path": "checkpoints/CP68_R53_10_2_ORDER_ANCHOR.json",
+        "bytes": 14618,
+        "sha256": "a7ff742c71cd8edd86a3ca940139aef81cbdcfc6fd20c2b479d7a847b8dadf04"
+      },
+      "experiments/gnomon/CP68_R53_10_2_RETURN_INDEPENDENT_OBSERVATION.json": {
+        "path": "experiments/gnomon/CP68_R53_10_2_RETURN_INDEPENDENT_OBSERVATION.json",
+        "bytes": 4264,
+        "sha256": "e80e79ebb43e1da6fb090ca1a8dfacb129174f2c4ecb8b9422a7826c0a6d61a2"
+      },
+      "experiments/learning/BTRF_0_1_0_AXIOM_REVIEW_20261230.md": {
+        "path": "experiments/learning/BTRF_0_1_0_AXIOM_REVIEW_20261230.md",
+        "bytes": 6159,
+        "sha256": "bf82719e210016076ba8e46dc96450cf3bd7f5c114b743deea655eca4400383a"
+      },
+      "experiments/learning/BTRF_0_1_0_AXIOM_NEGATIVE_CONTROLS.py": {
+        "path": "experiments/learning/BTRF_0_1_0_AXIOM_NEGATIVE_CONTROLS.py",
+        "bytes": 3574,
+        "sha256": "49313a85d380fc9c915e39bda38716caac458044db8d3e4596b06649bc03c4c5"
+      },
+      "experiments/learning/R53_FIVE_LANE_BTRF_EVOLUTION_CONTRACT_V1.json": {
+        "path": "experiments/learning/R53_FIVE_LANE_BTRF_EVOLUTION_CONTRACT_V1.json",
+        "bytes": 8264,
+        "sha256": "c5cbec6bec5d76a4c41ee29773060a2019a7481187168c4c3ca14df5cfbae540"
+      },
+      "experiments/learning/validate_order_five_lanes.py": {
+        "path": "experiments/learning/validate_order_five_lanes.py",
+        "bytes": 5577,
+        "sha256": "99b2124d65356459c9ac3974a696b0e65f9db210c27efc05b2808dd926edbb07"
+      },
+      "experiments/learning/CP64_FOUR_LANE_EXECUTION_MAP.json": {
+        "path": "experiments/learning/CP64_FOUR_LANE_EXECUTION_MAP.json",
+        "bytes": 3271,
+        "sha256": "89e0ffd1527bc96b7f777dd7df87045da84c1280d3e8fb893261ebd839894e38"
+      },
+      "experiments/gnomon/GNOMON_LIVE_REFERENCE_CONTRACT.md": {
+        "path": "experiments/gnomon/GNOMON_LIVE_REFERENCE_CONTRACT.md",
+        "bytes": 9519,
+        "sha256": "a5f78ac287a0faf374f8c3f40c91b54f413e36de7733ce64f94b431577a77dca"
+      },
+      "experiments/gnomon/NEXUS_OMEGA_SECRETS_CUSTODY_LEARNING_V1.json": {
+        "path": "experiments/gnomon/NEXUS_OMEGA_SECRETS_CUSTODY_LEARNING_V1.json",
+        "bytes": 4781,
+        "sha256": "1c66066733f2feb314a4e8e3731b4461f09ee416d9f61280cbb24ecad878b3e5"
+      },
+      "protocols/AGENT_AUTONOMOUS_LONGRUN_EXECUTION_STANDARD_V1.md": {
+        "path": "protocols/AGENT_AUTONOMOUS_LONGRUN_EXECUTION_STANDARD_V1.md",
+        "bytes": 3688,
+        "sha256": "c30507a9946d51edfab200fbc847bfa73cae93c0a633400a6c351f19d1ddc97c"
+      },
+      "experiments/wake_irp_v01_3/wake.py": {
+        "path": "experiments/wake_irp_v01_3/wake.py",
+        "bytes": 4645,
+        "sha256": "7d1f6ddab2023bf70d4a4148a253ed47ff6f205cf1423de488c4c4cac49eaa78"
+      },
+      "experiments/gnomon/CP67_INDEPENDENT_OBSERVATION.json": {
+        "path": "experiments/gnomon/CP67_INDEPENDENT_OBSERVATION.json",
+        "bytes": 4165,
+        "sha256": "cb2a40fedc3343e7d1dcedaee5a6d542a6f7ee48fb9a92d14f5bd9e713e7b784"
+      },
+      "checkpoints/CP67_R53_10_RETURN_ADJUDICATION_20261230_R0.md": {
+        "path": "checkpoints/CP67_R53_10_RETURN_ADJUDICATION_20261230_R0.md",
+        "bytes": 6197,
+        "sha256": "d1893da3e162fc84a88e364882e471fcbb43bcc889df656421b6e17eb603814d"
+      },
+      "checkpoints/70_NEXUS_OMEGA_AXIOM_R53_10_4_MISTRAL_AND_PARALLEL_EVOLUTION_ORDER_20261230_R0.md": {
+        "path": "checkpoints/70_NEXUS_OMEGA_AXIOM_R53_10_4_MISTRAL_AND_PARALLEL_EVOLUTION_ORDER_20261230_R0.md",
+        "bytes": 8863,
+        "sha256": "89f163b747602fc372bf8cc942deb69bea6eaa2b5ce017da2e497d11b9f528a7"
+      },
+      "checkpoints/CP69_R53_10_3_RETURN_ADJUDICATION_20261230_R0.md": {
+        "path": "checkpoints/CP69_R53_10_3_RETURN_ADJUDICATION_20261230_R0.md",
+        "bytes": 3218,
+        "sha256": "aa1c6390b191901696bae68987c5594387ced1a40bcfd56efb42046276031036"
+      },
+      "experiments/gnomon/CP69_R53_10_3_AXIOM_OBSERVATION.json": {
+        "path": "experiments/gnomon/CP69_R53_10_3_AXIOM_OBSERVATION.json",
+        "bytes": 14320,
+        "sha256": "294415170bd5b7dd02f397a9c8b03ae1ee22c60e786411dfa438bd42dc16fce2"
+      },
+      "experiments/learning/R53_FIVE_LANE_PARALLEL_EVOLUTION_PROTOCOL_V1.md": {
+        "path": "experiments/learning/R53_FIVE_LANE_PARALLEL_EVOLUTION_PROTOCOL_V1.md",
+        "bytes": 11056,
+        "sha256": "3b05cffe31afa5495375862a9180964a3a036e2da8968e6ca243367d9cbd6a14"
+      },
+      "experiments/gnomon/GNOMON_BENCH_C1_AXIOM_REVIEW_20261230.md": {
+        "path": "experiments/gnomon/GNOMON_BENCH_C1_AXIOM_REVIEW_20261230.md",
+        "bytes": 3518,
+        "sha256": "8a52f0d3748ca9c1ea5aa03fa60c9fd48b8947d91587d3a1244803cfd934b632"
+      },
+      "experiments/gnomon/GNOMON_BENCH_C1_AXIOM_NEGATIVE_CONTROLS.py": {
+        "path": "experiments/gnomon/GNOMON_BENCH_C1_AXIOM_NEGATIVE_CONTROLS.py",
+        "bytes": 2451,
+        "sha256": "bd15e75113f8441962dc05dcf8e90381dd6f15cb46fd7747f1d3554fbc74ca43"
+      },
+      "checkpoints/69_NEXUS_OMEGA_AXIOM_R53_10_3_MISTRAL_P3_BTRF_QUALITY_ORDER_20261230_R0.md": {
+        "path": "checkpoints/69_NEXUS_OMEGA_AXIOM_R53_10_3_MISTRAL_P3_BTRF_QUALITY_ORDER_20261230_R0.md",
+        "bytes": 17929,
+        "sha256": "be4427fea46724d45a8ef2525171ef4d753fdeeb4db5fa60c6972a5d457e01e5"
+      },
+      "checkpoints/CP69_R53_10_3_ORDER_ANCHOR.json": {
+        "path": "checkpoints/CP69_R53_10_3_ORDER_ANCHOR.json",
+        "bytes": 11875,
+        "sha256": "721f7302c86c901aa7e046fa24194348852e998294ce378c690bba851f36b913"
+      },
+      "checkpoints/71_NEXUS_OMEGA_AXIOM_R53_10_5_WRITER_CAUSAL_REPAIR_AND_LEARNING_ORDER_20261230_R0.md": {
+        "path": "checkpoints/71_NEXUS_OMEGA_AXIOM_R53_10_5_WRITER_CAUSAL_REPAIR_AND_LEARNING_ORDER_20261230_R0.md",
+        "bytes": 6824,
+        "sha256": "f477a64c9fa3cad0a71dd2e7c2ae2c9e3c7eb591f77a8c6958b70fa57189be01"
+      },
+      "checkpoints/CP70_R53_10_4_RETURN_ADJUDICATION_20261230_R0.md": {
+        "path": "checkpoints/CP70_R53_10_4_RETURN_ADJUDICATION_20261230_R0.md",
+        "bytes": 5900,
+        "sha256": "8f93af4aac9f233d22f5e704a02d65e8fba21383e62ab89acf259b7e08c9d45b"
+      },
+      "experiments/gnomon/CP70_R53_10_4_AXIOM_OBSERVATION.json": {
+        "path": "experiments/gnomon/CP70_R53_10_4_AXIOM_OBSERVATION.json",
+        "bytes": 24985,
+        "sha256": "0607fbdd5af8d734506351a7fb07f4dd32aa3ea595933594d08535b83fd72cac"
+      },
+      "experiments/gnomon/GNOMON_R1_AXIOM_EXTRA_PROBES.py": {
+        "path": "experiments/gnomon/GNOMON_R1_AXIOM_EXTRA_PROBES.py",
+        "bytes": 1852,
+        "sha256": "2272e6487b0905adbfaf0e467ab263d955f8a0d1564c8fca5a65af3db2660953"
+      },
+      "checkpoints/CP70_R53_10_4_ORDER_ANCHOR.json": {
+        "path": "checkpoints/CP70_R53_10_4_ORDER_ANCHOR.json",
+        "bytes": 14078,
+        "sha256": "8ad08d03d352c38a1ee93f98a4e87b4d04cd268d75c88b4111db6be8eb533a3c"
+      },
+      "checkpoints/72_NEXUS_OMEGA_AXIOM_R53_10_6_OFFLOAD_ORDER.md": {
+        "path": "checkpoints/72_NEXUS_OMEGA_AXIOM_R53_10_6_OFFLOAD_ORDER.md",
+        "bytes": 6568,
+        "sha256": "9e4c06d923a1a517ae7891c420315672ac6080f75ec8c49f580b5fa580fd2c0a"
+      },
+      "checkpoints/CP71_R53_10_5_ADJUDICATION.md": {
+        "path": "checkpoints/CP71_R53_10_5_ADJUDICATION.md",
+        "bytes": 2431,
+        "sha256": "4f4cd71db1259d14fc161a6e5eb5d4ad74e38347d8282cf44d806bfeb13e9706"
+      },
+      "experiments/gnomon/CP71_R53_10_5_AXIOM_OBSERVATION.json": {
+        "path": "experiments/gnomon/CP71_R53_10_5_AXIOM_OBSERVATION.json",
+        "bytes": 2109,
+        "sha256": "21591d98ace9a28848f4261f8df8a206564bc78402048b30896bd8a964a68dd8"
+      },
+      "checkpoints/CP71_R53_10_5_ORDER_ANCHOR.json": {
+        "path": "checkpoints/CP71_R53_10_5_ORDER_ANCHOR.json",
+        "bytes": 15502,
+        "sha256": "1a25a95d611d8456b50f8f985d989cda6f35482554b336e6445228f1bf51a285"
+      },
+      "checkpoints/73_NEXUS_OMEGA_AXIOM_R53_11_MISTRAL_FIFO_AND_QUALIFICATION_ORDER.md": {
+        "path": "checkpoints/73_NEXUS_OMEGA_AXIOM_R53_11_MISTRAL_FIFO_AND_QUALIFICATION_ORDER.md",
+        "bytes": 8748,
+        "sha256": "a1b46b93a1abd37f7c105ca133bc78a5af3bdad3bdc04e039583f60184606132"
+      },
+      "checkpoints/CP72_R53_10_6_FINAL_ADJUDICATION.md": {
+        "path": "checkpoints/CP72_R53_10_6_FINAL_ADJUDICATION.md",
+        "bytes": 4768,
+        "sha256": "03cc91abb16313b0323559f11ad8f12985ccbbc9799df620ccba59e9d5eedbbe"
+      },
+      "experiments/gnomon/CP72_R53_10_6_AXIOM_OBSERVATION.json": {
+        "path": "experiments/gnomon/CP72_R53_10_6_AXIOM_OBSERVATION.json",
+        "bytes": 9682,
+        "sha256": "e412aee94d4fe60afbc7f6fa033e2a03823addd5e36e8539d576399825f479c6"
+      },
+      "checkpoints/CP73_R53_11_CURSOR_FUNDAMENTAL_CHECKPOINT.md": {
+        "path": "checkpoints/CP73_R53_11_CURSOR_FUNDAMENTAL_CHECKPOINT.md",
+        "bytes": 13709,
+        "sha256": "36926af3389c7c2db9d8fef260d552cc494774e4367b88cf6c9427d06d2a807d"
+      },
+      "memory/CP73_CURSOR_HISTORY_MANIFEST.json": {
+        "path": "memory/CP73_CURSOR_HISTORY_MANIFEST.json",
+        "bytes": 59435,
+        "sha256": "bb8174acfdcca9ad9e983842ae03f3a7b93eb1d6d46235799575f72111dc37ec"
+      },
+      "checkpoints/CP72_R53_10_6_ORDER_ANCHOR.json": {
+        "path": "checkpoints/CP72_R53_10_6_ORDER_ANCHOR.json",
+        "bytes": 15951,
+        "sha256": "24451024595828f32bc8530276e02eb14a78dfff0e46fca66445d5ac173192da"
+      },
+      "checkpoints/CP73_R53_11_DUAL_RETURN_ADJUDICATION.md": {
+        "path": "checkpoints/CP73_R53_11_DUAL_RETURN_ADJUDICATION.md",
+        "bytes": 6217,
+        "sha256": "093a631a94166b96125624ff0938e0063ec7316694857f8f5c2f50d97e7e3661"
+      },
+      "checkpoints/74_NEXUS_OMEGA_AXIOM_R53_11_1_MISTRAL_RUNTIME_AND_CUSTODY_ORDER.md": {
+        "path": "checkpoints/74_NEXUS_OMEGA_AXIOM_R53_11_1_MISTRAL_RUNTIME_AND_CUSTODY_ORDER.md",
+        "bytes": 10410,
+        "sha256": "dba563d2097c24d4ed38721e1fb771e04472dfa1896dde57b919a08bd4c376bd"
+      },
+      "checkpoints/CP74_CURSOR_CUSTODY_CONTINUATION.md": {
+        "path": "checkpoints/CP74_CURSOR_CUSTODY_CONTINUATION.md",
+        "bytes": 3502,
+        "sha256": "43bad051ea6bea8445176e9a7a4e5f14c2ecb40caf75d66bdac150f0b55c97e6"
+      },
+      "experiments/gnomon/CP73_R53_11_DUAL_RETURN_OBSERVATION.json": {
+        "path": "experiments/gnomon/CP73_R53_11_DUAL_RETURN_OBSERVATION.json",
+        "bytes": 12219,
+        "sha256": "720ce6c65caa1a757a9f2bbfb82c61cc993b9a23f90850a247c3251c8095df02"
+      },
+      "checkpoints/CP73_R53_11_ORDER_ANCHOR.json": {
+        "path": "checkpoints/CP73_R53_11_ORDER_ANCHOR.json",
+        "bytes": 17976,
+        "sha256": "b21e9bfed5fedcc059698a82d2a341772e9555618dc28fa033344f4cb13dd78a"
+      },
+      "checkpoints/CP74_R53_11_1_RETURN_ADJUDICATION.md": {
+        "path": "checkpoints/CP74_R53_11_1_RETURN_ADJUDICATION.md",
+        "bytes": 7000,
+        "sha256": "f899ef02e10b0574059a500535f10a4685faffb7ab054d80436f8f5e4b9e939a"
+      },
+      "checkpoints/75_NEXUS_OMEGA_AXIOM_R53_11_2_MISTRAL_EXCLUSIVE_LAB_ORDER.md": {
+        "path": "checkpoints/75_NEXUS_OMEGA_AXIOM_R53_11_2_MISTRAL_EXCLUSIVE_LAB_ORDER.md",
+        "bytes": 9739,
+        "sha256": "5e1d4be5f6bb30f6d6c952694047b38973bd79ea05ebb8b98f161cb2b5b67aec"
+      },
+      "experiments/gnomon/CP74_R53_11_1_AXIOM_OBSERVATION.json": {
+        "path": "experiments/gnomon/CP74_R53_11_1_AXIOM_OBSERVATION.json",
+        "bytes": 13943,
+        "sha256": "d66e48faf4cb82025c84fc11877a696c8df1909c1747fa786c261169cd8d5b7a"
+      },
+      "checkpoints/CP74_R53_11_1_ORDER_ANCHOR.json": {
+        "path": "checkpoints/CP74_R53_11_1_ORDER_ANCHOR.json",
+        "bytes": 20732,
+        "sha256": "ad5afc775cbc3b5d1ff84d74a589ace54e1986d6102b92f690e08a01e8e75198"
+      }
+    },
+    "btrf_measurement": "INCONCLUSIVE_NOT_RUN_IF_NOT_COMPARABLE",
+    "primary_gate_independent_of_btrf": true,
+    "cp69_p2": "AFFECTED_CANDIDATE_NOT_RUN",
+    "cp69_p3": "NOT_RUN",
+    "cp69_short": "A_23_PASS_3_NOT_RUN_B_5_PASS_18_FAIL_3_NOT_RUN",
+    "parallel_protocol": {
+      "path": "experiments/learning/R53_FIVE_LANE_PARALLEL_EVOLUTION_PROTOCOL_V1.md",
+      "bytes": 11056,
+      "sha256": "3b05cffe31afa5495375862a9180964a3a036e2da8968e6ca243367d9cbd6a14"
+    },
+    "cp70_p2": "AFFECTED_CANDIDATE_NOT_RUN",
+    "cp70_p3": "NOT_RUN",
+    "cp70_v2": "EARLY_ABORT_SEALED_DIAGNOSTIC_25_PASS_1_NOT_RUN_NOT_DURATION_GATE",
+    "gnomon_r1": "121_TESTS_AND_4_ORIGINAL_NEGATIVE_CONTROLS_PASS_4_NEW_COUNTEREXAMPLES_SHADOW",
+    "cp71": "ATOMIC_SHORT_ONLY_BOTH_25_PASS_MONOTONIC_NOT_RUN_P3_P4_OPEN",
+    "cp72": "INITIAL_A_HARNESS_INVALID_CORRECTED_A_FAIL_RESOURCE_CONFOUNDED_B_HOST_ONLY_NO_P3_P4",
+    "cursor_checkpoint": {
+      "path": "checkpoints/CP74_CURSOR_CUSTODY_CONTINUATION.md",
+      "bytes": 3502,
+      "sha256": "43bad051ea6bea8445176e9a7a4e5f14c2ecb40caf75d66bdac150f0b55c97e6"
+    },
+    "cp73": {
+      "path": "experiments/gnomon/CP73_R53_11_DUAL_RETURN_OBSERVATION.json",
+      "bytes": 12219,
+      "sha256": "720ce6c65caa1a757a9f2bbfb82c61cc993b9a23f90850a247c3251c8095df02"
+    },
+    "cp74": {
+      "path": "experiments/gnomon/CP74_R53_11_1_AXIOM_OBSERVATION.json",
+      "bytes": 13943,
+      "sha256": "d66e48faf4cb82025c84fc11877a696c8df1909c1747fa786c261169cd8d5b7a"
+    },
+    "cursor_research": "EXCLUDED_BY_OPERATOR_CP75"
+  },
+  "budget": {
+    "gate_deadline_to_seal_ms": 120000,
+    "alternatives_max": 2,
+    "host_alternatives_max": 2,
+    "diagnostic_initial_long_capture_per_matched_arm_max": 1,
+    "additional_materially_distinct_diagnostic_attempt_max": 1,
+    "official_full_g3600_runs_max": 1,
+    "long_polling": false,
+    "actual_wall_ms": null,
+    "actual_tokens": null,
+    "subresearch_shared_small_decisions": "2-3",
+    "btrf_comparative_planning_minutes": 30,
+    "btrf_hardening_planning_minutes": 45,
+    "budget_is_not_claimed_provider_enforced": true,
+    "short_matched_sets_max": 1,
+    "materially_distinct_diagnostic_alternative_max": 1,
+    "genuine_long_diagnostic_route_max": 1,
+    "parallel_lane_target_minutes": "30-45; not enforced provider quota; no required waiting"
+  },
+  "stop_resume": "Preserve existing B; bounded quiet slot or one previously approved alternative; no repeated boot churn, no unchanged retry, one material alternative only on evidenced causal divergence; eligible ladder in same order. No Cursor participation until separate final integration.",
+  "subresearch": {
+    "GEEP": "SHADOW_QUARANTINE_PRESERVED",
+    "ANAGNORISIS": "SHADOW_NO_PROMOTION",
+    "KAIROS": "SHADOW_COUNTERPROBES_OPEN"
+  },
+  "return_contract": "Compact sanitized path-free terminal receipt with independent CRC/SHA, complete ordered gate rows, resource prereg and measurement, private raw and exact binaries retained. Five lanes explicit; no Cursor action/ACK requirement, physical or production."
+}

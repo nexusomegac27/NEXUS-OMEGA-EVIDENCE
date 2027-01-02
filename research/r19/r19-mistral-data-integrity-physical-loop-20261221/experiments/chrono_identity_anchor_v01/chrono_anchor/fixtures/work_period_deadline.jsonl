@@ -1,0 +1,14 @@
+{"type": "config", "scenario": "work_period_deadline", "start_ts": 1700000000000, "end_ts": 1700003600000, "deadline_ts": 1700003000000, "grace_period_ms": 5000, "max_clock_uncertainty_ms": 500, "max_memory_age_ms": 60000, "min_action_budget_ms": 1000, "genesis_key_hex": "6e657875732d67656e657369732d6b65792d30303031"}
+{"type": "time", "monotonic_ns": 1000000000, "wall_clock_ms": 1700000100000, "uncertainty_ms": 0}
+{"type": "op", "op": "init_work_period", "expected_state": "ACTIVE"}
+{"type": "query", "api": "time_elapsed", "expected_ms": 100000}
+{"type": "query", "api": "time_remaining", "expected_ms": 3500000}
+{"type": "query", "api": "time_to_deadline", "expected_ms": 2900000}
+{"type": "assert", "check": "deadline_missed", "expected": false}
+{"type": "time", "monotonic_ns": 2000000000, "wall_clock_ms": 1700001099000, "uncertainty_ms": 0}
+{"type": "budget_check", "next_action_ms": 999999, "expected_ok": true}
+{"type": "budget_check", "next_action_ms": 1901001, "expected_ok": false, "reason": "INSUFFICIENT_TIME_TO_DEADLINE"}
+{"type": "time", "monotonic_ns": 3000000000, "wall_clock_ms": 1700003000001, "uncertainty_ms": 0}
+{"type": "query", "api": "time_to_deadline", "expected_ms": -1}
+{"type": "assert", "check": "deadline_missed", "expected": true}
+{"type": "op", "op": "evaluate", "expected_state": "HOLD_QUARANTINE", "reason_contains": "DEADLINE_MISSED"}

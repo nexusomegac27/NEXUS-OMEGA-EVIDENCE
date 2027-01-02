@@ -1,0 +1,9 @@
+# Ω CP65 / R53.8 — MISTRAL single continuation entry
+Use immutable commit containing this START. Parent 78f2ebb118528bd8b570f725228a07511d5eabf9. [Order](checkpoints/65_NEXUS_OMEGA_AXIOM_R53_8_MISTRAL_LOCAL_LAB_CONTINUATION_ORDER_20261229_R0.md) · [Adjudication](checkpoints/CP65_R53_7_ADJUDICATION_AND_LOCAL_LAB_HANDOFF.md) · [CP64 original P2–P6](checkpoints/64_NEXUS_OMEGA_AXIOM_R53_7_MISTRAL_RUNTIME_CLOSURE_ORDER_20261229_R0.md) · [Four-lane map](experiments/learning/CP64_FOUR_LANE_EXECUTION_MAP.json) · [GNOMON observation](experiments/gnomon/CP65_INDEPENDENT_OBSERVATION.json) · [Anchor](checkpoints/CP65_R53_8_ORDER_ANCHOR.json).
+At research root:
+```bash
+python experiments/wake_irp_v01_3/wake.py --root . --manifest experiments/wake_irp_v01_3/manifest_cp65.json --expected-sha256 d7fe6140f5c22c1b0b3449ae525ac957ec5001aaf21a6aab46a79de4a6641f89 --node MISTRAL
+python experiments/learning/validate_order_anchor.py --root . --anchor checkpoints/CP65_R53_8_ORDER_ANCHOR.json --expected-sha256 9caa22187641878a776a3a8cb7d7a32e466cd4b12b731f9deef2807ac32f4b29 --expected-parent 78f2ebb118528bd8b570f725228a07511d5eabf9
+python -c "import json,hashlib,pathlib,sys; a=json.loads(pathlib.Path('checkpoints/CP65_R53_8_ORDER_ANCHOR.json').read_bytes()); refs=a['oracle']['additional_refs']; ok=all(len((b:=pathlib.Path(v['path']).read_bytes()))==v['bytes'] and hashlib.sha256(b).hexdigest()==v['sha256'] for v in refs.values()); print('ADDITIONAL_REFS',len(refs),'MATCH' if ok else 'MISMATCH'); sys.exit(0 if ok else 1)"
+```
+Resume CP64 exact local worktree, approved existing operator local lab for isolated engineering, actual ACL and target/resource/preflight required, no new metered compute. Independent host replication remains open, not prerequisite for local repair. Proceed directly through CP64 P2–P6 under CP65 delta. No real device, private public payload, production or release. One bounded return.

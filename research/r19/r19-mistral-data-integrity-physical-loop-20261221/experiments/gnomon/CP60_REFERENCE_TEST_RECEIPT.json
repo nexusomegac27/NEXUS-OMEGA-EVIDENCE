@@ -1,0 +1,17 @@
+{
+  "public_negative_controls_refused": 10,
+  "total": 10,
+  "cases": [
+    "promotion",
+    "relax_budget",
+    "invent_timing",
+    "drop_gate",
+    "claim_physical",
+    "fake_test_total",
+    "wrong_anchor",
+    "fabricate_learning",
+    "erase_failure",
+    "tamper_zip"
+  ],
+  "scope": "PUBLIC_REGRESSION_MUTANTS_NOT_BLIND_AGENT_TESTS"
+}

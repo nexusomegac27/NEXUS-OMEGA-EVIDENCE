@@ -1,0 +1,35 @@
+# Ω NEXUS OMEGA — CHECKPOINT 39 / R52_20_2 R4.5
+DATE=2026-12-25 | AUTHORITY=AXIOM | RECEIVER=MISTRAL_CODE/VIBE
+PARENT=CP38/R4.4 | R4.5_SCOPE=ONE_600S_SYNTHETIC_API35_EMULATOR_GATE_ON_UNCHANGED_VC58
+CLAIM_CEILING=C1_DESCRIPTIVE_ONLY | BODYTWIN_VALIDATED=NO | CALIBRATION_ADOPT=FALSE | R53_START=NO
+PHYSICAL=NO | 3600=SEPARATE_NEXT_ACCOUNT | RELEASE/PUSH/MERGE/PRODUCTION=NO
+
+## 1. Kausal intake and adjudication
+Canonical predecessor: CP38 order at commit ddb8d905d469a548e90e3c4bac33b72488295da9 (checkpoint blob af82d72bc03e2c6c420a574148b744efb0c3bd33). R4.4 reported no source edit, no VC59, no candidate build and 600 NOT_RUN. Preserve VC58 and all prior evidence.
+
+R4.4 supplied return ZIP R52_20~4.ZIP: 47,839 bytes, SHA256 7b0308f5950b43cb3ff75a958af98fc11acd0587011971662ebfe0374901320d; CRC PASS, 13 members. Manifest's detached sidecar matches the manifest digest. AXIOM archive rehash finds 8 of 12 listed payload entries actually included and matching by basename; 4 manifest entries are references to external local files (checkpoint copy and three R4.3 artifacts), absent from the transferred ZIP. The producer's 12/12 statement is therefore scoped to local staging, not independently established for this ZIP. Preserve the producer record; add this transfer-scope caveat, do not alter prior sealed artifacts.
+R4.4 report hash f9f2bcade1b1382a883c5bf8f3aa45857ab4c9377b1feedd4cec1021a7b80335; P0 analysis 5e9cbd072dbefeeab69deb1f3ae1a7553a0401b6b377927ced544d38f7f196dc; machine receipt 85b38e59e1e6eee3c06aa7ce7f91735881911c0e1f6f249319465a6ab6c89c3f; review slice 8836908280bef8e4ca7267a6555af2a9524d64bf6eedbcab0ec69e010abf59e2.
+Grok package: 9,896 bytes, SHA256 cc505e625127ed589245eeef0bf16aa92f14d385f186c070490c19e47e6257b6, CRC PASS (3 members). Main report 7,587 bytes, SHA256 96dc1bd3215ceed1aae5b07177651cc9d3fef65e02a7674485ea7ad1340b4b03; metric protocol SHA256 b2e33aa80a63efc0eb002d8b0227984c78ac7d2f709a131e4da8a9b155b86fb3. Plain text transcript SHA256 65458a298bdcb270e042a49a46e4fb52e43a4daece2a86f29eb52b3607cd060e.
+
+R4.4 source review by Mistral's internal read-only explore session is explicitly NOT Grok. It reported 8 full schema inspections / 4 ACK recomputations / 8 envelope inspections across different connection/transaction/filesystem boundaries and no proven semantically redundant full pass; no patch was made. Grok was given R4.3 timing/return archive, not R4.4 source review slice or phase report. Grok result is SOURCE_GAP for source-backed DAG and findings, not a contradiction to Mistral's local trace and not evidence of an integrity failure. Its arithmetic is correct:
+- selected indicator 64758 + 96516 = 161274 ms; stated budget 120000 ms
+- however stages lack start/end and parent intervals; nested duplicate time is possible. Thus 161274 is not an end-to-end lower bound and does not prove a 600 failure or overrun.
+- 600 remains NOT_RUN (not pass, not an actual 600 FAIL). The 3600 gate remains separate.
+The safe efficiency decision is one direct execution of the unchanged, already-built VC58 candidate; avoid a speculative cache/refactor or another expert round before obtaining the direct gate result.
+
+## 2. Bound candidate, required read-only preflight
+VC58 production app: 23,671,376 bytes; SHA256 fa787989497d00e73db031c63713c0ba930f0a9919a0ea5cb0a5d5abf9227ed8.
+VC58 AndroidTest: 552,824 bytes; SHA256 b22180f1871f6fd052d332d6178958bd24da317b8f5c1f3829f94f691f9b5cfd.
+Source baseline HEAD 11e3290bf5578cb5a2112666445798504f399cd6 is VC55, not a VC58 source commit. The dirty current source/build diff is bound at 3ea61943584e91dab918effc412fe06df0a132cc3328944052479e9b63938e99. Do not equate VC55 HEAD with VC58. Verify exact app/test hashes, current source/build diff, registry maximum VC58 / no VC59, and prior local seals before run. If any mismatch or source drift is found: stop, report SOURCE/PROVENANCE_GAP and exact identity; do not install or run.
+Prior preserved VC58 30s/120s results are reported green: 30s 5,998 rows; 120s 23,996 rows and prior history preserved. Do not rerun them absent an identity or fixture discrepancy.
+
+## 3. Authorized execution — one bounded 600-second gate
+On a fresh, disposable API35 emulator only, use the exact VC58 app bytes above. Use the existing run card and instrumented route if it exercises the real app service and asserts the established G600 contract. No production source edits and no VC59 app build. Test-harness-only correction/build is allowed solely if necessary to execute/assert the existing G600 contract; bind its APK and source separately, prove it defines no replacement production classes, and preserve VC58 app bytes. If a valid existing run path cannot be established, stop before capture and report the exact missing prerequisite rather than inventing a substitute.
+Run exactly one 600000 ms capture. The unmodified post-deadline finalization budget is 120000 ms, measured from the app's recorded sensor/capture deadline, not from host test start. Capture timestamps/elapsed clock and non-overlapping phase start/end + parent span IDs in the receipt if the existing instrumentation supports it; this enriches Grok's protocol without changing the app gate. Do not sum overlapping durations.
+Required acceptance evidence: automatic deadline stop; terminal native state SEALED; local seal and manifest committed; publication state PUBLISHED; Android oracle; cross-store keys and fields identical for native session/SQLite/journal/segments/canonical envelope; independent raw-bit/golden replay; conservation accounting; no post-seal write; previous local data retained; finalization completed within 120000 ms after deadline. Preserve callbacks/exclusions and failures; no guessed row count. Synthetic emulator PASS is only an isolated C1 gate, not physical, live, calibration or Bodytwin validation.
+If any assertion fails, process remains nonterminal, budget expires, evidence binding fails, or run is interrupted: collect existing state read-only, state exact FAIL/PARTIAL/NOT_RUN distinction, stop immediately. No retry, timeout increase, threshold edit, repair, second candidate or 3600 run in R4.5.
+
+## 4. Seal and return
+Produce compact sanitized return, machine receipt, manifest+sidecar, source/test/build binding, one run receipt, phase intervals (or explicit NOT_AVAILABLE), store/replay and negative/gate evidence, registry prefix proof and detached final reconciliation. ZIP may carry only sanitized report/receipts; bind local private artifacts by hash+precise locator, never publish DB/raw segments/APK/private keys/device serials. Explicitly record archive-contained vs local-only manifest entries. Append registry rows only after verifying current prefix/parents and avoid circular reconciliation digests. No GitHub push/merge/deployment or production write.
+If PASS: mark G600=PASS_C1_SYNTHETIC_API35 only and let AXIOM adjudicate. If fail: close as one failure, preserve VC58, next order must target the observed defect. No additional expert round unless exact gate evidence exposes a new unresolved causal ambiguity.
+NEXT=AXIOM_R4_5_ADJUDICATION; G3600=SEPARATE_NEXT_ACCOUNT.

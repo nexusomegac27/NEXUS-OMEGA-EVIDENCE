@@ -1,0 +1,59 @@
+{
+  "schema": "nexus.wake.irp.v0.1",
+  "project": "NEXUS_OMEGA",
+  "checkpoint": "CP55/R9",
+  "parent": "f6cdbbe17677993c6301fc7c20b645b8042eb594",
+  "claim": "C1_DESCRIPTIVE_ONLY",
+  "refs": {
+    "charter": {
+      "path": "memory/AXIOM_IDENTITY_CONTINUITY_CHARTER_V1_20261225.md",
+      "sha256": "fad3b6d3d2e23cc08ccdc3b368dc3b3bb07b60bdcd8505626b8a47aa9171aa9d",
+      "bytes": 4085
+    },
+    "order": {
+      "path": "checkpoints/55_NEXUS_OMEGA_AXIOM_R52_20_2_R9_MISTRAL_FINAL_ENGINEERING_ORDER_20261227_R0.md",
+      "sha256": "d7edce3b36cf63df987d38189ea6983e9df133b0ca5ba68356fb610dea3abe27",
+      "bytes": 14571
+    },
+    "adjudication": {
+      "path": "checkpoints/CP55_ADJUDICATION.md",
+      "sha256": "04fe3627135fe7ea8a5293c92ff7075fcdb6c1917044eaa461bbc72a32d9965a",
+      "bytes": 11092
+    },
+    "index": {
+      "path": "memory/ARTIFACT_INDEX_R52_20_2_R3_V0.jsonl",
+      "sha256": "5d66f09ab5128caa57bed15fca18557c0a7db183f3e25d5be4928cf2f3a7b4e4",
+      "bytes": 66190
+    }
+  },
+  "roles": {
+    "AXIOM": "Independent adjudication and synthesis.",
+    "MISTRAL": "Sole primary research and isolated candidate implementation/qualification, see CP55 order.",
+    "TRAE": "R8 completed; no new execution authorized.",
+    "ABACUS": "R8 completed; no new execution authorized.",
+    "CURSOR": "Final integration and physical activation; separate authorization.",
+    "GLM": "R8 completed; no new execution authorized.",
+    "QWEN": "R8 completed; no new execution authorized.",
+    "MANUS": "R8 completed; no new execution authorized."
+  },
+  "status": {
+    "R7": "CLOSED_RESEARCH_INTERVAL_NOT_GATE_CLOSURE",
+    "R8": "CLOSED_RESEARCH_INTERVAL_NOT_GATE_CLOSURE",
+    "final_VC61_G600": "PASS_C1_EMULATOR_HISTORICAL",
+    "exact_VC62_G600": "FAIL_CONFIRMED_RAW",
+    "G3600": "HISTORICAL_FAIL_NEW_NOT_RUN",
+    "physical": "NOT_AUTHORIZED",
+    "live_app": "UNTOUCHED",
+    "bodytwin_validated": "NO",
+    "calibration_adopt": "FALSE",
+    "R53_start": "NO",
+    "GEEP_IRP": "SHADOW_INVALID_REMOTE_ROW_PRESERVED_LOCAL_VALID_PLAN_ONLY",
+    "R9": "OPEN_FINAL_ENGINEERING",
+    "combined_diagnostic": "RAW_MATCH_RUNTIME_APK_UNBOUND"
+  },
+  "lessons": [
+    "VC62 5440 finalized + 2048 committed pending + 635 uncommitted pending; exact F64 data agreement on overlapping segment, not a seal.",
+    "Combined 5998 raw hash match but historical runtime APK identity UNBOUND. Model claims not Android proof.",
+    "Sole MISTRAL actual source repair and exact candidate automated ladder; separate Cursor integration and physical authorization."
+  ]
+}

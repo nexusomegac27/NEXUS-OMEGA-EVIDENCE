@@ -1,0 +1,1390 @@
+{
+  "schema": "NEXUS_OMEGA_CURSOR_CP73_HISTORY_MANIFEST_V1",
+  "claim": "C1_DESCRIPTIVE_ONLY",
+  "last_actual_cursor_interaction": {
+    "date": "2026-12-23",
+    "scope": "standalone public key return; explicit no general checkpoint",
+    "anchor_commit": "357fb5c4de920f0a393fe67c573eff920e6ab500",
+    "return_bytes": 721,
+    "return_sha256": "45c790c6337ca7d0551e1523f28ec16cb2551a6c194a75237e4389dbc323de13",
+    "later_actual_ack": "NOT_FOUND_IN_AVAILABLE_EVIDENCE"
+  },
+  "repository": "nexusomegac27/NEXUS-OMEGA-EVIDENCE",
+  "root": "research/r19/r19-mistral-data-integrity-physical-loop-20261221",
+  "immutable_parent": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+  "comparison": {
+    "base": "357fb5c4de920f0a393fe67c573eff920e6ab500",
+    "head": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+    "ahead_by": 155,
+    "behind_by": 0,
+    "changed_paths_count": 261,
+    "scope": "GitHub compare result; path metadata and pinned docs, not re-execution of all commits"
+  },
+  "prior_index": {
+    "path": "memory/ARTIFACT_INDEX_R52_20_2_R3_V0.jsonl",
+    "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+    "rows": 64,
+    "bytes": 105077,
+    "sha256": "826617648d00656ba670d408a426d7b03c728b122282a15c962e9d181e374c95",
+    "unique_ids": 64,
+    "declared_parents": "ALL_RESOLVE_EARLIER"
+  },
+  "documents": [
+    {
+      "path": "checkpoints/14_NEXUS_OMEGA_AXIOM_R52_2_1_19_RESEARCH_CLOSEOUT_R52_20_TRANSITION_20261223_R0.md",
+      "bytes": 4750,
+      "sha256": "8af8e886574302b386b6059557b71e5e63b686554d0ccc301d1beb50ad3c3dbf",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/18_NEXUS_OMEGA_AXIOM_R52_20_OPERATOR_PUBLIC_KEY_ADJUDICATION_20261223_R0.md",
+      "bytes": 2352,
+      "sha256": "945d54ee98bea85754ebd7835b20e571d065d581764d5edc2c76cabf1f39f54e",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/19_NEXUS_OMEGA_AXIOM_R52_20_1_PINNED_CANDIDATE_ADJUDICATION_PHYSICAL_CLOSEOUT_ORDER_20261223_R0.md",
+      "bytes": 15421,
+      "sha256": "a19e27079b0df39ca2a2cd68de58838c2709b2db75c2215a13397c4db1057c3e",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/20_NEXUS_OMEGA_AXIOM_R52_20_1_SMT_P01_ASYNC_ADMISSION_AND_DUAL_SYNC_REPAIR_ORDER_20261223_R0.md",
+      "bytes": 17024,
+      "sha256": "7682adeb614866908b2a3b4683c850843a53f44a374ba28d79db11579e19550a",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/21_NEXUS_OMEGA_AXIOM_R52_20_1_MICRO_P0_ASYNC_ADMISSION_20261223_R0.md",
+      "bytes": 3847,
+      "sha256": "a22f1664c794ac2bf1cf675cb45867aa2efe24e105bff45ccd776fbf3c23a0a3",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/22_NEXUS_OMEGA_AXIOM_R52_20_1_P0_PATCH_ADJUDICATION_AND_NEW_ACCOUNT_RESUME_20261223_R0.md",
+      "bytes": 8946,
+      "sha256": "b0594f109446f83dd1ecb37840069a16e9a6aece02acb5a930d98eaf8626ea68",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/23_NEXUS_OMEGA_AXIOM_R52_20_2_P0_D_ACCOUNT_CONTINUITY_ADJUDICATION_20261223_R0.md",
+      "bytes": 6286,
+      "sha256": "e13a9383bf2eb1b8f9fdd18045d9cc6fad7a3a56ce46cb50ab2a8ceecf6c73e5",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/24_NEXUS_OMEGA_AXIOM_R52_20_2_R2_TARGETED_START_WINDOW_AND_STOP_LEASE_ORDER_20261223_R0.md",
+      "bytes": 7531,
+      "sha256": "59e43a2512583ca64edf3578569edcff780326bc49a1dead23de15c553b1dcd6",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/25_NEXUS_OMEGA_AXIOM_R52_20_2_R2_VC40_RUNTIME_ADJUDICATION_AND_TARGETED_REPAIR_20261223_R0.md",
+      "bytes": 10080,
+      "sha256": "71012a61e0cc6908ccbf2400835694fbfcd8817ec66cb64e8efa2bbe1a8bb70b",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/26_NEXUS_OMEGA_AXIOM_R52_20_2_R3_VC41_ACCOUNT_CONTINUITY_AND_OFFLOAD_REPAIR_ORDER_20261224_R0.md",
+      "bytes": 11122,
+      "sha256": "6c884980861d45f6276ee162c6e24f9c1b705821e32828b8beac2b3d382644ec",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/27_NEXUS_OMEGA_AXIOM_R52_20_2_R3_4_PARTIAL_ADJUDICATION_AND_R3_5_RUNTIME_ORDER_20261224_R0.md",
+      "bytes": 11994,
+      "sha256": "7cbe75f9957fd69362b6223623e86082f6ded3ec6f2353d58ffe3fc65d241325",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/28_NEXUS_OMEGA_AXIOM_R52_20_2_R3_5_VC47_ADJUDICATION_AND_R3_6_ACCOUNT_RESUME_ORDER_20261224_R0.md",
+      "bytes": 14906,
+      "sha256": "715722e25c13d1700fb943d246ba03d4e56a4098f40759d5e1c13343abd4db23",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/29_NEXUS_OMEGA_AXIOM_R52_20_2_R3_6_VC48_ADJUDICATION_AND_R3_7_MICRO_ORDER_20261224_R0.md",
+      "bytes": 10194,
+      "sha256": "84087ead5602524796a3e6c67989764665e839b075ea71ef28fc730ffdc549db",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/30_NEXUS_OMEGA_AXIOM_R52_20_2_R3_8_VC50_ADJUDICATION_AND_R3_9_SEGMENT_MICRO_ORDER_20261224_R0.md",
+      "bytes": 10327,
+      "sha256": "444f6884489adc8b070aa13e149231d7b0162aae1824b506fb9a78c537f15299",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/31_NEXUS_OMEGA_AXIOM_R52_20_2_R3_9_VC51_GROK_ADJUDICATION_AND_R3_10_WINDOW_BIND_MICRO_ORDER_20261224_R0.md",
+      "bytes": 12498,
+      "sha256": "28eb42dd937dcffeb97f580a452b245cdd6dbe9881324c45843b7f0554cc5bd0",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/32_NEXUS_OMEGA_AXIOM_R52_20_2_R3_12_VC54_GROK_ADJUDICATION_AND_R3_13_CONTINUITY_ORDER_20261224_R0.md",
+      "bytes": 12671,
+      "sha256": "6c3aae164d98a291812d84388226c1f137c1560ed96d7466bde2a76e8e05f1fd",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/33_NEXUS_OMEGA_AXIOM_R52_20_2_R3_CLOSEOUT_R4_NEW_ACCOUNT_LIVE_ACTIVATION_ORDER_20261224_R0.md",
+      "bytes": 16251,
+      "sha256": "5654edee9ab776245b93333b527dc1b9cf4dbf91c2ca231071aac499b5a2ddbf",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/34_NEXUS_OMEGA_AXIOM_R52_20_2_R4_1_VC56_RESUME_AND_ADB_INDEPENDENT_CONTROL_PLANE_ORDER_20261225_R0.md",
+      "bytes": 21389,
+      "sha256": "9d2138de7baf177ac8d9dbbd075a9f4d127372b8655639b5a9f1ddca5f4de72a",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/35_NEXUS_OMEGA_AXIOM_R52_20_2_R4_1_VC56_120S_PASS_600S_EXPORT_TIMEOUT_B0_ADJUDICATION_20261225_R0.md",
+      "bytes": 7657,
+      "sha256": "382c81721b2c27f9dcb4f0fefc722f1d8c769b6f85da36839f7b2ddf54693783",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/36_NEXUS_OMEGA_AXIOM_R52_20_2_R4_2_VC57_TARGETED_600S_EXPORT_CLOSURE_ORDER_20261225_R0.md",
+      "bytes": 14593,
+      "sha256": "13fea77c3ab9ccf6c2d3c6cd511056ad09c2fb6f87739dc3bd69ba4644873076",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/37_NEXUS_OMEGA_AXIOM_R52_20_2_R4_3_VC57_ADJUDICATION_AND_STOP_FINALIZATION_600S_CLOSURE_ORDER_20261225_R0.md",
+      "bytes": 15510,
+      "sha256": "336ca7e2758f9cefbd574a6779a365b2089b67036f7698e217c808f423599477",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/38_NEXUS_OMEGA_AXIOM_R52_20_2_R4_4_PUBLICATION_VALIDATION_600_CLOSURE_ORDER_20261225_R0.md",
+      "bytes": 13853,
+      "sha256": "51bb03108b75bb0bd1a277bad1113d0eb0b9e4377b42afff112bce8aa15523b8",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/39_NEXUS_OMEGA_AXIOM_R52_20_2_R4_5_VC58_600S_EXECUTION_ORDER_20261225_R0.md",
+      "bytes": 7133,
+      "sha256": "81eff6e0fa0904756d98e0ab8a93d185bbe58cf4141dbcf458e6b70ef18e846c",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/40_NEXUS_OMEGA_AXIOM_R52_20_2_R5_STREAM0_GAP_ORDER_20261225_R0.md",
+      "bytes": 8459,
+      "sha256": "d16199d19ba95fe20a690f14869d57d65941e19ad7f081c30cbfe9c6ce7a8f19",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/41_NEXUS_OMEGA_AXIOM_R52_20_2_R5_1_ROTATION_REPAIR_END_TO_END_ORDER_20261225_R0.md",
+      "bytes": 12953,
+      "sha256": "20a3e82b3c2561af6699fdcfea91138160871f7181c7e21a5569ca2bf4257bb2",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/42_NEXUS_OMEGA_AXIOM_R52_20_2_R5_2_ROTATION_ARCHITECTURE_RESEARCH_AND_CANDIDATE_ORDER_20261225_R0.md",
+      "bytes": 14585,
+      "sha256": "4bfab1a1edfd465973f11cca63417975803e1170c8828bbd53bb20d3cc5d36be",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/43_NEXUS_OMEGA_AXIOM_R52_20_2_R5_3_SEAL_OK_FINALIZATION_CLOSURE_ORDER_20261225_R0.md",
+      "bytes": 14534,
+      "sha256": "1438391791a438639607df99834d4d0a09139c4641a6592b5e8739c9bb6955e9",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/44_NEXUS_OMEGA_AXIOM_R52_20_2_R5_3_ADJUDICATION_AND_CURSOR_HANDOFF_20261225_R0.md",
+      "bytes": 5188,
+      "sha256": "88957b94a26e304e5c3cfe349c4db4ff0f209f70b93579439d3850bffba77107",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/45_NEXUS_OMEGA_AXIOM_R52_20_2_R5_3_ADJUDICATION_20261225_R0.md",
+      "bytes": 3250,
+      "sha256": "4d94d93c879f597ac5ed546c666878d1e2bd36279634aa04dbf9abcdb6550584",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/46_NEXUS_OMEGA_AXIOM_R52_20_2_R6_VC60_CUSTODY_G3600_CURSOR_HANDOFF_ORDER_20261225_R0.md",
+      "bytes": 13710,
+      "sha256": "fa540d16cb018bcb0b868a2a64693e3117db503405de0eeac7ad7692b3a1bf2d",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/47_NEXUS_OMEGA_AXIOM_R52_20_2_R6_1_G3600_WRITER_TIMEOUT_REPAIR_ORDER_20261226_R0.md",
+      "bytes": 11846,
+      "sha256": "1539e81e8f7c98e084497bc022d2eb8ff2177f80b47051f30127d002204085dc",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/48_NEXUS_OMEGA_AXIOM_R52_20_2_R6_2_QUEUE_STALL_GEEP_SHADOW_ORDER_20261226_R0.md",
+      "bytes": 15004,
+      "sha256": "baed0017ea9bb841cdebdf8828b9dff6c2de6e3471c8b8d0f33a199621a028b1",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/49_NEXUS_OMEGA_AXIOM_R52_20_2_R6_3_QUALIFIED_REPAIR_AND_GEEP_LEARNING_ORDER_20261226_R0.md",
+      "bytes": 15181,
+      "sha256": "a2089b86c3feb10825f3efbf4e693a4632a2beb2de5faf05b1acdc70382b6c94",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/50_NEXUS_OMEGA_AXIOM_R52_20_2_R7_WAKE_AND_QUALIFIED_REPAIR_ORDER_20261226_R0.md",
+      "bytes": 10855,
+      "sha256": "d18775815c540a335dd2cdc1d21251380830a47175441ef6ff4bd91074d47d2d",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/51_NEXUS_OMEGA_AXIOM_R52_20_2_R7_1_NATIVE_PROGRESS_AND_BENCHMARK_ORDER_20261226_R0.md",
+      "bytes": 8525,
+      "sha256": "ee24d607e0138f81a256467ecabf1d8266965aa5163734abe1191d1a06f3c4f8",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/52_NEXUS_OMEGA_AXIOM_R52_20_2_R7_2_EXPANDED_ENGINEERING_AND_NATIVE_OBSERVER_ORDER_20261226_R0.md",
+      "bytes": 11013,
+      "sha256": "d443d9c81127d10dd05639302b376581aa10ddf497073c0381ffc75750133736",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/53_NEXUS_OMEGA_AXIOM_R52_20_2_R7_3_THREE_NODE_CAUSAL_REPAIR_ORDER_20261226_R0.md",
+      "bytes": 12347,
+      "sha256": "835196efae0a4a811bd39bb420240d965b88f7f2d13d4780d6e9dd874c2c33e5",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/54_NEXUS_OMEGA_AXIOM_R52_20_2_R8_LIMIT_EXPLORATION_MISTRAL_FOUNDATION_ORDER_20261226_R0.md",
+      "bytes": 19459,
+      "sha256": "2005d6a491f8f182b43fbb5040b94d4628f01ccea5d3b30cad21384dfe0d04e8",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/55_NEXUS_OMEGA_AXIOM_R52_20_2_R9_MISTRAL_FINAL_ENGINEERING_ORDER_20261227_R0.md",
+      "bytes": 14571,
+      "sha256": "d7edce3b36cf63df987d38189ea6983e9df133b0ca5ba68356fb610dea3abe27",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/56_NEXUS_OMEGA_AXIOM_R52_20_2_R9_VC64_SCALE_CLOSURE_ORDER_20261227_R0.md",
+      "bytes": 9848,
+      "sha256": "7b5ce4405c63729a105aa079b390d828dc535dab257b41b2dfa1b397df15755e",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/58_NEXUS_OMEGA_AXIOM_R53_1_MISTRAL_NATIVE_STOP_SCALE_CLOSURE_ORDER_20261227_R0.md",
+      "bytes": 11281,
+      "sha256": "70b855a97f3ba6adbcd724f362fffeedd62f31c0fe626dab011718427f2becc2",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/59_NEXUS_OMEGA_AXIOM_R53_2_MISTRAL_CRITICAL_PATH_REPAIR_ORDER_20261227_R0.md",
+      "bytes": 12278,
+      "sha256": "27c5b9500d341e9b40aef65e5cacc2f7d882c6fd5354c1c758e5329fd182ddbf",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/60_NEXUS_OMEGA_AXIOM_R53_3_MISTRAL_FINALIZATION_ORDER_20261227_R0.md",
+      "bytes": 10673,
+      "sha256": "ff6fa1bca300836e9baca3b940e1a9f4e570e63ebb3519019fab89985089df34",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/61_NEXUS_OMEGA_AXIOM_R53_4_MISTRAL_RUNTIME_CLOSURE_ORDER_20261228_R0.md",
+      "bytes": 9231,
+      "sha256": "fbc525d6ece8321ccbcec749e09e355e2a05343f79f35fe5d47202293018c76b",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/62_NEXUS_OMEGA_AXIOM_R53_5_MISTRAL_HOST_QUALIFICATION_ORDER_20261228_R0.md",
+      "bytes": 5291,
+      "sha256": "e92ce13ab862023c0b1733cd724f9694ecfa9777bbc538747ec8668536b6e795",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/63_NEXUS_OMEGA_AXIOM_R53_6_INFRASTRUCTURE_ACTIVATION_ORDER_20261228_R0.md",
+      "bytes": 5090,
+      "sha256": "0cb75dfd9c12ed0fbe9e2617f19b81879b6bf97aefc6bc7d9af0feda621b038d",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/64_NEXUS_OMEGA_AXIOM_R53_7_MISTRAL_RUNTIME_CLOSURE_ORDER_20261229_R0.md",
+      "bytes": 17461,
+      "sha256": "4878a4d080660594818452f839d625fff4d6913bd48a4f03fcd8782bc003291e",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/65_NEXUS_OMEGA_AXIOM_R53_8_MISTRAL_LOCAL_LAB_CONTINUATION_ORDER_20261229_R0.md",
+      "bytes": 9337,
+      "sha256": "a814c620a3c413c956d5a14093009636f7cc205b4364c15105321448eb69cc13",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/66_NEXUS_OMEGA_AXIOM_R53_9_MISTRAL_CAUSAL_REPAIR_ORDER_20261229_R0.md",
+      "bytes": 7848,
+      "sha256": "5c6abd64c69fd2174c74e578992482a3ae55d078ab11bf7e7ca76f6e939b5b33",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/67_NEXUS_OMEGA_AXIOM_R53_10_MISTRAL_RUNTIME_QUALIFICATION_ORDER_20261230_R0.md",
+      "bytes": 10878,
+      "sha256": "b8f076a2d03ff1c12edef61e2e33ac327af0ea54301845acc994a504dadcbc4b",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/68_NEXUS_OMEGA_AXIOM_R53_10_2_MISTRAL_CP47_P2_P3_CLOSURE_ORDER_20261230_R0.md",
+      "bytes": 18922,
+      "sha256": "67196cebb93e0a02cc5bdd12eec6fe5b9fe990574e17b6fd783c962e45be5ade",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/69_NEXUS_OMEGA_AXIOM_R53_10_3_MISTRAL_P3_BTRF_QUALITY_ORDER_20261230_R0.md",
+      "bytes": 17929,
+      "sha256": "be4427fea46724d45a8ef2525171ef4d753fdeeb4db5fa60c6972a5d457e01e5",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/70_NEXUS_OMEGA_AXIOM_R53_10_4_MISTRAL_AND_PARALLEL_EVOLUTION_ORDER_20261230_R0.md",
+      "bytes": 8863,
+      "sha256": "89f163b747602fc372bf8cc942deb69bea6eaa2b5ce017da2e497d11b9f528a7",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/71_NEXUS_OMEGA_AXIOM_R53_10_5_WRITER_CAUSAL_REPAIR_AND_LEARNING_ORDER_20261230_R0.md",
+      "bytes": 6824,
+      "sha256": "f477a64c9fa3cad0a71dd2e7c2ae2c9e3c7eb591f77a8c6958b70fa57189be01",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/72_NEXUS_OMEGA_AXIOM_R53_10_6_OFFLOAD_ORDER.md",
+      "bytes": 6568,
+      "sha256": "9e4c06d923a1a517ae7891c420315672ac6080f75ec8c49f580b5fa580fd2c0a",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/CP50_ADJUDICATION.md",
+      "bytes": 6545,
+      "sha256": "e960dd96f2844c6d9cab2881dd65257d69a9ced869d886f6d5d316db86e75ece",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/CP51_ADJUDICATION.md",
+      "bytes": 5069,
+      "sha256": "681ca24274f31ba8eea8ced18afc737cc5cd099af9c575ef5286c2957377abf2",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/CP52_ADJUDICATION.md",
+      "bytes": 5442,
+      "sha256": "945ff15e9de742ea7fc9122af0649455a8f5c96918fde182c6b23ba503478277",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/CP53_ADJUDICATION.md",
+      "bytes": 5530,
+      "sha256": "a04519b1c31f80721505f3e1d9629befa38911fa706d6ed1853c8c40a1169cae",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/CP54_ADJUDICATION.md",
+      "bytes": 11081,
+      "sha256": "c12dfb1bac07d3e15a64d25decca4cdd7e4a2feae8927644e8cd2c1335b8b772",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/CP55_ADJUDICATION.md",
+      "bytes": 11092,
+      "sha256": "04fe3627135fe7ea8a5293c92ff7075fcdb6c1917044eaa461bbc72a32d9965a",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/CP55_R9_PARTIAL_RETURN_ADJUDICATION.md",
+      "bytes": 8059,
+      "sha256": "17b30246afec88532f6e76ce23c259f9a249a4e06ea8873fbd61ca4b45ad0c25",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/CP56_ADJUDICATION.md",
+      "bytes": 8942,
+      "sha256": "e28038dd236d9d7723b41a787050f45873dac4dc404aee29b13b9e93232a80e3",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/CP58_R52_CLOSURE_R53_FOUNDATION.md",
+      "bytes": 14266,
+      "sha256": "90a6eb5b5893228b867c914a283c8f8f1e2d3d4abbee9a38b849332e113914b2",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/CP59_R53_1_RETURN_ADJUDICATION.md",
+      "bytes": 9009,
+      "sha256": "12f4e9136ddc7e5e38bc09f7452cbe543f61e659b5060d9b5fa6df0f8305d1c6",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/CP60_R53_2_AND_H2_ADJUDICATION.md",
+      "bytes": 7814,
+      "sha256": "37a23b38a13f6a9e7179ca8fdf2f4ffa4c3cf10f6b4a1b10ccf9770a051a1f2f",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/CP61_R53_3_AND_GNOMON_ADJUDICATION.md",
+      "bytes": 7431,
+      "sha256": "58dfaea06be324e61c87cc88e3e067496504c0f87f180603d27e20ef71baa186",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/CP61_R53_4_ORDER_ANCHOR.json",
+      "bytes": 4326,
+      "sha256": "951de272cf5a77b11b7b4a8fbdf053dd6d68aebe1417810bdf9e20057e4b91a1",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/CP62_R53_4_ADJUDICATION_AND_CUSTODY.md",
+      "bytes": 8585,
+      "sha256": "77ff14fe2bca94a805a7d15cf735fb1c91c766e68bd336f973fe511d88209c57",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/CP63_R53_5_ADJUDICATION_AND_INFRASTRUCTURE.md",
+      "bytes": 6444,
+      "sha256": "7d98815321aaf9bf0a04b6530b180d2402f795d15456fa5adac3841f6eb5820f",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/CP63_R53_6_INFRASTRUCTURE_SYNTHETIC_RESULT.md",
+      "bytes": 3770,
+      "sha256": "a609b9e870f3b0f0d7676add7e820c16f243471ebb663ccedec3f31f316ed175",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/CP64_R53_6_ADJUDICATION_AND_RUNTIME_HANDOFF.md",
+      "bytes": 4745,
+      "sha256": "8c9a6def39fed8c3d1d8f3f2f01ca96f5fc7813f7be775f6488c2fa575cd3b96",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/CP65_R53_7_ADJUDICATION_AND_LOCAL_LAB_HANDOFF.md",
+      "bytes": 4281,
+      "sha256": "99b20a395f610af311e272c62bb1d79051be3dad9026bf74b0cef480e44ea501",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/CP66_R53_8_ADJUDICATION_AND_CAUSAL_REPAIR.md",
+      "bytes": 8491,
+      "sha256": "a7011bd318758582a22c04407801c2983a87c7305d666f7990aad532a8d23f2d",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/CP67_R53_10_RETURN_ADJUDICATION_20261230_R0.md",
+      "bytes": 6197,
+      "sha256": "d1893da3e162fc84a88e364882e471fcbb43bcc889df656421b6e17eb603814d",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/CP67_R53_9_ADJUDICATION_AND_RUNTIME_HANDOFF.md",
+      "bytes": 6537,
+      "sha256": "078a8f2add7d0bfe3780925a92212995a657b85cc47be95d599b04818dc038c3",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/CP68_R53_10_2_RETURN_ADJUDICATION_20261230_R0.md",
+      "bytes": 4041,
+      "sha256": "04b9de6e8106b59f7709772b666b0a821ea11d7cea5385ea861170da635b79b9",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/CP69_R53_10_3_RETURN_ADJUDICATION_20261230_R0.md",
+      "bytes": 3218,
+      "sha256": "aa1c6390b191901696bae68987c5594387ced1a40bcfd56efb42046276031036",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/CP70_R53_10_4_RETURN_ADJUDICATION_20261230_R0.md",
+      "bytes": 5900,
+      "sha256": "8f93af4aac9f233d22f5e704a02d65e8fba21383e62ab89acf259b7e08c9d45b",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    },
+    {
+      "path": "checkpoints/CP71_R53_10_5_ADJUDICATION.md",
+      "bytes": 2431,
+      "sha256": "4f4cd71db1259d14fc161a6e5eb5d4ad74e38347d8282cf44d806bfeb13e9706",
+      "ref": "43d16ff99edbb7f66f93acf40ff1620b9950f9ca",
+      "format": "github_fetch_file_utf8_content"
+    }
+  ],
+  "prior_index_rows": [
+    {
+      "i": 1,
+      "id": "R52_20_2:VC40:return",
+      "state": "RUNTIME_FAILED_NONELIGIBLE",
+      "parents": [],
+      "sha256": "75cfe779478844980c446cefb33e855994afebdb13ec540982f46abfc130d537",
+      "bytes": 94240274,
+      "checkpoint": "50ff4c9f307a6438332a89e19d0f823005991bdf",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 2,
+      "id": "R52_20_2:VC41:return",
+      "state": "RUNTIME_FAILED_NONELIGIBLE",
+      "parents": [
+        "R52_20_2:VC40:return"
+      ],
+      "sha256": "0c7ed362d96074eb00392e36393f0a60de7341f3e00fa31f8fe35adc7b0662c4",
+      "bytes": 94209321,
+      "checkpoint": "8b923e279ca6e3f70eb679fb22651a26ff67ef71",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 3,
+      "id": "R52_20_2:R3.4:source_slice",
+      "state": "PARTIAL_6_OF_REPORTED_29_SOURCE_FILES_NOT_RUNTIME_TESTED",
+      "parents": [
+        "R52_20_2:VC41:return"
+      ],
+      "sha256": "57266dc8eef86f971e14f75d5242f55d06a9ff8ee3bc34cde4218086f94adb5c",
+      "bytes": 62802,
+      "checkpoint": "8b923e279ca6e3f70eb679fb22651a26ff67ef71",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 4,
+      "id": "R52_20_2:R3.4:transcript",
+      "state": "REPORTED_BUILD_AND_706_TESTS_1_SKIP_NOT_INDEPENDENT_XML_REHASH",
+      "parents": [
+        "R52_20_2:VC41:return"
+      ],
+      "sha256": "5968b43010232677dea3189d39b89add3efac3a9d961ea8d8b028f4ea9cf43e5",
+      "bytes": 15801,
+      "checkpoint": null,
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 5,
+      "id": "R52_20_2:R3.4:repro_stack:R1",
+      "state": "R3_4_CUSTODY_COMPLETE_FOR_DECLARED_DELTA__RUNTIME_NOT_EXECUTED",
+      "parents": [
+        "R52_20_2:R3.4:source_slice",
+        "R52_20_2:R3.4:transcript"
+      ],
+      "sha256": "f0e49276f43982015855c86fbcf2c48cc8b4c9602b985fbfa3b89cab97a61864",
+      "bytes": 23765272,
+      "checkpoint": "ce79aed5cf09479ed5468be7fd4ac8a9d71d9c49",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 6,
+      "id": "R52_20_2:R3.5:VC42-VC47:repro_stack:R1",
+      "state": "VC47_NATIVE_SEALED_PUBLISHED_COVERAGE_FAIL_RECOVERY_MATRIX_OPEN_PHYSICAL_NOT_RUN",
+      "parents": [
+        "R52_20_2:R3.4:repro_stack:R1"
+      ],
+      "sha256": "a022096ca596187d5b08b3ae1e4e418c8371385f3cf01167ac4ae52f12b0f0d2",
+      "bytes": 331746103,
+      "checkpoint": "ce79aed5cf09479ed5468be7fd4ac8a9d71d9c49",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 7,
+      "id": "R52_20_2:R3.6:VC48:API33_failure_evidence",
+      "state": "FAIL_C1_API33_OFFLOAD_SATURATION_UNRESOLVED_MEMBERSHIP_RECOVERY_PENDING",
+      "parents": [
+        "R52_20_2:R3.5:VC42-VC47:repro_stack:R1"
+      ],
+      "sha256": "c6e71d65c71e49205506bf0eff133c96343ebf5f40dc4ab1e4bef157e4b019f9",
+      "bytes": 409380,
+      "checkpoint": "21b4d4fa74e86ab40cff7942e484f403b0222051",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 8,
+      "id": "R52_20_2:R3.8:VC50:API33_failure_evidence",
+      "state": "FAIL_C1_API33_EXACT_SEGMENT_SUFFIX_MISSING_EARLY_ADMISSION_STOP",
+      "parents": [
+        "R52_20_2:R3.6:VC48:API33_failure_evidence"
+      ],
+      "sha256": "2c6e43e307c41ea582a66fc698130bf61aa5517a3b91aadbb105263dfc00833a",
+      "bytes": 755188,
+      "checkpoint": "06d08cb97584274bca94a7d76a564f7ab655afb4",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 9,
+      "id": "R52_20_2:R3.9:VC51:API33_temporal_gate_evidence",
+      "state": "PASS_CUSTODY_HAPPY_PATH_FAIL_50MS_EDGE_OVERFLOW_NOT_RUN",
+      "parents": [
+        "R52_20_2:R3.8:VC50:API33_failure_evidence"
+      ],
+      "sha256": "83becce10c969a0750b8a765b9253c628e72e16a6a6558aff5e2302289832bca",
+      "bytes": 880534,
+      "checkpoint": "48b468dd22804e422b2771835170701cfc1b7364",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 10,
+      "id": "R52_20_2:R3.9:VC51:GROK_external_review",
+      "state": "ACCEPT_SCOPED_H1_AND_REPLAY_IMPOSSIBILITY_NOT_REPLICATION",
+      "parents": [
+        "R52_20_2:R3.9:VC51:API33_temporal_gate_evidence"
+      ],
+      "sha256": "d9ada8399ab3de66a331791c61bcaa2a3ec7d8e3704ed08ee2c322da367f91f4",
+      "bytes": 14333,
+      "checkpoint": "48b468dd22804e422b2771835170701cfc1b7364",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 11,
+      "id": "R52_20_2:R3.10:VC52:API33_evidence",
+      "state": "FAIL_TEMPORAL_50MS_EDGE_NEGATIVE_PASS",
+      "parents": [
+        "R52_20_2:R3.9:VC51:API33_temporal_gate_evidence"
+      ],
+      "sha256": "23434d79fd53e3d955e7ade34037c1e4765bf8f7c8fb87614ab68d7c009afc8d",
+      "bytes": 1205090,
+      "checkpoint": "abb00b46ba19d666d9cd327f914904cc0447764e",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 12,
+      "id": "R52_20_2:R3.11:VC53:API33_evidence",
+      "state": "FAIL_TEMPORAL_50MS_EDGE_NEGATIVE_SNAPSHOT_NOT_COLLECTED",
+      "parents": [
+        "R52_20_2:R3.10:VC52:API33_evidence"
+      ],
+      "sha256": "fab6a4fc4be05a15ef7cec3c0dc5630574eb046bab8001e1bffb1ea63ddc14f8",
+      "bytes": 919662,
+      "checkpoint": "abb00b46ba19d666d9cd327f914904cc0447764e",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 13,
+      "id": "R52_20_2:R3.12:VC54:API33_evidence",
+      "state": "PASS_C1_API33_NATIVE_AND_NEGATIVE_MICRO_GATE_NONELIGIBLE",
+      "parents": [
+        "R52_20_2:R3.11:VC53:API33_evidence"
+      ],
+      "sha256": "dfa693f32d5e8c543ac7b40c4b92050579d70ea57a36ac410ee26065db62d7ff",
+      "bytes": 1271359,
+      "checkpoint": "abb00b46ba19d666d9cd327f914904cc0447764e",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 14,
+      "id": "R52_20_2:R3.12:VC51-VC54:GROK_external_review",
+      "state": "ACCEPT_SCOPED_VC54_MICRO_GATE_AND_STAGED_READY_CAVEAT",
+      "parents": [
+        "R52_20_2:R3.12:VC54:API33_evidence"
+      ],
+      "sha256": "40d6baf679328fc437eb758d9f225713eea3e77b157de48d49973e146ec40cde",
+      "bytes": 16112,
+      "checkpoint": "abb00b46ba19d666d9cd327f914904cc0447764e",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 15,
+      "id": "R52_20_2:R3.13:VC54-VC55:work_stack",
+      "state": "VC54_FIFO_DEFECT_CONFIRMED;VC55_FIFO_SCOPED_PASS;VC55_NATIVE_FAIL;R3_CLOSED_TRANSFERRED;R4_ACTIVE",
+      "parents": [
+        "R52_20_2:R3.12:VC54:API33_evidence"
+      ],
+      "sha256": "b52ad2c7442bee804afff74bca100fc9fc46807370bf9c06c56443ec6d2f0fa7",
+      "bytes": 260082377,
+      "checkpoint": "c712bc4e2d95d423d38415a104a7532570861bf8",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 16,
+      "id": "R52_20_2:R4:VC56:app_source_build_partial",
+      "state": "VC56_CORE_PROGRESS_REPORTED;FINAL_120S_UNKNOWN;SOURCE_AND_APK_REHASHED_NO_RUNTIME_SEAL",
+      "parents": [
+        "R52_20_2:R3.13:VC54-VC55:work_stack"
+      ],
+      "sha256": "8b4f0e85de864db848a1b1195f44cd7b96dc1e8ba5db335d5aac8994c9bc453d",
+      "bytes": 136062295,
+      "checkpoint": "76609e2699457a3a3587e84f2f1d9712f635ccbb",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 17,
+      "id": "R52_20_2:R4:VC56:interrupted_transcript",
+      "state": "REPORTED_API33_NATIVE30_API35_RECOVERY13_BOUNDED30_PASS_API33_RECOVERY9_FAIL_120S_FINAL_UNKNOWN",
+      "parents": [
+        "R52_20_2:R4:VC56:app_source_build_partial"
+      ],
+      "sha256": "b07f7eee3a667cd24944ba31ee080e8f2fdae56badcd24bdec7190f50ad1ad49",
+      "bytes": 61446,
+      "checkpoint": "76609e2699457a3a3587e84f2f1d9712f635ccbb",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 18,
+      "id": "R52_20_2:R4.1:VC56:sanitized_return",
+      "state": "PRODUCER_120_PASS_600_FAIL_EXPORT_TIMEOUT_B0_SYNTHETIC_3_PASS",
+      "parents": [
+        "R52_20_2:R4:VC56:app_source_build_partial",
+        "R52_20_2:R4:VC56:interrupted_transcript"
+      ],
+      "sha256": "c9bbf4e99b38de7f621a1b97bdaf0829a10937caec811ac7b742fe5296b5b1e1",
+      "bytes": 12254,
+      "checkpoint": "2165e4b2d8e72050c93b50f7d4cbfc198d49dffe",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 19,
+      "id": "R52_20_2:R4.1:VC56:transcript",
+      "state": "CORROBORATES_TERMINAL_REPORT_NOT_INDEPENDENT_EXECUTION",
+      "parents": [
+        "R52_20_2:R4.1:VC56:sanitized_return"
+      ],
+      "sha256": "cf96baaf6b8a6aa9c024ce96974a64921696937f795149d82aa8f3672a480ca3",
+      "bytes": 11925,
+      "checkpoint": "2165e4b2d8e72050c93b50f7d4cbfc198d49dffe",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 20,
+      "id": "R52_20_2:R4.2:VC57:sanitized_return",
+      "state": "VC57_REPORTED_30_120_PASS_600_FAIL_ENGINE_LATE_ENVELOPE_PUBLISHED_ONLY",
+      "parents": [
+        "R52_20_2:R4.1:VC56:sanitized_return"
+      ],
+      "sha256": "4d1049ec7aabf3cd5e81ad63f1e680ec9f44c268374048677544dc09f011fcf5",
+      "bytes": 18157,
+      "checkpoint": "91450a4c32439167a57283f0c8b1e9d68dfa47b9",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 21,
+      "id": "R52_20_2:R4.3:VC58:partial_return",
+      "state": "VC58_REPORTED_30_120_PASS_600_NOT_RUN_TIMING_BUDGET_NOT_SUPPORTED",
+      "parents": [
+        "R52_20_2:R4.2:VC57:sanitized_return"
+      ],
+      "sha256": "4d7c8616eac68bfadd516e0decb1d98873e5ba7e7f019ad436d8f75aa1255212",
+      "bytes": 553404,
+      "checkpoint": "0091ca6fed67b2496c82591849dd80ab155d3779",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 22,
+      "id": "R52_20_2:R4.4:VC58:partial_return",
+      "state": "R4_4_PARTIAL_NO_PROVEN_MINIMAL_REPAIR_600_NOT_RUN",
+      "parents": [
+        "R52_20_2:R4.3:VC58:partial_return"
+      ],
+      "sha256": "7b0308f5950b43cb3ff75a958af98fc11acd0587011971662ebfe0374901320d",
+      "bytes": 47839,
+      "checkpoint": "3c570945e29a229e0a56fcbf038629bc721cbd6b",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 23,
+      "id": "R52_20_2:R4.4:GROK:source_gap_metric_protocol",
+      "state": "SOURCE_GAP_FOR_CALL_DAG;TIMING_ARITHMETIC_MATCH;NESTING_UNDECIDED;600_NOT_RUN",
+      "parents": [
+        "R52_20_2:R4.3:VC58:partial_return"
+      ],
+      "sha256": "cc505e625127ed589245eeef0bf16aa92f14d385f186c070490c19e47e6257b6",
+      "bytes": 9896,
+      "checkpoint": "3c570945e29a229e0a56fcbf038629bc721cbd6b",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 24,
+      "id": "R52_20_2:R4.5:VC58:G600_fail_return",
+      "state": "FAIL_C1_SYNTHETIC_API35_STREAM0_INTER_SAMPLE_GAP;NATIVE_SEAL_AND_PUBLICATION_PASS;NO_RETRY",
+      "parents": [
+        "R52_20_2:R4.4:VC58:partial_return"
+      ],
+      "sha256": "8010aba845b6bf41e1a2a315e8e5d527a828b5f4aa4ab55e9fec7872d45f3ddc",
+      "bytes": 22489,
+      "checkpoint": "37e0a2b05ac71ecd4b0bb649deac3da3e9ec4223",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 25,
+      "id": "NEXUS_OMEGA:AGENT_AUTONOMOUS_LONGRUN_EXECUTION_STANDARD_V1",
+      "state": "CANONICAL_PROCESS_POLICY;NOT_SCIENTIFIC_CLAIM",
+      "parents": [
+        "R52_20_2:R4.5:VC58:G600_fail_return"
+      ],
+      "sha256": "c30507a9946d51edfab200fbc847bfa73cae93c0a633400a6c351f19d1ddc97c",
+      "bytes": 3688,
+      "checkpoint": "37e0a2b05ac71ecd4b0bb649deac3da3e9ec4223",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 26,
+      "id": "R52_20_2:R5:VC58:rotation_gap_source_gap_return",
+      "state": "G600_PRESERVED_FAIL;R5_SOURCE_GAP_NO_SAFE_MINIMAL_REPAIR_PROVEN;R5_1_ORDERED",
+      "parents": [
+        "R52_20_2:R4.5:VC58:G600_fail_return"
+      ],
+      "sha256": "1feb0e31ef331f5ebfb27bf6c07fd9fece79b1dd33b15254c9aa934db6b5bc9a",
+      "bytes": 16906020,
+      "checkpoint": "497278b42b7025dc58877fe7099bf8b86a780b52",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 27,
+      "id": "R52_20_2:R5.1:VC58:source_gap_no_safe_fix_return",
+      "state": "R5_1_SOURCE_GAP_NO_SAFE_MINIMAL_REPAIR;G600_PRESERVED_FAIL;VC59=0;NO_SOURCE_EDIT",
+      "parents": [
+        "R52_20_2:R5:VC58:rotation_gap_source_gap_return"
+      ],
+      "sha256": "0ecfe96523873dafe00b2140aaafc3b6295ce3c736a1e60acb4d4073e1f34c3b",
+      "bytes": 33625,
+      "checkpoint": "497278b42b7025dc58877fe7099bf8b86a780b52",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 28,
+      "id": "R52_20_2:R5.2:VC59:G600_deadline_fail_return",
+      "state": "P1P2_REPORTED_GREEN;G600_FAIL_SEAL_OK_141042MS_LIMIT_120000MS;R5_OPEN",
+      "parents": [
+        "R52_20_2:R5.1:VC58:source_gap_no_safe_fix_return"
+      ],
+      "sha256": "99d9ceab5d30573e6a59d14fe6db54a1fea45b2daefce77aad1b4efdd0ce6fb1",
+      "bytes": 18168756,
+      "checkpoint": "40c0e8aca87e4164c2d114ab45ff506210b1bde8",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 29,
+      "id": "R52_20_2:R5.3:VC60:G600_pass_c1_return",
+      "state": "P1P2_VERIFIED_G600_PASS_C1_EMULATOR_78440.8754MS;R5_OPEN_AXIOM_ADJUDICATION_PENDING",
+      "parents": [
+        "R52_20_2:R5.2:VC59:G600_deadline_fail_return"
+      ],
+      "sha256": "9026911f540c5407d2a6dca54363f099343f74ba7b5efd44a3cbf50cfa49366c",
+      "bytes": 13939,
+      "checkpoint": "cbf553f0f63637e4b959d0e7f757bbd15a1f00e7",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 30,
+      "id": "R52_20_2:CP46:VC60_G3600_preflight_handoff",
+      "state": "PARTIAL_WITH_EXACT_ACTION;P0_P1_PREFLIGHT_PASS;G3600_NOT_RUN_ACCOUNT_STATUS_UNKNOWN",
+      "parents": [
+        "R52_20_2:R5.3:VC60:G600_pass_c1_return"
+      ],
+      "sha256": "cc0e503d3463931e811d6e54a4b6ada4e8456b158323cf28f884777c6fb26941",
+      "bytes": 14098,
+      "checkpoint": "e662718606993457bff1c317ce0d46fb2cd2bb30",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 31,
+      "id": "R52_20_2:CP46:G3600:VC60_fail_return",
+      "state": "G3600_FAIL_WITH_EVIDENCE;P0_P1_PREFLIGHT_PASS_PRESERVED",
+      "parents": [
+        "R52_20_2:CP46:VC60_G3600_preflight_handoff"
+      ],
+      "sha256": "65e1167470cf694fc277dbe988f35e94dfb3c20883ae0ff5be45b4909c52023f",
+      "bytes": 9054,
+      "checkpoint": "7e5aa4aa5af39d92ea9ff77af5bb9503977d421c",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 32,
+      "id": "R52_20_2:CP47:G3600:VC61_fail_return",
+      "state": "G3600_FAIL_WITH_EVIDENCE;P0_P1_PRESERVED;NO_RETRY",
+      "parents": [
+        "R52_20_2:CP46:G3600:VC60_fail_return"
+      ],
+      "sha256": "a62eb5a493b328341ae87cc91f43e887496e281eea83ec56d1fe17a2ea868bbe",
+      "bytes": 7416,
+      "checkpoint": "a9aca0dad1cc55ed2931b96d292291f5ac6476dd",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 33,
+      "id": "R52_20_2:CP48:VC61_diagnostic_partial_return",
+      "state": "PARTIAL_WITH_EXACT_ACTION;P0_P1_DIAGNOSTICS_COMPLETE;HISTORICAL_CAUSE_UNRESOLVED;NO_LONG_GATE",
+      "parents": [
+        "R52_20_2:CP47:G3600:VC61_fail_return"
+      ],
+      "sha256": "6c29dbce60c0a54c20a35f8c51b6de9f799e31a3026b09f4bcd079d24aa3fcb6",
+      "bytes": 6678,
+      "checkpoint": "54f3bc6154c5a3dd16e3bb8324cb630efa3076e6",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 34,
+      "id": "R52_20_2:CP49:qualified_repair_experiment_partial_return",
+      "state": "PARTIAL_WITH_EXACT_ACTION;P0_P1_INCONCLUSIVE;NO_G600_G3600;GEEP_G0_LOCAL_PASS",
+      "parents": [
+        "R52_20_2:CP48:VC61_diagnostic_partial_return"
+      ],
+      "sha256": "b6d71e6886ff789a4234b3d5ff6a032088cdeecd28c08d05ee58cb8f4ec62a86",
+      "bytes": 10480,
+      "checkpoint": "d44703b963c665ddd31030dbd2f1f215631f9332",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 35,
+      "id": "R52_20_2:CP50:R6_closure_R7_wake_adjudication",
+      "state": "R6_CLOSED_PARTIAL;R7_OPEN;G3600_FAIL;IRP_SHADOW_PROTOTYPE",
+      "parents": [
+        "R52_20_2:CP49:qualified_repair_experiment_partial_return"
+      ],
+      "sha256": "e960dd96f2844c6d9cab2881dd65257d69a9ced869d886f6d5d316db86e75ece",
+      "bytes": 6545,
+      "checkpoint": "d6d914c0cb803db421ef99c6cffdb16f24576055",
+      "locator": "checkpoints/CP50_ADJUDICATION.md"
+    },
+    {
+      "i": 36,
+      "id": "R52_20_2:CP50:final_VC61_G600_pass_partial_return",
+      "state": "R7_PARTIAL;FINAL_VC61_G600_PASS;G3600_NOT_RUN;NO_VC62;NO_QUALIFYING_REPAIR",
+      "parents": [
+        "R52_20_2:CP50:R6_closure_R7_wake_adjudication"
+      ],
+      "sha256": "6584101eaec7a832af1eec5f4d855391e75a89b2e4dbde94264db992aefc6f7a",
+      "bytes": 9448,
+      "checkpoint": "0241e1364381437a77b2ee4025bd7416ca403850",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 37,
+      "id": "R52_20_2:CP51:R7_1_G600_adjudication_and_benchmark",
+      "state": "R7_PARTIAL;FINAL_VC61_G600_ACCEPTED_C1;G3600_HISTORICAL_FAIL;NO_VC62;BENCHMARK_SHADOW",
+      "parents": [
+        "R52_20_2:CP50:final_VC61_G600_pass_partial_return"
+      ],
+      "sha256": "681ca24274f31ba8eea8ced18afc737cc5cd099af9c575ef5286c2957377abf2",
+      "bytes": 5069,
+      "checkpoint": "f30b76e8df976d25ed1543bde5e051e532336947",
+      "locator": "checkpoints/CP51_ADJUDICATION.md"
+    },
+    {
+      "i": 38,
+      "id": "R52_20_2:CP51:limited_preflight_envelope_and_private_zip_stack",
+      "state": "R7_PARTIAL_CONTINUE;CP51_LIMITED_PREFLIGHT_PASS;ENVELOPE_CHECK_PASS;LONG_DIAGNOSTIC_NOT_RUN;NO_VC62;NO_REPAIR",
+      "parents": [
+        "R52_20_2:CP51:R7_1_G600_adjudication_and_benchmark"
+      ],
+      "sha256": "08b720ead3f73b44ace3e7d72da98ddc8f7db7a1e0aeba31ff362e02fdc358fb",
+      "bytes": 12809,
+      "checkpoint": "53722c7ad1030feaf32a070fbe8fb0c0c1b2a76f",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 39,
+      "id": "R52_20_2:CP52:R7_2_expanded_engineering_and_observer",
+      "state": "R7_PARTIAL;FINAL_VC61_G600_ACCEPTED_C1;G3600_HISTORICAL_FAIL;OBSERVER_IMPLEMENTATION_AUTHORIZED;PHYSICAL_NO",
+      "parents": [
+        "R52_20_2:CP51:limited_preflight_envelope_and_private_zip_stack"
+      ],
+      "sha256": "945ff15e9de742ea7fc9122af0649455a8f5c96918fde182c6b23ba503478277",
+      "bytes": 5442,
+      "checkpoint": "725fab1ce45d7598b77ac5b7d3bdfbe3b7da6742",
+      "locator": "checkpoints/CP52_ADJUDICATION.md"
+    },
+    {
+      "i": 40,
+      "id": "R52_20_2:CP52:R7_2_terminal_failure_and_cursor_handoff",
+      "state": "TERMINAL_FAILURE_WITH_EXACT_ACTION;CP52_OBSERVER_PASS;NATIVE_1200_FAIL;STATS_ONLY_FAIL;GROUPED_FAIL;MATCHED_VC61_FAIL;NO_VC62;NO_G600_G3600;PHYSICAL_NO",
+      "parents": [
+        "R52_20_2:CP52:R7_2_expanded_engineering_and_observer"
+      ],
+      "sha256": "a22c40beeb1303ed19cf0b3677a682eeaf3d75544458b23ee6e07345deda4495",
+      "bytes": 12545,
+      "checkpoint": "7250bb48d09bb5f2b6d71cc37f872b031896345a",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 41,
+      "id": "R52_20_2:CP53:R7_3_three_node_causal_repair_order",
+      "state": "R7_PARTIAL_CONTINUE;FINAL_VC61_G600_PASS;CP52_REPAIRS_FAILED;G3600_HISTORICAL_FAIL;THREE_NODE_RESEARCH_AUTHORIZED;PHYSICAL_NO",
+      "parents": [
+        "R52_20_2:CP52:R7_2_terminal_failure_and_cursor_handoff"
+      ],
+      "sha256": "a04519b1c31f80721505f3e1d9629befa38911fa706d6ed1853c8c40a1169cae",
+      "bytes": 5530,
+      "checkpoint": "4ee94cd5542e1f404acdccc78fb9149f0f73c112",
+      "locator": "checkpoints/CP53_ADJUDICATION.md"
+    },
+    {
+      "i": 42,
+      "id": "R52_20_2:CP54:R7_closure_R8_limit_exploration",
+      "state": "R7_CLOSED_AS_RESEARCH_INTERVAL;R8_OPEN;VC62_G600_FAIL;CP50_G600_PASS_SCOPE_PRESERVED;CP53_DIAGNOSTIC_BINDING_CAVEAT;PHYSICAL_NO",
+      "parents": [
+        "R52_20_2:CP53:R7_3_three_node_causal_repair_order"
+      ],
+      "sha256": "c12dfb1bac07d3e15a64d25decca4cdd7e4a2feae8927644e8cd2c1335b8b772",
+      "bytes": 11081,
+      "checkpoint": "5e65b6e5a7b8bbbd4d902300361860aa1de008b6",
+      "locator": "checkpoints/CP54_ADJUDICATION.md"
+    },
+    {
+      "i": 43,
+      "id": "R52_20_2:CP55:R8_closure_R9_final_engineering_order",
+      "state": "R8_CLOSED_RESEARCH_INTERVAL;R9_OPEN_FINAL_ENGINEERING;VC62_G600_FAIL;VC61_G600_HISTORICAL_PASS;G3600_HISTORICAL_FAIL;PHYSICAL_NO",
+      "parents": [
+        "R52_20_2:CP54:R7_closure_R8_limit_exploration"
+      ],
+      "sha256": "04fe3627135fe7ea8a5293c92ff7075fcdb6c1917044eaa461bbc72a32d9965a",
+      "bytes": 11092,
+      "checkpoint": "f6cdbbe17677993c6301fc7c20b645b8042eb594",
+      "locator": "checkpoints/CP55_ADJUDICATION.md"
+    },
+    {
+      "i": 44,
+      "id": "R52_20_2:CP55:R9_partial_return_AXiOM_adjudication",
+      "state": "R9_OPEN;THREE_DIAGNOSTIC_PASSES;FOURTH_PREFLIGHT_FAIL;RUNTIME_PROVENANCE_CAVEATS;NO_CANDIDATE;PHYSICAL_NO",
+      "parents": [
+        "R52_20_2:CP55:R8_closure_R9_final_engineering_order"
+      ],
+      "sha256": "17b30246afec88532f6e76ce23c259f9a249a4e06ea8873fbd61ca4b45ad0c25",
+      "bytes": 8059,
+      "checkpoint": "449bf21ba0f506b643071575a9eda25c6714261e",
+      "locator": "checkpoints/CP55_R9_PARTIAL_RETURN_ADJUDICATION.md"
+    },
+    {
+      "i": 45,
+      "id": "R52_20_2:CP55:R9:GLM_fixture_lane_execution_return",
+      "state": "PARTIAL_WITH_EXACT_ACTION;R9_OPEN;WAKE_PINNED_PASS;WAKE_TESTS_14_OF_14;OBSERVER_TESTS_11_OF_11;VC62_SOURCE_NOT_RESOLVED_2_BOUNDED_LOOKUPS;GATES_NOT_RUN_NO_ANDROID_TOOLCHAIN;PHYSICAL_NO",
+      "parents": [
+        "R52_20_2:CP55:R8_closure_R9_final_engineering_order",
+        "R52_20_2:CP55:R9_partial_return_AXiOM_adjudication"
+      ],
+      "sha256": "61de5a56325fb4e9f60eb985117fb699014973517207e0292d5c83d9c687650f",
+      "bytes": 25496,
+      "checkpoint": "f6cdbbe17677993c6301fc7c20b645b8042eb594",
+      "locator": "SEE_PINNED_INDEX_ROW"
+    },
+    {
+      "i": 46,
+      "id": "R52_20_2:CP56:R9_VC63_scaled_finalization_adjudication",
+      "state": "R9_OPEN;VC63_G30_G120_G600_REPORTED_PASS;G3600_23_OF_26_FAIL;NO_PHYSICAL_RELEASE",
+      "parents": [
+        "R52_20_2:CP55:R9_partial_return_AXiOM_adjudication",
+        "R52_20_2:CP55:R9:GLM_fixture_lane_execution_return"
+      ],
+      "sha256": "e28038dd236d9d7723b41a787050f45873dac4dc404aee29b13b9e93232a80e3",
+      "bytes": 8942,
+      "checkpoint": "5ed54362bacf2c6fc5cf5f5cf5db148313317c35",
+      "locator": "checkpoints/CP56_ADJUDICATION.md"
+    },
+    {
+      "i": 47,
+      "id": "R53:CP58:R52_research_closure_R53_native_stop_and_learning_foundation",
+      "state": "R52_CLOSED_RESEARCH_INTERVAL_WITH_CARRYOVER;R53_OPEN_ISOLATED_RESEARCH;VC63_G3600_FAIL;CP56_PARTIAL;PHYSICAL_NO",
+      "parents": [
+        "R52_20_2:CP56:R9_VC63_scaled_finalization_adjudication"
+      ],
+      "sha256": "90a6eb5b5893228b867c914a283c8f8f1e2d3d4abbee9a38b849332e113914b2",
+      "bytes": 14266,
+      "checkpoint": "4623e615c587cf491801adec9a3b4562ef6aba67",
+      "locator": "checkpoints/CP58_R52_CLOSURE_R53_FOUNDATION.md"
+    },
+    {
+      "i": 48,
+      "id": "R53:CP59:R53_1_native_critical_path_adjudication",
+      "state": "R53_OPEN_CP58_PARTIAL_DIAGNOSTIC_COST_LOCALIZATION_NO_VC64_NO_PHYSICAL",
+      "parents": [
+        "R53:CP58:R52_research_closure_R53_native_stop_and_learning_foundation"
+      ],
+      "sha256": "12f4e9136ddc7e5e38bc09f7452cbe543f61e659b5060d9b5fa6df0f8305d1c6",
+      "bytes": 9009,
+      "checkpoint": "1b2dad96631d0353e30422d029f9b27840eb84b1",
+      "locator": "checkpoints/CP59_R53_1_RETURN_ADJUDICATION.md"
+    },
+    {
+      "i": 49,
+      "id": "R53:CP60:R53_2_H2_and_KAIROS_adjudication",
+      "state": "R53_OPEN_CP60_PARTIAL_H1_H2_NO_GATE_KAIROS_SHADOW",
+      "parents": [
+        "R53:CP59:R53_1_native_critical_path_adjudication"
+      ],
+      "sha256": "37a23b38a13f6a9e7179ca8fdf2f4ffa4c3cf10f6b4a1b10ccf9770a051a1f2f",
+      "bytes": 7814,
+      "checkpoint": "1fbcf95bd36e9a8087b596bd1ddcb29cff8c4a33",
+      "locator": "checkpoints/CP60_R53_2_AND_H2_ADJUDICATION.md"
+    },
+    {
+      "i": 50,
+      "id": "R53:CP61:R53_3_return_GNOMON_reference",
+      "state": "R53_OPEN_CP61_PARTIAL_HOST_DIAGNOSTIC_GNOMON_RETROSPECTIVE",
+      "parents": [
+        "R53:CP60:R53_2_H2_and_KAIROS_adjudication"
+      ],
+      "sha256": "58dfaea06be324e61c87cc88e3e067496504c0f87f180603d27e20ef71baa186",
+      "bytes": 7431,
+      "checkpoint": "1de8b268e18cec193f656e86bf0d5fb2db0d606c",
+      "locator": "checkpoints/CP61_R53_3_AND_GNOMON_ADJUDICATION.md"
+    },
+    {
+      "i": 51,
+      "id": "R53:CP62:R53_4_return_custody_learning",
+      "state": "R53_OPEN_CP62_HOST_REPAIR_INTEGRITY_MATCH_RUNTIME_NOT_RUN_CUSTODY_DESIGN",
+      "parents": [
+        "R53:CP61:R53_3_return_GNOMON_reference"
+      ],
+      "sha256": "77ff14fe2bca94a805a7d15cf735fb1c91c766e68bd336f973fe511d88209c57",
+      "bytes": 8585,
+      "checkpoint": "7fdad35fbe9577ba76c2cc204593cd4ab8265259",
+      "locator": "checkpoints/CP62_R53_4_ADJUDICATION_AND_CUSTODY.md"
+    },
+    {
+      "i": 52,
+      "id": "R53:CP63:R53_5_return_infrastructure_adjudication",
+      "state": "R53_OPEN_CP63_RAW_XML_PATCH_ROUNDTRIP_HOST_AND_VAULT_ACCESS_OPEN",
+      "parents": [
+        "R53:CP62:R53_4_return_custody_learning"
+      ],
+      "sha256": "7d98815321aaf9bf0a04b6530b180d2402f795d15456fa5adac3841f6eb5820f",
+      "bytes": 6444,
+      "checkpoint": "ee0ce53ab10fde7a6b5faef49a814ba4054c1a98",
+      "locator": "checkpoints/CP63_R53_5_ADJUDICATION_AND_INFRASTRUCTURE.md"
+    },
+    {
+      "i": 53,
+      "id": "R53:CP63:synthetic_custody_and_public_runner_preflight",
+      "state": "CP63_SYNTHETIC_CUSTODY_RESTORE_PASS_PUBLIC_API35_RUNNER_PASS_PRIVATE_WORKLOAD_NOT_ESTABLISHED",
+      "parents": [
+        "R53:CP63:R53_5_return_infrastructure_adjudication"
+      ],
+      "sha256": "a609b9e870f3b0f0d7676add7e820c16f243471ebb663ccedec3f31f316ed175",
+      "bytes": 3770,
+      "checkpoint": "a2c9b4338bd23b0419ada9c71a4a53b4c1c374c4",
+      "locator": "checkpoints/CP63_R53_6_INFRASTRUCTURE_SYNTHETIC_RESULT.md"
+    },
+    {
+      "i": 54,
+      "id": "R53:CP64:R53_6_infrastructure_adjudication_R53_7_order",
+      "state": "R53_OPEN_CP64_RUNTIME_CLOSURE_ORDER_SYNTHETIC_INFRA_PASS_PRIVATE_HOST_PENDING",
+      "parents": [
+        "R53:CP63:synthetic_custody_and_public_runner_preflight"
+      ],
+      "sha256": "8c9a6def39fed8c3d1d8f3f2f01ca96f5fc7813f7be775f6488c2fa575cd3b96",
+      "bytes": 4745,
+      "checkpoint": "4dc8f5a2d71f0e21c3e9469b53729af95ce06371",
+      "locator": "checkpoints/CP64_R53_6_ADJUDICATION_AND_RUNTIME_HANDOFF.md"
+    },
+    {
+      "i": 55,
+      "id": "R53:CP65:CP64_partial_adjudication_R53_8_local_lab_order",
+      "state": "CP64_PARTIAL_ACCEPTED_LOCAL_PRIVATE_LAB_CONDITIONAL_PREFLIGHT_R53_OPEN",
+      "parents": [
+        "R53:CP64:R53_6_infrastructure_adjudication_R53_7_order"
+      ],
+      "sha256": "99b20a395f610af311e272c62bb1d79051be3dad9026bf74b0cef480e44ea501",
+      "bytes": 4281,
+      "checkpoint": "78f2ebb118528bd8b570f725228a07511d5eabf9",
+      "locator": "checkpoints/CP65_R53_7_ADJUDICATION_AND_LOCAL_LAB_HANDOFF.md"
+    },
+    {
+      "i": 56,
+      "id": "R53:CP66:CP65_runtime_partial_adjudication_R53_9_causal_repair",
+      "state": "CP65_PARTIAL_ACCEPTED_G30_FAIL_NO_CLOBBER_AND_INGRESS_OPEN_R53_OPEN",
+      "parents": [
+        "R53:CP65:CP64_partial_adjudication_R53_8_local_lab_order"
+      ],
+      "sha256": "a7011bd318758582a22c04407801c2983a87c7305d666f7990aad532a8d23f2d",
+      "bytes": 8491,
+      "checkpoint": "fb3e36fe23f1f7351fad771fbe7cb561641854a1",
+      "locator": "checkpoints/CP66_R53_8_ADJUDICATION_AND_CAUSAL_REPAIR.md"
+    },
+    {
+      "i": 57,
+      "id": "R53:CP67:CP66_targeted_repair_adjudication_R53_10_runtime_qualification",
+      "state": "CP66_PARTIAL_ACCEPTED_TARGETED_B1_B2_G30_NOT_RUN_CP67_CONDITIONAL_RUNTIME",
+      "parents": [
+        "R53:CP66:CP65_runtime_partial_adjudication_R53_9_causal_repair"
+      ],
+      "sha256": "078a8f2add7d0bfe3780925a92212995a657b85cc47be95d599b04818dc038c3",
+      "bytes": 6537,
+      "checkpoint": "8387df123604190ead836c29a293097a5c24b868",
+      "locator": "checkpoints/CP67_R53_9_ADJUDICATION_AND_RUNTIME_HANDOFF.md"
+    },
+    {
+      "i": 58,
+      "id": "R53:CP67:R53_10_return_adjudication_G30_pass_P2_open",
+      "state": "REPORTED_G30_PASS_26_OF_26_P2_OPEN_SOURCE_ORACLE_CONFLICT",
+      "parents": [
+        "R53:CP67:CP66_targeted_repair_adjudication_R53_10_runtime_qualification"
+      ],
+      "sha256": "d1893da3e162fc84a88e364882e471fcbb43bcc889df656421b6e17eb603814d",
+      "bytes": 6197,
+      "checkpoint": "f3f37f52383f9a74f5498d5c915f57d15a93fbf8",
+      "locator": "checkpoints/CP67_R53_10_RETURN_ADJUDICATION_20261230_R0.md"
+    },
+    {
+      "i": 59,
+      "id": "R53:CP68:R53_10_2_CP47_P2_P3_CLOSURE_ORDER",
+      "state": "CP67_REPORTED_G30_PASS_P2_OPEN_CP68_CONDITIONAL_CLOSURE",
+      "parents": [
+        "R53:CP67:R53_10_return_adjudication_G30_pass_P2_open"
+      ],
+      "sha256": "67196cebb93e0a02cc5bdd12eec6fe5b9fe990574e17b6fd783c962e45be5ade",
+      "bytes": 18922,
+      "checkpoint": "e81aa6b60ce6c3f16b160a86e9de6138105d2262",
+      "locator": "checkpoints/68_NEXUS_OMEGA_AXIOM_R53_10_2_MISTRAL_CP47_P2_P3_CLOSURE_ORDER_20261230_R0.md"
+    },
+    {
+      "i": 60,
+      "id": "R53:CP68:R53_10_2_return_adjudication_P2_scoped_BTRF_review",
+      "state": "P2_REPORTED_SCOPED_CLOSURE_P3_NOT_RUN_BTRF_SHADOW_4_NEGATIVE_CONTROLS",
+      "parents": [
+        "R53:CP68:R53_10_2_CP47_P2_P3_CLOSURE_ORDER"
+      ],
+      "sha256": "04b9de6e8106b59f7709772b666b0a821ea11d7cea5385ea861170da635b79b9",
+      "bytes": 4041,
+      "checkpoint": "95f67e59de7a7c42a4ab27e2f5d388afc324dcba",
+      "locator": "checkpoints/CP68_R53_10_2_RETURN_ADJUDICATION_20261230_R0.md"
+    },
+    {
+      "i": 61,
+      "id": "R53:CP69:R53_10_3_GENUINE_P3_BTRF_QUALITY_ORDER",
+      "state": "CP68_P2_SCOPED_P3_AUTHORIZED_BTRF_FIFTH_PERMANENT_SHADOW_LANE",
+      "parents": [
+        "R53:CP68:R53_10_2_return_adjudication_P2_scoped_BTRF_review"
+      ],
+      "sha256": "be4427fea46724d45a8ef2525171ef4d753fdeeb4db5fa60c6972a5d457e01e5",
+      "bytes": 17929,
+      "checkpoint": "c90960813051177136126593b1d077d34954d5d7",
+      "locator": "checkpoints/69_NEXUS_OMEGA_AXIOM_R53_10_3_MISTRAL_P3_BTRF_QUALITY_ORDER_20261230_R0.md"
+    },
+    {
+      "i": 62,
+      "id": "R53:CP70:R53_10_4_PRIMARY_AND_FIVE_PARALLEL_EVOLUTION_ORDER",
+      "state": "CP69_NEGATIVE_ADJUDICATED_CP70_CAUSAL_REPAIR_FIVE_PARALLEL_LANES",
+      "parents": [
+        "R53:CP69:R53_10_3_GENUINE_P3_BTRF_QUALITY_ORDER"
+      ],
+      "sha256": "89f163b747602fc372bf8cc942deb69bea6eaa2b5ce017da2e497d11b9f528a7",
+      "bytes": 8863,
+      "checkpoint": "61bc43e82d76b618fff1e563cf55cb58e43e3813",
+      "locator": "checkpoints/70_NEXUS_OMEGA_AXIOM_R53_10_4_MISTRAL_AND_PARALLEL_EVOLUTION_ORDER_20261230_R0.md"
+    },
+    {
+      "i": 63,
+      "id": "R53:CP71:R53_10_5_WRITER_REPAIR_AND_LEARNING_ORDER",
+      "state": "CP70_H6_DESCRIPTIVE_GNOMON_R1_ORIGINAL4_CLOSED_NEW4_OPEN_CP71_REPAIR",
+      "parents": [
+        "R53:CP70:R53_10_4_PRIMARY_AND_FIVE_PARALLEL_EVOLUTION_ORDER"
+      ],
+      "sha256": "f477a64c9fa3cad0a71dd2e7c2ae2c9e3c7eb591f77a8c6958b70fa57189be01",
+      "bytes": 6824,
+      "checkpoint": "9961ab2fe6818d37c892598b9890dbdb0afc6055",
+      "locator": "checkpoints/71_NEXUS_OMEGA_AXIOM_R53_10_5_WRITER_CAUSAL_REPAIR_AND_LEARNING_ORDER_20261230_R0.md"
+    },
+    {
+      "i": 64,
+      "id": "R53:CP72:R53_10_6_OFFLOAD_REPAIR_ORDER",
+      "state": "CP71_PARTIAL_SHORT_ATOMIC_CP72_OFFLOAD",
+      "parents": [
+        "R53:CP71:R53_10_5_WRITER_REPAIR_AND_LEARNING_ORDER"
+      ],
+      "sha256": "9e4c06d923a1a517ae7891c420315672ac6080f75ec8c49f580b5fa580fd2c0a",
+      "bytes": 6568,
+      "checkpoint": "25ad6b95bf2e1afdfc3a46fb6fd16639d3e110cd",
+      "locator": "checkpoints/72_NEXUS_OMEGA_AXIOM_R53_10_6_OFFLOAD_ORDER.md"
+    }
+  ],
+  "new_refs": [
+    {
+      "path": "checkpoints/CP72_R53_10_6_FINAL_ADJUDICATION.md",
+      "bytes": 4768,
+      "sha256": "03cc91abb16313b0323559f11ad8f12985ccbbc9799df620ccba59e9d5eedbbe"
+    },
+    {
+      "path": "experiments/gnomon/CP72_R53_10_6_AXIOM_OBSERVATION.json",
+      "bytes": 9682,
+      "sha256": "e412aee94d4fe60afbc7f6fa033e2a03823addd5e36e8539d576399825f479c6"
+    },
+    {
+      "path": "checkpoints/CP73_R53_11_CURSOR_FUNDAMENTAL_CHECKPOINT.md",
+      "bytes": 13709,
+      "sha256": "36926af3389c7c2db9d8fef260d552cc494774e4367b88cf6c9427d06d2a807d"
+    },
+    {
+      "path": "checkpoints/73_NEXUS_OMEGA_AXIOM_R53_11_MISTRAL_FIFO_AND_QUALIFICATION_ORDER.md",
+      "bytes": 8748,
+      "sha256": "a1b46b93a1abd37f7c105ca133bc78a5af3bdad3bdc04e039583f60184606132"
+    }
+  ],
+  "raw_private_evidence": "HASH_REFERENCES_ONLY_EXCEPT_PROVIDED_SANITIZED_RETURN",
+  "new_physical_or_live_authority": false
+}

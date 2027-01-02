@@ -1,0 +1,27 @@
+{
+  "schema": "nexus.order.anchor.contract.v1",
+  "checkpoint": "CP60/R53.3",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "extends": "experiments/learning/R53_LEARNING_CONTRACT.json",
+  "extends_sha256": "1a18dfc556156612733ad1aec0a1aaa6769206c04d1dae623389a6644434e6f4",
+  "required_order_fields": ["schema","id","revision","project","lineage","declared_date_local","clock_quality","roles","goal","scope","authority","claim_ceiling","refs","input_artifacts","preconditions","oracle","budget","stop_resume","subresearch","return_contract"],
+  "required_receipt_fields": ["schema","order_id","order_anchor_sha256","event_id","parent_event_ids","kind","phase","declared_time","clock_quality","monotonic_elapsed_ms","actor_role","scope","input_refs","output_refs","actions","outcome","counterevidence","not_run","wall_ms","tool_calls","tokens_observed","limit_reason","next_action","subresearch"],
+  "receipt_kinds": ["START","PHASE","PARTIAL","RESUME","TERMINAL","CORRECTION"],
+  "rules": [
+    "Pin immutable Git commit, expected anchor hash and every referenced file hash+bytes externally in START. Verify before acting; no self-hash/cyclic manifest. Revision or correction is append-only new anchor referencing previous hash and semantic parent.",
+    "All mandatory fields present; missing measurement is explicit null or NOT_RUN, never invented. Use exact source+span+artifact hash identity; keep opaque private locators outside public paths. Refusal/negative evidence is a first-class result.",
+    "Lineage DAG parents and direct Git parent distinct. Declared wall time may be untrusted; monotonic elapsed and clock domain are local; no global ordering inferred from timestamp. Preserve concurrent incomparable events. Trusted count/head and signature policy required for full ledger integrity; unpinned prefix is PREFIX_ONLY.",
+    "Authority is separately issued by operator/order, never inferred from hash, WAKE, role name, signature or chronology. Capabilities and tools verified realistically; no account or model limit bypass. No secrets, physical or live operations unless separately authorized.",
+    "Use one durable bounded runner with terminal event or one end check. On interruption append receipt with exact next action, immutable private locators and unresolved checks. Existing work not repeated when exact identity/invariants match.",
+    "Every order and terminal receipt has dispositions for GEEP, ANAGNORISIS, KAIROS; NOT_RUN with reason allowed. They must not impose long extra primary runs. Quarantine and C1 limits unchanged."
+  ],
+  "subresearch": {
+    "GEEP": {"mode":"SHADOW_QUARANTINE_PRESERVED","purpose":"negative experience, prospective matched actual cost and outcome, rework","metrics":["wall_ms","tool_calls","tokens_observed","false_accept_rate","output_parity","rework_rate"]},
+    "ANAGNORISIS": {"mode":"SHADOW_NO_PROMOTION","purpose":"source-bound fragment extraction and independent falsification","metrics":["provenance_exact","precision","recall","false_accept_rate","false_reject_rate"]},
+    "KAIROS": {"mode":"SHADOW_COUNTERPROBES_OPEN","purpose":"canonical order/phase causal identity, time provenance, restart/custody","metrics":["mandatory_field_coverage","ref_verified","adversarial_refusal","prefix_only_or_full","restart_parity","bytes","append_ms","verify_ms","wall_cost_delta"]}
+  },
+  "method": "two to three small shared primary decisions, prospective matched A/B, counterbalanced where feasible, independent oracle and unchanged material output; report n and all observations, denominator zero -> null; no global efficiency assertion",
+  "kairos_negative_ids": ["K1","K2","K3","K4","K5","K6"],
+  "kairos_promotion": "NONE; repair and independent counterprobes incl concurrency/restart/canonical encoding before any separate adoption adjudication",
+  "verification": "validate_order_anchor.py verifies byte pins, strict mandatory anchor fields, parent and role/scope/claim limits; no identity authentication or scientific proof"
+}

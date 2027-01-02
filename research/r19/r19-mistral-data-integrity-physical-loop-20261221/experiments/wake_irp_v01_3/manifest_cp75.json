@@ -1,0 +1,81 @@
+{
+  "schema": "nexus.wake.irp.v0.1",
+  "project": "NEXUS_OMEGA",
+  "checkpoint": "CP75/R53.11.2",
+  "parent": "eb534f20a02479da2f189ffc9d215f3084c3f3a7",
+  "claim": "C1_DESCRIPTIVE_ONLY",
+  "refs": {
+    "charter": {
+      "path": "memory/AXIOM_IDENTITY_CONTINUITY_CHARTER_V1_20261225.md",
+      "bytes": 4085,
+      "sha256": "fad3b6d3d2e23cc08ccdc3b368dc3b3bb07b60bdcd8505626b8a47aa9171aa9d"
+    },
+    "order": {
+      "path": "checkpoints/75_NEXUS_OMEGA_AXIOM_R53_11_2_MISTRAL_EXCLUSIVE_LAB_ORDER.md",
+      "bytes": 9739,
+      "sha256": "5e1d4be5f6bb30f6d6c952694047b38973bd79ea05ebb8b98f161cb2b5b67aec"
+    },
+    "adjudication": {
+      "path": "checkpoints/CP74_R53_11_1_RETURN_ADJUDICATION.md",
+      "bytes": 7000,
+      "sha256": "f899ef02e10b0574059a500535f10a4685faffb7ab054d80436f8f5e4b9e939a"
+    },
+    "index": {
+      "path": "memory/ARTIFACT_INDEX_R52_20_2_R3_V0.jsonl",
+      "bytes": 111958,
+      "sha256": "c99bb0876931b50a3ee3a5b74e50e2429fb73cd161b9782921ba63025703edde"
+    }
+  },
+  "roles": {
+    "AXIOM": "Independent adjudication and synthesis; evaluator accountable.",
+    "MISTRAL": "Primary causal writer/commit repair, conditional P2/P3/P4. No physical or production.",
+    "CURSOR": "Excluded from ongoing research and verification by Operator; final practical integration only after separate authorization.",
+    "TRAE": "Proposed GEEP independent shadow lead; no app writes.",
+    "ABACUS": "Independent review if assigned by operator; no app writes, no official scoring.",
+    "GLM": "Proposed GNOMON prototype lead, no official scoring or GOLD; no app writes.",
+    "QWEN": "Proposed ANAGNORISIS independent shadow lead; no app writes.",
+    "MANUS": "Proposed KAIROS independent shadow lead; no app writes."
+  },
+  "status": {
+    "R52_2_1-20": "CLOSED_RESEARCH_INTERVAL_WITH_CARRYOVER",
+    "R53": "OPEN_RESEARCH_ISOLATED_ENGINEERING",
+    "VC63_G3600": "FAIL_WITH_EVIDENCE_23_OF_26",
+    "current_gates": "P2_AFFECTED_OPEN_P3_P4_NOT_RUN_HISTORICAL_G3600_FAIL",
+    "candidate_next": "EXPECTED_VC64_VERIFY_ACTUAL_MAX_FIRST",
+    "physical": "NOT_AUTHORIZED",
+    "live_app": "UNTOUCHED",
+    "bodytwin_validated": "NO",
+    "calibration_adopt": "FALSE",
+    "CP63_public_runner": "PASS_SYNTHETIC_API35_KVM_31S_BOOT_30S_LIVENESS",
+    "CP63_private_workload": "NOT_ESTABLISHED",
+    "NEXUS_OMEGA_SECRETS": "SYNTHETIC_RESTORE_PASS_PRODUCTION_AND_PROVIDER_OUTAGE_NOT_RUN",
+    "GEEP": "SHADOW_QUARANTINE_PRESERVED",
+    "ANAGNORISIS": "SHADOW_NO_PROMOTION",
+    "KAIROS": "SHADOW_APPEND_ONLY_COUNTERPROBES_OPEN",
+    "GNOMON": "R1_121_TESTS_4_ORIGINAL_PROBES_PASS_4_NEW_COUNTEREXAMPLES_SHADOW_NO_SCORE",
+    "CP54": "OPEN_PRESERVED",
+    "CP64_partial": "ACCEPTED_HOST_AUTHORITY_GAP_NO_RUNTIME",
+    "CP65_local_lab": "G30_FAIL_TWICE_NO_QUALIFICATION",
+    "independent_host_replication": "NOT_RUN",
+    "CP66": "TARGETED_B1_B2_PASS_G30_NOT_RUN_RESOURCE_HOLD",
+    "CP67": "REPORTED_G30_PASS_CP47_3_OF_4_FULL_P2_OPEN_P3_P4_NOT_RUN",
+    "CP68": "PARTIAL_WITH_MATERIAL_PROGRESS_P2_SCOPED_P3_NOT_RUN",
+    "CP69": "ADJUDICATED_SHORT_B_FAIL_A_DIAGNOSTIC_P3_P4_NOT_RUN",
+    "BTRF": "V0_1_1_REPORTED_NEGATIVE_CONTROLS_MET_MATCHED_NOT_RUN",
+    "CP70": "ADJUDICATED_H6_DESCRIPTIVE_EARLY_ABORT_SEALED_NOT_DURATION_PASS_P3_P4_NOT_RUN",
+    "CP71": "ACCEPT_SHORT_ATOMIC_ONLY_NO_LATENCY_GAIN_ESTABLISHED",
+    "CP72": "PARTIAL_WITH_MATERIAL_NEGATIVE_EVIDENCE_A_FAIL_RESOURCE_CONFOUNDED_B_HOST_ONLY",
+    "CP73": "HOST_ENGINEERING_ACCEPTED_DEVICE_NOT_RUN_CURSOR_INTAKE_ACK",
+    "cursor_checkpoint": "CP73_ACK_PRESERVED_CP74_PRIVATE_SOURCE_RECOVERY_VERIFIED_BY_AXIOM_CURSOR_RESEARCH_EXCLUDED",
+    "R53_10": "CLOSED_RESEARCH_INTERVAL",
+    "R53_11": "OPEN",
+    "CP74": "EXACT_SOURCE_INDEPENDENT_RESTORE_PASS_RESOURCE_OBSERVABILITY_RESTORED_RESOURCE_NOT_READY",
+    "CP75": "SOLE_MISTRAL_RESEARCH_QUALIFIED_QUIET_SLOT_AND_EXACT_CP73_ANDROID"
+  },
+  "lessons": [
+    "Actual source restore independently verified, not implied by hash-only APK locators.",
+    "Host pressure measured, not established product failure; one-CPU process percentages distinct from total CPU.",
+    "Legacy mismatch hypothesis: exact duplicate false vs contradictory evidence typed conflict.",
+    "Do not involve final integrator in ongoing research."
+  ]
+}

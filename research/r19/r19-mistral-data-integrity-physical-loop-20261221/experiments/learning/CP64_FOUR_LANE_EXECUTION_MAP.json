@@ -1,0 +1,69 @@
+{
+  "schema": "nexus.r53.four_lane_execution_map.v1",
+  "checkpoint": "CP64/R53.7",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "authority": "NONE_FROM_FRAMEWORKS",
+  "primary": "R53_NATIVE_STOP_AND_PUBLICATION_CLOSURE",
+  "shared_decisions_max": 3,
+  "scope": "SHADOW_ONLY_NO_EXTRA_LONG_APP_RUNS",
+  "legacy_anchor_compatibility": "v1 validator expects GEEP, ANAGNORISIS, KAIROS in subresearch; GNOMON bound as separate oracle/meta-evaluation ref and required return",
+  "lanes": {
+    "GEEP": {
+      "mode": "SHADOW_QUARANTINE_PRESERVED",
+      "measure": [
+        "prospective hypothesis and comparison ID",
+        "valid/invalid oracle classification",
+        "wall_ms",
+        "active_ms_if_observed",
+        "infra_wait_ms_if_observed",
+        "tool_calls",
+        "tokens_observed_or_null",
+        "rework count",
+        "output parity",
+        "paired actual cost delta if valid"
+      ],
+      "rule": "Use before/after actual observations from shared primary decisions, no estimates promoted. CP63 2 setup fails + 1 invalid oracle + 1 pass are retrospective references not paired gains. Preserve prior quarantine."
+    },
+    "ANAGNORISIS": {
+      "mode": "SHADOW_NO_PROMOTION",
+      "measure": [
+        "source commit/span/bytes/hash",
+        "mechanism and boundaries",
+        "independent oracle",
+        "counterexample and invalid tuple control",
+        "precision/recall denominator if labeled",
+        "false accepts/rejects or null"
+      ],
+      "rule": "Extract at most three actionable fragments from actual source/trace; label PROPOSED, VERIFIED_C1_PENDING_AXIOM, or QUARANTINE. No cached privilege or self-verification."
+    },
+    "KAIROS": {
+      "mode": "SHADOW_COUNTERPROBES_OPEN",
+      "measure": [
+        "mandatory field coverage",
+        "ref verification",
+        "parent/head/count",
+        "clock domain and elapsed",
+        "restart parity",
+        "bytes",
+        "append_ms",
+        "verify_ms"
+      ],
+      "rule": "START, PHASE, PARTIAL/RESUME, TERMINAL/CORRECTION receipts; reference existing K1–K6 tests only if exact local source present; no claim of external timestamp attestation or full-log completeness from prefix. No per-sensor logging."
+    },
+    "GNOMON": {
+      "mode": "PUBLIC_RETROSPECTIVE_INDEPENDENT_AXIOM_NO_SCORE",
+      "measure": [
+        "source/binary/oracle identity",
+        "original test assertions",
+        "26 exact check names and proof level",
+        "actual resource attribution",
+        "negative controls/denominators",
+        "mismatch between agent claims and evidence",
+        "evaluator version/epoch"
+      ],
+      "rule": "Mistral supplies sanitized evidence, never receives gold, score or evaluator writes. AXIOM independently compares frozen contract; preserve evaluator error too. Held-out NOT_RUN until private ACL/reviewer separation proven."
+    }
+  },
+  "paired_method": "Where naturally available preregister A/B on 2–3 existing primary decisions; same facts/toolchain and functional output, order/warmup controlled, no forced repeat or extra benchmark. If invalid or absent mark NOT_RUN/null; no agent score or population/causal efficiency claims.",
+  "promotion": "AXIOM plus independent check/operator governance; none in this order"
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "nexus.gnomon.public_retrospective.v1",
+  "checkpoint": "CP67/R53.10_RETURN",
+  "evaluator": "AXIOM",
+  "evaluator_epoch": "CP67_RETURN_V1",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "source_order_commit": "f3f37f52383f9a74f5498d5c915f57d15a93fbf8",
+  "source_return": {
+    "id": "CP67_R53_10_SANITIZED_TERMINAL_RETURN",
+    "bytes": 21603,
+    "sha256": "de084318e1aa1ac2d58a6a89f706c593b5335b3c0f0d5664211b6601b6911fd6"
+  },
+  "stack": {
+    "id": "CP67_R53_10_AXIOM_ZIP_STACK",
+    "bytes": 23527,
+    "sha256": "d694658c01c989156d2f36a02d73bb8354941c7bfc9a508d2e4b170c91568d54"
+  },
+  "delivery_verification": {
+    "bytes": 1774,
+    "sha256": "353723d41cf2d09581b16650ec9f222195027abd07312bad972a2212df4d42d3"
+  },
+  "checks": {
+    "inner_crc": "PASS",
+    "stack_crc": "PASS",
+    "inner_manifest": "21_OF_21_MATCH",
+    "stack_manifest": "4_OF_4_MATCH",
+    "duplicate_inner_sidecar_receipt": "MATCH",
+    "remote_index": "57_ROWS_56_PREFIX_MATCH",
+    "order_and_anchor_reference": "MATCH",
+    "gate_name_hash": "MATCH",
+    "cp66_candidate_metadata": "MATCH",
+    "private_raw_source_apk_xml_reexecution": "NOT_RUN"
+  },
+  "reported_result": {
+    "g30": "PASS_26_OF_26",
+    "samples": 5997,
+    "deadline_to_seal_ms": 4706.3488,
+    "event_max_gap_ms_each_stream": 10.0,
+    "conservation_gap": 0,
+    "pending": 0,
+    "post_seal_writes": 0,
+    "residual_controls": "4_OF_4",
+    "cp47": "3_OF_4",
+    "restart": "PASS_RECOVERY_PENDING_NOT_CLEAN_SEAL",
+    "full_p2": "OPEN_SOURCE_ORACLE_CONFLICT",
+    "p3": "NOT_RUN",
+    "p4": "NOT_RUN",
+    "vc64": "NOT_RESERVED",
+    "independent_host_reproduction": "NOT_RUN"
+  },
+  "source_oracle_divergence": {
+    "observed": "SEALED_WRITE_REFUSED typed exception vs legacy assertFalse",
+    "unsafe_write_proven": false,
+    "raw_no_mutation_for_failed_case_independently_verified": false
+  },
+  "unresolved_accounting": [
+    "6016 disposition rows versus 6015 native callback_received/disposition_total; 5997 committed+18 stopped_before_admission=6015; need identify extra row explicitly, no asserted loss.",
+    "GYRO arrival max 55.7229 ms vs 50 ms event-gap gate; event gaps 10 ms both; clarify native event_arrival_gap_max_ms=50 field as bound/metric; not same clock metric.",
+    "KAIROS packaging-time declarations not independent chronology; phase output references bind private raw receipts, not identically named sanitized members."
+  ],
+  "gold_access": false,
+  "score": null,
+  "held_out": "NOT_RUN",
+  "promotion": false,
+  "new_execution_order": "NONE"
+}

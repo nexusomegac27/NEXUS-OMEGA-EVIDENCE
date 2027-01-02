@@ -1,0 +1,74 @@
+{
+  "schema": "nexus.primary.return_index_reconciliation.v1",
+  "date": "2027-01-02",
+  "parent": "70e3681a40c2227a74f6aa7f0b1209c07196f1c8",
+  "prior_index": {
+    "rows": 101,
+    "blob": "8ba75fe9286a1e497050a8bdc9585e5e9e9e6594",
+    "bytes": 169408,
+    "sha256": "730ed402f5f7c4de44b9966240dffb3dc4d863851a85e98e35a14ab140dbad49"
+  },
+  "method": "append retrospective pointers from already adjudicated returns, not reorder or reconstruct earlier bytes or imply new app execution",
+  "entries": [
+    {
+      "id": "R53:CP87:R53_13_1_2_MISTRAL_RETURN_RETROSPECTIVE_BINDING",
+      "historical_order": "R53:CP87:R53_13_1_2_MISTRAL_OPPO_LIVE_ORDER",
+      "adjudication": "R53:CP87:R53_13_1_2_AXIOM_ADJUDICATION",
+      "archive_families": [
+        {
+          "role": "source_run",
+          "bytes": 22541,
+          "sha256": "85da872e3d37a67e67854bbaf27ad15a78d5649ec0cffb4ace223e1e9ac7ddaa"
+        },
+        {
+          "role": "host_xml_snapshot",
+          "bytes": 98678,
+          "sha256": "91f038294decdf3ee6be6f28816e8da9ad871aff64f946b5351e5fcfde92d4c7"
+        },
+        {
+          "role": "host_model_ABCD",
+          "bytes": 273721,
+          "sha256": "4325204d3f294e8e9663257ea5e9ef52656547843d3d4f518f4eed498f00e28e"
+        },
+        {
+          "role": "host_model_ABB2",
+          "bytes": 148500,
+          "sha256": "4c01570e9e38d4da662dfc069daed526255d684e6a12edc47b3df7f2ea2148c0"
+        },
+        {
+          "role": "historical_CP86_S01",
+          "bytes": 4985564,
+          "sha256": "4ab085e8a548d16e7fddef3a6feba5e823226cd244058abaa98ece0ffe53e9e8"
+        }
+      ],
+      "note": "existing adjudication binds artifacts; no new raw rehash in CP90; not one fabricated monolithic CP87 archive"
+    },
+    {
+      "id": "R53:CP88:R53_13_2_MISTRAL_SANITIZED_PARTIAL_RETURN",
+      "historical_order": "R53:CP88:R53_13_2_MISTRAL_OVERNIGHT_ADMISSION_OPPO_QUALIFICATION_ORDER",
+      "adjudication": "R53:CP88:R53_13_2_AXIOM_RETURN_ADJUDICATION",
+      "stack": {
+        "bytes": 55818,
+        "sha256": "dcc924c3ccb597641764def80339fc47926743a895631016e357d2125421dbc8"
+      },
+      "inner": {
+        "bytes": 55546,
+        "sha256": "f65aa77b6cce604bc422ebf57682901bcd4860c06f032f400e60badb349759b9"
+      }
+    },
+    {
+      "id": "R53:CP89:R53_13_3_MISTRAL_SANITIZED_PARTIAL_RETURN",
+      "published_anchor": {
+        "path": "checkpoints/CP89_R53_13_3_SANITIZED_RETURN_ANCHOR.json",
+        "ref": "70e3681a40c2227a74f6aa7f0b1209c07196f1c8",
+        "bytes": 1986,
+        "sha256": "306976b4b069c79bfdec404613885267698c1ccde28ff1d0240d3277484c379d"
+      },
+      "stack": {
+        "bytes": 60521,
+        "sha256": "6c15c154a0cc1aaa8008922936352f6fad281b7a71a031271b53964afe53dcef"
+      }
+    }
+  ],
+  "physical_release": false
+}

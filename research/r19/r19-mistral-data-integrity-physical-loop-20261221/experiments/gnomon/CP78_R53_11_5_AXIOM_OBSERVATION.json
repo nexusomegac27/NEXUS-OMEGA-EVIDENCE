@@ -1,0 +1,54 @@
+{
+  "schema": "nexus.gnomon.independent_observation.v1",
+  "checkpoint": "CP78/R53.11.5",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "source_return": {
+    "bytes": 20486,
+    "sha256": "bf96fcab0f734cc82d97a35c64f5f8c6fd44c652efdf04a8fe83cce356a1c753"
+  },
+  "packet_checks": {
+    "nested_crc_manifest_sidecar": "PASS",
+    "original_ordered_gate_rows": 130,
+    "gate_names": "26/26 x 5",
+    "pass_reason_conflicts_vc67": 22,
+    "p0_duplicate_binding": "PASS"
+  },
+  "reported_not_reexecuted": {
+    "vc66": {
+      "pass": 2,
+      "fail": 13,
+      "not_run": 11,
+      "first_divergence": "NEGATIVE_ZERO_CONTRACT"
+    },
+    "vc67": {
+      "pass": 22,
+      "fail": 1,
+      "not_run": 3,
+      "committed": 6002,
+      "elapsed_ms": 30379,
+      "deadline_to_seal_ms": 5850.718632,
+      "event_max_ms": [
+        9.986927,
+        9.983855
+      ],
+      "arrival_max_ms": [
+        19.45974,
+        24.146094
+      ],
+      "envelope_hash_match": 6002,
+      "original_root_file_hashes": 8,
+      "original_archive_files": 9468,
+      "host_tests": 820,
+      "failures": 0,
+      "skipped": 1
+    },
+    "P02_P03_P04": "NOT_RUN"
+  },
+  "adjudication": "PARTIAL_PHYSICAL_PROGRESS_NOT_QUALIFIED; PASS_REASON_CONTRADICTION; LEGACY_G25_FAIL; PREREGISTER_PHYSICAL_ORACLE_DISTINCT",
+  "score": null,
+  "gold_access": false,
+  "actual_tokens": null,
+  "actual_wall_ms": null,
+  "bodytwin_validated": false,
+  "calibration_adopt": false
+}

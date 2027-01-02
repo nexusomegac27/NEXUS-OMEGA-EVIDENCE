@@ -1,0 +1,68 @@
+{
+  "schema": "nexus.wake.irp.v0.1",
+  "project": "NEXUS_OMEGA",
+  "checkpoint": "CP66/R53.9",
+  "parent": "fb3e36fe23f1f7351fad771fbe7cb561641854a1",
+  "claim": "C1_DESCRIPTIVE_ONLY",
+  "refs": {
+    "charter": {
+      "path": "memory/AXIOM_IDENTITY_CONTINUITY_CHARTER_V1_20261225.md",
+      "bytes": 4085,
+      "sha256": "fad3b6d3d2e23cc08ccdc3b368dc3b3bb07b60bdcd8505626b8a47aa9171aa9d"
+    },
+    "order": {
+      "path": "checkpoints/66_NEXUS_OMEGA_AXIOM_R53_9_MISTRAL_CAUSAL_REPAIR_ORDER_20261229_R0.md",
+      "bytes": 7848,
+      "sha256": "5c6abd64c69fd2174c74e578992482a3ae55d078ab11bf7e7ca76f6e939b5b33"
+    },
+    "adjudication": {
+      "path": "checkpoints/CP66_R53_8_ADJUDICATION_AND_CAUSAL_REPAIR.md",
+      "bytes": 8491,
+      "sha256": "a7011bd318758582a22c04407801c2983a87c7305d666f7990aad532a8d23f2d"
+    },
+    "index": {
+      "path": "memory/ARTIFACT_INDEX_R52_20_2_R3_V0.jsonl",
+      "bytes": 88362,
+      "sha256": "3345dbd023a6c30b5e1329a74984487b9aaefa02874fbf552070cd824772ab8e"
+    }
+  },
+  "roles": {
+    "AXIOM": "Independent adjudication and synthesis; evaluator accountable.",
+    "MISTRAL": "Primary external research/candidate engineering; causal publication/ingress probes prior to conditional controlled local G30; no physical or production.",
+    "CURSOR": "Final integration and physical activation separate; operator-owned production custody.",
+    "TRAE": "Prior research only.",
+    "ABACUS": "Prior research only.",
+    "GLM": "Prior research only.",
+    "QWEN": "Prior research only.",
+    "MANUS": "Prior research only."
+  },
+  "status": {
+    "R52_2_1-20": "CLOSED_RESEARCH_INTERVAL_WITH_CARRYOVER",
+    "R53": "OPEN_RESEARCH_ISOLATED_ENGINEERING",
+    "VC63_G3600": "FAIL_WITH_EVIDENCE_23_OF_26",
+    "current_gates": "0_OF_26_NO_NEW_APP_RUNTIME",
+    "candidate_next": "EXPECTED_VC64_VERIFY_ACTUAL_MAX_FIRST",
+    "physical": "NOT_AUTHORIZED",
+    "live_app": "UNTOUCHED",
+    "bodytwin_validated": "NO",
+    "calibration_adopt": "FALSE",
+    "CP63_public_runner": "PASS_SYNTHETIC_API35_KVM_31S_BOOT_30S_LIVENESS",
+    "CP63_private_workload": "NOT_ESTABLISHED",
+    "NEXUS_OMEGA_SECRETS": "SYNTHETIC_RESTORE_PASS_PRODUCTION_AND_PROVIDER_OUTAGE_NOT_RUN",
+    "GEEP": "SHADOW_QUARANTINE",
+    "ANAGNORISIS": "SHADOW_NO_PROMOTION",
+    "KAIROS": "SHADOW_K1_K6_OPEN",
+    "GNOMON": "PUBLIC_RETROSPECTIVE_INDEPENDENT_NO_GOLD_NO_SCORE",
+    "CP54": "OPEN_PRESERVED",
+    "CP64_partial": "ACCEPTED_HOST_AUTHORITY_GAP_NO_RUNTIME",
+    "CP65_local_lab": "G30_FAIL_TWICE_NO_QUALIFICATION",
+    "independent_host_replication": "NOT_RUN",
+    "CP66": "CAUSAL_TWO_PATH_REPAIR_OPEN"
+  },
+  "lessons": [
+    "No-clobber is not implied by ATOMIC_MOVE; AXIOM counterexample on Linux, actual Android proof open. Backpressure preceded link failure.",
+    "CP65 retry staged ingress overflow and conservation gap, no committed samples; preserve failures, fix actual state/unique keys. ABACUS VC30 not VC63; model duplicates refuted.",
+    "Only conditional existing private local lab with noninterference, owner-released slot or verified distinct resource allocation. No paid compute or public private payload.",
+    "Four lanes shadow, no scores/gold; preserve CP65 partial and append RESUME, GNOMON trace hard timeout not proven."
+  ]
+}

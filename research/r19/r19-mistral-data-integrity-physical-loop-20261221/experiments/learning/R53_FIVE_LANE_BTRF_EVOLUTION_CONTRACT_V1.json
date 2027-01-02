@@ -1,0 +1,54 @@
+{
+  "schema": "nexus.r53.subresearch.evolution.v1",
+  "checkpoint": "CP69/R53.10.3",
+  "effective_from": "CP69",
+  "persistence": "MANDATORY_REFERENCE_IN_ALL_FUTURE_NEXUS_RESEARCH_ORDERS_AND_TERMINAL_RECEIPTS; supersede only by append-only explicit AXIOM adjudication",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "authority": "NONE_FROM_FRAMEWORKS",
+  "legacy_compatibility": "Retain v1 order-anchor three exact subresearch keys unchanged. GNOMON and BTRF mandatory in oracle.five_lane_dispositions and in terminal return. Additional-ref verifier checks all five. Do not edit historical manifests/validators/anchors.",
+  "extends": [
+    "experiments/learning/R53_LEARNING_CONTRACT.json",
+    "experiments/learning/R53_SUBRESEARCH_ORDER_ANCHOR_CONTRACT.json",
+    "experiments/learning/CP64_FOUR_LANE_EXECUTION_MAP.json",
+    "experiments/learning/BTRF_0_1_0_AXIOM_REVIEW_20261230.md"
+  ],
+  "lanes": {
+    "GEEP": {"mode": "SHADOW_QUARANTINE_PRESERVED", "role": "actual resource cost and negative experience; shared paired study"},
+    "ANAGNORISIS": {"mode": "SHADOW_NO_PROMOTION", "role": "source-bound mechanism, counterexample, scope and reuse rule"},
+    "KAIROS": {"mode": "SHADOW_APPEND_ONLY", "role": "phase/parent/custody and managed-run temporal receipt; no artificial polling"},
+    "GNOMON": {"mode": "AXIOM_INDEPENDENT_NO_SELF_SCORE_NO_GOLD", "role": "independent quality and evidence adjudication; no Mistral writes or access to private labels"},
+    "BTRF": {"mode": "SHADOW_REPAIR_ENGINEERING_VERSIONED_NO_APP_DEPENDENCY", "role": "deterministic error localization, invariant-preserving candidate repair, bounded validation and rollback; independent learning from failures"}
+  },
+  "btrf": {
+    "original_artifact": {"id": "BTRF_0_1_0", "bytes": 56699, "sha256": "67c6fb19cdbb19556c3c42b746bfdfa9abfc1f280a78dfb8678fcf27f43cb4aa", "custody": "OPERATOR_SUPPLIED_PRIVATE_LOCAL; PUBLIC_RAW_SOURCE_NOT_AUTHORIZED"},
+    "prototype": "0.1.1 diagnostic candidate only, not automatically active; original 0.1.0 immutable",
+    "negative_controls": [
+      {"id":"BTRF-N01","required":"same comparable key with different canonical payload cannot be exact-balanced"},
+      {"id":"BTRF-N02","required":"strict Nexus reconciliation rejects unequal multiplicity; allow explicit typed deduplication only under separately defined non-exact contract"},
+      {"id":"BTRF-N03","required":"no proposer call after deterministic preprocessing consumes deadline; check before side effect, bounded actual provider/tool process, no assumed hard resource caps"},
+      {"id":"BTRF-N04","required":"final verifier exception or refusal rolls back exact workspace and produces explicit terminal failure; final verifier stage hook, not brittle ordinal"}
+    ],
+    "additional_controls": ["typed lifecycle CONTROL vs sensor callback", "cross-session/generation/stream identity", "payload raw-bit/negative-zero contract", "duplicate or stale proof", "exception or unknown usage", "rollback failure explicit", "stale ledger head and unauthorized oracle mutation"],
+    "evolution_states": ["OBSERVED", "PROPOSED", "SHADOW_TESTED", "QUARANTINED", "AXIOM_ADJUDICATED", "ACTIVE_SCOPED", "SUPERSEDED"],
+    "evolution_record_fields": ["rule_id","version","predecessor_hash","failure_fingerprint","source_hash_scope","hypothesis","frozen_contract_hash","oracle_hash","positive_control","negative_control","observations","actual_cost","limitations","status","independent_adjudication_ref","rollback_or_supersession_ref"],
+    "rule": "Learn by appending evidence and proposing versioned rules; no self-authorized gate/oracle change, no silent overwrite, no promotion from mere speed or self-test. Real process/OS/DB recovery, external ledger pins and provider budgets require actual capability; in-memory proof not transferable.",
+    "fallback": "If exact archive unavailable, apply only reviewed deterministic method in supervised shadow with existing tools; code-level repair and BTRF-vs-baseline comparison NOT_RUN; do not interrupt primary P3 or require large historical assets."
+  },
+  "study": {
+    "id": "CP69_MISTRAL_BTRF_MATCHED_REPAIR_QUALITY_V1",
+    "scope": "2–3 bounded small source-bound repair/localization tasks, no extra long Android or APK runs for BTRF, actual primary task use in parallel only without host contention",
+    "arm_A": "MISTRAL with existing canonical workflow and frozen evidence, no BTRF aid",
+    "arm_B": "same MISTRAL with exact versioned BTRF or explicitly tagged limited shadow assistance; separate code-supported from method-only",
+    "preregister": ["task IDs and exact input/state/source hash", "model/version and tool access", "same time/token budgets and stopping rule", "assertions and separate frozen acceptance oracle hash", "order and isolation plan", "paired variant equivalence and contamination risks", "predeclared valid measurement denominators"],
+    "comparability": "Prefer independent fresh contexts for A/B, counterbalanced order on matched variants, separate immutable worktrees, no B receives A solution or reverse. If contexts not independent or tasks differ materially, disclose and report observational/method-only results, not causal improvement. Historical CP47/CP68 examples already known: training/regression, not held-out. Mistral-authored mutants are not blind labels. AXIOM distinct evaluation on delivered evidence; no GOLD access.",
+    "quality_first": ["valid complete repair and exact affected oracle outcome","no invalid accepted","no valid wrongly refused where labels exist","no material invariant regression","independent negative discriminating controls","exact rollback and evidence/identity integrity","first valid repair on attempt and localization correctness if labeled"],
+    "cost_second": ["actual wall_ms including overhead","active_ms","infra_wait_ms","actual observed input/output/reasoning tokens where available, else null","tool_calls","builds","tests","repair_attempts","nonessential hunks","rework","BTRF_setup_ms and amortization separately"],
+    "return_per_arm": ["task_id","arm","variant_id","model_binding","input_sha256","contract_sha256","oracle_sha256","btrf_version_or_none","start_end_elapsed_ms","result","expected_observed","source_diff_hash","tests_raw_refs","fault_classification","false_accept_count","false_reject_count","valid_repair_count","invariant_fail_count","rollback_verified","attempts","tokens_observed","tool_calls","setup_ms","test_ms","active_ms","infra_wait_ms","limitations"],
+    "analysis": "Report all pairs including failures, n and denominators; zero denominator null. Compare quality as observed valid-repair count/attempt, false accept/reject, invariant failures, localization if real labels. Efficiency only among comparable, independently validated equal-quality outputs; raw deltas B-A per pair, no fabricated savings, no dropped failures. Same quality at lower cost = efficiency gain, not quality gain. More correct results/fewer errors with no material regressions = descriptive quality gain, not broad agent efficacy. No combined score that trades away safety. If invalid or absent, NOT_RUN/INCONCLUSIVE. GNOMON independently keeps quality verdict.",
+    "effort_cap": "Use at most 2–3 small task-pairs; planned ~30 min for comparative study and ~45 min for targeted prototype hardening, adjustable downward; genuine blocker may use remaining scope if progress evidenced, no separate multi-hour subloop or live polling. If unresolved, record exact partial and continue primary.",
+    "promotion": "NONE unless AXIOM later adjudicates actual held-out/independent evidence; no app imports or production, no self-score or gold"
+  },
+  "required_terminal_lanes": ["GEEP","ANAGNORISIS","KAIROS","GNOMON","BTRF"],
+  "required_terminal_fields": ["actual_primary_result","primary_gate_26_table","BTRF_version_and_hash","BTRF_negative_regression_results","BTRF_study_preregister_and_all_trials","quality_comparison","cost_comparison","learning_records","NOT_RUN_reasons","source_and_oracle_bindings","exact_next_action"],
+  "privacy": "Public only sanitized reports/hashes/opaque references. No APK, DB, raw log, source capsule, private path, secret, personal sensor record. Private source remains in existing approved local custody."
+}

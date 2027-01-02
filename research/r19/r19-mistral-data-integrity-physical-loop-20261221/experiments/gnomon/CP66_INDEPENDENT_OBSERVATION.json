@@ -1,0 +1,82 @@
+{
+  "schema": "nexus.gnomon.public_retrospective.v1",
+  "checkpoint": "CP66/R53.9",
+  "evaluator": "AXIOM",
+  "evaluator_epoch": "CP66_V1",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "source_returns": [
+    {
+      "id": "CP65_R53_8_SANITIZED_TERMINAL_RETURN",
+      "bytes": 27214,
+      "sha256": "1817385b12c0b7e5750e2065f754d25ba2294d9c4dff4d82c525593cb0117bf6"
+    },
+    {
+      "id": "ABACUS_CP65_HISTORICAL_PRIVATE_PARTIAL",
+      "bytes": 177472,
+      "sha256": "53cad924bc3b1171c081835f524984d51d41e263479e6f2fffe07a1a9fdb4dee"
+    }
+  ],
+  "custody": {
+    "mistral_stack_manifest": "4/4",
+    "mistral_return_manifest": "30/30",
+    "crc": "PASS",
+    "abacus_manifest": "86/86",
+    "abacus_embedded_seal": "STALE_PRE_FINAL",
+    "abacus_detached_seal": "MATCH",
+    "current_runtime": "G30_FAILED_TWICE_NO_GATE_QUALIFIED",
+    "index": "55_ROWS_54_PREFIX_MATCH",
+    "pinned_cp65_reference_records": 22
+  },
+  "probes": {
+    "atomic_move_existing_destination": {
+      "environment": "Linux OpenJDK 21.0.13.1",
+      "source_before": "NEW",
+      "target_before": "OLD",
+      "atomic_move_without_replace": "SUCCESS",
+      "target_after": "NEW",
+      "source_exists_after": false,
+      "android_actual_patch": "NOT_RUN",
+      "interpretation": "PORTABLE_NO_CLOBBER_CLAIM_REFUTED"
+    },
+    "abacus_model": {
+      "offered": 2313,
+      "original_window_50ms_rows": 13868,
+      "unique": 2313,
+      "corrected_toy_rows": 2313,
+      "corrected_unique": 2313,
+      "zero_window_original_rows": 2313,
+      "caps_tested": [
+        64,
+        4096
+      ],
+      "app_cause": "NOT_ESTABLISHED"
+    },
+    "abacus_vc30": {
+      "acc_rows": 311,
+      "gyro_rows": 308,
+      "declared_total": 4623,
+      "present_total": 619,
+      "db_sample_rows": 23,
+      "db_integrity": "ok",
+      "journal_table": "ABSENT_IN_SUPPLIED_DB",
+      "state": "STOPPING",
+      "state_sealed": false,
+      "package_zip_available": false,
+      "snapshot_coherence": "NOT_ESTABLISHED",
+      "version_code": 30
+    },
+    "trace_timeout": {
+      "mechanism_only": "sys.settrace",
+      "budget_s": 0.05,
+      "bounded_native_wait_s": 0.35,
+      "observed_elapsed_s": 0.35,
+      "hard_deadline_proven": false,
+      "actual_evaluator_runtime": "NOT_RUN"
+    }
+  },
+  "costs": null,
+  "score": null,
+  "gold_access": false,
+  "held_out": "NOT_RUN",
+  "promotion": false
+}

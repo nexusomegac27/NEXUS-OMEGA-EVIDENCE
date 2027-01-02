@@ -1,0 +1,331 @@
+{
+  "schema": "nexus.order.anchor.v1",
+  "id": "R53:CP88:R53_13_2_MISTRAL_OVERNIGHT_ADMISSION_OPPO_QUALIFICATION_ORDER",
+  "revision": 0,
+  "project": "NEXUS_OMEGA",
+  "lineage": {
+    "evidence_parent_commit": "89b03735a3a1ead053448fb1d2e3fbc7d6ea99c3",
+    "parent_anchor_ids": [
+      "R53:CP87:R53_13_1_2_AXIOM_ADJUDICATION"
+    ],
+    "direct_git_parent": "RECORDED_AT_PUBLICATION_NOT_SELF_REFERENTIAL"
+  },
+  "declared_date_local": "2027-01-01",
+  "clock_quality": "DECLARED_NOT_ATTESTED",
+  "roles": {
+    "operator": "Alexander",
+    "coordinator": "AXIOM",
+    "primary": "MISTRAL",
+    "integrator": "CURSOR",
+    "integrator_scope": "CURSOR_EXCLUDED_CURRENT_RESEARCH_RESERVED_JOINT_FINAL_ACCEPTANCE_AND_SEPARATE_PRIVATE_INFRASTRUCTURE_CUSTODY"
+  },
+  "goal": "One primary overnight causal repair, genuine Android and conditional Oppo technical qualification.",
+  "scope": "MISTRAL only, isolated engineering immediately. CP88 actual operator scope for physical action. Secondary/external research and Cursor excluded. Pixel excluded.",
+  "authority": {
+    "physical": false,
+    "live_app": false,
+    "release": false,
+    "merge": false,
+    "source_push": false,
+    "claim_promotion": false,
+    "calibration_adopt": false,
+    "local_isolated_engineering": true,
+    "emulator_gate_conditional": false,
+    "private_workload_after_access_and_zero_overage_verified": false,
+    "operator_key_or_gold_access": false,
+    "purchase_or_unapproved_paid_compute": false,
+    "existing_local_lab_conditional": false,
+    "independent_host_reproduction_not_waived": true,
+    "oppo_only_conditional_physical": true,
+    "pixel": false,
+    "cursor_action": false,
+    "local_app_candidate_install_conditional": true,
+    "operator_approval_required_for_P4": false,
+    "operator_signatures_required_for_real_disposition": true,
+    "private_key_access": false,
+    "fresh_instance_requires_explicit_operator_choice": true,
+    "explicit_operator_choice_record": {
+      "path": "checkpoints/CP79_OPPO_SCOPED_OPERATOR_AUTHORITY.json",
+      "bytes": 2292,
+      "sha256": "38eb94751356a53a6b916b90ee168e79f67f83b826fecd5949f59bd9bab94f87",
+      "scope": "HISTORICAL_METADATA_ONLY_NOT_CURRENT_AUTHORITY"
+    },
+    "vigIL_host_only_dryrun": true,
+    "production_auto_update": false,
+    "cursor_current_research": false,
+    "oppo_readonly_census": true,
+    "private_local_custody_copy_only": true,
+    "cp81_actual_operator_scope_receipt_required": false,
+    "copilot_review_conditional_verified_seat_and_zero_overage": false,
+    "cp82_actual_operator_scope_receipt_required": false,
+    "external_agent_dispatch": false,
+    "cp83_actual_operator_scope_receipt_required": false,
+    "nx_sira_shadow_only": true,
+    "og_gk_approved": false,
+    "cp84_actual_operator_scope_receipt_required": false,
+    "cp85_actual_operator_scope_receipt_required": false,
+    "cp86_actual_operator_scope_receipt_required": false,
+    "secondary_research_dependency": false,
+    "cp87_actual_operator_scope_receipt_required": false,
+    "cp88_actual_operator_scope_receipt_required": true,
+    "subresearch_execution": false
+  },
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "refs": {
+    "order": {
+      "path": "checkpoints/88_NEXUS_OMEGA_AXIOM_R53_13_2_MISTRAL_OVERNIGHT_ADMISSION_AND_OPPO_QUALIFICATION_ORDER.md",
+      "bytes": 25175,
+      "sha256": "c7c64a00f96420e51a8e8fb731cb18012b312480b5f206109f7a247c4a7d9138"
+    },
+    "adjudication": {
+      "path": "checkpoints/CP87_R53_13_1_2_AXIOM_RETURN_ADJUDICATION.md",
+      "bytes": 12544,
+      "sha256": "cd0faf9b2bd9782d31a66b8c828ee019fa246169ffcf25b2b64ce8b8dd9d56f6"
+    },
+    "contract": {
+      "path": "experiments/learning/R53_SUBRESEARCH_ORDER_ANCHOR_CONTRACT.json",
+      "bytes": 3990,
+      "sha256": "f80e789d62b5bceec63574844d3fbb4af1ec6eacd426b632dee8ff8498d49902"
+    },
+    "validator": {
+      "path": "experiments/learning/validate_order_anchor.py",
+      "bytes": 3456,
+      "sha256": "f8f2ba705630b62402a8855f16cc96f6467560f6b2e1b2a42ac41e7581e001fd"
+    },
+    "prior_learning": {
+      "path": "experiments/learning/R53_LEARNING_CONTRACT.json",
+      "bytes": 4844,
+      "sha256": "1a18dfc556156612733ad1aec0a1aaa6769206c04d1dae623389a6644434e6f4"
+    }
+  },
+  "input_artifacts": [
+    {
+      "id": "CP85_INNER",
+      "bytes": 14397,
+      "sha256": "74b0d2983bf5b75e36816cd86d470bcda6fc47bb61f8658f3fa47dc2ac2523dd",
+      "scope": "AXIOM_REHASHED_METADATA_ONLY_MANIFEST_11_OF_11"
+    },
+    {
+      "id": "VC70_APP",
+      "bytes": 23769672,
+      "sha256": "8e3471eb9d3bb70aaa204772d3bfea34f6864e9156c4e790629e92f27cbc2470",
+      "scope": "PRODUCER_REPORTED_PRIVATE_REHASH_AT_USE"
+    },
+    {
+      "id": "VC70_ANDROID_TEST",
+      "bytes": 780738,
+      "sha256": "0f4471228b36b3964cb2c3a6faaf262109caed276c16a290da69c986527e1c2f",
+      "scope": "PRODUCER_REPORTED_PRIVATE_REHASH_AT_USE"
+    },
+    {
+      "id": "CP86_INNER",
+      "bytes": 16236,
+      "sha256": "f4224b7557f30883ca217417bf899f826cdf9711140c9d636937687051664d52",
+      "scope": "AXIOM_VERIFIED_SANITIZED_REFERENCE"
+    },
+    {
+      "id": "CP87_SOURCE_RUN_SANITIZED",
+      "bytes": 11110,
+      "sha256": "7d1ba3c6c2cb09990df7b74458b4b46cb645f6f5905e4310be9fb686200e81de",
+      "scope": "AXIOM_REHASH_NOT_FINAL_SOURCE_BYTES"
+    },
+    {
+      "id": "CP87_XML_INTERMEDIATE",
+      "bytes": 98678,
+      "sha256": "91f038294decdf3ee6be6f28816e8da9ad871aff64f946b5351e5fcfde92d4c7",
+      "scope": "AXIOM_XML_COUNTS_NOT_FINAL_COMPILE"
+    },
+    {
+      "id": "CP87_HOST_MODEL_ABCD",
+      "bytes": 69053,
+      "sha256": "6f79c6568de514466ff4c59ded5f7c0042f76e8f717cd4d79ee656e96441e75f",
+      "scope": "MODEL_ONLY_NOT_IMPLEMENTATION"
+    },
+    {
+      "id": "CP87_HOST_MODEL_ABB2",
+      "bytes": 69557,
+      "sha256": "4eb6a7fb6cf3233ec72c9e50548288e3c06e640ab91ee17d56d1ac47d06508f1",
+      "scope": "MODEL_ONLY_NOT_IMPLEMENTATION"
+    }
+  ],
+  "preconditions": [
+    "Pinned WAKE + compact references and CP87 adjudication",
+    "Bind actual final CP87 private source or resume from exact VC70; preserve originals and registry",
+    "Current CP88 explicit scope for any physical actions"
+  ],
+  "oracle": {
+    "gate_limit_ms": 120000,
+    "engineering_reserve_target_ms": 96000,
+    "max_event_gap_ms": 50,
+    "historical_g3600": "FAIL_WITH_EVIDENCE_23_OF_26",
+    "historical_g3600_native_ms": 243727.9849,
+    "required_gate_checks": 26,
+    "diagnostic_only_not_gate": true,
+    "original_26_names_sha256": "72bb6e8a0c6a77e8335b327e90d97f8989eb87922d48200de91e8a20cf7a88c6",
+    "gate_names_ref": {
+      "path": "experiments/gnomon/CP67_INDEPENDENT_OBSERVATION.json",
+      "bytes": 4165,
+      "sha256": "cb2a40fedc3343e7d1dcedaee5a6d542a6f7ee48fb9a92d14f5bd9e713e7b784"
+    },
+    "five_lane_dispositions": {
+      "GEEP": "SHADOW_QUARANTINE_PRESERVED",
+      "ANAGNORISIS": "SHADOW_NO_PROMOTION",
+      "KAIROS": "SHADOW_APPEND_ONLY",
+      "GNOMON": "AXIOM_INDEPENDENT_NO_SELF_SCORE_NO_GOLD",
+      "BTRF": "SHADOW_REPAIR_ENGINEERING_VERSIONED_NO_APP_DEPENDENCY"
+    },
+    "six_lane_dispositions": {
+      "GEEP": "SHADOW_QUARANTINE_PRESERVED",
+      "ANAGNORISIS": "SHADOW_NO_PROMOTION",
+      "KAIROS": "SHADOW_APPEND_ONLY",
+      "GNOMON": "AXIOM_INDEPENDENT_NO_SELF_SCORE_NO_GOLD",
+      "BTRF": "SHADOW_REPAIR_ENGINEERING_VERSIONED_NO_APP_DEPENDENCY",
+      "VIGIL": "SHADOW_VERSIONED_VERIFIED_UPDATE_ADMISSION_NO_PRODUCTION_AUTHORITY"
+    },
+    "physical_profile": "PHYSICAL_OPPO_ORACLE_V1_25_ORIGINAL_GATES_PLUS_CAPTURE_AND_RUNNER_QUIESCENCE_LEGACY_GATE25_SEPARATE",
+    "cp86": {
+      "state": "PARTIAL_NOT_QUALIFIED",
+      "p1": "5/5",
+      "p01": "FAIL",
+      "start_pair_observed": false,
+      "latency_ms": null,
+      "observation_ms": 5058.023904
+    },
+    "prior_index": {
+      "bytes": 164641,
+      "sha256": "008d4e6a57e67a23382c565b35e67e6ba5e62a860fa4b95adc88321b708424f0",
+      "rows": 98
+    },
+    "additional_refs": {
+      "experiments/learning/validate_order_five_lanes.py": {
+        "path": "experiments/learning/validate_order_five_lanes.py",
+        "bytes": 5577,
+        "sha256": "99b2124d65356459c9ac3974a696b0e65f9db210c27efc05b2808dd926edbb07"
+      },
+      "experiments/learning/R53_VIGIL_SIXTH_LANE_CONTRACT_V1.json": {
+        "path": "experiments/learning/R53_VIGIL_SIXTH_LANE_CONTRACT_V1.json",
+        "bytes": 1452,
+        "sha256": "ddf627a7ac28334a47398725b8d628b561e4e4a2427299898b99bb6353c20877"
+      },
+      "checkpoints/CP79_OPPO_SCOPED_OPERATOR_AUTHORITY.json": {
+        "path": "checkpoints/CP79_OPPO_SCOPED_OPERATOR_AUTHORITY.json",
+        "bytes": 2292,
+        "sha256": "38eb94751356a53a6b916b90ee168e79f67f83b826fecd5949f59bd9bab94f87"
+      },
+      "experiments/learning/validate_order_six_lanes.py": {
+        "path": "experiments/learning/validate_order_six_lanes.py",
+        "bytes": 2712,
+        "sha256": "0158c1bc4b2ab91b78e96c99dddc70f5019563249640adc3478f62e4b76d14e0"
+      },
+      "experiments/wake_irp_v01_3/wake.py": {
+        "path": "experiments/wake_irp_v01_3/wake.py",
+        "bytes": 4645,
+        "sha256": "7d1f6ddab2023bf70d4a4148a253ed47ff6f205cf1423de488c4c4cac49eaa78"
+      },
+      "experiments/learning/R53_FIVE_LANE_BTRF_EVOLUTION_CONTRACT_V1.json": {
+        "path": "experiments/learning/R53_FIVE_LANE_BTRF_EVOLUTION_CONTRACT_V1.json",
+        "bytes": 8264,
+        "sha256": "c5cbec6bec5d76a4c41ee29773060a2019a7481187168c4c3ca14df5cfbae540"
+      },
+      "checkpoints/87_NEXUS_OMEGA_AXIOM_R53_13_1_2_MISTRAL_OPPO_LIVE_ORDER.md": {
+        "path": "checkpoints/87_NEXUS_OMEGA_AXIOM_R53_13_1_2_MISTRAL_OPPO_LIVE_ORDER.md",
+        "bytes": 19387,
+        "sha256": "fd81d5e37da18dc2b50be646a9528ebc934520d7c1c7d9025fc99ceb88b8f9be"
+      },
+      "checkpoints/CP87_R53_13_1_2_ORDER_ANCHOR.json": {
+        "path": "checkpoints/CP87_R53_13_1_2_ORDER_ANCHOR.json",
+        "bytes": 50924,
+        "sha256": "82344591e867b1c47c43321b8f8e92954d322cd718d272de9f8d4e5466a2b8ef"
+      },
+      "experiments/gnomon/CP67_INDEPENDENT_OBSERVATION.json": {
+        "path": "experiments/gnomon/CP67_INDEPENDENT_OBSERVATION.json",
+        "bytes": 4165,
+        "sha256": "cb2a40fedc3343e7d1dcedaee5a6d542a6f7ee48fb9a92d14f5bd9e713e7b784"
+      },
+      "experiments/learning/CP87_S01_TRANSFER.md": {
+        "path": "experiments/learning/CP87_S01_TRANSFER.md",
+        "bytes": 4751,
+        "sha256": "01c6edc869133c21d99729061e4856bdea7da0c440dcfa92913a0bf2e4482796"
+      },
+      "checkpoints/CP87_R53_13_1_2_AXIOM_RETURN_ADJUDICATION.md": {
+        "path": "checkpoints/CP87_R53_13_1_2_AXIOM_RETURN_ADJUDICATION.md",
+        "bytes": 12544,
+        "sha256": "cd0faf9b2bd9782d31a66b8c828ee019fa246169ffcf25b2b64ce8b8dd9d56f6"
+      },
+      "checkpoints/CP87_AXIOM_MODEL_COUNTERPROBES.json": {
+        "path": "checkpoints/CP87_AXIOM_MODEL_COUNTERPROBES.json",
+        "bytes": 1038,
+        "sha256": "d8373e117d4aa98608ff4249b64bf60f0bc63e31e9e81e486920418beb922315"
+      },
+      "checkpoints/CP87_AXIOM_MODEL_COUNTERPROBES.py": {
+        "path": "checkpoints/CP87_AXIOM_MODEL_COUNTERPROBES.py",
+        "bytes": 4244,
+        "sha256": "777bf099a7595b1e6742031a64b17d0e9c6243b81f880477dff69e9367c4372a"
+      }
+    },
+    "oppo_scope": "CP88_CONDITIONAL_ACTUAL_OPERATOR_GO",
+    "physical_oppo_scope": "CP88_CONDITIONAL_ACTUAL_OPERATOR_GO",
+    "primary_gate_independent_of_btrf": true,
+    "gnomon": "AXIOM_ONLY_NO_SCORE_NO_GOLD",
+    "cp87": {
+      "state": "PARTIAL_NOT_QUALIFIED",
+      "host_xml_tests": 826,
+      "host_xml_pass": 825,
+      "host_xml_skip": 1,
+      "final_compile_only_junit": 0,
+      "counterexamples": 3,
+      "scope": "HOST_MODELS_ONLY"
+    },
+    "cp88": {
+      "start_limit_ms": 5000,
+      "planning_ms": 4000,
+      "bodytwin": "C1_DESCRIPTIVE_DEVICE_ONLY_UNKNOWN_IF_NO_CONSENTED_WEARER",
+      "precedence": "CP88 controls current execution; historical roles/permissions and lane metadata do not authorize actions.",
+      "subresearch": "PAUSED_RETAINED_METHODS",
+      "physical": "CONDITIONAL_CURRENT_SCOPED_GO",
+      "benchmark": "PRIMARY_ONLY_NO_SELF_SCORE",
+      "official_g3600_max": 1
+    }
+  },
+  "budget": {
+    "gate_deadline_to_seal_ms": 120000,
+    "alternatives_max": 1,
+    "host_alternatives_max": 1,
+    "diagnostic_initial_long_capture_per_matched_arm_max": 1,
+    "additional_materially_distinct_diagnostic_attempt_max": 1,
+    "official_full_g3600_runs_max": 1,
+    "long_polling": false,
+    "actual_wall_ms": null,
+    "actual_tokens": null,
+    "subresearch_shared_small_decisions": "RETAINED_METHODS_ONLY_NO_LANE_RUN",
+    "btrf_comparative_planning_minutes": 0,
+    "btrf_hardening_planning_minutes": 0,
+    "budget_is_not_claimed_provider_enforced": true,
+    "short_matched_sets_max": 1,
+    "materially_distinct_diagnostic_alternative_max": 1,
+    "genuine_long_diagnostic_route_max": 1,
+    "parallel_lane_target_minutes": "NOT_APPLICABLE_NO_SECONDARY_TASK",
+    "oppo_duration_ladder_s": [
+      30,
+      120,
+      600,
+      3600
+    ],
+    "physical_official_3600_max_per_exact_candidate": 1,
+    "emulator_runs": 0,
+    "unchanged_retries": 0,
+    "physical_runs_before_operator_approval": 0,
+    "physical_runs_after_current_scope": "CP88 Oppo only; 30/120/600/3600 sequential as qualified; one official hour overall.",
+    "additional_paid_compute": false,
+    "copilot_review_max": 0,
+    "overnight_planning_hours": 10,
+    "overnight_planning_not_execution_guarantee": true
+  },
+  "stop_resume": "Managed completion or bounded wait; local checkpoint per phase, reconcile unknown mutation before resume. No unchanged retry. One official hour maximum.",
+  "subresearch": {
+    "GEEP": "PAUSED_NO_SEPARATE_RUN_RETAINED_METHODS_ONLY",
+    "ANAGNORISIS": "PAUSED_NO_SEPARATE_RUN_RETAINED_METHODS_ONLY",
+    "KAIROS": "PAUSED_NO_SEPARATE_RUN_RETAINED_METHODS_ONLY"
+  },
+  "return_contract": "One compact sanitized terminal ZIP + LF SHA256 and independent verification; 26 original rows each physical stage and legacy Gate25 separate, actual GO/identity/custody and witnessed clocks, raw hashes/private locators, primary-only observed benchmark with no Gold/score, single append-only Evidence anchor/readback."
+}

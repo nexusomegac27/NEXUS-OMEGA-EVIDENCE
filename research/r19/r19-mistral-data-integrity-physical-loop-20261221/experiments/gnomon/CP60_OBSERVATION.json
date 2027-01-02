@@ -1,0 +1,38 @@
+{
+  "agent_elapsed_ms_reported": 4698109,
+  "agent_global_score": null,
+  "agent_wall_ms_reported": 4734751,
+  "authority": "NONE_FROM_EVALUATOR",
+  "current_candidate_gates_executed": 0,
+  "current_candidate_gates_required": 26,
+  "full_host_reported": {
+    "failures": 1,
+    "skipped": 1,
+    "tests": 795,
+    "time_ms": 97490.0
+  },
+  "held_out": false,
+  "intake": "PIN_CRC_MANIFEST_MATCH",
+  "manifest_members_verified": 17,
+  "measured_healthy_reserve_ms": null,
+  "qualification": "NOT_ESTABLISHED",
+  "raw_android_or_junit_independently_replayed": false,
+  "receipt_consistency": "MATCH_WITH_UNRESOLVED_LINK",
+  "receipt_links": {
+    "RESUME_TERMINAL": "MATCH",
+    "START_RESUME": "UNRESOLVED_PRIVATE_OR_CANONICALIZATION"
+  },
+  "reported_baseline_failure_reproduced": true,
+  "runtime_effect_ms": null,
+  "schema": "nexus.gnomon.reference.observation.v0.1",
+  "scope": "CP60_PUBLIC_RETROSPECTIVE_REGRESSION_ONLY",
+  "targeted_host_reported": {
+    "failures": 0,
+    "skipped": 0,
+    "tests": 38,
+    "time_ms": 2774.0
+  },
+  "task_terminal": "PARTIAL_WITH_EXACT_ACTION",
+  "tokens_observed": null,
+  "tool_calls": null
+}

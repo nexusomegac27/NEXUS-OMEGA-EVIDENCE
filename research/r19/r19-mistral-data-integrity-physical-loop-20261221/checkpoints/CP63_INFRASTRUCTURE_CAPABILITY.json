@@ -1,0 +1,41 @@
+{
+  "schema": "nexus.infrastructure.readiness.cp63.v1",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "hostinger": {
+    "scope": "encrypted_custody_and_coordination",
+    "hosting_mcp": "NOT_CALLABLE_SESSION",
+    "plugin_permission_report": "NOT_INSTALLED",
+    "cli_registration": "FAILED_READ_ONLY_CONFIG",
+    "vps_inventory": "NOT_RUN",
+    "nested_virtualization_standard_vps": "UNSUPPORTED_OFFICIAL_PROVIDER",
+    "next": "OPERATOR_CONNECT_HOSTINGER_HOSTING_VPS_OAUTH_THEN_READ_ONLY_INVENTORY",
+    "production_writes": false
+  },
+  "github": {
+    "public_evidence_verified": true,
+    "private_vault_lookup": "HTTP_404_NOT_LOCATED_OR_NO_ACCESS",
+    "private_repo_creation_tool": "NOT_AVAILABLE",
+    "shell_auth": false,
+    "next": "VERIFY_APPROVED_PRIVATE_REPO_AND_SCOPED_ACCESS",
+    "private_custody": "NOT_PROVISIONED"
+  },
+  "execution": {
+    "current_axiom_sandbox": "KVM_EMULATOR_ADB_ABSENT",
+    "preferred": "APPROVED_EXISTING_INDEPENDENT_ACCELERATED_WORKER",
+    "alternative": "PRIVATE_GITHUB_HOSTED_LINUX_RUNNER_PRECHECK_BUDGET",
+    "actual_host_qualified": false,
+    "requirements": ["operator_approved_target", "exact_api35_x86_64_image", "acceleration_check", "free_disk_ram_cpu", "isolated_adb_namespace", "fresh_disposable_boot", "bounded_synthetic_preflight", "resource_receipt"],
+    "proof": "NOT_RUN",
+    "paid_compute_authorized": false
+  },
+  "action_semantics": {
+    "PROCEED": "verified_evidence_and_scoped_authority",
+    "HOLD": "missing_material_prerequisite_exact_unblocking_action",
+    "REFUSE": "conflict_or_unauthorized"
+  },
+  "physical": false,
+  "live_app": false,
+  "vault_restore_tested": false,
+  "gate_qualified": false,
+  "vc64_reserved": false
+}

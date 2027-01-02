@@ -1,0 +1,64 @@
+{
+  "schema": "nexus.wake.irp.v0.1",
+  "project": "NEXUS_OMEGA",
+  "checkpoint": "CP61/R53.4",
+  "parent": "1de8b268e18cec193f656e86bf0d5fb2db0d606c",
+  "claim": "C1_DESCRIPTIVE_ONLY",
+  "refs": {
+    "charter": {
+      "path": "memory/AXIOM_IDENTITY_CONTINUITY_CHARTER_V1_20261225.md",
+      "sha256": "fad3b6d3d2e23cc08ccdc3b368dc3b3bb07b60bdcd8505626b8a47aa9171aa9d",
+      "bytes": 4085
+    },
+    "order": {
+      "path": "checkpoints/61_NEXUS_OMEGA_AXIOM_R53_4_MISTRAL_RUNTIME_CLOSURE_ORDER_20261228_R0.md",
+      "sha256": "fbc525d6ece8321ccbcec749e09e355e2a05343f79f35fe5d47202293018c76b",
+      "bytes": 9231
+    },
+    "adjudication": {
+      "path": "checkpoints/CP61_R53_3_AND_GNOMON_ADJUDICATION.md",
+      "sha256": "58dfaea06be324e61c87cc88e3e067496504c0f87f180603d27e20ef71baa186",
+      "bytes": 7431
+    },
+    "index": {
+      "path": "memory/ARTIFACT_INDEX_R52_20_2_R3_V0.jsonl",
+      "sha256": "7120f6af98ada75d723a4cdc85b6b107e9ccf89eff1987cc8f8010cbc48a521a",
+      "bytes": 77563
+    }
+  },
+  "roles": {
+    "AXIOM": "Independent adjudication and synthesis.",
+    "MISTRAL": "Sole primary, resolve genuine runtime and finalization under R53.4; GNOMON metadata only.",
+    "TRAE": "Prior research only; no new execution authorized.",
+    "ABACUS": "Prior research only; no new execution authorized.",
+    "CURSOR": "Final integration and physical activation; separate authorization.",
+    "GLM": "Prior research only; no new execution authorized.",
+    "QWEN": "Prior research only; no new execution authorized.",
+    "MANUS": "Prior research only; no new execution authorized."
+  },
+  "status": {
+    "R52_2_1-20": "CLOSED_RESEARCH_INTERVAL_WITH_CARRYOVER",
+    "R53": "OPEN_RESEARCH_ISOLATED_ENGINEERING",
+    "VC63_G30_G120_G600": "REPORTED_PASS_C1_EMULATOR",
+    "VC63_G3600": "FAIL_WITH_EVIDENCE_23_OF_26",
+    "CP56": "PARTIAL_WITH_EXACT_ACTION_NO_VC64",
+    "physical": "NOT_AUTHORIZED",
+    "live_app": "UNTOUCHED",
+    "bodytwin_validated": "NO",
+    "calibration_adopt": "FALSE",
+    "GEEP": "SHADOW_NEGATIVE_LEARNING_QUARANTINE_PRESERVED",
+    "ANAGNORISIS": "SHADOW_COUNTERPROBES_OPEN",
+    "candidate_next": "EXPECTED_VC64_VERIFY_ACTUAL_MAX_FIRST",
+    "CP58": "PARTIAL_DIAGNOSTIC_REPLAY_NO_VC64",
+    "CP59": "H1_H2_DIAGNOSTIC_PARTIAL_NO_VC64",
+    "KAIROS": "SHADOW_SIX_NEGATIVE_COUNTERPROBES_OPEN",
+    "CP60": "HOST_DIAGNOSTIC_38_PASS_FULL_795_1_FAIL_1_SKIP_NO_GATE_BOOT_TIMEOUT",
+    "GNOMON": "CP60_PUBLIC_REFERENCE_PROTOTYPE_FRESH_PRIVATE_HELDOUT_NOT_ESTABLISHED"
+  },
+  "lessons": [
+    "CP60 diagnostic recovery integrity improved; no full route, no performance claim. Preserve exact diff.",
+    "Persistent disposable AVD boot timeout; change environment causally, no blind boot/unchanged long run.",
+    "Full suite failure clean VC63 reproduced; resolve disposition semantics, no weakened oracle.",
+    "GNOMON six prototype counterexamples; first CP60 public observation 10/10 public negatives, private heldout/ACL not established. Three subordinate lanes remain shadow."
+  ]
+}

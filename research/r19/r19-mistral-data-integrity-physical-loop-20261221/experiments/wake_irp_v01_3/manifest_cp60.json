@@ -1,0 +1,62 @@
+{
+  "schema": "nexus.wake.irp.v0.1",
+  "project": "NEXUS_OMEGA",
+  "checkpoint": "CP60/R53.3",
+  "parent": "1fbcf95bd36e9a8087b596bd1ddcb29cff8c4a33",
+  "claim": "C1_DESCRIPTIVE_ONLY",
+  "refs": {
+    "charter": {
+      "path": "memory/AXIOM_IDENTITY_CONTINUITY_CHARTER_V1_20261225.md",
+      "sha256": "fad3b6d3d2e23cc08ccdc3b368dc3b3bb07b60bdcd8505626b8a47aa9171aa9d",
+      "bytes": 4085
+    },
+    "order": {
+      "path": "checkpoints/60_NEXUS_OMEGA_AXIOM_R53_3_MISTRAL_FINALIZATION_ORDER_20261227_R0.md",
+      "sha256": "ff6fa1bca300836e9baca3b940e1a9f4e570e63ebb3519019fab89985089df34",
+      "bytes": 10673
+    },
+    "adjudication": {
+      "path": "checkpoints/CP60_R53_2_AND_H2_ADJUDICATION.md",
+      "sha256": "37a23b38a13f6a9e7179ca8fdf2f4ffa4c3cf10f6b4a1b10ccf9770a051a1f2f",
+      "bytes": 7814
+    },
+    "index": {
+      "path": "memory/ARTIFACT_INDEX_R52_20_2_R3_V0.jsonl",
+      "sha256": "523937abd65e813c6240890f2dbacb5dfd2af6480359a01942c4e85e30529196",
+      "bytes": 75139
+    }
+  },
+  "roles": {
+    "AXIOM": "Independent adjudication and synthesis.",
+    "MISTRAL": "Sole primary, isolated system repair and conditional candidate qualification under R53.3.",
+    "TRAE": "Prior research only; no new execution authorized.",
+    "ABACUS": "Prior research only; no new execution authorized.",
+    "CURSOR": "Final integration and physical activation; separate authorization.",
+    "GLM": "Prior research only; no new execution authorized.",
+    "QWEN": "Prior research only; no new execution authorized.",
+    "MANUS": "Prior research only; no new execution authorized."
+  },
+  "status": {
+    "R52_2_1-20": "CLOSED_RESEARCH_INTERVAL_WITH_CARRYOVER",
+    "R53": "OPEN_RESEARCH_ISOLATED_ENGINEERING",
+    "VC63_G30_G120_G600": "REPORTED_PASS_C1_EMULATOR",
+    "VC63_G3600": "FAIL_WITH_EVIDENCE_23_OF_26",
+    "CP56": "PARTIAL_WITH_EXACT_ACTION_NO_VC64",
+    "physical": "NOT_AUTHORIZED",
+    "live_app": "UNTOUCHED",
+    "bodytwin_validated": "NO",
+    "calibration_adopt": "FALSE",
+    "GEEP": "SHADOW_NEGATIVE_LEARNING_QUARANTINE_PRESERVED",
+    "ANAGNORISIS": "SHADOW_COUNTERPROBES_OPEN",
+    "candidate_next": "EXPECTED_VC64_VERIFY_ACTUAL_MAX_FIRST",
+    "CP58": "PARTIAL_DIAGNOSTIC_REPLAY_NO_VC64",
+    "CP59": "H1_H2_DIAGNOSTIC_PARTIAL_NO_VC64",
+    "KAIROS": "SHADOW_SIX_NEGATIVE_COUNTERPROBES_OPEN"
+  },
+  "lessons": [
+    "V3 native 226681ms; writer export exclusive 137867ms + distinct binder finalize inclusive 55361ms = 85.24%; missing genuine admission/drain, service seal and independent oracle.",
+    "GLM 1024 shared constant apply-check 3/3; host kernel only 0.137s saving; prior GLM attribution not confirmed. Real Android matched A/B before qualification.",
+    "H1 actual writer 39.41%; H2 actual component 29.72%, neither qualifies full route. Genuine pre-stop, service, independent oracle and matched reserve missing.",
+    "KAIROS two hash-bound variants; six unexpected accepts, two stale manifest members. Use externally pinned order anchors; KAIROS remains shadow."
+  ]
+}

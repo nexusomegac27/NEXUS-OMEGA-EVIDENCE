@@ -1,0 +1,135 @@
+{
+  "schema": "nexus.gnomon.public_retrospective.v1",
+  "checkpoint": "CP68/R53.10.2_RETURN",
+  "evaluator": "AXIOM",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "source_order_commit": "95f67e59de7a7c42a4ab27e2f5d388afc324dcba",
+  "source_return": {
+    "bytes": 28107,
+    "sha256": "3aa0c9b64b6cc61f6745c337d6d742231be4e84519ffd651fd2a43163a100b97"
+  },
+  "stack": {
+    "bytes": 30972,
+    "sha256": "b1758626ad68573218fa12a2067fe5c66abbb2f1e1dae9042bed8904e07ebd96"
+  },
+  "delivery_verification": {
+    "bytes": 3176,
+    "sha256": "6c2dcc38144dc5697a7d031aa484959e8c1c4025bf6d1ca0387a98085e116a80"
+  },
+  "checks": {
+    "inner_crc": "PASS",
+    "stack_crc": "PASS",
+    "inner_manifest": "21/21_MATCH",
+    "stack_manifest": "4/4_MATCH",
+    "duplicate_inner_sidecar_receipt": "MATCH",
+    "supplied_delivery_hashes": "MATCH",
+    "ordered_26_gate_names": "MATCH",
+    "remote_index": "59_ROWS_BYTE_IDENTICAL",
+    "private_raw_reexecution": "NOT_RUN"
+  },
+  "reported_result": {
+    "cp47": "4/4_TEST_ONLY_PLUS_17_RAW_CHECKS_REPORTED",
+    "p2": "SYNTHETIC_OWNED_EMULATOR_SCOPED_CLOSED",
+    "power_loss": "704_POST_POWER_OFF_PRESERVED_RECOVERY_PENDING_PRE_COUNT_0",
+    "g30": "HISTORICAL_PASS_26/26",
+    "g3600": "HISTORICAL_FAIL_23/26",
+    "p3": "NOT_RUN",
+    "p4": "NOT_RUN",
+    "candidate": "VC64_NOT_RESERVED",
+    "independent_host_reproduction": "NOT_RUN"
+  },
+  "btrf": {
+    "prototype_sha256": "67c6fb19cdbb19556c3c42b746bfdfa9abfc1f280a78dfb8678fcf27f43cb4aa",
+    "bounded_exploration": "3885/3885_PASS_DIRECT_TEST",
+    "elapsed_s": 1.651,
+    "pytest": "NOT_RUN_MISSING_DEP",
+    "tlc": "NOT_RUN_MISSING_JAR",
+    "reconcile_bench": {
+      "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+      "n_dispositions": 720000,
+      "n_callbacks": 720009,
+      "missing_key_isolated": "k0360007",
+      "matched": 719999,
+      "timing_left": {
+        "count": 720000,
+        "min": 0,
+        "p50": 9996,
+        "p95": 18998,
+        "p99": 19800,
+        "max": 20000,
+        "negative": 0
+      },
+      "generation_seconds": 4.259,
+      "reconcile_seconds": [
+        3.078,
+        2.694,
+        2.796
+      ],
+      "reconcile_seconds_min": 2.694,
+      "reconcile_seconds_median": 2.796,
+      "events_per_second": 534453,
+      "python": "3.12.16",
+      "machine": "x86_64",
+      "cpu_count": 9,
+      "note": "single sandbox run; timings are descriptive, not a gate result for the P3 route (<=120 s / target 96 s refers to the whole route)."
+    },
+    "negative_controls": [
+      {
+        "id": "BTRF-N01",
+        "invariant": "same key different comparable payload must not be balanced",
+        "observed": {
+          "balanced": true,
+          "collisions": []
+        },
+        "required_met": false
+      },
+      {
+        "id": "BTRF-N02",
+        "invariant": "Nexus strict multiplicity: duplicate must not qualify as exact balance",
+        "observed": {
+          "balanced": true,
+          "duplicates_left": 1
+        },
+        "required_met": false
+      },
+      {
+        "id": "BTRF-N03",
+        "invariant": "do not invoke proposer after deterministic work exhausts budget",
+        "observed": {
+          "calls": 1,
+          "elapsed_s": 11.0,
+          "reason": "OVERRUN:seconds"
+        },
+        "required_met": false
+      },
+      {
+        "id": "BTRF-N04",
+        "invariant": "final verifier exception restores original workspace and returns terminal refusal",
+        "observed": {
+          "workspace_original": false,
+          "state": "PATCH_MINIMIZATION",
+          "detail": "RuntimeError"
+        },
+        "required_met": false
+      }
+    ],
+    "probe": {
+      "path": "experiments/learning/BTRF_0_1_0_AXIOM_NEGATIVE_CONTROLS.py",
+      "bytes": 3574,
+      "sha256": "49313a85d380fc9c915e39bda38716caac458044db8d3e4596b06649bc03c4c5"
+    },
+    "review": {
+      "path": "experiments/learning/BTRF_0_1_0_AXIOM_REVIEW_20261230.md",
+      "bytes": 6159,
+      "sha256": "bf82719e210016076ba8e46dc96450cf3bd7f5c114b743deea655eca4400383a"
+    },
+    "scope": "SHADOW_NEGATIVE_REGRESSION_FIXTURE",
+    "efficiency_ab": "NOT_RUN",
+    "promotion": false
+  },
+  "gold_access": false,
+  "score": null,
+  "held_out": "NOT_RUN",
+  "promotion": false,
+  "new_execution_order": "NONE"
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "nexus.wake.irp.v0.1",
+  "project": "NEXUS_OMEGA",
+  "checkpoint": "CP54/R8",
+  "parent": "5e65b6e5a7b8bbbd4d902300361860aa1de008b6",
+  "claim": "C1_DESCRIPTIVE_ONLY",
+  "refs": {
+    "charter": {
+      "path": "memory/AXIOM_IDENTITY_CONTINUITY_CHARTER_V1_20261225.md",
+      "sha256": "fad3b6d3d2e23cc08ccdc3b368dc3b3bb07b60bdcd8505626b8a47aa9171aa9d",
+      "bytes": 4085
+    },
+    "order": {
+      "path": "checkpoints/54_NEXUS_OMEGA_AXIOM_R52_20_2_R8_LIMIT_EXPLORATION_MISTRAL_FOUNDATION_ORDER_20261226_R0.md",
+      "sha256": "2005d6a491f8f182b43fbb5040b94d4628f01ccea5d3b30cad21384dfe0d04e8",
+      "bytes": 19459
+    },
+    "adjudication": {
+      "path": "checkpoints/CP54_ADJUDICATION.md",
+      "sha256": "c12dfb1bac07d3e15a64d25decca4cdd7e4a2feae8927644e8cd2c1335b8b772",
+      "bytes": 11081
+    },
+    "index": {
+      "path": "memory/ARTIFACT_INDEX_R52_20_2_R3_V0.jsonl",
+      "sha256": "91ef3b655f17bd3c8479706a161cca22a5f73730c42cc8f5264053211b34b96e",
+      "bytes": 64845
+    }
+  },
+  "roles": {
+    "AXIOM": "Independent adjudication and synthesis.",
+    "MISTRAL": "Primary research and single isolated execution; after R8 sole primary.",
+    "TRAE": "Concurrency research, private proposal.",
+    "ABACUS": "Durability and SQL service cost, private proposal.",
+    "CURSOR": "Final integration and physical activation; separate authorization.",
+    "GLM": "Phase diagnostics and recovery research; private proposal.",
+    "QWEN": "Algorithmic capacity and falsifiers; private proposal.",
+    "MANUS": "Independent provenance and oracle audit; private proposal."
+  },
+  "status": {
+    "R7": "CLOSED_RESEARCH_INTERVAL_NOT_GATE_CLOSURE",
+    "R8": "OPEN",
+    "final_VC61_G600": "PASS_C1_EMULATOR_HISTORICAL",
+    "exact_VC62_G600": "FAIL",
+    "G3600": "HISTORICAL_FAIL_NEW_NOT_RUN",
+    "physical": "NOT_AUTHORIZED",
+    "live_app": "UNTOUCHED",
+    "bodytwin_validated": "NO",
+    "calibration_adopt": "FALSE",
+    "R53_start": "NO",
+    "GEEP_IRP": "SHADOW_INVALID_REMOTE_ROW_PRESERVED_LOCAL_VALID_PLAN_ONLY"
+  },
+  "lessons": [
+    "CP53 STOP observer and actual dumps; active VC62 first overflow +40.334s; short 30s insufficient.",
+    "Combined diagnostic 30s reported PASS but receipt invalid 55 hex and logcat embedded mismatch; exact VC62 G600 FAIL.",
+    "R8 shared source capsule, focused alternative hypotheses, sole MISTRAL execution lease, return for AXIOM synthesis."
+  ]
+}
