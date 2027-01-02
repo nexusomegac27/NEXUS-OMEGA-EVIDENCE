@@ -1,0 +1,181 @@
+{
+  "schema": "nexus.secondary.capability.order.v1",
+  "scope": "R53.13.3/S03",
+  "claim_ceiling": "C1_DESCRIPTIVE_ONLY",
+  "authority": {
+    "local_synthetic": true,
+    "public_upstream_read": true,
+    "device": false,
+    "production": false,
+    "hostinger_mutation": false,
+    "remote_write": false,
+    "paid_compute": false,
+    "adoption": false,
+    "primary_mutation": false
+  },
+  "lifecycle": [
+    "DISCOVER",
+    "RESOLVE",
+    "VERIFY_BYTES_AND_AUTHORITY",
+    "PLAN",
+    "ISOLATED_RUN",
+    "RECONCILE",
+    "VERIFY_RECEIPT",
+    "CANDIDATE_OR_QUARANTINE"
+  ],
+  "identity": {
+    "required": [
+      "run_id",
+      "manufacturer",
+      "provider",
+      "model",
+      "version",
+      "identity_basis",
+      "runtime",
+      "tools",
+      "limits"
+    ],
+    "unknown": "UNKNOWN"
+  },
+  "capability_manifest": {
+    "required": [
+      "schema",
+      "capability_id",
+      "version",
+      "artifact_sha256",
+      "artifact_bytes",
+      "entrypoint",
+      "input_schema",
+      "output_schema",
+      "runtime",
+      "dependencies",
+      "allowed_effects",
+      "scope",
+      "authority_status",
+      "source_refs",
+      "limitations",
+      "test_receipt_refs",
+      "replay_command"
+    ],
+    "authority_allowed": [
+      "AUTHORIZED_LOCAL_SYNTHETIC",
+      "UNAUTHORIZED",
+      "UNKNOWN",
+      "REVOKED"
+    ],
+    "effect_allowlist": [
+      "PURE",
+      "DISPOSABLE_LOCAL_READ",
+      "DISPOSABLE_LOCAL_WRITE"
+    ],
+    "version_rollback_default": "REFUSE"
+  },
+  "request_required": [
+    "request_id",
+    "capability_id",
+    "version",
+    "artifact_sha256",
+    "input_sha256",
+    "idempotency_key",
+    "scope",
+    "authority_ref",
+    "deadline_ms"
+  ],
+  "result_required": [
+    "request_id",
+    "request_sha256",
+    "input_sha256",
+    "capability_id",
+    "version",
+    "artifact_sha256",
+    "terminal_state",
+    "output_sha256_or_null",
+    "effect_status",
+    "oracle_witness_refs",
+    "clock_domain",
+    "started_monotonic_ns_or_null",
+    "ended_monotonic_ns_or_null",
+    "unknown_reasons"
+  ],
+  "terminal_states": [
+    "CANDIDATE",
+    "REFUSED",
+    "UNKNOWN",
+    "QUARANTINE",
+    "FAIL"
+  ],
+  "effect_status": [
+    "NO_EFFECT",
+    "COMMITTED_LOCAL",
+    "REFUSED",
+    "UNKNOWN_NO_RETRY"
+  ],
+  "metrics": {
+    "separate": [
+      "correctness",
+      "coverage",
+      "false_accept",
+      "false_refusal",
+      "liveness",
+      "unresolved",
+      "wall_ms",
+      "cpu_ms",
+      "bytes_read",
+      "bytes_written",
+      "requests",
+      "tool_calls",
+      "tokens"
+    ],
+    "unknown": null,
+    "paired_order": "AB/BA",
+    "paired_min": 4,
+    "paired_preferred_per_size": 10,
+    "held_out": true,
+    "oracle_independent": true,
+    "efficiency_promotion": "AXIOM_ONLY"
+  },
+  "lanes": [
+    "GEEP",
+    "ANAGNORISIS",
+    "KAIROS",
+    "GNOMON",
+    "BTRF",
+    "VIGIL"
+  ],
+  "lane_disposition": [
+    "KEEP",
+    "REVISE",
+    "DROP",
+    "UNKNOWN"
+  ],
+  "selection": "preregistered_operator_draw_or_capability_choice_no_redraw",
+  "min_combined_lanes": 2,
+  "optional_primary_hint": {
+    "max": 1,
+    "scope": "CP89_SOURCE_OR_MODEL_READ_ONLY",
+    "required": false,
+    "disposition": "NO_MATERIAL_HINT",
+    "primary_wait": false
+  },
+  "return_required": [
+    "EXECUTIVE.md",
+    "identity.json",
+    "preregister.json",
+    "manifest.json",
+    "MEASUREMENTS.jsonl",
+    "TEST_RECEIPTS.json",
+    "LANES.json",
+    "DEPLOY_RESTORE.md",
+    "SOURCES.json",
+    "RECEIPT.json",
+    "SHA256SUMS.txt"
+  ],
+  "return_status": [
+    "EXECUTED_CANDIDATE",
+    "PARTIAL_WITH_EXACT_ACTION",
+    "NO_MATERIAL_GAIN",
+    "INVALID_ORACLE",
+    "NOT_RUN"
+  ],
+  "promotion": "AXIOM_INDEPENDENT_ADJUDICATION_ONLY"
+}
